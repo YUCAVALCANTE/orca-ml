@@ -1,0 +1,55 @@
+/* Orca.ml · Estação Pelágica, ficção científica marítima
+   Fundo do mar #06182a, verde holográfico #3ee8b5, azul de sonar #6aa8ff, laranja de alerta #ffb36b (GDD: sistemas holográficos, diagramas de ciclo de vida). */
+:root {
+  --fundo: #06182a;
+  --painel: #0b2238;
+  --painel-2: #102c47;
+  --destaque: #3ee8b5;
+  --destaque-txt: #5cefc4;
+  --sobre-destaque: #06182a;
+  --segunda: #5b97f0;
+  --segunda-txt: #9cc4ff;
+  --tinta: #e8f4ff;
+  --suave: #b9c9d8;
+  --linha: rgba(232, 244, 255, .13);
+  --alerta: #ffb36b;
+  --titulo: "Chakra Petch", "IBM Plex Sans", system-ui, sans-serif;
+  --fonte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+h1 { font-weight: 700; letter-spacing: -.01em; }
+
+/* Orca nada no lugar, pisca, mexe a cauda e a nadadeira; o sonar pulsa e o histograma novo cresce */
+.orca { animation: nada 4.2s ease-in-out infinite; }
+@keyframes nada { 0%, 100% { transform: translate(210px, 262px) rotate(0); } 50% { transform: translate(210px, 254px) rotate(-2deg); } }
+.cauda { transform-box: view-box; transform-origin: -110px 22px; animation: cauda 2.4s ease-in-out infinite; }
+@keyframes cauda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
+.nadadeira { transform-box: fill-box; transform-origin: right top; animation: nadadeira 2.4s ease-in-out infinite; }
+@keyframes nadadeira { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.fone circle { animation: luz 1.6s ease-in-out infinite; }
+@keyframes luz { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.sonar circle { transform-box: fill-box; transform-origin: center; animation: sonar 3s ease-out infinite; }
+.sonar .s2 { animation-delay: -1.5s; }
+@keyframes sonar { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+.novo rect { transform-box: fill-box; transform-origin: bottom; animation: cresce 5s ease-in-out infinite; }
+@keyframes cresce { 0%, 20% { transform: scaleY(.2); } 50%, 100% { transform: scaleY(1); } }
+.holo { animation: holo 6s ease-in-out infinite; }
+@keyframes holo { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
+.bolhas circle { animation: sobe 5s linear infinite; }
+.bolhas circle:nth-child(2) { animation-delay: -2.5s; }
+@keyframes sobe { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-110px); opacity: 0; } }
+.orbita { transform-box: fill-box; transform-origin: center; animation: gira 80s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* missão de exemplo: a distribuição nova aparece, o aviso de rótulo e a lupa de investigar */
+.demo .novo rect { animation-duration: 5s; }
+.demo .rotulo { animation: surge 5s ease-in-out infinite; }
+@keyframes surge { 0%, 35% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 5s ease-in-out infinite; }
+@keyframes carimbo { 0%, 55% { transform: translate(222px, 34px) scale(0); } 65% { transform: translate(222px, 34px) scale(1.15); } 70%, 100% { transform: translate(222px, 34px) scale(1); } }
+
+.mundo details { border-radius: 4px 16px 4px 16px; }
+.atos .num { border-radius: 6px; clip-path: polygon(20% 0, 100% 0, 100% 80%, 80% 100%, 0 100%, 0 20%); }

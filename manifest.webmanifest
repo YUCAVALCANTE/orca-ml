@@ -1,0 +1,16 @@
+{
+  "name": "Orca.ml · Code Fauna",
+  "short_name": "Orca.ml",
+  "start_url": "/orca-ml/",
+  "scope": "/orca-ml/",
+  "display": "standalone",
+  "background_color": "#06182a",
+  "theme_color": "#06182a",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

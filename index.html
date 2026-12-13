@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
+<title>Curso de MLOps e LLMOps grátis · Orca.ml</title>
+<meta name="description" content="Curso grátis de engenharia de IA, MLOps e LLMOps, jogando: 12 mundos de versionamento de dados, experimentos, registro de modelos, deploy, monitoramento de drift, RAG, agentes e avaliação de LLMs. Em breve, em português e inglês.">
+<meta name="theme-color" content="#06182a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/orca-ml/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/orca-ml/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Curso de MLOps e LLMOps grátis · Orca.ml">
+<meta property="og:description" content="Curso grátis de engenharia de IA, MLOps e LLMOps, jogando: 12 mundos de versionamento de dados, experimentos, registro de modelos, deploy, monitoramento de drift, RAG, agentes e avaliação de LLMs. Em breve, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/tema.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de MLOps e LLMOps grátis · Orca.ml",
+ "description": "Curso grátis de engenharia de IA, MLOps e LLMOps, jogando: 12 mundos de versionamento de dados, experimentos, registro de modelos, deploy, monitoramento de drift, RAG, agentes e avaliação de LLMs. Em breve, em português e inglês.",
+ "url": "https://yucavalcante.com/orca-ml/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "MLOps",
+  "LLMOps",
+  "deploy de modelos",
+  "monitoramento de drift",
+  "registro de modelos",
+  "RAG",
+  "agentes de IA",
+  "avaliação de LLMs"
+ ],
+ "image": "https://yucavalcante.com/orca-ml/img/capa.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 1: Lifecycle",
+   "description": "Problema, baseline, contratos e riscos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 2: Data",
+   "description": "Versionamento, qualidade, vazamento e splits"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 3: Experiments",
+   "description": "Rastreio, métricas e parâmetros"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 4: Registry",
+   "description": "Artefatos, registro e promoção"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 5: Serving",
+   "description": "Batch, online, latência e throughput"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 6: Deploy",
+   "description": "Shadow, canary e rollback"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 7: Monitor",
+   "description": "Drift, qualidade e atraso de rótulos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 8: Features",
+   "description": "Consistência treino/produção e feature stores"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 9: Retrieval",
+   "description": "Embeddings, recuperação e RAG"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Agents",
+   "description": "Ferramentas, permissões e controle humano"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Evaluate",
+   "description": "Avaliação de LLMs, segurança e custo"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Operate",
+   "description": "Governança, incidentes e reprodutibilidade"
+  }
+ ]
+}
+</script>
+</head>
+<body data-titulo-pt="Curso de MLOps e LLMOps grátis · Orca.ml" data-titulo-en="Free MLOps and LLMOps course · Orca.ml">
+<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
+<div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2338"/><stop offset="1" stop-color="#06182a"/></linearGradient></defs>
+<rect width="1440" height="900" fill="url(#o)"/>
+<g fill="none" stroke="#3ee8b5" stroke-opacity=".08" stroke-width="2"><circle cx="1200" cy="200" r="80"/><circle cx="1200" cy="200" r="150"/><circle cx="1200" cy="200" r="230"/></g>
+<g fill="none" stroke="#e8f4ff" stroke-opacity=".05" stroke-width="2"><path d="M0 640 C180 610 360 660 540 630 S900 600 1080 640 S1320 660 1440 630"/><path d="M0 720 C200 700 380 740 560 712 S920 690 1100 720 S1320 740 1440 716"/></g>
+<g fill="#6aa8ff" fill-opacity=".08"><rect x="1080" y="560" width="14" height="40"/><rect x="1100" y="540" width="14" height="60"/><rect x="1120" y="520" width="14" height="80"/></g>
+</svg></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Orca<b>.ml</b></span></a>
+    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#ementa"><span data-pt="Ementa" data-en="Syllabus">Ementa</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
+    <div class="ajustes">
+      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="hero" id="inicio" aria-labelledby="titulo">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Engenharia de IA, MLOps e LLMOps" data-en="AI engineering, MLOps and LLMOps">Engenharia de IA, MLOps e LLMOps</span></p>
+        <h1 id="titulo" style="--letras:7">Orca<span>.ml</span></h1>
+        <p class="slogan" lang="en">From models to production.</p>
+        <p class="lead" data-pt="A Estação Pelágica precisa colocar modelos para trabalhar sem perder a confiança de ninguém. Com a orca Orca, você acompanha versões, lê alertas no meio do oceano de dados e decide, com evidência, quando reverter e quando retreinar." data-en="Pelagic Station needs to put models to work without losing anyone&#x27;s trust. With Orca the orca, you track versions, read alerts in the middle of an ocean of data and decide, with evidence, when to roll back and when to retrain.">A Estação Pelágica precisa colocar modelos para trabalhar sem perder a confiança de ninguém. Com a orca Orca, você acompanha versões, lê alertas no meio do oceano de dados e decide, com evidência, quando reverter e quando retreinar.</p>
+        <div class="hero-acoes">
+          <a class="btn primario" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
+          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
+        </div>
+        <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
+      </div>
+      <div class="hero-arte">
+        <div class="mascote"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="or-t"><title id="or-t">Orca, a operadora da estação, observa um painel holográfico com o histograma de um alerta de drift</title>
+<defs><clipPath id="orc"><circle cx="220" cy="214" r="176"/></clipPath>
+<linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3550"/><stop offset="1" stop-color="#061a2c"/></linearGradient></defs>
+<circle cx="220" cy="214" r="190" fill="none" stroke="#3ee8b5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 10" class="orbita"/>
+<circle cx="220" cy="214" r="176" fill="url(#mar)" stroke="#3ee8b5" stroke-opacity=".45" stroke-width="3"/>
+<g clip-path="url(#orc)">
+ <g class="raios" fill="#e8f4ff" fill-opacity=".05"><path d="M140 38 L170 38 L120 300 L60 300z"/><path d="M250 38 L270 38 L290 300 L240 300z"/></g>
+ <g class="sonar" fill="none" stroke="#3ee8b5" stroke-width="2"><circle cx="110" cy="130" r="14"/><circle cx="110" cy="130" r="14" class="s2"/></g>
+ <g class="holo">
+  <rect x="236" y="70" width="140" height="96" rx="8" fill="#3ee8b5" fill-opacity=".08" stroke="#3ee8b5" stroke-opacity=".7" stroke-width="2"/>
+  <g fill="#6aa8ff" fill-opacity=".7"><rect x="252" y="130" width="12" height="22"/><rect x="268" y="114" width="12" height="38"/><rect x="284" y="104" width="12" height="48"/><rect x="300" y="120" width="12" height="32"/></g>
+  <g class="novo" fill="#ffb36b"><rect x="316" y="132" width="12" height="20"/><rect x="332" y="110" width="12" height="42"/><rect x="348" y="96" width="12" height="56"/></g>
+  <text x="248" y="88" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3ee8b5">DRIFT · temp</text>
+  <path d="M236 166 L220 200" stroke="#3ee8b5" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 4"/>
+ </g>
+ <path d="M30 360 C100 340 160 356 220 346 S340 336 410 352 V420 H30z" fill="#051424"/>
+ <g class="bolhas" fill="none" stroke="#e8f4ff" stroke-opacity=".45" stroke-width="2"><circle cx="160" cy="300" r="5"/><circle cx="172" cy="276" r="3.5"/></g>
+</g>
+<g class="orca" transform="translate(210 262)">
+ <path class="cauda" d="M-110 10 C-140 -10 -160 -20 -176 -10 C-160 6 -150 14 -146 24 C-160 34 -170 52 -162 64 C-146 54 -126 40 -106 34z" fill="#0f1620" stroke="#03080e" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M-120 20 C-110 -40 -40 -70 30 -64 C90 -60 130 -30 130 10 C130 50 80 70 10 70 C-60 70 -120 56 -120 20z" fill="#0f1620" stroke="#03080e" stroke-width="5"/>
+ <path class="dorsal" d="M-20 -60 C-16 -96 -4 -120 12 -132 C12 -100 18 -78 26 -62z" fill="#0f1620" stroke="#03080e" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M-100 36 C-50 64 50 70 118 24 C110 50 70 66 10 66 C-50 66 -90 56 -100 36z" fill="#eaf4fb"/>
+ <ellipse cx="70" cy="-22" rx="26" ry="12" fill="#eaf4fb" transform="rotate(-12 70 -22)"/>
+ <g class="olho"><circle cx="64" cy="-18" r="7" fill="#03080e"/><circle cx="66" cy="-20" r="2.4" fill="#fff"/></g>
+ <path d="M96 22 C110 26 122 22 128 14" fill="none" stroke="#03080e" stroke-width="4" stroke-linecap="round"/>
+ <path class="nadadeira" d="M10 50 C0 80 -20 96 -40 98 C-30 80 -20 62 -6 48z" fill="#0f1620" stroke="#03080e" stroke-width="4" stroke-linejoin="round"/>
+ <g class="fone"><path d="M40 -56 C60 -76 100 -70 112 -44" fill="none" stroke="#3ee8b5" stroke-width="5" stroke-linecap="round"/><rect x="104" y="-50" width="14" height="20" rx="5" fill="#3ee8b5" stroke="#03080e" stroke-width="3"/><path d="M118 -34 L134 -26" stroke="#3ee8b5" stroke-width="3"/><circle cx="136" cy="-25" r="4" fill="#ffb36b"/></g>
+</g>
+</svg></div>
+        <figure class="widget" aria-label="Console da estação · simulado" data-aria-pt="Console da estação · simulado" data-aria-en="Station console · simulated">
+          <figcaption><span data-pt="Console da estação · simulado" data-en="Station console · simulated">Console da estação · simulado</span><span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+          <ol class="w-linhas"><li class="w-info"><time>v3.2</time><b>DEPLOY</b><span data-pt="canary com 5% do tráfego" data-en="canary on 5% of traffic">canary com 5% do tráfego</span></li><li class="w-ok"><time>v3.2</time><b>OK</b><span data-pt="latência p95 120 ms · dentro da meta" data-en="p95 latency 120 ms · within target">latência p95 120 ms · dentro da meta</span></li><li class="w-alerta"><time>v3.2</time><b>DRIFT</b><span data-pt="temperatura da água mudou de faixa" data-en="water temperature shifted range">temperatura da água mudou de faixa</span></li><li class="w-info"><time>v3.2</time><b>NOTA</b><span data-pt="rótulos chegam em 14 dias · recall atual desconhecido" data-en="labels arrive in 14 days · current recall unknown">rótulos chegam em 14 dias · recall atual desconhecido</span></li><li class="w-ok"><time>v3.2</time><b>PLANO</b><span data-pt="investigar antes de retreinar" data-en="investigate before retraining">investigar antes de retreinar</span></li><li class="w-ok"><time>v3.1</time><b>PRONTO</b><span data-pt="rollback preparado, se precisar" data-en="rollback ready, if needed">rollback preparado, se precisar</span></li></ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="bloco faixa">
+    <div class="wrap sobre">
+      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Sepia.lab e Raccoon.ml ensinam a construir modelos; Axolotl.dl, as redes por dentro. Orca.ml cuida do que vem depois: colocar o modelo em produção, avaliar sempre, operar com responsabilidade e saber a hora de voltar atrás." data-en="Sepia.lab and Raccoon.ml teach you to build models; Axolotl.dl, how networks work inside. Orca.ml handles what comes next: putting the model in production, evaluating continuously, operating responsibly and knowing when to step back.">Sepia.lab e Raccoon.ml ensinam a construir modelos; Axolotl.dl, as redes por dentro. Orca.ml cuida do que vem depois: colocar o modelo em produção, avaliar sempre, operar com responsabilidade e saber a hora de voltar atrás.</p></div>
+      <dl class="revela">
+        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Quem já tem base de ML e dados, como a do Sepia.lab. O laboratório começa conceitual, antes de qualquer código." data-en="People with an ML and data foundation, like Sepia.lab&#x27;s. The lab starts conceptual, before any code.">Quem já tem base de ML e dados, como a do Sepia.lab. O laboratório começa conceitual, antes de qualquer código.</dd></div>
+        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Trilha de Dados e IA, depois do Axolotl.dl e antes do Elephant.gov." data-en="Data &amp; AI track, after Axolotl.dl and before Elephant.gov.">Trilha de Dados e IA, depois do Axolotl.dl e antes do Elephant.gov.</dd></div>
+        <div><dt data-pt="Número no portfólio" data-en="Portfolio number">Número no portfólio</dt><dd>Nº 17 · Core Learning Games</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="jornada" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="A jornada" data-en="The journey">A jornada</span></small><span data-pt="Quatro atos, do primeiro modelo à estação inteira em operação" data-en="Four acts, from the first model to the whole station in operation">Quatro atos, do primeiro modelo à estação inteira em operação</span></h2>
+      <p class="intro" data-pt="A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um incidente em que você defende as suas decisões." data-en="Difficulty grows with the complexity of the problem, never with speed. Each act ends with an incident where you defend your decisions.">A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um incidente em que você defende as suas decisões.</p>
+      <ol class="atos"><li class="revela"><span class="num">01</span><h3 data-pt="Reconhecer" data-en="Recognise">Reconhecer</h3><p data-pt="Definir o que o modelo deve fazer, versionar dados e comparar experimentos com honestidade." data-en="Define what the model should do, version data and compare experiments honestly.">Definir o que o modelo deve fazer, versionar dados e comparar experimentos com honestidade.</p><span class="a-mundos">Lifecycle, Data, Experiments</span></li><li class="revela"><span class="num">02</span><h3 data-pt="Construir" data-en="Build">Construir</h3><p data-pt="Registrar versões, escolher como servir e implantar aos poucos, com volta garantida." data-en="Register versions, choose how to serve and deploy gradually, with a guaranteed way back.">Registrar versões, escolher como servir e implantar aos poucos, com volta garantida.</p><span class="a-mundos">Registry, Serving, Deploy</span></li><li class="revela"><span class="num">03</span><h3 data-pt="Diagnosticar" data-en="Diagnose">Diagnosticar</h3><p data-pt="Ler alertas sem tirar conclusão apressada e garantir que treino e produção falam a mesma língua." data-en="Read alerts without jumping to conclusions and make sure training and production speak the same language.">Ler alertas sem tirar conclusão apressada e garantir que treino e produção falam a mesma língua.</p><span class="a-mundos">Monitor, Features, Retrieval</span></li><li class="revela"><span class="num">04</span><h3 data-pt="Defender" data-en="Defend">Defender</h3><p data-pt="Avaliar sistemas com LLM, limitar agentes e operar um serviço de IA responsável." data-en="Evaluate LLM systems, constrain agents and run a responsible AI service.">Avaliar sistemas com LLM, limitar agentes e operar um serviço de IA responsável.</p><span class="a-mundos">Agents, Evaluate, Operate</span></li></ol>
+    </div>
+  </section>
+
+  <section id="ementa" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ementa" data-en="Syllabus">Ementa</span></small><span data-pt="12 mundos, do primeiro passo à entrega" data-en="12 worlds, from first step to delivery">12 mundos, do primeiro passo à entrega</span></h2>
+      <p class="intro" data-pt="Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão." data-en="Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission.">Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act"><button type="button" data-filtro="todos" aria-pressed="true"><span data-pt="Todos" data-en="All">Todos</span></button><button type="button" data-filtro="1" aria-pressed="false"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></button><button type="button" data-filtro="2" aria-pressed="false"><span data-pt="Ato 2 · Construir" data-en="Act 2 · Build">Ato 2 · Construir</span></button><button type="button" data-filtro="3" aria-pressed="false"><span data-pt="Ato 3 · Diagnosticar" data-en="Act 3 · Diagnose">Ato 3 · Diagnosticar</span></button><button type="button" data-filtro="4" aria-pressed="false"><span data-pt="Ato 4 · Defender" data-en="Act 4 · Defend">Ato 4 · Defender</span></button></div>
+      <ol class="mundos" id="lista-mundos">
+        <li class="mundo" data-ato="1" style="--i:0">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><circle cx='24' cy='24' r='10'/><circle cx='24' cy='24' r='3'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><h3 class="m-nome" lang="en">Lifecycle</h3><span class="m-comp" data-pt="Problema, baseline, contratos e riscos" data-en="Problem, baseline, contracts and risks">Problema, baseline, contratos e riscos</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Definir o objetivo e os limites do modelo." data-en="Define the model&#x27;s goal and limits.">Definir o objetivo e os limites do modelo.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever o contrato de um modelo: o que ele faz, contra qual baseline e com quais riscos." data-en="Write a model&#x27;s contract: what it does, against which baseline and with which risks.">Escrever o contrato de um modelo: o que ele faz, contra qual baseline e com quais riscos.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:1">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx='24' cy='12' rx='14' ry='5'/><path d='M10 12v24c0 3 6 5 14 5s14-2 14-5V12M10 24c0 3 6 5 14 5s14-2 14-5'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><h3 class="m-nome" lang="en">Data</h3><span class="m-comp" data-pt="Versionamento, qualidade, vazamento e splits" data-en="Versioning, quality, leakage and splits">Versionamento, qualidade, vazamento e splits</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar dados reproduzíveis." data-en="Build reproducible data.">Montar dados reproduzíveis.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento." data-en="Version data and build splits anyone can reproduce without leakage.">Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:2">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='6' y='9' width='36' height='30' rx='3'/><path d='M6 18h36M6 27h36M18 9v30M30 9v30'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><h3 class="m-nome" lang="en">Experiments</h3><span class="m-comp" data-pt="Rastreio, métricas e parâmetros" data-en="Tracking, metrics and parameters">Rastreio, métricas e parâmetros</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar experimentos." data-en="Compare experiments.">Comparar experimentos.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Rastrear experimentos e comparar resultados sem escolher só o que agrada." data-en="Track experiments and compare results without cherry-picking.">Rastrear experimentos e comparar resultados sem escolher só o que agrada.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:3">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='m24 5 17 9v20l-17 9-17-9V14z'/><path d='m7 14 17 9 17-9M24 23v20'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><h3 class="m-nome" lang="en">Registry</h3><span class="m-comp" data-pt="Artefatos, registro e promoção" data-en="Artefacts, registry and promotion">Artefatos, registro e promoção</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escolher a versão com evidências." data-en="Choose the version with evidence.">Escolher a versão com evidências.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Registrar modelos e promover uma versão com critérios claros." data-en="Register models and promote a version with clear criteria.">Registrar modelos e promover uma versão com critérios claros.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:4">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M27 4 10 27h12l-3 17 19-25H26z'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><h3 class="m-nome" lang="en">Serving</h3><span class="m-comp" data-pt="Batch, online, latência e throughput" data-en="Batch, online, latency and throughput">Batch, online, latência e throughput</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Selecionar a forma de inferência." data-en="Select the inference mode.">Selecionar a forma de inferência.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher entre lote e tempo real pela latência e pelo volume." data-en="Choose between batch and real time by latency and volume.">Escolher entre lote e tempo real pela latência e pelo volume.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:5">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 4c8 6 10 16 6 28H18C14 20 16 10 24 4z'/><circle cx='24' cy='18' r='4'/><path d='M18 28l-6 8h8M30 28l6 8h-8M21 36l3 7 3-7'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><h3 class="m-nome" lang="en">Deploy</h3><span class="m-comp" data-pt="Shadow, canary e rollback" data-en="Shadow, canary and rollback">Shadow, canary e rollback</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Planejar uma implantação gradual." data-en="Plan a gradual rollout.">Planejar uma implantação gradual.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Implantar aos poucos com shadow e canary, e voltar atrás com segurança." data-en="Roll out gradually with shadow and canary, and roll back safely.">Implantar aos poucos com shadow e canary, e voltar atrás com segurança.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:6">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 26h9l4-10 6 18 5-14 4 6h12'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><h3 class="m-nome" lang="en">Monitor</h3><span class="m-comp" data-pt="Drift, qualidade e atraso de rótulos" data-en="Drift, quality and label delay">Drift, qualidade e atraso de rótulos</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Interpretar alertas sem concluir causalidade." data-en="Interpret alerts without concluding causality.">Interpretar alertas sem concluir causalidade.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova." data-en="Monitor drift and quality knowing what an alert proves and what it doesn&#x27;t.">Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:7">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='7'/><path d='M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><h3 class="m-nome" lang="en">Features</h3><span class="m-comp" data-pt="Consistência treino/produção e feature stores" data-en="Training/serving consistency and feature stores">Consistência treino/produção e feature stores</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Detectar divergência de atributos." data-en="Detect feature divergence.">Detectar divergência de atributos.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Garantir que o modelo recebe em produção o mesmo que viu no treino." data-en="Make sure the model gets in production what it saw in training.">Garantir que o modelo recebe em produção o mesmo que viu no treino.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:8">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='21' cy='21' r='12'/><path d='M30 30l11 11'/><path d='M15 21a6 6 0 0 1 6-6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><h3 class="m-nome" lang="en">Retrieval</h3><span class="m-comp" data-pt="Embeddings, recuperação e RAG" data-en="Embeddings, retrieval and RAG">Embeddings, recuperação e RAG</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Avaliar a evidência recuperada." data-en="Assess the retrieved evidence.">Avaliar a evidência recuperada.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Montar um RAG e conferir se os trechos recuperados sustentam a resposta." data-en="Build a RAG and check whether the retrieved passages support the answer.">Montar um RAG e conferir se os trechos recuperados sustentam a resposta.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:9">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='10' y='14' width='28' height='22' rx='5'/><circle cx='19' cy='25' r='3'/><circle cx='29' cy='25' r='3'/><path d='M24 6v8M20 31h8M6 22v8M42 22v8'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><h3 class="m-nome" lang="en">Agents</h3><span class="m-comp" data-pt="Ferramentas, permissões e controle humano" data-en="Tools, permissions and human control">Ferramentas, permissões e controle humano</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Desenhar um fluxo limitado e auditável." data-en="Design a constrained, auditable flow.">Desenhar um fluxo limitado e auditável.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle." data-en="Give an agent tools with minimal permissions and a person in control.">Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:10">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 6v34M12 40h24M8 14h32'/><path d='M8 14l-5 12h10zM40 14l-5 12h10z'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><h3 class="m-nome" lang="en">Evaluate</h3><span class="m-comp" data-pt="Avaliação de LLMs, segurança e custo" data-en="LLM evaluation, safety and cost">Avaliação de LLMs, segurança e custo</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar respostas e falhas." data-en="Compare answers and failures.">Comparar respostas e falhas.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Avaliar sistemas com LLM separando qualidade, segurança e custo." data-en="Evaluate LLM systems separating quality, safety and cost.">Avaliar sistemas com LLM separando qualidade, segurança e custo.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:11">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 6 39 12v10c0 10-7 17-15 20C16 39 9 32 9 22V12z'/><path d='m17 23 5 5 9-10'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><h3 class="m-nome" lang="en">Operate</h3><span class="m-comp" data-pt="Governança, incidentes e reprodutibilidade" data-en="Governance, incidents and reproducibility">Governança, incidentes e reprodutibilidade</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Operar um serviço de IA responsável." data-en="Run a responsible AI service.">Operar um serviço de IA responsável.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Conduzir um incidente de IA e deixar tudo reproduzível e auditável." data-en="Handle an AI incident and leave everything reproducible and auditable.">Conduzir um incidente de IA e deixar tudo reproduzível e auditável.</span></p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="missao" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
+      <ol class="ciclo" style="--passos:6"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Receber o alerta e achar o problema." data-en="Get the alert and spot the problem.">Receber o alerta e achar o problema.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Registrar a hipótese ou o resultado esperado." data-en="Write down the hypothesis or expected result.">Registrar a hipótese ou o resultado esperado.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Mexer no pipeline, nas versões ou nos alertas." data-en="Change the pipeline, versions or alerts.">Mexer no pipeline, nas versões ou nos alertas.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Comparar o que aconteceu com os critérios." data-en="Compare what happened with the criteria.">Comparar o que aconteceu com os critérios.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></li><li class="revela"><span class="c-n">06</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
+
+      <div class="demo revela">
+        <div class="demo-cab"><span class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></span><h3 data-pt="O modelo silencioso" data-en="The silent model">O modelo silencioso</h3></div>
+        <div class="demo-grade">
+          <div class="demo-passo"><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso." data-en="A classifier had 90% recall on validation. In operation, one variable&#x27;s distribution shifts and labels arrive late.">Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso.</p></div>
+          <div class="demo-passo"><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação." data-en="You compare histograms, volume, latency and the available metrics and choose an alert and an investigation plan.">Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação.</p></div>
+          <div class="demo-passo ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter." data-en="Input drift is a signal, not proof of degradation. Without representative labels you can&#x27;t confirm current recall: investigate before retraining or rolling back.">Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter.</p></div>
+          <div class="demo-passo"><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?" data-en="The labels arrived and the drop is confirmed. Which rollback and re-evaluation criteria do you propose?">Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?</p></div>
+        </div>
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M20 160H240" stroke="#e8f4ff" stroke-opacity=".5" stroke-width="2"/>
+<g fill="#6aa8ff"><rect x="30" y="120" width="16" height="40"/><rect x="50" y="90" width="16" height="70"/><rect x="70" y="70" width="16" height="90"/><rect x="90" y="100" width="16" height="60"/><rect x="110" y="130" width="16" height="30"/></g>
+<g class="novo" fill="#ffb36b"><rect x="120" y="128" width="16" height="32"/><rect x="140" y="96" width="16" height="64"/><rect x="160" y="74" width="16" height="86"/><rect x="180" y="104" width="16" height="56"/><rect x="200" y="132" width="16" height="28"/></g>
+<g class="rotulo"><rect x="24" y="12" width="128" height="26" rx="5" fill="#0d3550" stroke="#3ee8b5" stroke-width="2"/><text x="88" y="29" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3ee8b5">recall: ?</text></g>
+<g class="selo" transform="translate(222 34)"><circle r="18" fill="#3ee8b5" stroke="#06182a" stroke-width="3.5"/><circle r="5" fill="none" stroke="#06182a" stroke-width="3.5"/><path d="M4 4l6 6" stroke="#06182a" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="personagens" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está com você na Estação Pelágica" data-en="Who is with you at Pelagic Station">Quem está com você na Estação Pelágica</span></h2>
+      <ul class="pers"><li class="revela" style="--c:#3ee8b5">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 44 C10 24 30 14 50 16 C66 18 76 30 76 44 C76 60 60 68 40 68 C20 68 6 60 8 44z" fill="#0f1620" stroke="#03080e" stroke-width="3"/><path d="M12 52 C30 66 56 66 74 48 C70 62 56 68 40 68 C24 68 14 62 12 52z" fill="#eaf4fb"/><ellipse cx="56" cy="34" rx="10" ry="5" fill="#eaf4fb" transform="rotate(-12 56 34)"/><circle cx="54" cy="36" r="3.5" fill="#03080e"/><path d="M30 18 C34 26 40 18 44 16 C40 8 34 6 30 18z" fill="#0f1620"/><path d="M60 52 C66 54 72 52 74 48" fill="none" stroke="#03080e" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <h3>Orca</h3><p class="p-papel" data-pt="Guia · operadora da estação" data-en="Guide · station operator">Guia · operadora da estação</p><p data-pt="Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua." data-en="Listens to the ocean of data like sonar. She shows the signals and asks what they prove, but the call to roll back is yours.">Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua.</p>
+        </li><li class="revela" style="--c:#6aa8ff">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 74c2-16 12-24 26-24s24 8 26 24z" fill="#6aa8ff" stroke="#06182a" stroke-width="3"/><circle cx="40" cy="35" r="17" fill="#e2b08c" stroke="#06182a" stroke-width="3"/><path d="M22 34c-2-16 8-22 18-22s20 6 18 22l-4-8c-6 2-22 2-28 0z" fill="#b5462e"/><circle cx="34" cy="37" r="2.6" fill="#06182a"/><circle cx="46" cy="37" r="2.6" fill="#06182a"/><path d="M34 45c4 3 8 3 12 0" fill="none" stroke="#06182a" stroke-width="2.5" stroke-linecap="round"/><path d="M22 30 C20 40 22 46 26 50M58 30 C60 40 58 46 54 50" fill="none" stroke="#3ee8b5" stroke-width="3"/></svg></div>
+          <h3>Dani</h3><p class="p-papel" data-pt="Aprendiz · engenheira júnior" data-en="Apprentice · junior engineer">Aprendiz · engenheira júnior</p><p data-pt="Quer retreinar a cada alerta. As reações apressadas dela são o ponto de partida dos incidentes." data-en="Wants to retrain at every alert. Her hasty reactions are where incidents start.">Quer retreinar a cada alerta. As reações apressadas dela são o ponto de partida dos incidentes.</p>
+        </li><li class="revela" style="--c:#ffb36b">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 74c2-16 12-24 28-24s26 8 28 24z" fill="#1c3a55" stroke="#06182a" stroke-width="3"/><path d="M30 54h20" stroke="#ffb36b" stroke-width="4"/><circle cx="40" cy="34" r="17" fill="#9c6b4e" stroke="#06182a" stroke-width="3"/><path d="M20 26 C24 12 56 12 60 26z" fill="#ffffff" stroke="#06182a" stroke-width="2.5"/><path d="M20 26h40" stroke="#06182a" stroke-width="3"/><circle cx="40" cy="20" r="3" fill="#ffb36b"/><circle cx="33" cy="35" r="2.5" fill="#06182a"/><circle cx="47" cy="35" r="2.5" fill="#06182a"/><path d="M30 44 C34 48 46 48 50 44" fill="#e8e8e8" stroke="#06182a" stroke-width="2"/></svg></div>
+          <h3>Comandante Ilha</h3><p class="p-papel" data-pt="Mentor de campo · chefe de operações" data-en="Field mentor · head of operations">Mentor de campo · chefe de operações</p><p data-pt="Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente?" data-en="Answers for the station when something goes wrong. He questions every result: what if there are no labels? Who approves this agent?">Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente?</p>
+        </li></ul>
+    </div>
+  </section>
+
+  <section id="projeto" class="bloco">
+    <div class="wrap final">
+      <div class="revela">
+        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="Um serviço de IA que aguenta incidentes" data-en="An AI service that survives incidents">Um serviço de IA que aguenta incidentes</span></h2>
+        <p data-pt="Desenhar um serviço de detecção simulado, com modelo registrado, pipeline, avaliação, monitoramento, plano B e plano de incidentes." data-en="Design a simulated detection service, with a registered model, pipeline, evaluation, monitoring, fallback and incident plan.">Desenhar um serviço de detecção simulado, com modelo registrado, pipeline, avaliação, monitoramento, plano B e plano de incidentes.</p>
+        <ul class="rubrica"><li class="revela" style="--peso:20"><b data-pt="Compreensão" data-en="Understanding">Compreensão</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</span></li><li class="revela" style="--peso:30"><b data-pt="Aplicação" data-en="Application">Aplicação</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</span></li><li class="revela" style="--peso:30"><b data-pt="Transferência" data-en="Transfer">Transferência</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Adapta o método a um problema que não viu." data-en="Adapts the method to a problem it has not seen.">Adapta o método a um problema que não viu.</span></li><li class="revela" style="--peso:20"><b data-pt="Justificativa" data-en="Justification">Justificativa</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</span></li></ul>
+        <p class="nota" data-pt="Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre." data-en="Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate.">Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.</p>
+      </div>
+      <div class="revela mvp">
+        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
+        <p data-pt="O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês." data-en="The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English.">O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.</p>
+        <ul class="chips"><li lang="en">Lifecycle</li><li lang="en">Data</li><li lang="en">Experiments</li><li lang="en">Registry</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Operar com responsabilidade" data-en="Operate responsibly">Operar com responsabilidade</span></h2>
+      <ul class="princ"><li class="revela"><b data-pt="Nada de dado pessoal" data-en="No personal data">Nada de dado pessoal</b><span data-pt="Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado." data-en="No personal data goes to AI services. Everything at the station is simulated.">Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado.</span></li><li class="revela"><b data-pt="Autonomia com limites" data-en="Autonomy with limits">Autonomia com limites</b><span data-pt="Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente." data-en="Agents get minimal permissions and a person in control. Quality and cost are assessed separately.">Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente.</span></li><li class="revela"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no ranking, no lost progress for being away for days.">Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.</span></li><li class="revela"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone.">Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.</span></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Orca<b>.ml</b></span></a></p>
+    <p data-pt="Orca.ml faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar." data-en="Orca.ml is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change.">Orca.ml faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.</p>
+    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/orca-ml.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
+    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
+  </div>
+</footer>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>
