@@ -1,26 +1,21 @@
 # Orca.ml
 
 **From models to production.**
-Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): engenharia de IA, MLOps e LLMOps, em português e inglês.
 
-> **Situação:** só o GDD conceitual (v1.0, dezembro de 2026). O jogo ainda não está em desenvolvimento e não tem página. Este repositório reserva o nome e já nasce com as licenças da coleção.
+A Estação Pelágica precisa colocar modelos para trabalhar sem perder a confiança de ninguém. Com a orca Orca, você acompanha versões, lê alertas no meio do oceano de dados e decide, com evidência, quando reverter e quando retreinar.
 
-## O jogo
+Site da ementa: https://yucavalcante.com/orca-ml/
 
-A estação Pelágica precisa colocar modelos em operação sem perder confiabilidade. Orca acompanha versões, monitora alertas e decide quando reverter ou retreinar.
+O jogo ainda está em desenho. Este repositório guarda, por enquanto, o site com a ementa do curso (12 mundos, em português e inglês), montado a partir do [GDD do Orca.ml](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/orca-ml.md) no repositório da [Code Fauna](https://yucavalcante.com/code-fauna/).
 
-| Campo | Proposta do GDD |
-| --- | --- |
-| Categoria | Core Learning Games — formação computacional |
-| Mascote e cenário | Orca · Estação Pelágica |
-| Mundos (12) | Lifecycle, Data, Experiments, Registry, Serving, Deploy, Monitor, Features, Retrieval, Agents, Evaluate, Operate |
+## Como mexer no site
 
-A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/orca-ml.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/orca-ml.md).
+- Textos (PT e EN), mundos, atos e personagens: `conteudo/site.json`.
+- Arte (mascote, fundo, personagens): `conteudo/arte/*.svg`; ícones dos mundos: `conteudo/icones.json`.
+- Cores, fontes e animações do jogo: `css/tema.css`. Estrutura comum: `css/estilo.css`.
+- Depois de mudar o conteúdo: `python3 scripts/gerar.py` (escreve o `index.html`; não edite o HTML à mão).
+- Acessibilidade: `python3 -m http.server 8000` e `node testes/acessibilidade.mjs` (precisa de `playwright` e `axe-core`). O CI roda as duas conferências em todo PR.
 
 ## Licenças
 
-- Código: [GNU AGPL-3.0](LICENSE).
-- Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
-- Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
-
-Decisões da coleção: [0009 (licenças)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) e [0012 (31 jogos)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0012-colecao-planejada-com-31-jogos.md).
+Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). Nome e logo seguem a política de marca da Code Fauna.
