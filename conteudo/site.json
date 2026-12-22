@@ -486,8 +486,8 @@
    "arte": "p-aprendiz",
    "cor": "#6aa8ff",
    "papel": {
-    "pt": "Aprendiz · engenheira júnior",
-    "en": "Apprentice · junior engineer"
+    "pt": "Aprendiz · foca-filhote, engenheira júnior",
+    "en": "Apprentice · seal pup, junior engineer"
    },
    "desc": {
     "pt": "Quer retreinar a cada alerta. As reações apressadas dela são o ponto de partida dos incidentes.",
@@ -499,8 +499,8 @@
    "arte": "p-mentor",
    "cor": "#ffb36b",
    "papel": {
-    "pt": "Mentor de campo · chefe de operações",
-    "en": "Field mentor · head of operations"
+    "pt": "Mentor de campo · baleia-jubarte, chefe de operações",
+    "en": "Field mentor · humpback whale, head of operations"
    },
    "desc": {
     "pt": "Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente?",
