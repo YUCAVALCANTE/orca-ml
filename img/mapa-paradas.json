@@ -1,0 +1,148 @@
+{
+ "provisorio": true,
+ "paradas": [
+  {
+   "id": "diagnostico",
+   "desktop": {
+    "x": 8,
+    "y": 10
+   },
+   "celular": {
+    "x": 20,
+    "y": 5
+   }
+  },
+  {
+   "id": "mundo-1",
+   "desktop": {
+    "x": 22,
+    "y": 16
+   },
+   "celular": {
+    "x": 50,
+    "y": 9
+   }
+  },
+  {
+   "id": "mundo-2",
+   "desktop": {
+    "x": 36,
+    "y": 12
+   },
+   "celular": {
+    "x": 80,
+    "y": 14
+   }
+  },
+  {
+   "id": "mundo-3",
+   "desktop": {
+    "x": 50,
+    "y": 20
+   },
+   "celular": {
+    "x": 62,
+    "y": 21
+   }
+  },
+  {
+   "id": "mundo-4",
+   "desktop": {
+    "x": 64,
+    "y": 15
+   },
+   "celular": {
+    "x": 30,
+    "y": 27
+   }
+  },
+  {
+   "id": "mundo-5",
+   "desktop": {
+    "x": 80,
+    "y": 22
+   },
+   "celular": {
+    "x": 18,
+    "y": 35
+   }
+  },
+  {
+   "id": "mundo-6",
+   "desktop": {
+    "x": 90,
+    "y": 36
+   },
+   "celular": {
+    "x": 48,
+    "y": 42
+   }
+  },
+  {
+   "id": "mundo-7",
+   "desktop": {
+    "x": 76,
+    "y": 46
+   },
+   "celular": {
+    "x": 78,
+    "y": 49
+   }
+  },
+  {
+   "id": "mundo-8",
+   "desktop": {
+    "x": 60,
+    "y": 52
+   },
+   "celular": {
+    "x": 60,
+    "y": 57
+   }
+  },
+  {
+   "id": "mundo-9",
+   "desktop": {
+    "x": 44,
+    "y": 48
+   },
+   "celular": {
+    "x": 28,
+    "y": 64
+   }
+  },
+  {
+   "id": "mundo-10",
+   "desktop": {
+    "x": 28,
+    "y": 56
+   },
+   "celular": {
+    "x": 18,
+    "y": 73
+   }
+  },
+  {
+   "id": "mundo-11",
+   "desktop": {
+    "x": 16,
+    "y": 70
+   },
+   "celular": {
+    "x": 50,
+    "y": 81
+   }
+  },
+  {
+   "id": "projeto",
+   "desktop": {
+    "x": 40,
+    "y": 84
+   },
+   "celular": {
+    "x": 72,
+    "y": 92
+   }
+  }
+ ]
+}
