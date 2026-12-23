@@ -26,7 +26,10 @@ for (const [nome, w, h] of [['computador', 1280, 900], ['celular', 390, 844], ['
           if (rodadas) {
             await caixa.locator('.pg-op[data-certa="0"]').first().click();
             await caixa.locator('.pg-op[data-certa="1"]').click();
-          } else for (const x of await caixa.locator('.pg-op').all()) await x.click();
+          } else {
+            for (const x of await caixa.locator('.pg-op[data-certa="0"]').all()) await x.click();
+            await caixa.locator('.pg-op[data-certa="1"]').click();
+          }
           if (rodadas && k < rodadas) await caixa.locator('[data-segue]').click();
         }
         if (!(await p.locator('[data-fim]').isVisible())) { problemas++; console.log(`✗ ${nome} ${lang}: a pergunta não chegou ao fim`); }

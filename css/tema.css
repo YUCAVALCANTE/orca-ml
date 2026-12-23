@@ -68,19 +68,19 @@ h1 { font-weight: 700; letter-spacing: -.01em; }
 
 /* ---------- Mapa, pergunta e personagens deste curso ---------- */
 /* descida pelo fundo do mar: nomes sem moldura grossa, sinal aceso na parada escolhida */
-.com-lugares .no { width: 112px; } .com-lugares .no .lugar { width: 84px; }
-.com-lugares .no-nome { font-size: .95rem; padding: 2px 9px; background: #06182a; border-radius: 6px; box-shadow: 0 0 0 1px rgba(92, 239, 196, .55); }
-.com-lugares .no-n { right: 10px; min-width: 24px; height: 24px; font-size: .82rem; background: #e8f4ff; color: #06182a; }
+.com-lugares .no { width: 152px; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0; } .com-lugares .no .lugar { width: 84px; margin: 0 30px 3px; }
+.com-lugares .no-nome { order: 2; margin: 0 0 0 -1px; font-size: .95rem; line-height: 1.5; padding: 2px 8px 2px 3px; background: #06182a; border-radius: 0 6px 6px 0; box-shadow: none; }
+.com-lugares .no-n.no-n { order: 1; position: static; transform: none; width: auto; min-width: 0; height: auto; font: 700 .95rem/1.5 var(--fonte); padding: 2px 3px 2px 8px; background: #06182a; color: #5cefc4; border-radius: 6px 0 0 6px; border: 0; box-shadow: none; }
 .com-lugares .no[aria-pressed="true"] { transform: scale(1.12); } .com-lugares .no[aria-pressed="true"] .lugar { filter: drop-shadow(0 0 10px rgba(62, 232, 181, .9)); }
-.com-lugares .no[aria-pressed="true"] .no-nome, .com-lugares .no[aria-pressed="true"] .no-n { box-shadow: 0 0 0 2px #06182a, 0 0 0 4px #3ee8b5; }
+.com-lugares .no[aria-pressed="true"] .no-nome, .com-lugares .no[aria-pressed="true"] .no-n.no-n { background: #3ee8b5; color: #06182a; border: 0; box-shadow: none; }
 :root { --trilha-base: rgba(62, 232, 181, .42); --trilha-larg: 3; } .t-luz { display: none; } .ato-rot { background: none; color: #b9d8f2; }
 .placa { box-shadow: inset 0 0 0 1px rgba(156, 196, 255, .35); background: var(--painel); }
 /* console do sonar */
 .pg-tela { border: 1px solid rgba(92, 239, 196, .6); border-radius: 18px; background: #0b2238; } .pg-aviso { text-align: left; }
-.pg-op { border-radius: 10px; } .pg-balao { border-radius: 14px 14px 14px 2px; }
+.pg-guia > svg { transform: scaleX(-1); } .pg-op { border-radius: 10px; } .pg-balao { border-radius: 14px 14px 14px 2px; }
 /* personagens dentro de ecos de sonar, sem faixa de chão */
 .palco-arte { display: none; } .p-desc { background: none; }
 .p-rosto { position: relative; width: 210px; height: 210px; padding: 26px; box-sizing: border-box; border-radius: 50%; background: radial-gradient(circle, rgba(62, 232, 181, .16) 0 34%, transparent 35% 49%, rgba(127, 178, 255, .12) 50% 51%, transparent 52%), #081f36; box-shadow: 0 0 0 1px rgba(127, 178, 255, .5), 0 0 34px rgba(62, 232, 181, .18); filter: none; }
-.pers li .p-rosto { width: 236px; height: 236px; padding: 18px; } .pers li:nth-child(3) .p-rosto { padding: 6px; }
+.pers li .p-rosto, .pers li:nth-child(1) .p-rosto { width: 236px; height: 236px; padding: 18px; } .pers li:nth-child(3) .p-rosto { padding: 6px; }
 .pers li { display: flex; flex-direction: column; align-items: center; } .p-rosto { flex: none; }
-@media (max-width: 880px) { .com-lugares .no .lugar { width: min(25vw, 98px); } .mapa-celular .no-nome { font-size: .98rem; } .mapa-celular .ato-rot { background: none; white-space: normal; width: 150px; } .mapa-celular .ato-rot b { display: block; } .mapa-celular .ato-rot b::after { content: none; } }
+@media (max-width: 880px) { .com-lugares .no .lugar { width: min(25vw, 98px); } .mapa-celular .no-nome, .mapa-celular .no-n.no-n { font-size: .98rem; } .mapa-celular .ato-rot { background: none; white-space: normal; width: 150px; } .mapa-celular .ato-rot b { display: block; } .mapa-celular .ato-rot b::after { content: none; } }
