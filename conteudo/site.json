@@ -6,7 +6,7 @@
  "slogan": "From models to production.",
  "num": 17,
  "linha": "Core Learning Games",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "dark",
  "cores": {
   "fundo": "#06182a"
@@ -74,21 +74,30 @@
    },
    {
     "t": "v3.2",
-    "rotulo": "NOTA",
+    "rotulo": {
+     "pt": "NOTA",
+     "en": "NOTE"
+    },
     "nivel": "info",
     "pt": "rótulos chegam em 14 dias · recall atual desconhecido",
     "en": "labels arrive in 14 days · current recall unknown"
    },
    {
     "t": "v3.2",
-    "rotulo": "PLANO",
+    "rotulo": {
+     "pt": "PLANO",
+     "en": "PLAN"
+    },
     "nivel": "ok",
     "pt": "investigar antes de retreinar",
     "en": "investigate before retraining"
    },
    {
     "t": "v3.1",
-    "rotulo": "PRONTO",
+    "rotulo": {
+     "pt": "PRONTO",
+     "en": "READY"
+    },
     "nivel": "ok",
     "pt": "rollback preparado, se precisar",
     "en": "rollback ready, if needed"
@@ -105,8 +114,8 @@
    "en": "People with an ML and data foundation, like Sepia.lab's. The lab starts conceptual, before any code."
   },
   "lugar": {
-   "pt": "Trilha de Dados e IA, depois do Axolotl.dl e antes do Elephant.gov.",
-   "en": "Data & AI track, after Axolotl.dl and before Elephant.gov."
+   "pt": "Trilha de Inteligência artificial, depois do Axolotl.dl e antes do Meerkat.bot.",
+   "en": "Artificial intelligence track, after Axolotl.dl and before Meerkat.bot."
   }
  },
  "jornada": {
@@ -621,5 +630,14 @@
     "en": "Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "sepia-lab",
+  "nome": "Sepia.lab",
+  "texto": {
+   "pt": "O Sepia.lab já está no ar e é gratuito: lógica, ciência de dados e inteligência artificial.",
+   "en": "Sepia.lab is already live and free: logic, data science and artificial intelligence."
+  }
+ },
+ "nivel": "Avançado"
 }
