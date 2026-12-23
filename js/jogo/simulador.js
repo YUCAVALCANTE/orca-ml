@@ -115,6 +115,8 @@ export const MODELOS = {
   // Mundo 5: réplicas, lote dinâmico e espera máxima contra a latência p95 e o custo. O lote só enche se chegar pedido
   // suficiente enquanto a réplica trabalha ou espera: lote efetivo = mín(lote, 1 + chegadas no tempo de serviço + espera).
   // dados: rps (pedidos por segundo), base_ms (tempo fixo por lote), por_item_ms, custo_hora (por réplica)
+  // A utilização é medida contra o lote máximo cheio: rps por réplica ÷ vazão que ela teria se todo lote saísse com
+  // o tamanho máximo. Com lote efetivo menor, a ocupação real da GPU é maior que esse número; é uma escolha didática.
   capacidade: {
     controles: {
       replicas: { tipo: 'faixa', min: 1, max: 12, passo: 1 },
