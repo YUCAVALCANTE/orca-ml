@@ -3,25 +3,19 @@
  "nome": "Orca.ml",
  "base": "Orca",
  "sufixo": ".ml",
- "slogan": "From models to production.",
- "num": 17,
- "linha": "Core Learning Games",
- "versao_css": 3,
- "esquema": "dark",
- "cores": {
-  "fundo": "#06182a"
+ "slogan": {
+  "pt": "Colocar modelos no ar. E manter.",
+  "en": "Put models into production. And keep them there."
  },
- "fontes": {
-  "google": "family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600"
- },
+ "versao_css": 4,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
    "en": "Free MLOps and LLMOps course · Orca.ml"
   },
   "desc": {
-   "pt": "Curso grátis de engenharia de IA, MLOps e LLMOps, jogando: 12 mundos de versionamento de dados, experimentos, registro de modelos, deploy, monitoramento de drift, RAG, agentes e avaliação de LLMs. Em breve, em português e inglês.",
-   "en": "Free AI engineering, MLOps and LLMOps course, played as a game: 12 worlds of data versioning, experiments, model registry, deployment, drift monitoring, RAG, agents and LLM evaluation. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de MLOps e LLMOps, jogando: 12 mundos e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
+   "en": "Free MLOps and LLMOps course, played as a game: 12 worlds and 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, from the model's contract to the incident. Final project with a certificate, in Portuguese and English."
   },
   "ensina": [
    "MLOps",
@@ -36,73 +30,13 @@
  },
  "hero": {
   "kicker": {
-   "pt": "Engenharia de IA, MLOps e LLMOps",
-   "en": "AI engineering, MLOps and LLMOps"
+   "pt": "MLOps e LLMOps, do contrato ao incidente",
+   "en": "MLOps and LLMOps, from contract to incident"
   },
   "lead": {
    "pt": "A Estação Pelágica precisa colocar modelos para trabalhar sem perder a confiança de ninguém. Com a orca Orca, você acompanha versões, lê alertas no meio do oceano de dados e decide, com evidência, quando reverter e quando retreinar.",
    "en": "Pelagic Station needs to put models to work without losing anyone's trust. With Orca the orca, you track versions, read alerts in the middle of an ocean of data and decide, with evidence, when to roll back and when to retrain."
   }
- },
- "widget": {
-  "tipo": "terminal",
-  "titulo": {
-   "pt": "Console da estação · simulado",
-   "en": "Station console · simulated"
-  },
-  "linhas": [
-   {
-    "t": "v3.2",
-    "rotulo": "DEPLOY",
-    "nivel": "info",
-    "pt": "canary com 5% do tráfego",
-    "en": "canary on 5% of traffic"
-   },
-   {
-    "t": "v3.2",
-    "rotulo": "OK",
-    "nivel": "ok",
-    "pt": "latência p95 120 ms · dentro da meta",
-    "en": "p95 latency 120 ms · within target"
-   },
-   {
-    "t": "v3.2",
-    "rotulo": "DRIFT",
-    "nivel": "alerta",
-    "pt": "temperatura da água mudou de faixa",
-    "en": "water temperature shifted range"
-   },
-   {
-    "t": "v3.2",
-    "rotulo": {
-     "pt": "NOTA",
-     "en": "NOTE"
-    },
-    "nivel": "info",
-    "pt": "rótulos chegam em 14 dias · recall atual desconhecido",
-    "en": "labels arrive in 14 days · current recall unknown"
-   },
-   {
-    "t": "v3.2",
-    "rotulo": {
-     "pt": "PLANO",
-     "en": "PLAN"
-    },
-    "nivel": "ok",
-    "pt": "investigar antes de retreinar",
-    "en": "investigate before retraining"
-   },
-   {
-    "t": "v3.1",
-    "rotulo": {
-     "pt": "PRONTO",
-     "en": "READY"
-    },
-    "nivel": "ok",
-    "pt": "rollback preparado, se precisar",
-    "en": "rollback ready, if needed"
-   }
-  ]
  },
  "sobre": {
   "texto": {
@@ -120,16 +54,12 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro zonas, do primeiro modelo à estação inteira em operação",
-   "en": "Four zones, from the first model to the whole station in operation"
+   "pt": "Quatro atos, do contrato do modelo ao incidente da madrugada",
+   "en": "Four acts, from the model's contract to the night-time incident"
   },
   "texto": {
-   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada zona termina com um incidente em que você defende as suas decisões.",
-   "en": "Difficulty grows with the complexity of the problem, never with speed. Each zone ends with an incident where you defend your decisions."
-  },
-  "toque": {
-   "pt": "Toque numa parada da descida",
-   "en": "Tap a stop on the way down"
+   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. A estação fica cada vez mais funda, e cada mundo termina com um incidente em que você defende as suas decisões.",
+   "en": "Difficulty grows with the complexity of the problem, never with speed. The station goes deeper and deeper, and each world ends with an incident where you defend your decisions."
   }
  },
  "atos": [
@@ -177,13 +107,7 @@
  "mundos": [
   {
    "n": 1,
-   "nome": "Lifecycle",
    "ato": 1,
-   "icone": "alvo",
-   "comp": {
-    "pt": "Problema, baseline, contratos e riscos",
-    "en": "Problem, baseline, contracts and risks"
-   },
    "missao": {
     "pt": "Definir o objetivo e os limites do modelo.",
     "en": "Define the model's goal and limits."
@@ -191,18 +115,11 @@
    "sabe": {
     "pt": "Escrever o contrato de um modelo: o que ele faz, contra qual baseline e com quais riscos.",
     "en": "Write a model's contract: what it does, against which baseline and with which risks."
-   },
-   "nome_pt": "Ciclo de vida"
+   }
   },
   {
    "n": 2,
-   "nome": "Data",
    "ato": 1,
-   "icone": "banco",
-   "comp": {
-    "pt": "Versionamento, qualidade, vazamento e splits",
-    "en": "Versioning, quality, leakage and splits"
-   },
    "missao": {
     "pt": "Montar dados reproduzíveis.",
     "en": "Build reproducible data."
@@ -210,18 +127,11 @@
    "sabe": {
     "pt": "Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.",
     "en": "Version data and build splits anyone can reproduce without leakage."
-   },
-   "nome_pt": "Dados"
+   }
   },
   {
    "n": 3,
-   "nome": "Experiments",
    "ato": 1,
-   "icone": "tabela",
-   "comp": {
-    "pt": "Rastreio, métricas e parâmetros",
-    "en": "Tracking, metrics and parameters"
-   },
    "missao": {
     "pt": "Comparar experimentos.",
     "en": "Compare experiments."
@@ -229,18 +139,11 @@
    "sabe": {
     "pt": "Rastrear experimentos e comparar resultados sem escolher só o que agrada.",
     "en": "Track experiments and compare results without cherry-picking."
-   },
-   "nome_pt": "Experimentos"
+   }
   },
   {
    "n": 4,
-   "nome": "Registry",
    "ato": 2,
-   "icone": "pacote",
-   "comp": {
-    "pt": "Artefatos, registro e promoção",
-    "en": "Artefacts, registry and promotion"
-   },
    "missao": {
     "pt": "Escolher a versão com evidências.",
     "en": "Choose the version with evidence."
@@ -248,18 +151,11 @@
    "sabe": {
     "pt": "Registrar modelos e promover uma versão com critérios claros.",
     "en": "Register models and promote a version with clear criteria."
-   },
-   "nome_pt": "Registro"
+   }
   },
   {
    "n": 5,
-   "nome": "Serving",
    "ato": 2,
-   "icone": "raio",
-   "comp": {
-    "pt": "Batch, online, latência e throughput",
-    "en": "Batch, online, latency and throughput"
-   },
    "missao": {
     "pt": "Selecionar a forma de inferência.",
     "en": "Select the inference mode."
@@ -267,18 +163,11 @@
    "sabe": {
     "pt": "Escolher entre lote e tempo real pela latência e pelo volume.",
     "en": "Choose between batch and real time by latency and volume."
-   },
-   "nome_pt": "Servir"
+   }
   },
   {
    "n": 6,
-   "nome": "Deploy",
    "ato": 2,
-   "icone": "foguete",
-   "comp": {
-    "pt": "Shadow, canary e rollback",
-    "en": "Shadow, canary and rollback"
-   },
    "missao": {
     "pt": "Planejar uma implantação gradual.",
     "en": "Plan a gradual rollout."
@@ -286,18 +175,11 @@
    "sabe": {
     "pt": "Implantar aos poucos com shadow e canary, e voltar atrás com segurança.",
     "en": "Roll out gradually with shadow and canary, and roll back safely."
-   },
-   "nome_pt": "Implantar"
+   }
   },
   {
    "n": 7,
-   "nome": "Monitor",
    "ato": 3,
-   "icone": "pulso",
-   "comp": {
-    "pt": "Drift, qualidade e atraso de rótulos",
-    "en": "Drift, quality and label delay"
-   },
    "missao": {
     "pt": "Interpretar alertas sem concluir causalidade.",
     "en": "Interpret alerts without concluding causality."
@@ -305,18 +187,11 @@
    "sabe": {
     "pt": "Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova.",
     "en": "Monitor drift and quality knowing what an alert proves and what it doesn't."
-   },
-   "nome_pt": "Monitorar"
+   }
   },
   {
    "n": 8,
-   "nome": "Features",
    "ato": 3,
-   "icone": "engrenagem",
-   "comp": {
-    "pt": "Consistência treino/produção e feature stores",
-    "en": "Training/serving consistency and feature stores"
-   },
    "missao": {
     "pt": "Detectar divergência de atributos.",
     "en": "Detect feature divergence."
@@ -324,18 +199,11 @@
    "sabe": {
     "pt": "Garantir que o modelo recebe em produção o mesmo que viu no treino.",
     "en": "Make sure the model gets in production what it saw in training."
-   },
-   "nome_pt": "Atributos"
+   }
   },
   {
    "n": 9,
-   "nome": "Retrieval",
    "ato": 3,
-   "icone": "lupa",
-   "comp": {
-    "pt": "Embeddings, recuperação e RAG",
-    "en": "Embeddings, retrieval and RAG"
-   },
    "missao": {
     "pt": "Avaliar a evidência recuperada.",
     "en": "Assess the retrieved evidence."
@@ -343,18 +211,11 @@
    "sabe": {
     "pt": "Montar um RAG e conferir se os trechos recuperados sustentam a resposta.",
     "en": "Build a RAG and check whether the retrieved passages support the answer."
-   },
-   "nome_pt": "Busca"
+   }
   },
   {
    "n": 10,
-   "nome": "Agents",
    "ato": 4,
-   "icone": "robo",
-   "comp": {
-    "pt": "Ferramentas, permissões e controle humano",
-    "en": "Tools, permissions and human control"
-   },
    "missao": {
     "pt": "Desenhar um fluxo limitado e auditável.",
     "en": "Design a constrained, auditable flow."
@@ -362,18 +223,11 @@
    "sabe": {
     "pt": "Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle.",
     "en": "Give an agent tools with minimal permissions and a person in control."
-   },
-   "nome_pt": "Agentes"
+   }
   },
   {
    "n": 11,
-   "nome": "Evaluate",
    "ato": 4,
-   "icone": "balanca",
-   "comp": {
-    "pt": "Avaliação de LLMs, segurança e custo",
-    "en": "LLM evaluation, safety and cost"
-   },
    "missao": {
     "pt": "Comparar respostas e falhas.",
     "en": "Compare answers and failures."
@@ -381,18 +235,11 @@
    "sabe": {
     "pt": "Avaliar sistemas com LLM separando qualidade, segurança e custo.",
     "en": "Evaluate LLM systems separating quality, safety and cost."
-   },
-   "nome_pt": "Avaliar"
+   }
   },
   {
    "n": 12,
-   "nome": "Operate",
    "ato": 4,
-   "icone": "escudo-ok",
-   "comp": {
-    "pt": "Governança, incidentes e reprodutibilidade",
-    "en": "Governance, incidents and reproducibility"
-   },
    "missao": {
     "pt": "Operar um serviço de IA responsável.",
     "en": "Run a responsible AI service."
@@ -400,8 +247,7 @@
    "sabe": {
     "pt": "Conduzir um incidente de IA e deixar tudo reproduzível e auditável.",
     "en": "Handle an AI incident and leave everything reproducible and auditable."
-   },
-   "nome_pt": "Operar"
+   }
   }
  ],
  "ciclo": [
@@ -495,8 +341,7 @@
  "personagens": [
   {
    "nome": "Orca",
-   "arte": "p-orca",
-   "cor": "#3ee8b5",
+   "arte": "orca",
    "papel": {
     "pt": "Guia · orca, operadora da estação",
     "en": "Guide · orca, station operator"
@@ -508,41 +353,29 @@
   },
   {
    "nome": "Dani",
-   "arte": "p-aprendiz",
-   "cor": "#6aa8ff",
+   "arte": "dani",
    "papel": {
-    "pt": "Aprendiz · foca-filhote, engenheira júnior",
-    "en": "Apprentice · seal pup, junior engineer"
+    "pt": "Aprendiz · foca-filhote",
+    "en": "Apprentice · harbour seal pup"
    },
    "desc": {
-    "pt": "Quer retreinar a cada alerta. As reações apressadas dela são o ponto de partida dos incidentes.",
-    "en": "Wants to retrain at every alert. Her hasty reactions are where incidents start."
+    "pt": "Engenheira júnior da estação. Quer retreinar a cada alerta, e as reações apressadas dela são o ponto de partida dos incidentes.",
+    "en": "The station's junior engineer. She wants to retrain at every alert, and her hasty reactions are where incidents start."
    }
   },
   {
    "nome": "Comandante Ilha",
-   "arte": "p-mentor",
-   "cor": "#ffb36b",
+   "arte": "ilha",
    "papel": {
-    "pt": "Mentora de campo · baleia-jubarte, chefe de operações",
-    "en": "Field mentor · humpback whale, head of operations"
+    "pt": "Mentora · baleia-jubarte, chefe de operações",
+    "en": "Mentor · humpback whale, head of operations"
    },
    "desc": {
-    "pt": "Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente?",
-    "en": "Answers for the station when something goes wrong. He questions every result: what if there are no labels? Who approves this agent?"
+    "pt": "Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final.",
+    "en": "Answers for the station when something goes wrong. She questions every result: what if there are no labels? Who approves this agent? She is the one who signs off the final project."
    }
   }
  ],
- "projeto": {
-  "titulo": {
-   "pt": "Um serviço de IA que aguenta incidentes",
-   "en": "An AI service that survives incidents"
-  },
-  "texto": {
-   "pt": "Desenhar um serviço de detecção simulado, com modelo registrado, pipeline, avaliação, monitoramento, plano B e plano de incidentes.",
-   "en": "Design a simulated detection service, with a registered model, pipeline, evaluation, monitoring, fallback and incident plan."
-  }
- },
  "rubrica": [
   {
    "nome": {
@@ -589,18 +422,6 @@
    }
   }
  ],
- "mvp": {
-  "texto": {
-   "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English."
-  },
-  "mundos": [
-   "Lifecycle",
-   "Data",
-   "Experiments",
-   "Registry"
-  ]
- },
  "principios_titulo": {
   "pt": "Operar com responsabilidade",
   "en": "Operate responsibly"
@@ -647,22 +468,10 @@
    }
   }
  ],
- "enquanto": {
-  "slug": "orca-ml",
-  "nome": "Orca.ml",
-  "texto": {
-   "pt": "O Orca.ml já está no ar e é gratuito: 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, e um projeto final com certificado.",
-   "en": "Orca.ml is live and free: 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, plus a final project with a certificate."
-  }
- },
  "nivel": "Avançado",
- "slogan_par": {
-  "pt": "Do modelo à operação.",
-  "en": "From models to production."
- },
  "pergunta": {
   "tipo": "rodadas",
-  "amigo": "p-aprendiz",
+  "amigo": "dani",
   "convite": {
    "pt": "A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz.",
    "en": "Dani the seal wants to act on every alert. Look at the three sonar readings and choose what the station does."

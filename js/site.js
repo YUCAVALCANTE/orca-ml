@@ -1,5 +1,5 @@
-// Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos, painel animado e revelação ao rolar.
-// Mesmo código em todos os sites de ementa da Code Fauna; a identidade de cada jogo fica em css/tema.css.
+// Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos e a missão de exemplo.
+// O conteúdo já vem visível no HTML; este código só troca o idioma, abre um mundo por vez e roda a missão.
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -18,11 +18,19 @@
     document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + idioma); });
     document.querySelectorAll('[data-aria-pt]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + idioma)); });
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === idioma)); });
+    // botão único, como no jogo: mostra a outra língua
+    document.querySelectorAll('[data-alternar-lang]').forEach(function (b) {
+      b.textContent = idioma === 'pt' ? 'EN' : 'PT';
+      b.setAttribute('aria-label', idioma === 'pt' ? 'EN · mudar para inglês' : 'PT · switch to Portuguese');
+    });
     var t = document.body.getAttribute('data-titulo-' + idioma); if (t) document.title = t;
     gravar(CHAVE_IDIOMA, idioma);
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { definirIdioma(b.dataset.setLang); });
+  });
+  document.querySelectorAll('[data-alternar-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { definirIdioma(idioma === 'pt' ? 'en' : 'pt'); });
   });
 
   /* ---------- Pausar animações ---------- */
@@ -168,16 +176,6 @@
     })();
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else painel(); });
-
-  /* ---------- Revelar ao rolar ---------- */
-  var alvos = document.querySelectorAll('.revela');
-  if ('IntersectionObserver' in window && !parado()) {
-    raiz.classList.add('com-revela');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visivel'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    alvos.forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 90 + 'ms'); io.observe(el); });
-  }
 
   /* ---------- Início ---------- */
   var pedido = new URLSearchParams(location.search).get('lang');

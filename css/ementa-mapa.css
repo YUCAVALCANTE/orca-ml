@@ -1,0 +1,43 @@
+/* Gerado por scripts/gerar.py a partir de img/cena-lugares.json e img/mapa-paradas.json. Não edite à mão. */
+.na-cena.pv-ilha { left: 1.67%; top: 60.26%; width: 42.36%; }
+.na-cena.pv-orca { left: 45.56%; top: 60.37%; width: 34.72%; }
+.na-cena.pv-dani { left: 81.67%; top: 77.40%; width: 16.39%; }
+.pd-1 { left: 17.42%; top: 17.07%; }
+.pd-2 { left: 42.33%; top: 18.53%; }
+.pd-3 { left: 69.17%; top: 17.07%; }
+.pd-4 { left: 84.50%; top: 40.57%; }
+.pd-5 { left: 61.50%; top: 42.03%; }
+.pd-6 { left: 38.50%; top: 40.57%; }
+.pd-7 { left: 15.50%; top: 42.03%; }
+.pd-8 { left: 17.42%; top: 63.13%; }
+.pd-9 { left: 40.42%; top: 64.58%; }
+.pd-10 { left: 63.42%; top: 63.13%; }
+.pd-11 { left: 86.42%; top: 64.58%; }
+.pd-12 { left: 63.42%; top: 80.05%; }
+.pd-13 { left: 36.58%; top: 81.51%; }
+.rb-compreensao .r-barra i { width: 66.67%; }
+.rb-aplicacao .r-barra i { width: 100.00%; }
+.rb-transferencia .r-barra i { width: 100.00%; }
+.rb-justificativa .r-barra i { width: 66.67%; }
+.descida { aspect-ratio: 1440 / 1100; }
+@media (max-width: 760px) {
+  .na-cena.pv-ilha { left: 1.63%; top: 73.23%; width: 49.30%; }
+  .na-cena.pv-orca { left: 53.26%; top: 70.83%; width: 44.65%; }
+  .na-cena.pv-dani { left: 54.65%; top: 36.65%; width: 38.37%; }
+}
+@media (max-width: 900px) {
+  .pd-1 { left: 14.51%; top: 7.46%; }
+  .pd-2 { left: 14.51%; top: 14.02%; }
+  .pd-3 { left: 14.51%; top: 20.58%; }
+  .pd-4 { left: 14.51%; top: 27.13%; }
+  .pd-5 { left: 14.51%; top: 33.69%; }
+  .pd-6 { left: 14.51%; top: 40.25%; }
+  .pd-7 { left: 14.51%; top: 46.81%; }
+  .pd-8 { left: 14.51%; top: 53.37%; }
+  .pd-9 { left: 14.51%; top: 59.93%; }
+  .pd-10 { left: 14.51%; top: 66.49%; }
+  .pd-11 { left: 14.51%; top: 73.05%; }
+  .pd-12 { left: 14.51%; top: 79.60%; }
+  .pd-13 { left: 14.51%; top: 86.16%; }
+  .descida { aspect-ratio: 780 / 2600; }
+}
