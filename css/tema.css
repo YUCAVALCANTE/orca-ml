@@ -64,3 +64,4 @@ h1 { font-weight: 700; letter-spacing: -.01em; }
 @keyframes or-alga { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
 .no[aria-pressed="true"] { box-shadow: 0 0 0 8px rgba(62, 232, 181, .2), 0 0 30px rgba(62, 232, 181, .5); }
 .placa { border-radius: 26px; box-shadow: 0 0 0 1px rgba(156, 196, 255, .3), 0 24px 60px rgba(0, 0, 0, .4); }
+.pers li:nth-child(1) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo, corpo inteiro */
