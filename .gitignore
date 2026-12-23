@@ -1,2 +1,4 @@
 node_modules/
 __pycache__/
+# criado pelos testes (no ar, vem do hub da Code Fauna)
+code-fauna/

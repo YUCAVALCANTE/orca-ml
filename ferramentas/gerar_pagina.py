@@ -1,18 +1,18 @@
-"""Gera o index.html do jogo: a casca que o JavaScript preenche, com texto estático para busca (a lista dos 17 mundos
-e das 34 missões), JSON-LD de curso e CSP sem script inline. Uso: python3 ferramentas/gerar_pagina.py [--conferir]"""
+"""Gera o index.html do jogo: a casca que o JavaScript preenche, com texto estático para busca (a lista dos 12 mundos
+e das 36 missões), JSON-LD de curso e CSP sem script inline. Uso: python3 ferramentas/gerar_pagina.py [--conferir]"""
 import html, json, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
-URL = "https://yucavalcante.com/axolotl-dl/"
-DESC = ("Jogue o Axolotl.dl: aprenda deep learning do zero, de graça, consertando uma rede neural de vidro no laboratório Synapse: "
-        "tensores, neurônio, gradiente, backpropagation, CNN, LSTM, embeddings, atenção e transformers, treinando redes de verdade no navegador. Sem instalar nada e sem conta.")
-ld = {"@context": "https://schema.org", "@type": "Course", "name": "Axolotl.dl · Curso de deep learning grátis",
-      "description": "Deep learning do zero, jogando: tensores, perceptron e ativações, propagação e perda, gradiente e backpropagation, otimização, redes densas, regularização, convolução, transferência, RNN e LSTM, embeddings, atenção, transformers, autoencoders e difusão, avaliação e eficiência. Gratuito, em português e inglês.",
+URL = "https://yucavalcante.com/orca-ml/"
+DESC = ("Curso de MLOps e LLMOps grátis, jogando: coloque modelos de IA no ar e mantenha de pé na Estação Pelágica, com a Orca. "
+        "Contratos, dados sem vazamento, experimentos, registro, serviço, canário e rollback, drift, feature store, RAG, agentes, avaliação de LLMs e incidentes. Sem instalar nada e sem conta.")
+ld = {"@context": "https://schema.org", "@type": "Course", "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+      "description": "MLOps e LLMOps jogando, do contrato ao incidente: linha de base, versionamento e vazamento de dados, rastreio de experimentos, registro e promoção, serviço em lote e em tempo real, shadow, canário e rollback, monitoramento de drift, consistência de atributos, RAG, agentes com permissões, avaliação de LLMs, segurança, custo e governança. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",
       "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
-      "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT12H"},
+      "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT15H"},
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "category": "Free"},
       "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']} · {m['nome']}", "description": m["tema"]["pt"]} for m in C["mundos"]]}
 lista = "\n".join(
@@ -26,9 +26,9 @@ pagina = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
-<title>Curso de deep learning grátis, jogando · Axolotl.dl</title>
+<title>Curso de MLOps e LLMOps grátis · Orca.ml</title>
 <meta name="description" content="{e(DESC)}">
-<meta name="theme-color" content="#07060b">
+<meta name="theme-color" content="#06182a">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
 <link rel="alternate" hreflang="en" href="{URL}?lang=en">
@@ -36,26 +36,25 @@ pagina = f'''<!doctype html>
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Axolotl.dl · deep learning, jogando">
-<meta property="og:description" content="Deep learning do zero, grátis: conserte uma rede neural de vidro e treine redes de verdade no navegador, com o Axolotl.">
+<meta property="og:title" content="Orca.ml · MLOps e LLMOps, jogando">
+<meta property="og:description" content="Curso grátis de MLOps e LLMOps: coloque modelos de IA no ar e mantenha de pé, do contrato ao incidente, com a Orca.">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<link rel="preload" href="fontes/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=2">
+<link rel="preload" href="fontes/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/jogo.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
-<div class="filete" aria-hidden="true"></div>
 <header id="topo" class="topo"></header>
 <main id="app" tabindex="-1">
   <div class="carregando">
-    <h1>Axolotl.dl: curso de deep learning grátis, jogando</h1>
-    <p>Aprenda deep learning do zero consertando a rede neural de vidro do laboratório Synapse com o axolote Axolotl, o peixe-zebra Téo e a água-viva Profa. Hana. Dezessete mundos, 34 missões, laboratórios em que uma rede treina de verdade no navegador e um projeto final. Acendendo o aquário…</p>
+    <h1>Orca.ml: curso de MLOps e LLMOps grátis</h1>
+    <p>Coloque modelos de IA no ar e mantenha de pé na Estação Pelágica, com a Orca, a aprendiz Dani e a Comandante Ilha. Doze mundos, 36 missões, simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, e um projeto final. Ligando a estação…</p>
     <ol>
 {lista}
     </ol>

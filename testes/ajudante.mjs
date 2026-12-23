@@ -5,8 +5,9 @@ import { fileURLToPath } from 'url';
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const C = JSON.parse(fs.readFileSync(path.join(RAIZ, 'conteudo/jogo.json'), 'utf8'));
 const tx = (o, l = 'pt') => typeof o === 'string' ? o : o[l];
-import { OPCOES } from '../js/jogo/rede.js';
-const limpa = s => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+import { MODELOS } from '../js/jogo/simulador.js';
+export const CHAVE = 'orca-ml:v1';
+const limpa = s => s.replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
 
 export async function responder(p, ex, certo = true) {
   const corpo = p.locator('.foco-corpo');
@@ -30,16 +31,18 @@ export async function responder(p, ex, certo = true) {
         await corpo.locator('.ord-item').nth(onde).locator('.ord-btn').first().click();
       }
     }
-  } else if (ex.tipo === 'lab') {
-    // aplica a solução do conteúdo nos controles, treina e espera a meta
+  } else if (ex.tipo === 'sim') {
+    // aplica a solução do conteúdo nos controles (faixa: teclado; opções: clique) e roda a simulação
     const cfg = { ...ex.inicial, ...ex.solucao };
     for (const [i, k] of ex.controles.entries()) {
-      const campo = corpo.locator('.lab-campo').nth(i);
-      if (k === 'parada') { const c = campo.locator('input'); if ((await c.isChecked()) !== !!cfg.parada) await c.click(); }
-      else await campo.locator('select').selectOption(String(OPCOES[k].indexOf(cfg[k])));
+      const d = MODELOS[ex.modelo].controles[k];
+      const campo = corpo.locator('.sim-campo').nth(i);
+      if (d.tipo === 'faixa') {
+        await campo.locator('input[type=range]').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, cfg[k]);
+      } else await campo.locator('.sim-op').nth(d.valores.indexOf(cfg[k])).click();
     }
-    await corpo.locator('.lab-treinar').click();
-    await corpo.locator('.lab-status', { hasText: /Meta cumprida|Goal met|Meta ainda|Goal not/ }).waitFor({ timeout: 20000 });
+    await corpo.locator('.sim-rodar').click();
+    await corpo.locator('.sim-status', { hasText: /Todas as metas|Every goal/ }).waitFor({ timeout: 5000 });
   } else if (ex.tipo === 'numero') {
     await corpo.locator('input.num-campo').fill(String(ex.resposta).replace('.', ','));
   } else throw new Error('tipo ' + ex.tipo);
@@ -51,7 +54,7 @@ export const botao = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome
 export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
   const mi = C.missoes[id];
   // começa do início da missão (sem retomar de onde parou) e recarrega a página
-  await p.evaluate(m => { try { const e = JSON.parse(localStorage.getItem('axolotl-dl:v1')); if (e?.missoes?.[m]) { e.missoes[m].passo = 0; localStorage.setItem('axolotl-dl:v1', JSON.stringify(e)); } } catch { /* nada */ } }, id).catch(() => {});
+  await p.evaluate(([m, k]) => { try { const e = JSON.parse(localStorage.getItem(k)); if (e?.missoes?.[m]) { e.missoes[m].passo = 0; localStorage.setItem(k, JSON.stringify(e)); } } catch { /* nada */ } }, [id, CHAVE]).catch(() => {});
   await p.goto(`${base}?m=${id}#/missao/${id}`);
   await botao(p, 'Começar a missão').click();
   for (const [k, ex] of [...mi.etapas, mi.transf].entries()) {
@@ -69,12 +72,13 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
 }
 
 export async function fazerProjeto(p, base) {
-  await p.goto(`${base}#/projeto`);
-  await botao(p, 'Começar o relatório').click();
-  for (const d of C.projeto.decisoes) {
+  await p.goto(`${base}?p=1#/`);
+  await p.goto(`${base}?p=1#/projeto`);
+  await botao(p, 'Começar o projeto').click();
+  for (const [k, d] of C.projeto.decisoes.entries()) {
     const melhor = d.opcoes.reduce((m, o, i) => o.pontos > d.opcoes[m].pontos ? i : m, 0);
     await p.locator('.foco-corpo .fichas label').nth(melhor).click();
-    await botao(p, 'Registrar a decisão').click();
+    await botao(p, k === C.projeto.decisoes.length - 1 ? 'Entregar o projeto' : 'Registrar a decisão').click();
   }
   await p.locator('.parecer').waitFor();
 }

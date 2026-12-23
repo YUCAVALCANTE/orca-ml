@@ -44,7 +44,7 @@ export function telaRevisao(C, raiz) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há cartões', 'No cards yet')),
       h('p', { class: 'sub' }, L('Os cartões de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review cards show up the day after you finish each mission.')));
     dizer(L('Conclua uma missão e volte amanhã.', 'Finish a mission and come back tomorrow.'));
-    limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn primario', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
     return;
   }
@@ -59,7 +59,7 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
       h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
-    const b = h('button', { type: 'button', class: 'btn ouro', onclick: () => {
+    const b = h('button', { type: 'button', class: 'btn primario', onclick: () => {
       const r = x.conferir();
       ret.hidden = false;
       if (r.vazio) { ret.className = 'retorno aviso'; limpar(ret).append(h('p', { class: 'retorno-tit' }, r.vazio)); return; }
@@ -71,7 +71,7 @@ export function telaRevisao(C, raiz) {
         ret.className = 'retorno ok'; ret.setAttribute('role', 'status');
         limpar(ret).append(h('p', { class: 'retorno-tit' }, t('certo')), rico(it.ex.explica));
         vivo.reagir('feliz'); som.certo();
-        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
+        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn primario', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
         F.botoes.querySelector('button').focus();
       } else {
         ret.className = 'retorno nao'; ret.setAttribute('role', 'alert');
@@ -92,8 +92,8 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'fim-xp' }, L(`${acertos} de ${fila.length} de primeira`, `${acertos} of ${fila.length} on the first try`)),
       h('p', { class: 'small' }, L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
     vivo.reagir('feliz');
-    dizer(L('O axolote regenera; a memória, a gente regenera revisando.', 'Axolotls regenerate; memory regenerates when you review.'));
-    limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
+    dizer(L('Orcas lembram rotas de décadas atrás. A gente lembra revisando.', 'Orcas remember routes from decades ago. We remember by reviewing.'));
+    limpar(F.botoes).append(h('a', { class: 'btn primario', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
   }
   mostrar();

@@ -18,21 +18,22 @@ export function telaDiagnostico(C, raiz, ato) {
   if (!ato) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('jaSei')), h('h1', { tabindex: '-1' }, L('Por qual ato você quer começar?', 'Which act do you want to start from?')),
       h('p', { class: 'sub' }, L('Quatro perguntas do ato. Com três certas, as missões dele ficam abertas para você ir direto ao que não sabe. O certificado continua pedindo cada missão.', 'Four questions from the act. Get three right and its missions open, so you can go straight to what you don\'t know. The certificate still asks for every mission.')),
-      h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => h('li', {}, h('a', { class: 'btn couro largo', href: `#/diagnostico/${i + 1}` }, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`)))));
+      h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => h('li', {}, h('a', { class: 'btn largo', href: `#/diagnostico/${i + 1}` }, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`)))));
     dizer(L('Ninguém precisa recomeçar do zero.', 'Nobody needs to start from scratch.'));
     F.corpo.querySelector('h1').focus();
     return;
   }
   const mundos = C.mundos.filter(m => m.ato === ato);
   const ids = mundos.flatMap(m => m.missoes);
-  const fila = [mundos[0].missoes[0], mundos[1].missoes[1], mundos[2].missoes[0], mundos[3].missoes[1]].map(id => ({ id, ex: C.missoes[id].revisao[0] }));
+  // quatro perguntas espalhadas pelo ato (do primeiro ao último mundo dele)
+  const fila = filaDiagnostico(C, ato);
   let i = 0, certas = 0;
   function mostrar() {
     F.progresso(i / fila.length);
     const it = fila[i], x = montarExercicio(it.ex);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })} · ${i + 1}/${fila.length}`), h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), x.el);
     dizer(L('Responda o que você acha. Aqui não há dica.', 'Answer what you think. No hints here.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => {
+    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn primario', onclick: () => {
       const r = x.conferir();
       if (r.vazio) { anunciar(r.vazio); dizer(r.vazio); return; }
       if (r.ok) certas++;
@@ -51,8 +52,13 @@ export function telaDiagnostico(C, raiz, ato) {
       h('p', { class: 'sub' }, passou ? L('As missões deste ato estão abertas. Vá direto ao que parecer novo.', 'This act\'s missions are open. Go straight to whatever looks new.')
         : L('Melhor fazer as missões deste ato na ordem; elas são curtas no começo.', 'Better to play this act\'s missions in order; they start short.')));
     dizer(passou ? L('Pode pular o que já sabe.', 'Skip what you already know.') : L('Sem problema. Vamos juntos.', 'No problem. We\'ll go together.'));
-    limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn primario', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
   }
   mostrar();
+}
+
+export function filaDiagnostico(C, ato) {
+  const ids = C.mundos.filter(m => m.ato === ato).flatMap(m => m.missoes);
+  return [0, 1, 2, 3].map(k => ids[Math.round(k * (ids.length - 1) / 3)]).map(id => ({ id, ex: C.missoes[id].revisao[0] }));
 }

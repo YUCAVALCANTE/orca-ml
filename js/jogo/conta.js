@@ -225,8 +225,8 @@ export function abrirConta() {
       h('p', {}, L('Conectado como', 'Signed in as'), ' ', h('b', {}, nomeUsuario() || '—'), U.app_metadata?.provider ? ` (${NOME_PROV[U.app_metadata.provider] || U.app_metadata.provider})` : ''),
       estado,
       h('div', { class: 'acoes esq' },
-        h('button', { class: 'btn couro mini', type: 'button', onclick: async () => { await sair(); anunciar(L('Você saiu.', 'You signed out.')); fechar(); } }, L('Sair', 'Sign out')),
-        h('button', { class: 'btn couro mini', type: 'button', onclick: baixarDados }, L('Baixar meus dados', 'Download my data'))),
+        h('button', { class: 'btn mini', type: 'button', onclick: async () => { await sair(); anunciar(L('Você saiu.', 'You signed out.')); fechar(); } }, L('Sair', 'Sign out')),
+        h('button', { class: 'btn mini', type: 'button', onclick: baixarDados }, L('Baixar meus dados', 'Download my data'))),
       h('hr'), aviso, apagar);
     return;
   }
@@ -239,7 +239,7 @@ export function abrirConta() {
   provedoresAtivos().then(at => {
     // Se não deu para saber quais estão ligados, mostra os três; o Supabase avisa se algum não estiver.
     const provs = at && at.length ? at : NUVEM.provedores;
-    lista.replaceChildren(...provs.map(p => h('button', { class: `btn couro provedor prov-${p}`, type: 'button', onclick: async e => {
+    lista.replaceChildren(...provs.map(p => h('button', { class: `btn provedor prov-${p}`, type: 'button', onclick: async e => {
       const b = e.currentTarget; b.disabled = true;
       try { await entrar(p); } catch { b.disabled = false; anunciar(L('Não deu para entrar agora.', 'Could not sign in right now.')); }
     } }, MARCAS[p](), L(`Entrar com ${NOME_PROV[p]}`, `Sign in with ${NOME_PROV[p]}`))));

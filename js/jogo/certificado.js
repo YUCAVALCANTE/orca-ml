@@ -1,5 +1,5 @@
 // Orca.ml: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
-// (docs/certificados.md da Code Fauna: sigla AXL, emissão só para quem entrou e concluiu, conferida no banco).
+// (docs/certificados.md da Code Fauna: sigla ORC, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
@@ -10,6 +10,9 @@ import { calcularConquistas, selo } from './conquistas.js';
 // O curso fecha com todas as missões e, se o conteúdo tiver projeto final, com ele aprovado (missoes['projeto-final'])
 export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida) && (!C.projeto || !!E.estado().missoes[C.projeto.id]?.concluida);
 const dataLonga = ms => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms));
+
+// 36 missões: uns 5 min de leitura por missão (180) + 3 min por exercício (177) + 10 min por simulação (15) + projeto final (30) ≈ 14,9 h
+export const CARGA_LOCAL = 15;
 
 const MOTIVOS = {
   precisa_entrar: () => L('Entre com a sua conta Code Fauna para emitir o certificado com código de validação.', 'Sign in with your Code Fauna account to issue the certificate with a verification code.'),
@@ -30,7 +33,7 @@ export function telaCertificado(C, raiz) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Orca.ml'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn ouro', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
     return;
   }
   if (feitas < total) {
@@ -38,7 +41,7 @@ export function telaCertificado(C, raiz) {
       h('p', { class: 'sobre' }, 'Orca.ml'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn ouro', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
     return;
   }
 
@@ -69,7 +72,7 @@ export function telaCertificado(C, raiz) {
     pintarNome();
   }
 
-  const emitir = h('button', { class: 'btn ouro', type: 'button', onclick: async () => {
+  const emitir = h('button', { class: 'btn primario', type: 'button', onclick: async () => {
     emitir.disabled = true;
     limpar(status).append(h('p', {}, L('Emitindo…', 'Issuing…')));
     try {
@@ -82,7 +85,7 @@ export function telaCertificado(C, raiz) {
       anunciar(`${ok} ${cert.codigo}`);
     } catch (e) {
       limpar(status).append(h('p', { class: 'erro' }, (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
-        e.motivo === 'precisa_entrar' ? h('button', { class: 'btn couro mini', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in')) : null);
+        e.motivo === 'precisa_entrar' ? h('button', { class: 'btn mini', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in')) : null);
     } finally { emitir.disabled = false; }
   } }, st.certificado?.codigo ? L('Emitir de novo (o código continua o mesmo)', 'Issue again (same code)') : L('Emitir com código', 'Issue with code'));
 
@@ -97,17 +100,17 @@ export function telaCertificado(C, raiz) {
         h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
         h('p', {}, MOTIVOS.precisa_entrar()),
         h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo),
-        h('div', { class: 'acoes esq' }, h('button', { class: 'btn ouro', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in'))),
+        h('div', { class: 'acoes esq' }, h('button', { class: 'btn primario', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in'))),
         h('p', { class: 'small' }, L('Sem conta, o certificado abaixo pode ser impresso, mas não tem código: só o emitido pela conta pode ser validado.', 'Without an account, the certificate below can be printed but has no code: only one issued by the account can be verified.')));
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
-    h('img', { class: 'cert-ave', src: 'img/axolotl.webp', alt: '', width: 293, height: 138 }),
+    h('img', { class: 'cert-ave', src: 'img/bichos/orca-feliz.webp', alt: '', width: 380, height: 240 }),
     h('p', { class: 'cert-marca' }, 'Code Fauna · Orca.ml'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · Deep learning, dos tensores ao neurônio, à propagação, ao gradiente e ao backpropagation, à otimização, às redes densas, à generalização, às convoluções e à visão, às sequências, aos embeddings, à atenção e aos transformers, aos modelos generativos, à avaliação honesta e à eficiência, treinando redes de verdade e resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
-        `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · Deep learning, from tensors to the neuron, the forward pass, gradients and backpropagation, optimisation, dense networks, generalisation, convolutions and vision, sequences, embeddings, attention and transformers, generative models, honest evaluation and efficiency, training real networks and solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
+      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · MLOps e LLMOps: contrato e linha de base, dados versionados e sem vazamento, experimentos rastreados e comparados com honestidade, registro e promoção com evidência, serviço em lote e em tempo real, implantação gradual com shadow, canário e rollback, monitoramento de drift e de rótulos atrasados, consistência de atributos, RAG avaliado, agentes com permissões e controle humano, avaliação de LLMs com segurança e custo, governança e resposta a incidentes, resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
+        `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps: contract and baseline, versioned leak-free data, tracked and honestly compared experiments, evidence-based registry and promotion, batch and online serving, gradual rollout with shadow, canary and rollback, monitoring of drift and delayed labels, feature consistency, evaluated RAG, agents with permissions and human control, LLM evaluation with safety and cost, governance and incident response, solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
@@ -118,13 +121,13 @@ export function telaCertificado(C, raiz) {
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
   // carga horária: a mesma tabela de todos os jogos, no ajudante do hub (só aparece se ele responder)
-  carregarAjudanteCert().then(CF => {
-    const hrs = CF?.cargaHoraria?.('mlops');
-    if (hrs) { carga.textContent = L(`Carga horária: ${hrs} h`, `Workload: ${hrs} h`); carga.hidden = false; }
-  }).catch(() => {});
+  // (se o hub ainda não tiver o Orca na tabela, vale a estimativa do próprio jogo: 15 horas)
+  const mostrarCarga = hrs => { carga.textContent = L(`Carga horária: ${hrs} ${hrs === 1 ? 'hora' : 'horas'}`, `Workload: ${hrs} ${hrs === 1 ? 'hour' : 'hours'}`); carga.hidden = false; };
+  mostrarCarga(CARGA_LOCAL);
+  carregarAjudanteCert().then(CF => { const hrs = CF?.cargaHoraria?.('mlops'); if (hrs) mostrarCarga(hrs); }).catch(() => {});
 
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
     h('p', { class: 'sobre' }, 'Orca.ml'), h('h1', { tabindex: '-1' }, titulo),
     blocoEmitir, certificado,
-    h('div', { class: 'acoes esq' }, h('button', { class: 'btn couro', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
+    h('div', { class: 'acoes esq' }, h('button', { class: 'btn', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
 }

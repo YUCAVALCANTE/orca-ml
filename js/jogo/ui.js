@@ -33,11 +33,12 @@ export const limpar = el => {
   return { append: (...k) => { el.append(...k.flat(Infinity).filter(x => x != null && x !== false)); return el; } };
 };
 
-// Texto do conteúdo com **destaque** (só negrito; nada de HTML vindo do JSON)
+// Texto do conteúdo com **destaque** e `código` (nada de HTML vindo do JSON)
 export function rico(o, tag = 'p', attrs = {}) {
   const el = h(tag, attrs);
-  String(tx(o)).split(/(\*\*[^*]+\*\*)/).forEach(p => {
+  String(tx(o)).split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(p => {
     if (/^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
+    else if (/^`[^`]+`$/.test(p)) el.append(h('code', {}, p.slice(1, -1)));
     else if (p) el.append(p);
   });
   return el;

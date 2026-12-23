@@ -5,7 +5,7 @@ import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
-import { orcaViva } from './mascote.js';
+import { orcaViva, placaViva } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
@@ -27,12 +27,12 @@ export function telaMissao(C, raiz, id) {
   let xpGanho = 0;
   const F = abrirFoco(raiz, {});
   const vivo = orcaViva({ classe: 'no-palco' });
-  const reagir = tipo => vivo.reagir(tipo);
+  const reagir = tipo => { vivo.reagir(tipo); apresenta?.reagir(tipo === 'feliz' ? 'feliz' : null); };
   const balao = h('div', { class: 'balao', role: 'status' });
-  // ao lado: quem apresenta o caso, de corpo inteiro, flutuando; nas perguntas, as palavras do caso em etiquetas de vidro
-  const quem = mi.quem === 'hana' ? 'hana' : 'teo';
-  const figura = h('div', { class: `figura figura-${quem}`, 'aria-hidden': 'true' },
-    h('img', quem === 'hana' ? { src: 'img/hana-corpo.webp', alt: '', width: 164, height: 240 } : { src: 'img/teo-corpo.webp', alt: '', width: 250, height: 80 }));
+  // ao lado: quem apresenta o caso (Dani ou a Comandante Ilha), na sua placa; nas perguntas, as palavras do caso em etiquetas
+  const quem = ['dani', 'ilha'].includes(mi.quem) ? mi.quem : null;
+  const apresenta = quem ? placaViva(quem, { classe: 'no-lado' }) : null;
+  const figura = apresenta ? apresenta.el : null;
   const etiquetas = h('div', { class: 'etiquetas', role: 'region', tabindex: '0', 'aria-label': L('Palavras do caso', 'Words in this case') });
   const notaTermos = mostrar => {
     limpar(etiquetas);
@@ -41,20 +41,20 @@ export function telaMissao(C, raiz, id) {
       h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))));
   };
   const base = h('div', { class: 'lado-base' }, balao, vivo.el);
-  F.lado.append(figura, etiquetas, base);
-  // o laboratório avisa quando a rede termina de treinar: o Axolotl comemora ou pensa junto
-  F.corpo.addEventListener('lab-treinou', e => {
-    if (e.detail.ok) { dizer(L('A rede separou! Meta cumprida: aperte Verificar.', 'The network got it! Goal met: press Check.')); reagir('feliz'); }
-    else { dizer(L('Ainda não chegou na meta. Olhe as curvas: qual ajuste muda isso?', 'Not at the goal yet. Look at the curves: which setting changes that?')); reagir('pensa'); }
+  F.lado.append(...[figura, etiquetas, base].filter(Boolean));
+  // a simulação avisa quando roda: a Orca comemora ou pensa junto
+  F.corpo.addEventListener('sim-rodou', e => {
+    if (e.detail.ok) { dizer(L('Todas as metas no verde. Aperte Verificar.', 'Every goal met. Press Check.')); reagir('feliz'); }
+    else { dizer(L('Alguma meta ainda não fecha. Qual controle mexe nela, e o que ele piora do outro lado?', 'Some goal still fails. Which control moves it, and what does it make worse on the other side?')); reagir('pensa'); }
   });
   ev('licao_inicio', { licao: id });
 
   const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${posNoMundo}/${mundo.missoes.length}${extra ? ` · ${extra}` : ''}`);
   const dizer = (txt) => { limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
-  // no celular o Axolotl fica preso embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
+  // no celular a Orca fica presa embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
   // e volta quando ele tem algo novo a dizer (ou quando você toca nele)
   let rolagem = scrollY, rolandoSozinho = 0;
-  // no celular o balão fica por cima da página: fala o tempo de ler e recolhe sozinho (tocar no Axolotl mostra de novo)
+  // no celular o balão fica por cima da página: fala o tempo de ler e recolhe sozinho (tocar na Orca mostra de novo)
   const celular = matchMedia('(max-width: 760px)');
   let recolher = null;
   function mostrarBalao() {
@@ -92,12 +92,12 @@ export function telaMissao(C, raiz, id) {
     limpar(F.corpo).append(
       kicker(mi.desafio ? t('desafioAto') : ''),
       h('h1', { tabindex: '-1' }, tx(mi.titulo)),
-      fala(mi.quem || 'axolotl', rico(mi.abertura)),
+      fala(mi.quem || 'orca', rico(mi.abertura)),
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), rico(mi.ideia)),
       mi.termos?.length ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
         h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
     dizer(retomou && passo === 0 ? t('retomando') : L('Leia o caso com calma. Depois é com você.', 'Read the case calmly. Then it\'s your turn.'));
-    limpar(F.botoes).append(botao(t('comecarMissao'), 'ouro', () => ir(1)));
+    limpar(F.botoes).append(botao(t('comecarMissao'), 'primario', () => ir(1)));
     focarTitulo();
   }
 
@@ -117,9 +117,9 @@ export function telaMissao(C, raiz, id) {
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'lab' ? L('Mexa nos ajustes e treine a rede. Dá para treinar quantas vezes quiser.', 'Change the settings and train the network. You can train as many times as you like.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'sim' ? L('Mexa nos controles e rode a simulação quantas vezes quiser. Só conta quando as metas fecham.', 'Change the controls and run the simulation as often as you like. It only counts when the goals are met.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
 
-    const bDica = botao(t('pedirDica'), 'couro', () => {
+    const bDica = botao(t('pedirDica'), '', () => {
       if (pista < npistas) {
         pista++;
         dizer(ex.pistas[pista - 1]);
@@ -132,7 +132,7 @@ export function telaMissao(C, raiz, id) {
       }
       anunciar(balao.textContent);
     });
-    const bVer = botao(t('verificar'), 'ouro', conferir);
+    const bVer = botao(t('verificar'), 'primario', conferir);
     limpar(F.botoes).append(bDica, bVer);
     focarTitulo();
 
@@ -156,9 +156,9 @@ export function telaMissao(C, raiz, id) {
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')),
           certeza === 3 && !transf && indice === 0 ? h('p', { class: 'calibra' }, t('calibrou')) : null,
           r.porque ? rico(r.porque) : null, rico(ex.explica));
-        dizer(ex.falaOk || L('Isso! A esfera acendeu.', 'Yes! The sphere lit up.'));
+        dizer(ex.falaOk || L('Isso! Mais um indicador no verde.', 'Yes! One more indicator in the green.'));
         reagir('feliz'); som.certo();
-        limpar(F.botoes).append(botao(t('seguir'), 'ouro', () => ir(passo + 1)));
+        limpar(F.botoes).append(botao(t('seguir'), 'primario', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus();
         mostrarRetorno(retorno);
         anunciar(`${t('certo')} ${retorno.textContent}`);
@@ -171,13 +171,13 @@ export function telaMissao(C, raiz, id) {
           h('p', { class: 'small' }, L('Ajuste e verifique de novo, ou peça uma dica.', 'Adjust and check again, or get a hint.')));
         reagir('murcha'); som.erro();
         mostrarRetorno(retorno);
-        if (!(pista === 0 && npistas)) dizer(L('Murchei um pouco… Releia o retorno e tente de novo.', 'I wilted a little… Read the feedback and try again.'));
+        if (!(pista === 0 && npistas)) dizer(L('Ainda não. Releia o retorno: ele diz o que olhar.', 'Not yet. Read the feedback: it says what to look at.'));
         if (pista === 0 && npistas) dizer(ex.pistas[0]), pista = 1, bDica.textContent = pista < npistas ? `${t('pedirDica')} (${pista + 1}/${npistas + 1})` : t('exemplo');
       }
     }
   }
 
-  // no celular, o retorno e o Axolotl ficam abaixo da pergunta: rola até eles, acima do piso de botões
+  // no celular, o retorno e a Orca ficam abaixo da pergunta: rola até eles, acima do piso de botões
   function mostrarRetorno(el) {
     rolandoSozinho = Date.now() + 900;
     el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -188,7 +188,7 @@ export function telaMissao(C, raiz, id) {
       h('div', { class: 'lamina-regra' }, h('p', { class: 'lr-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'lr-regra' })));
     dizer(L('Essa vai para o diário. Você vai precisar dela.', 'This one goes in the journal. You\'ll need it.'));
     reagir('feliz');
-    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'ouro', concluir));
+    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'primario', concluir));
     focarTitulo();
   }
 
@@ -212,11 +212,11 @@ export function telaMissao(C, raiz, id) {
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
       avisoNovas(novas)));
-    dizer(L('Mais um neurônio aceso na rede.', 'One more neuron lit in the network.'));
+    dizer(L('Mais uma parada acesa na descida.', 'One more stop lit on the descent.'));
     reagir('feliz');
     limpar(F.botoes).append(
-      botao(t('paraEstante'), 'couro', () => { location.hash = '#/'; }),
-      prox ? botao(t('proxima'), 'ouro', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'ouro', () => { location.hash = '#/projeto'; }) : null);
+      botao(t('paraEstante'), '', () => { location.hash = '#/'; }),
+      prox ? botao(t('proxima'), 'primario', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'primario', () => { location.hash = '#/projeto'; }) : null);
     focarTitulo();
     anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''}`);
   }
