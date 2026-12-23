@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Embeddings, índice e avaliação de RAG: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 9 do Orca.ml: Montar um RAG e conferir se os trechos recuperados sustentam a resposta. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/09/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Embeddings, índice e avaliação de RAG: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 9 do Orca.ml: Montar um RAG e conferir se os trechos recuperados sustentam a resposta. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/09/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Embeddings, índice e avaliação de RAG",
+  "description": "Mundo 9 do Orca.ml: Montar um RAG e conferir se os trechos recuperados sustentam a resposta. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/09/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "BM25",
+   "ANN",
+   "RRF",
+   "Conjunto de ouro",
+   "recall@k",
+   "MRR",
+   "Reindexação",
+   "Pré-filtro",
+   "Envenenamento do acervo"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Embeddings, índice e avaliação de RAG",
+    "item": "https://yucavalcante.com/orca-ml/aulas/09/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 9</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 9 · <span lang="en">Retrieval</span></p>
+    <h1>Embeddings, índice e avaliação de RAG</h1>
+    <p class="sub">Avaliar a evidência recuperada. Ao final, você vai saber: montar um RAG e conferir se os trechos recuperados sustentam a resposta.</p>
+    <p><a class="btn primario" href="../../#/mundo/9">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 9.1</p>
+      <h2 id="c0">Achar a página certa do manual</h2>
+      <p class="caso">O Farol responde dúvidas da equipe de manutenção com trechos dos 3.000 manuais da estação. Um técnico perguntou como trocar a vedação da bomba <strong>BX-7741</strong> e recebeu instruções de outra bomba. Antes de culpar o modelo de linguagem, a Orca quer saber se a <strong>recuperação</strong> trouxe a passagem certa.</p>
+      <h3>A ideia</h3>
+      <p>Num sistema de RAG, a resposta só pode ser tão boa quanto o que foi <strong>recuperado</strong>. Os manuais são cortados em <strong>pedaços</strong>, cada um vira um <strong>embedding</strong> e um <strong>índice vetorial</strong> (normalmente <strong>ANN</strong>, que troca um pouco de recall por muita velocidade) acha os mais parecidos. Embeddings capturam sentido, mas tropeçam em <strong>códigos exatos</strong>: por isso se usa <strong>busca híbrida</strong>, juntando a vetorial com <strong>BM25</strong>, e <strong>filtros por metadado</strong> (equipamento, revisão) como primeira linha. Dois detalhes de operação: o analisador do BM25 costuma quebrar “BX-7741” em “bx” e “7741”, então o código precisa ser indexado também como termo inteiro; e as duas listas se juntam por <strong>RRF</strong> (fusão por posição recíproca: soma de 1/(60 + posição)), que não depende das escalas de pontuação.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>BM25</dt><dd>Pontuação clássica de busca por palavras, boa para termos raros e códigos exatos.</dd></div>
+          <div><dt>ANN</dt><dd>Busca de vizinhos aproximados: muito mais rápida que comparar com todos, às vezes perde o mais próximo.</dd></div>
+          <div><dt>RRF</dt><dd>Fusão de listas pela posição: cada documento soma 1/(60 + posição) em cada lista.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Avalie a <strong>recuperação</strong> antes de culpar o modelo de linguagem; para códigos e normas, busca híbrida com <strong>termo inteiro</strong>, filtro por metadado e fusão por <strong>RRF</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Finding the right manual page. Evaluate <strong>retrieval</strong> before blaming the language model; for codes and standards, hybrid search with a <strong>whole term</strong>, metadata filters and <strong>RRF</strong> fusion.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 9.2</p>
+      <h2 id="c1">Conjunto de ouro, recall@k e o preço do contexto</h2>
+      <p class="caso">A Dani quer mudar o tamanho dos pedaços do Farol “porque um blog disse que 1.000 tokens é o ideal”. A Orca propõe outra coisa: montar um <strong>conjunto de ouro</strong> de perguntas com a passagem certa marcada, medir, e só então decidir pedaço, k e reranker, olhando também custo e latência.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>conjunto de ouro</strong> tem perguntas reais com a passagem que responde a cada uma, com <strong>tamanho suficiente</strong>: com 200 perguntas, um recall de 0,92 tem erro-padrão de uns 2 pontos, então diferenças menores que isso são ruído (compare sempre <strong>pareado</strong>, as mesmas perguntas nos dois sistemas). Com ele se mede <strong>recall@k</strong> (a passagem certa veio entre as k primeiras) e <strong>MRR</strong> (média de 1/posição; 0 se não veio), que premia o topo. <strong>Pedaço</strong> pequeno parte a resposta; grande dilui o sentido. <strong>k</strong> alto acha mais, mas cada pedaço vira <strong>token</strong> pago. Um <strong>reranker</strong> busca mais candidatos (50) e reordena com um modelo mais caro: melhora o topo e, por olhar mais candidatos, também o recall@k, ao custo de latência. Medir a recuperação não basta: a resposta gerada também precisa ser avaliada (fidelidade ao contexto, citação certa).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Conjunto de ouro</dt><dd>Perguntas reais com a resposta ou a passagem certa marcada, usadas para medir.</dd></div>
+          <div><dt>recall@k</dt><dd>Fração das perguntas em que a passagem certa aparece entre os k primeiros resultados.</dd></div>
+          <div><dt>MRR</dt><dd>Média de 1/posição da primeira passagem certa; premia quem acerta no topo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Decida pedaço, k e reranker <strong>medindo num conjunto de ouro</strong> de tamanho suficiente e pareado: recall@k, MRR, tokens e latência juntos, e depois avalie a resposta gerada.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Golden set, recall@k and the price of context. Decide chunk, k and reranker <strong>by measuring on a golden set</strong> of sufficient size, paired: recall@k, MRR, tokens and latency together, and then evaluate the generated answer.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 9.3</p>
+      <h2 id="c2">O índice com dois idiomas de vetor</h2>
+      <p class="caso">Incidente. Há duas semanas, a equipe trocou o modelo de embedding do Farol por um mais novo, mas indexou com ele só os <strong>documentos novos</strong>, “para economizar”; o serviço de perguntas continuou usando o modelo <strong>antigo</strong> para embutir a pergunta. Desde então, o Farol cita sempre manuais antigos, mesmo quando existe versão revisada. Ontem, um técnico terceirizado recebeu um trecho do manual <strong>restrito</strong> de segurança. A Comandante Ilha quer as duas causas e o plano.</p>
+      <h3>A ideia</h3>
+      <p>Vetores de <strong>modelos de embedding diferentes não são comparáveis</strong>: cada modelo tem seu espaço e até sua <strong>escala de similaridade</strong> (um concentra cossenos entre 0,7 e 0,9, outro entre 0,2 e 0,5). Num índice misto, um dos conjuntos vence <strong>sempre</strong>, por escala, não por sentido. Trocar o modelo exige <strong>reindexar tudo</strong> (com custo e tempo planejados), comparar no conjunto de ouro e virar a chave com índice novo ao lado do velho. <strong>Permissão</strong> é outro andar: o filtro de quem pode ver cada documento entra <strong>na busca</strong> (pré-filtro); filtrar depois da busca (pós-filtro) devolve menos que k e ainda depende de ACL sincronizada. Operar o índice inclui <strong>apagar</strong> (documento revogado ou pedido de exclusão some dos vetores e do texto) e proteger o acervo: quem edita manuais pode <strong>envenenar</strong> o Farol com instruções escondidas.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Reindexação</dt><dd>Recalcular os embeddings de todos os documentos com o modelo novo e montar o índice de novo.</dd></div>
+          <div><dt>Pré-filtro</dt><dd>Restrição aplicada dentro da busca, para que só voltem documentos que a pessoa pode ver.</dd></div>
+          <div><dt>Envenenamento do acervo</dt><dd>Inserir num documento indexado texto feito para manipular as respostas do sistema.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Trocou o embedding, <strong>reindexe tudo</strong>, pergunta e documentos no mesmo modelo; permissão se filtra <strong>na busca</strong>, apagar alcança vetores e caches, e o acervo é revisado.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The index with two vector languages. Swapped the embedding, <strong>reindex everything</strong>, question and documents on the same model; permission is filtered <strong>in the search</strong>, deletion reaches vectors and caches, and the collection is reviewed.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../08/">‹ Mundo 8</a> <a href="../10/">Mundo 10 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Governança, incidentes e reprodutibilidade: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 12 do Orca.ml: Conduzir um incidente de IA e deixar tudo reproduzível e auditável. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/12/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Governança, incidentes e reprodutibilidade: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 12 do Orca.ml: Conduzir um incidente de IA e deixar tudo reproduzível e auditável. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/12/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Governança, incidentes e reprodutibilidade",
+  "description": "Mundo 12 do Orca.ml: Conduzir um incidente de IA e deixar tudo reproduzível e auditável. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/12/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "SLO",
+   "Orçamento de erro",
+   "Inventário de modelos",
+   "Model card",
+   "Minimização",
+   "Comandante do incidente",
+   "Pós-mortem sem culpa"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Governança, incidentes e reprodutibilidade",
+    "item": "https://yucavalcante.com/orca-ml/aulas/12/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 12</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 12 · <span lang="en">Operate</span></p>
+    <h1>Governança, incidentes e reprodutibilidade</h1>
+    <p class="sub">Operar um serviço de IA responsável. Ao final, você vai saber: conduzir um incidente de IA e deixar tudo reproduzível e auditável.</p>
+    <p><a class="btn primario" href="../../#/mundo/12">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 12.1</p>
+      <h2 id="c0">O orçamento de erro da estação</h2>
+      <p class="caso">A Comandante Ilha reúne a equipe. Cada modelo da estação vai ganhar uma promessa escrita: quanto pode falhar, quem responde por ele e o que acontece quando a promessa estoura. “Sem isso”, ela diz, “cada alerta vira uma discussão.”</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>SLO</strong> (objetivo de nível de serviço) é a promessa medida. Ele pode ser <strong>por pedidos</strong> (99,5% das previsões do Maré respondidas em menos de 300 ms, em 30 dias: o orçamento é 0,5% dos pedidos) ou <strong>por tempo</strong> (99,5% dos minutos do mês com o serviço no ar: o orçamento é 0,5% dos minutos). O que sobra até 100% é o <strong>orçamento de erro</strong>: enquanto há orçamento, a equipe pode arriscar mudanças; quando ele acaba, a prioridade passa a ser <strong>confiabilidade</strong>, conforme uma <strong>política escrita</strong>. O alerta não olha o erro bruto, e sim a <strong>taxa de queima</strong>: quantas vezes mais rápido que o normal o orçamento está sendo gasto, em duas janelas (uma longa para ter certeza, uma curta para saber que ainda está acontecendo). Para modelos, o SLO cobre também <strong>qualidade</strong> medível, e para LLM isso inclui taxa de respostas fundamentadas e de recusa correta, medidas por amostra. E cada modelo precisa de um <strong>dono</strong> no inventário.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>SLO</dt><dd>Objetivo de nível de serviço: a meta medida, como 99,5% em 30 dias.</dd></div>
+          <div><dt>Orçamento de erro</dt><dd>Quanto o serviço pode falhar no período sem quebrar o SLO.</dd></div>
+          <div><dt>Inventário de modelos</dt><dd>A lista de todos os modelos em uso, com dono, versão, dados, riscos e estado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cada modelo tem <strong>dono, SLO de disponibilidade e de qualidade, e orçamento de erro</strong>; orçamento acabando = confiabilidade antes de novidade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The station&#x27;s error budget. Each model has <strong>an owner, availability and quality SLOs, and an error budget</strong>; budget running out = reliability before new features.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 12.2</p>
+      <h2 id="c1">Reproduzir, documentar, desligar</h2>
+      <p class="caso">Um auditor pede: “Mostrem como o Rota, o detector de embarcações, chegou à versão 7 e que dados pessoais ele usa.” A Orca procura: o código está no repositório, mas o conjunto de treino foi sobrescrito, o ambiente era o notebook da Dani e ninguém escreveu o model card.</p>
+      <h3>A ideia</h3>
+      <p><strong>Reprodutibilidade de ponta a ponta</strong> exige quatro peças amarradas: <strong>dados</strong> (versão ou hash do conjunto), <strong>código</strong> (commit), <strong>ambiente</strong> (versões travadas de bibliotecas e imagem) e <strong>artefato</strong> (o modelo registrado, com a origem). O <strong>model card</strong> conta para que ele serve, como foi avaliado (inclusive <strong>por grupo</strong>), onde falha e o que não deve fazer; a <strong>ficha de dados</strong> conta de onde vieram os dados e se há dados pessoais. Pela LGPD, vale a <strong>minimização</strong>: usar só os dados necessários, com base legal. O <strong>art. 20</strong> dá ao titular o direito de pedir <strong>revisão</strong> de decisões tomadas só por tratamento automatizado e de saber os critérios; o <strong>art. 33</strong> limita a <strong>transferência internacional</strong>, que acontece quando dados vão a uma API de IA hospedada fora do país; e um tratamento de risco pede um <strong>RIPD</strong> (relatório de impacto). Fora do Brasil, o <strong>NIST AI RMF</strong> e a <strong>ISO/IEC 42001</strong> organizam a gestão de riscos de IA, e o <strong>AI Act</strong> europeu classifica sistemas por risco. Por fim, cada peça precisa de <strong>recuperação de desastre</strong>: registro de modelos, feature store e índice vetorial têm <strong>RPO</strong> (quanto dado se aceita perder) e <strong>RTO</strong> (em quanto tempo volta) definidos e testados.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Model card</dt><dd>Documento curto com uso pretendido, avaliação, limites e riscos do modelo.</dd></div>
+          <div><dt>Minimização</dt><dd>Princípio da LGPD: tratar só os dados pessoais necessários para a finalidade.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Reproduzir exige <strong>dados, código, ambiente e artefato</strong> amarrados; documentar exige model card (com métricas por grupo) e ficha dos dados; dado pessoal segue a <strong>minimização</strong> e o direito de revisão; e cada peça tem RPO e RTO testados.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Reproduce, document, switch off. Reproducing needs <strong>data, code, environment and artefact</strong> tied together; documenting needs a model card (with per-group metrics) and a datasheet; personal data follows <strong>minimisation</strong> and the right to review; and each piece has a tested RPO and RTO.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 12.3</p>
+      <h2 id="c2">Incidente: a noite em que tudo apitou</h2>
+      <p class="caso">23h40. O painel acende inteiro: o Maré prevê consumo de energia 30% acima do normal, o Grumete abriu 12 ordens de serviço em 10 minutos, o Farol está lento e a Boia, sensor de qualidade da água, parou de mandar dados às 23h31. A Comandante Ilha olha para você: “Você comanda este incidente.”</p>
+      <h3>A ideia</h3>
+      <p>Em incidente, o <strong>comandante</strong> coordena e não conserta sozinho: define <strong>severidade</strong>, chama quem precisa, publica a <strong>primeira comunicação logo depois de declarar</strong> (o que se sabe, o impacto, a próxima atualização) e mantém um ritmo combinado, e escolhe <strong>mitigar antes de achar a causa</strong>. Vários alertas juntos costumam ter <strong>uma origem comum</strong>: procure o que mudou primeiro na linha do tempo. Para não afogar o plantão, os alertas são <strong>correlacionados por dependência</strong>: quando a origem dispara, os alertas derivados dela são agrupados ou suprimidos. Depois vem o <strong>pós-mortem sem culpa</strong>: linha do tempo, impacto, causa, o que ajudou, o que atrapalhou e <strong>ações com dono e prazo</strong>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Comandante do incidente</dt><dd>Quem coordena a resposta, decide prioridades e cuida da comunicação.</dd></div>
+          <div><dt>Pós-mortem sem culpa</dt><dd>Análise do incidente focada em sistemas e decisões, não em culpados.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> No incidente: <strong>comandar, mitigar, investigar e comunicar</strong>, nessa ordem; procure a origem comum na linha do tempo e feche com pós-mortem <strong>sem culpa</strong> e ações com dono.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the night everything beeped. In an incident: <strong>command, mitigate, investigate and communicate</strong>, in that order; look for the common origin on the timeline and close with a <strong>blameless</strong> postmortem and owned actions.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../11/">‹ Mundo 11</a> <a href="../../#/projeto">Projeto final ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

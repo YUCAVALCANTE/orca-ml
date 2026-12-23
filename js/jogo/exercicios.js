@@ -223,9 +223,9 @@ function barras(c) {
     s('line', { x1: esq, x2: W - dir, y1: y(0), y2: y(0), class: 'gr-base' }));
   const legenda = h('ul', { class: 'gr-legenda', 'aria-hidden': 'true' }, series.map((se, k) => h('li', {}, h('span', { class: `gr-amostra ${k ? 'a2' : 'a1'}` }), tx(se.nome))),
     un ? h('li', { class: 'gr-un' }, L(`unidade: ${un}`, `unit: ${un}`)) : null);
-  const tabelaOculta = h('table', { class: 'visualmente-oculto' }, h('caption', {}, tx(c.legenda) || L('Gráfico de barras', 'Bar chart')),
+  const tabelaOculta = h('div', { class: 'visualmente-oculto' }, h('table', {}, h('caption', {}, tx(c.legenda) || L('Gráfico de barras', 'Bar chart')),
     h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Faixa', 'Range')), series.map(se => h('th', { scope: 'col' }, tx(se.nome))))),
-    h('tbody', {}, c.rotulos.map((r, i) => h('tr', {}, h('th', { scope: 'row' }, tx(r)), series.map(se => h('td', {}, `${numeroBR(se.v[i])}${un ? ` ${un}` : ''}`))))));
+    h('tbody', {}, c.rotulos.map((r, i) => h('tr', {}, h('th', { scope: 'row' }, tx(r)), series.map(se => h('td', {}, `${numeroBR(se.v[i])}${un ? ` ${un}` : ''}`)))))));
   return h('figure', { class: 'barras' }, c.legenda ? h('figcaption', {}, tx(c.legenda)) : null, legenda,
     h('div', { class: 'barras-caixa', tabindex: '0', role: 'region', 'aria-label': `${tx(c.legenda) || L('Gráfico', 'Chart')}${L(' (role para o lado se precisar)', ' (scroll sideways if needed)')}` }, svg), tabelaOculta);
 }

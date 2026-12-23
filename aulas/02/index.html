@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Versionamento, qualidade, vazamento e divisões: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 2 do Orca.ml: Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/02/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Versionamento, qualidade, vazamento e divisões: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 2 do Orca.ml: Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/02/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Versionamento, qualidade, vazamento e divisões",
+  "description": "Mundo 2 do Orca.ml: Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/02/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Snapshot imutável",
+   "Hash do conteúdo",
+   "Contrato de dados",
+   "Vazamento",
+   "Divisão temporal",
+   "Divisão por grupo",
+   "Target encoding",
+   "Quarentena",
+   "Fallback"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Versionamento, qualidade, vazamento e divisões",
+    "item": "https://yucavalcante.com/orca-ml/aulas/02/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 2</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 2 · <span lang="en">Data</span></p>
+    <h1>Versionamento, qualidade, vazamento e divisões</h1>
+    <p class="sub">Montar dados reproduzíveis. Ao final, você vai saber: versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.</p>
+    <p><a class="btn primario" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 2.1</p>
+      <h2 id="c0">Os dados também têm versão</h2>
+      <p class="caso">A Dani retreinou o modelo da <strong>Boia</strong>, que prevê florações de algas, com o mesmo código da semana passada, e o resultado mudou. &quot;Não mexi em nada&quot;, ela garante. A Orca abre a pasta: o arquivo <code>leituras_treino.parquet</code> é sobrescrito toda noite pelo processo de coleta.</p>
+      <h3>A ideia</h3>
+      <p>Código tem versão no git; <strong>dados também precisam ter</strong>. Um <strong>snapshot imutável</strong> guarda o conjunto exato usado num treino, identificado por um <strong>hash do conteúdo</strong>: se um byte muda, o identificador muda. A <strong>linhagem</strong> registra de onde cada conjunto veio (fontes, filtros, junções). E um <strong>contrato de dados</strong> combina com quem produz os dados o esquema, as unidades, as faixas válidas e quem é o dono, para que uma mudança na origem não chegue em silêncio ao modelo. O contrato só protege se for <strong>executável</strong>: as checagens rodam na ingestão, antes de a partição ser publicada, e cada falha tem uma consequência combinada (bloquear o lote, pôr linhas em quarentena ou só avisar). O próprio contrato tem versão: mudança compatível (campo novo opcional) sobe a versão menor; mudança incompatível (renomear, trocar unidade) exige versão maior e aviso a quem consome.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Snapshot imutável</dt><dd>Cópia congelada de um conjunto de dados, que nunca é alterada depois de criada.</dd></div>
+          <div><dt>Hash do conteúdo</dt><dd>Impressão digital calculada dos bytes; muda se qualquer dado mudar.</dd></div>
+          <div><dt>Contrato de dados</dt><dd>Acordo com quem produz os dados: esquema, unidades, faixas, frescor e dono.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Treino reproduzível aponta para um <strong>snapshot imutável</strong> pelo hash, e a origem dos dados responde a um <strong>contrato</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Data has versions too. A reproducible run points to an <strong>immutable snapshot</strong> by hash, and the data source answers to a <strong>contract</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 2.2</p>
+      <h2 id="c1">A validação que mentia</h2>
+      <p class="caso">A Dani chega empolgada: a versão nova do Rota tem <strong>AUC de 0,99</strong> na validação. A Comandante Ilha manda pôr em teste com dados do mês seguinte, e o número cai para 0,65, abaixo da versão antiga. Alguma coisa na montagem dos dados deixou a validação ver o que não devia.</p>
+      <h3>A ideia</h3>
+      <p><strong>Vazamento</strong> é quando a validação recebe informação que o modelo não terá em produção. Há quatro formas clássicas: uma <strong>coluna que só existe depois do fato</strong> (alvo vazado); <strong>pré-processamento ajustado no conjunto inteiro</strong> antes de dividir (o pior é o <strong>target encoding</strong>, que troca uma categoria pela média do alvo e, ajustado com a validação junto, entrega a resposta); o <strong>mesmo grupo</strong> (a mesma viagem, a mesma gravação) dos dois lados; e o <strong>futuro ensinando o passado</strong>, quando a divisão aleatória mistura meses. A regra é dividir como a produção acontece: <strong>por tempo</strong> e, se a produção vai receber grupos novos, <strong>por grupo</strong>, ajustando tudo só no treino. O Rota vigia uma frota que se repete: o mesmo navio aparecer no treino de março e na validação de maio é exatamente o que vai acontecer em produção, e não é vazamento.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Vazamento</dt><dd>Informação na validação que não estará disponível em produção.</dd></div>
+          <div><dt>Divisão temporal</dt><dd>Treinar no passado e validar num período posterior.</dd></div>
+          <div><dt>Divisão por grupo</dt><dd>Cada viagem, gravação ou paciente fica inteiro num lado só; necessária quando a produção recebe grupos novos.</dd></div>
+          <div><dt>Target encoding</dt><dd>Trocar uma categoria (o porto) pela média do alvo naquela categoria; só pode ser ajustado no treino.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Divida como a produção acontece, <strong>por tempo e por grupo</strong>, e ajuste qualquer transformação <strong>só no treino</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The validation that lied. Split the way production happens, <strong>by time and by group</strong>, and fit any transformation <strong>on training only</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 2.3</p>
+      <h2 id="c2">Incidente: a boia que esquentou</h2>
+      <p class="caso">Sexta-feira, 03:10. O modelo da Boia dispara alerta de floração de algas em 40% das leituras, contra os 2% de sempre. A Dani já está com o comando de retreino pronto. A Comandante Ilha segura: &quot;Ninguém retreina nada enquanto não soubermos se o mar mudou ou se os dados mudaram.&quot;</p>
+      <h3>A ideia</h3>
+      <p>Quando as previsões mudam de repente, há duas explicações: <strong>o mundo mudou</strong> ou <strong>o dado mudou</strong> (unidade, escala, junção, firmware). A segunda é muito mais comum e tem pistas típicas: um salto de um dia para o outro, valores fisicamente impossíveis, uma única fonte afetada. Retreinar com dado quebrado ensina o modelo a errar. A resposta certa é conter o estrago (pausar a ação automática ou cair para a regra antiga), achar a causa, consertar na <strong>ingestão</strong>, pôr em <strong>quarentena</strong> o que chegou errado, medir o <strong>raio do estrago</strong> (quantas previsões e quem recebeu) e criar a <strong>checagem</strong> que teria barrado o problema. O reprocessamento precisa ser <strong>idempotente</strong>: refazer a partição da hora sobrescreve a anterior, em vez de acrescentar linhas duplicadas.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Quarentena</dt><dd>Separar dados suspeitos para não entrarem no treino nem nas previsões até serem conferidos.</dd></div>
+          <div><dt>Fallback</dt><dd>O caminho seguro usado quando o modelo não é confiável, como a regra antiga.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Previsões mudaram de repente? Pergunte primeiro <strong>se o dado mudou</strong>; contenha, conserte na ingestão e só então pense no modelo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the buoy that heated up. Predictions changed suddenly? First ask <strong>whether the data changed</strong>; contain, fix at ingestion and only then think about the model.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

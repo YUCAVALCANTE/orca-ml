@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Shadow, canário e rollback: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 6 do Orca.ml: Implantar aos poucos com shadow e canary, e voltar atrás com segurança. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/06/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shadow, canário e rollback: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 6 do Orca.ml: Implantar aos poucos com shadow e canary, e voltar atrás com segurança. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Shadow, canário e rollback",
+  "description": "Mundo 6 do Orca.ml: Implantar aos poucos com shadow e canary, e voltar atrás com segurança. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Modo sombra",
+   "Unidade de aleatorização",
+   "Chave de funcionalidade",
+   "Poder",
+   "Alarme falso",
+   "Teste sequencial",
+   "Mudança semântica",
+   "Expandir e contrair",
+   "Contrato de dados"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Shadow, canário e rollback",
+    "item": "https://yucavalcante.com/orca-ml/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 6</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 6 · <span lang="en">Deploy</span></p>
+    <h1>Shadow, canário e rollback</h1>
+    <p class="sub">Planejar uma implantação gradual. Ao final, você vai saber: implantar aos poucos com shadow e canary, e voltar atrás com segurança.</p>
+    <p><a class="btn primario" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 6.1</p>
+      <h2 id="c0">Sombra, canário, azul-verde, A/B e chave</h2>
+      <p class="caso">O Grumete v3, o agente que abre ordens de serviço e pede peças, está pronto. A Dani quer trocar tudo de uma vez numa sexta à tarde. O Rota v8 também está na fila, e a Comandante Ilha pergunta se o novo modelo realmente acha mais barcos ilegais por patrulha. São perguntas diferentes, e cada uma tem uma <strong>estratégia de implantação</strong>.</p>
+      <h3>A ideia</h3>
+      <p>No <strong>modo sombra</strong>, a versão nova recebe uma cópia do tráfego real e sua resposta é <strong>descartada</strong>: mede latência, erros e discordância sem afetar ninguém, mas <strong>dobra o custo</strong> de computação e exige cuidado com <strong>efeitos colaterais</strong> (um agente em sombra não pode abrir ordens de verdade). No <strong>canário</strong>, uma fatia pequena do tráfego recebe a resposta nova, que cresce se as métricas aguentarem. No <strong>azul-verde</strong>, duas pilhas completas convivem e a troca é uma virada do roteador, com volta instantânea. No <strong>teste A/B</strong>, grupos aleatórios recebem versões diferentes por tempo suficiente para medir um <strong>resultado de negócio</strong>; aí entra estatística de experimento: a <strong>unidade de aleatorização</strong> (pedido, usuário, área), a <strong>interferência</strong> entre grupos e o <strong>tamanho de amostra</strong> calculado antes. Uma <strong>chave de funcionalidade</strong> (feature flag) liga e desliga um comportamento sem novo deploy.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Modo sombra</dt><dd>A versão nova responde a uma cópia do tráfego e a resposta é descartada.</dd></div>
+          <div><dt>Unidade de aleatorização</dt><dd>O que é sorteado para cada grupo do A/B: pedido, usuário, patrulha, área.</dd></div>
+          <div><dt>Chave de funcionalidade</dt><dd>Configuração que liga ou desliga um comportamento em produção sem novo deploy.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Sombra mede sem afetar (e sem efeito colateral); canário expõe pouco; azul-verde troca a pilha; <strong>A/B mede negócio, com unidade, interferência e amostra pensadas antes</strong>; chave desliga sem deploy.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Shadow, canary, blue-green, A/B and flag. Shadow measures without affecting (and without side effects); canary exposes little; blue-green swaps the stack; <strong>A/B measures business outcomes, with unit, interference and sample planned upfront</strong>; a flag turns off without a deploy.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 6.2</p>
+      <h2 id="c1">Quanto tempo deixar o canário cantando</h2>
+      <p class="caso">O Rota v8 entra em canário. A Dani quer 1% do tráfego por 30 minutos e, se a taxa de erro não passar do limite, promover. A Comandante Ilha desconfia: &quot;30 minutos com 1% é muito pedido ou pouco pedido?&quot;. A taxa de erro normal do Rota é 1%; um defeito que importa leva a 1,6%. Vamos calcular se o canário consegue <strong>ver</strong> esse defeito.</p>
+      <h3>A ideia</h3>
+      <p>Um canário é um teste estatístico. A <strong>amostra</strong> é pedidos por minuto × fatia × minutos. A regra é um <strong>limite</strong> de erros: acima dele, volta. Duas taxas importam: o <strong>poder</strong> (chance de pegar um defeito real) e o <strong>alarme falso</strong> (chance de reverter uma versão boa). Amostra pequena dá poder baixo <strong>e</strong> alarme falso alto ao mesmo tempo. Fatia maior encurta a janela mas <strong>expõe</strong> mais gente. Dois erros comuns: <strong>espiar</strong> o resultado a cada 10 minutos e parar no primeiro número ruim (ou bom) infla o alarme falso; quem quer olhar sempre usa um <strong>teste sequencial</strong>, desenhado para isso. E comparar com a taxa da semana passada mistura o modelo com o dia; o certo é uma <strong>coorte de controle simultânea</strong>, a versão atual na mesma janela.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Poder</dt><dd>A chance de o canário detectar um defeito que existe de verdade.</dd></div>
+          <div><dt>Alarme falso</dt><dd>A chance de reverter uma versão que estava boa.</dd></div>
+          <div><dt>Teste sequencial</dt><dd>Teste desenhado para ser olhado várias vezes sem inflar o alarme falso.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Canário é teste: <strong>amostra = tráfego × fatia × tempo</strong>; limite e amostra decidem poder e alarme falso juntos; <strong>não espie</strong> (use teste sequencial) e compare com <strong>controle simultâneo</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> How long to let the canary sing. A canary is a test: <strong>sample = traffic × slice × time</strong>; threshold and sample decide power and false alarm together; <strong>don&#x27;t peek</strong> (use a sequential test) and compare with a <strong>simultaneous control</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 6.3</p>
+      <h2 id="c2">Incidente: a coluna que mudou de unidade</h2>
+      <p class="caso">O Maré v10 entrou em canário às 14h e foi bem. Às 15h30 a Dani promoveu para 100% e, <strong>no mesmo pipeline</strong>, rodou o job de migração que converte a coluna <code>temperatura</code> para Kelvin, que o v10 espera. Às 15h50 o v10 começou a prever demanda baixa demais em dia de calor: a sala de controle desligou geradores e há risco de apagão às 18h. Às 16h10 a Dani reverteu para o v9. O v9 voltou, sem nenhum erro de esquema, e passou a prever <strong>demanda negativa</strong>.</p>
+      <h3>A ideia</h3>
+      <p>Isso é uma <strong>mudança semântica silenciosa</strong>: a coluna tem o mesmo nome e o mesmo tipo, mas o <strong>significado</strong> mudou. Nenhuma validação de esquema reclama. E, ao reescrever a coluna no lugar, a migração tornou o <strong>rollback impossível</strong>: a versão antiga lê um dado que não existe mais. Modelo e dado mudam juntos, então a troca segue o padrão <strong>expandir e contrair</strong>: primeiro <strong>expandir</strong> (coluna nova, como <code>temp_k</code>, escrita em paralelo à antiga), depois implantar a versão que lê a nova, esperar a nova versão se provar, e só então <strong>contrair</strong> (parar de escrever e apagar a antiga). Em cada passo, a versão anterior continua funcionando. A unidade vai <strong>no contrato</strong> do dado (nome, faixa esperada), e o canário só vale se a migração acontece <strong>antes</strong> dele, não junto com a promoção.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Mudança semântica</dt><dd>Mesmo nome e tipo, significado diferente: unidade, escala, definição.</dd></div>
+          <div><dt>Expandir e contrair</dt><dd>Adicionar o novo ao lado do antigo, migrar quem lê, e só então remover o antigo.</dd></div>
+          <div><dt>Contrato de dados</dt><dd>O que cada coluna significa: unidade, faixa válida, quem escreve e quem lê.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Mudança de unidade no mesmo campo falha <strong>em silêncio</strong> e mata o rollback. Modelo e dado mudam com <strong>expandir e contrair</strong>, e a migração vem <strong>antes</strong> do canário, nunca junto com a promoção.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the column that changed units. A unit change in the same field fails <strong>silently</strong> and kills rollback. Model and data change with <strong>expand and contract</strong>, and the migration comes <strong>before</strong> the canary, never together with promotion.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

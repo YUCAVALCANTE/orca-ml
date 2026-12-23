@@ -83,10 +83,10 @@ main:focus { outline: none; }
 /* ---------- topo ---------- */
 .topo { position: relative; z-index: 5; border-bottom: 1px solid rgba(169, 216, 240, .18); background: rgba(3, 13, 24, .7); }
 .topo-in { max-width: var(--largura); margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 14px; }
-.voltar-cf { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--texto-s); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.voltar-cf { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; flex: none; padding: 0 6px; color: var(--texto-s); text-decoration: none; font-weight: 500; white-space: nowrap; }
 .voltar-cf:hover { color: var(--gelo); }
 .voltar-cf span:first-child { font-size: 1.3rem; margin-right: 2px; }
-.marca { font: 700 1.25rem var(--titulo); color: var(--gelo); text-decoration: none; letter-spacing: .02em; text-shadow: 0 0 12px rgba(169, 216, 240, .5); }
+.marca { display: inline-flex; align-items: center; min-height: 44px; font: 700 1.25rem var(--titulo); color: var(--gelo); text-decoration: none; letter-spacing: .02em; text-shadow: 0 0 12px rgba(169, 216, 240, .5); }
 .marca b { color: var(--halo); font-weight: 600; }
 .topo-acoes { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .conta-btn .inicial { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gelo); color: var(--mar); font-weight: 700; }
@@ -561,7 +561,7 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
   .placa-viva.no-mundo { width: 200px; justify-self: center; }
   .foco-topo { padding: 6px 10px; gap: 8px; }
   .foco-topo .marca { display: none; }
-  .palco { grid-template-columns: 1fr; padding: 18px 16px calc(var(--piso) + 24px); gap: 18px; }
+  .palco { grid-template-columns: minmax(0, 1fr); padding: 18px 16px calc(var(--piso) + 24px); gap: 18px; }
   .foco-lado { order: 2; }
   .placa-viva.no-lado { display: none; }
   .lado-base { position: static; grid-template-columns: 1fr 120px; align-items: end; }
@@ -585,7 +585,11 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
   .selos { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 380px) {
-  .voltar-cf .vt { display: none; }
+  .topo-in { padding: 6px 8px; gap: 4px; }
+  .topo .marca { font-size: 1.05rem; }
+  .topo-acoes { gap: 0; }
+  .topo-acoes .botao-icone { min-width: 40px; padding: 0 4px; }
+  .voltar-cf { padding: 0 2px; }
   .painel ul { grid-template-columns: 1fr; }
   .selos { grid-template-columns: 1fr; }
   .parada { max-width: 70%; }

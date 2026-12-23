@@ -3,18 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Página não encontrada · Orca.ml</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#06182a">
 <link rel="icon" href="/orca-ml/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/orca-ml/css/estilo.css">
-<link rel="stylesheet" href="/orca-ml/css/tema.css">
+<link rel="stylesheet" href="/orca-ml/css/jogo.css?v=1">
+<link rel="stylesheet" href="/orca-ml/css/aula.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
-<body>
-<main class="wrap" style="min-height:100vh;display:grid;place-content:center;gap:12px;max-width:40rem">
-  <p class="kicker">404 · Engenharia de IA, MLOps e LLMOps</p>
-  <h1 style="font-size:clamp(2.2rem,7vw,3.4rem)">Este caminho não existe.</h1>
-  <p class="lead">O endereço não leva a lugar nenhum. Volte para a ementa do Orca.ml.<br><span lang="en">This address leads nowhere. Go back to the Orca.ml syllabus.</span></p>
-  <p><a class="btn primario" href="/orca-ml/">Voltar ao Orca.ml</a></p>
+<body class="aula">
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="/orca-ml/">Orca<b>.ml</b></a>
+  </div>
+</header>
+<main class="nao-achou">
+  <img src="/orca-ml/img/bichos/orca-pensa.webp" alt="" width="760" height="480">
+  <p class="kicker">404 · Orca.ml</p>
+  <h1>Este convés não existe.</h1>
+  <p class="lead">O endereço não leva a lugar nenhum da estação.<br><span lang="en">This address leads nowhere on the station.</span></p>
+  <p><a class="btn primario" href="/orca-ml/">Voltar ao Orca.ml</a> <a class="btn" href="/orca-ml/ementa/">Ver a ementa</a></p>
 </main>
+<footer class="rodape">
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
 </body>
 </html>

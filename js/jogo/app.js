@@ -292,7 +292,7 @@ function rota() {
   else if (tela === 'projeto') telaProjeto(C, raiz);
   else if (tela === 'diario') telaDiario();
   else if (tela === 'conquistas') telaConquistas();
-  else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.querySelector('h1')?.focus(); }
+  else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.append(rodape()); raiz.querySelector('h1')?.focus(); }
   else { telaInicio(); if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }
 }
 rota.vezes = 0;

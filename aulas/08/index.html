@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Consistência treino/produção e feature store: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 8 do Orca.ml: Garantir que o modelo recebe em produção o mesmo que viu no treino. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/08/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Consistência treino/produção e feature store: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 8 do Orca.ml: Garantir que o modelo recebe em produção o mesmo que viu no treino. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/08/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Consistência treino/produção e feature store",
+  "description": "Mundo 8 do Orca.ml: Garantir que o modelo recebe em produção o mesmo que viu no treino. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/08/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Skew treino/produção",
+   "Log de atributos servidos",
+   "Junção no ponto no tempo",
+   "Bitemporal",
+   "Frescor (TTL)",
+   "Atraso de evento",
+   "Recorte"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Consistência treino/produção e feature store",
+    "item": "https://yucavalcante.com/orca-ml/aulas/08/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 8</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 8 · <span lang="en">Features</span></p>
+    <h1>Consistência treino/produção e feature store</h1>
+    <p class="sub">Detectar divergência de atributos. Ao final, você vai saber: garantir que o modelo recebe em produção o mesmo que viu no treino.</p>
+    <p><a class="btn primario" href="../../#/mundo/8">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 8.1</p>
+      <h2 id="c0">A mesma conta escrita duas vezes</h2>
+      <p class="caso">O Maré acertava a demanda de energia com erro de 4% na validação. Em produção, o erro é 11%, e nenhum dado mudou de distribuição. A Orca desconfia de algo mais traiçoeiro: o atributo que o modelo vê em produção <strong>não é o mesmo</strong> que ele viu no treino, embora tenha o mesmo nome.</p>
+      <h3>A ideia</h3>
+      <p><strong>Skew treino/produção</strong> é quando um atributo é calculado de um jeito no treino e de outro no serviço. A causa clássica é <strong>lógica duplicada</strong>: o treino usa SQL no data warehouse, o serviço reimplementa em Python. Basta uma janela diferente, um fuso horário em UTC de um lado e horário local do outro, ou um nulo preenchido com 0 num lado e com a mediana no outro. Há também o skew de <strong>disponibilidade</strong>: no treino a janela inclui a leitura do próprio instante, mas no serviço os últimos minutos ainda não chegaram. O modelo recebe números plausíveis e erra calado. A defesa é <strong>uma só definição</strong> do atributo, <strong>registrar o que foi servido</strong> e treinar com esse registro quando possível.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Skew treino/produção</dt><dd>Diferença entre o atributo calculado no treino e o calculado na hora de servir.</dd></div>
+          <div><dt>Log de atributos servidos</dt><dd>Registro dos valores exatos que o modelo recebeu em produção, para comparar e treinar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Mesmo nome não é mesmo número: <strong>uma definição</strong> por atributo, o mesmo dado disponível nos dois lados e <strong>log do que foi servido</strong> para provar.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The same sum written twice. Same name isn&#x27;t same number: <strong>one definition</strong> per feature, the same data available on both sides and a <strong>log of what was served</strong> to prove it.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 8.2</p>
+      <h2 id="c1">O que se sabia naquele instante</h2>
+      <p class="caso">A Dani montou o treino do Rota juntando a tabela de alertas com o <strong>status mais recente</strong> de cada navio. A validação deu AUC de 0,97, bom demais. A Orca abre a linha do tempo de um navio e pergunta: na hora da predição, aquele status já existia <strong>e já tinha chegado à estação</strong>?</p>
+      <h3>A ideia</h3>
+      <p>Um atributo só é justo se era <strong>conhecido no instante da predição</strong>. Pegar o valor “mais recente” traz o <strong>futuro</strong> para o treino. A <strong>junção no ponto no tempo</strong> pega, para cada evento, o último valor disponível antes do instante da predição. Atenção ao <strong>dois relógios</strong>: o carimbo do <strong>evento</strong> (quando aconteceu) e o de <strong>ingestão</strong> (quando chegou). Um status de 09:55 que só chegou às 10:07 não existia para uma predição das 10:00. A regra é filtrar por <strong>ingestão ≤ predição</strong> e pegar o maior carimbo de evento; empates no mesmo segundo precisam de regra escrita, igual no treino e no serviço. A <strong>feature store</strong> guarda o histórico (oferta <strong>offline</strong>) e o valor atual (oferta <strong>online</strong>) a partir da <strong>mesma definição</strong>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Junção no ponto no tempo</dt><dd>Para cada evento, usar o último valor do atributo que já estava disponível no instante do evento.</dd></div>
+          <div><dt>Bitemporal</dt><dd>Guardar dois carimbos por valor: quando o fato aconteceu e quando o sistema ficou sabendo.</dd></div>
+          <div><dt>Frescor (TTL)</dt><dd>Quanto tempo um valor online pode ficar sem atualizar antes de ser considerado velho.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Atributo justo é o que <strong>já tinha chegado</strong> no instante: filtre pela ingestão, aplique o mesmo TTL e faça backfill sem trazer correções do futuro.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What was known at that moment. A fair feature is what <strong>had already arrived</strong> at the instant: filter by ingestion, apply the same TTL and backfill without bringing in corrections from the future.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 8.3</p>
+      <h2 id="c2">O atributo que chegava atrasado</h2>
+      <p class="caso">Incidente. Desde a migração da fila de mensagens, o Rota emite 40% menos alertas à noite. O provedor de AIS passou a mandar lotes a cada 80 minutos de madrugada (de dia continuam a cada 5). Nenhum alarme de drift disparou, porque o histograma diário de <code>velocidade_media_1h</code> parece normal. A Comandante Ilha quer a causa, a correção e o que impede de acontecer de novo.</p>
+      <h3>A ideia</h3>
+      <p>Atributos online dependem de um <strong>caminho de dados</strong> com atraso. Se o evento chega depois da predição, o serviço calcula com o que tem: janela incompleta, valor velho ou nulo trocado por padrão. O histograma <strong>do dia inteiro</strong> pode parecer normal, enquanto um <strong>recorte</strong> (noite, um provedor) está quebrado. Três defesas: monitorar o <strong>frescor</strong> de cada atributo contra a <strong>cadência combinada no contrato de dados</strong>, comparar o <strong>log servido</strong> com o recálculo offline por recorte e ter regra clara para valor ausente, igual no treino e no serviço.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Atraso de evento</dt><dd>Tempo entre o fato acontecer e o dado chegar a quem calcula o atributo.</dd></div>
+          <div><dt>Recorte</dt><dd>Subconjunto dos dados (hora, região, provedor) analisado separadamente.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Atributo online tem <strong>atraso</strong>: combine a cadência no contrato, vigie o frescor contra ela, nunca troque ausente por um valor que parece real e meça <strong>por recorte</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The feature that arrived late. An online feature has <strong>lag</strong>: agree the cadence in the contract, watch freshness against it, never swap missing for a value that looks real, and measure <strong>per slice</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../07/">‹ Mundo 7</a> <a href="../09/">Mundo 9 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

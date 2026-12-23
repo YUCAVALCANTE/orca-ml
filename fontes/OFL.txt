@@ -1,6 +1,5 @@
-Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
-Manrope: Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
-Fira Code: Copyright 2014-2020 The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
+Chakra Petch: Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch)
+IBM Plex Sans and IBM Plex Mono: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" (https://github.com/IBM/plex)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

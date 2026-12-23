@@ -648,11 +648,11 @@
   }
  ],
  "enquanto": {
-  "slug": "sepia-lab",
-  "nome": "Sepia.lab",
+  "slug": "orca-ml",
+  "nome": "Orca.ml",
   "texto": {
-   "pt": "O Sepia.lab já está no ar e é gratuito: lógica, ciência de dados e inteligência artificial.",
-   "en": "Sepia.lab is already live and free: logic, data science and artificial intelligence."
+   "pt": "O Orca.ml já está no ar e é gratuito: 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, e um projeto final com certificado.",
+   "en": "Orca.ml is live and free: 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, plus a final project with a certificate."
   }
  },
  "nivel": "Avançado",

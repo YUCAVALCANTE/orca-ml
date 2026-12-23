@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Lote, tempo real, latência e vazão: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Mundo 5 do Orca.ml: Escolher entre lote e tempo real pela latência e pelo volume. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/05/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lote, tempo real, latência e vazão: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Mundo 5 do Orca.ml: Escolher entre lote e tempo real pela latência e pelo volume. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/05/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lote, tempo real, latência e vazão",
+  "description": "Mundo 5 do Orca.ml: Escolher entre lote e tempo real pela latência e pelo volume. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/05/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Frescor",
+   "Marca d'água",
+   "Borda",
+   "p95",
+   "Lote efetivo",
+   "KV cache",
+   "Orçamento de tentativas",
+   "Propagação de prazo",
+   "Circuit breaker"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Lote, tempo real, latência e vazão",
+    "item": "https://yucavalcante.com/orca-ml/aulas/05/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo 5</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 5 · <span lang="en">Serving</span></p>
+    <h1>Lote, tempo real, latência e vazão</h1>
+    <p class="sub">Selecionar a forma de inferência. Ao final, você vai saber: escolher entre lote e tempo real pela latência e pelo volume.</p>
+    <p><a class="btn primario" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 5.1</p>
+      <h2 id="c0">Na hora, de hora em hora, no fluxo ou na própria estação</h2>
+      <p class="caso">Quatro pedidos chegaram esta semana. A guarda costeira quer saber em segundos se um navio é suspeito. A operação quer a demanda de energia de amanhã. O laboratório quer classificar 30 dias de gravações antigas de hidrofone. E a Boia precisa fechar a captação de água quando a turbidez dispara, mesmo nas duas horas por dia em que o <strong>enlace de satélite</strong> cai. A Dani quer pôr tudo atrás da mesma API na nuvem. Antes de escolher, vamos entender as <strong>formas de servir</strong>.</p>
+      <h3>A ideia</h3>
+      <p>Em <strong>lote</strong> (batch), o modelo roda sobre muitos registros num horário e grava as predições: barato, mas a resposta tem a <strong>idade</strong> do último lote. Em <strong>tempo real</strong> (online), um serviço responde a cada pedido em milissegundos, com réplicas sempre ligadas e um orçamento de <strong>latência</strong>. Em <strong>streaming</strong>, o modelo consome um fluxo de eventos e emite predições contínuas; aí aparecem problemas próprios: eventos que chegam <strong>atrasados e fora de ordem</strong>, a <strong>marca d&#x27;água</strong> que decide quando uma janela fecha, e reprocessamento sem duplicar alertas. Um meio-termo comum é <strong>pré-calcular</strong> e servir a predição guardada, aceitando um <strong>frescor</strong> máximo, com um caminho <strong>sob demanda</strong> para quem ainda não tem predição. E quando a rede não é garantida, o modelo roda <strong>na borda</strong>: no próprio equipamento, com versão fixada, fila local e sincronização quando o enlace volta.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Frescor</dt><dd>A idade máxima aceitável da predição ou do dado usado nela.</dd></div>
+          <div><dt>Marca d&#x27;água</dt><dd>No streaming, até que horário de evento se espera dado atrasado antes de fechar uma janela.</dd></div>
+          <div><dt>Borda</dt><dd>Rodar o modelo no próprio equipamento ou local, sem depender da nuvem para responder.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> A forma de servir vem do contrato: <strong>quem espera, quanto tempo, quão velho o dado pode ser e se a rede é garantida</strong>; pré-cálculo precisa de caminho para quem não está na tabela.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Right now, every hour, in the stream or on the station itself. The way of serving comes from the contract: <strong>who waits, how long, how old the data may be and whether the network is guaranteed</strong>; precomputing needs a path for what isn&#x27;t in the table.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 5.2</p>
+      <h2 id="c1">A média mente, a cauda decide</h2>
+      <p class="caso">A tela da guarda costeira chama o Rota em tempo real com <strong>timeout de 200 ms</strong>. O painel da Dani mostra latência média de 60 ms e diz &quot;tudo verde&quot;. Mesmo assim, a Comandante Ilha recebe reclamações de telas vazias. E o Farol, o assistente dos manuais que roda um LLM numa GPU da estação, também está lento na troca de turno. Vamos olhar a <strong>cauda</strong>, dimensionar o Rota com o custo na mão e entender o que muda quando quem responde é um LLM.</p>
+      <h3>A ideia</h3>
+      <p>A <strong>média</strong> esconde os pedidos lentos; os <strong>percentis</strong> não: <strong>p95</strong> é a latência que só 5% superam. Para estimar p95 é preciso <strong>centenas a milhares</strong> de pedidos por janela, medidos do lado do <strong>cliente</strong>, e <strong>não se tira média de p95</strong> entre réplicas: juntam-se os histogramas. A <strong>utilização</strong> é a fração da capacidade em uso; perto de 100% as <strong>filas</strong> explodem a latência. A <strong>lei de Little</strong> liga tudo: pedidos em andamento = vazão × tempo de cada um. O <strong>lote dinâmico</strong> junta pedidos que chegam perto para usar melhor a GPU, mas o lote só enche se chegar pedido suficiente: o <strong>lote efetivo</strong> costuma ser menor que o máximo configurado. O custo entra na conta como <strong>custo por mil predições</strong>. Num <strong>LLM</strong>, a latência tem duas partes: o <strong>tempo até o primeiro token</strong> (TTFT, que inclui ler o prompt) e o <strong>tempo por token</strong> gerado; o gargalo é a <strong>memória do KV cache</strong>, que cresce com conversas simultâneas × tamanho do contexto. Servidores de LLM usam <strong>batching contínuo</strong> (entram e saem pedidos a cada passo), <strong>cache de prefixo</strong> (o mesmo prompt de sistema não é recalculado) e <strong>quantização</strong> para caber mais. E quem usa fornecedor externo convive com <strong>limite de taxa</strong> (erro 429): precisa de fila com prioridade, respeitar o <code>Retry-After</code> e um <strong>plano B</strong>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>p95</dt><dd>A latência que só 5% dos pedidos ultrapassam.</dd></div>
+          <div><dt>Lote efetivo</dt><dd>Quantos pedidos de fato entram em cada passada; depende do tráfego e da espera, não só do máximo.</dd></div>
+          <div><dt>KV cache</dt><dd>Memória que o LLM guarda para cada token do contexto de cada conversa em andamento.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Meça <strong>p95/p99 no cliente</strong>, sobre o histograma de todas as réplicas; mantenha a utilização longe de 1; o lote só enche se houver tráfego. Em LLM, <strong>TTFT + tokens × tempo por token</strong>, e a <strong>memória do KV cache</strong> limita a concorrência.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The average lies, the tail decides. Measure <strong>p95/p99 at the client</strong>, over the histogram of all replicas; keep utilisation away from 1; a batch only fills if there&#x27;s traffic. In an LLM, <strong>TTFT + tokens × time per token</strong>, and <strong>KV cache memory</strong> limits concurrency.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 5.3</p>
+      <h2 id="c2">Incidente: a manhã em que tudo ficou lento</h2>
+      <p class="caso">07h00, troca de turno. A guarda costeira abre todas as telas ao mesmo tempo. O tráfego do Rota vai de 80 para 600 pedidos/s em dois minutos. O autoscaler, configurado para escalar quando a <strong>CPU</strong> passa de 70%, demora a reagir: na GPU, a CPU fica em 25% mesmo com fila. Quando pede réplicas, cada uma leva <strong>90 segundos</strong> para baixar a imagem de 9 GB e carregar o modelo. Os clientes, sem resposta em 200 ms, <strong>tentam de novo</strong>. O p99 passa de 4 segundos e o serviço vizinho também cai, porque espera o Rota sem limite. A Dani quer aumentar todos os timeouts para 30 segundos.</p>
+      <h3>A ideia</h3>
+      <p>Isso é uma <strong>falha em cascata</strong>. O <strong>sinal errado de escala</strong> (CPU numa carga de GPU) e o <strong>cold start</strong> deixam o socorro sempre atrasado; o certo é escalar por <strong>fila ou concorrência</strong> (lei de Little) e <strong>antecipar</strong> picos com hora marcada, com réplicas mínimas <strong>aquecidas</strong>, imagem <strong>pré-baixada</strong> nos nós e pesos em <strong>disco local</strong>. <strong>Novas tentativas</strong> sem limite multiplicam o tráfego justamente quando falta capacidade: use <strong>orçamento de tentativas</strong> (por exemplo, no máximo 10% a mais de tráfego), espera exponencial com variação, e só repita o que for <strong>idempotente</strong>. Cada chamada recebe o <strong>prazo restante</strong> de quem chamou (propagação de prazo), e um <strong>circuit breaker</strong> para de chamar uma dependência que está falhando, em vez de empilhar pedidos nela. Quando nada disso basta: <strong>descarte de carga</strong> rápido e um <strong>fallback</strong> útil.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Orçamento de tentativas</dt><dd>Limite de quanto tráfego extra as novas tentativas podem gerar, como 10% dos pedidos.</dd></div>
+          <div><dt>Propagação de prazo</dt><dd>Cada chamada recebe só o tempo que ainda sobra do orçamento de quem chamou.</dd></div>
+          <div><dt>Circuit breaker</dt><dd>Interruptor que para de chamar uma dependência que está falhando e tenta de novo depois de um tempo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cascata = saturação + sinal de escala errado + novas tentativas + cold start + espera sem limite. Corte com <strong>escala por fila, tentativas com orçamento, prazo propagado, circuit breaker, descarte de carga e fallback</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the morning everything got slow. Cascade = saturation + wrong scaling signal + retries + cold start + unbounded waiting. Cut it with <strong>queue-based scaling, budgeted retries, propagated deadlines, circuit breakers, load shedding and a fallback</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 4</a> <a href="../06/">Mundo 6 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
