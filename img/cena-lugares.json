@@ -1,0 +1,58 @@
+{
+ "desktop": {
+  "largura": 1440,
+  "altura": 860,
+  "ilha": {
+   "x": 24,
+   "base": 812,
+   "largura": 610,
+   "y": 518.2,
+   "altura": 302.2,
+   "baseNaImagem": 0.9721
+  },
+  "orca": {
+   "x": 656,
+   "base": 812,
+   "largura": 500,
+   "y": 519.2,
+   "altura": 300.8,
+   "baseNaImagem": 0.9733
+  },
+  "dani": {
+   "x": 1176,
+   "base": 812,
+   "largura": 236,
+   "y": 665.6,
+   "altura": 152.8,
+   "baseNaImagem": 0.9586
+  }
+ },
+ "celular": {
+  "largura": 860,
+  "altura": 860,
+  "dani": {
+   "x": 470,
+   "base": 520,
+   "largura": 330,
+   "y": 315.2,
+   "altura": 213.6,
+   "baseNaImagem": 0.9586
+  },
+  "ilha": {
+   "x": 14,
+   "base": 834,
+   "largura": 424,
+   "y": 629.8,
+   "altura": 210.0,
+   "baseNaImagem": 0.9721
+  },
+  "orca": {
+   "x": 458,
+   "base": 834,
+   "largura": 384,
+   "y": 609.1,
+   "altura": 231.0,
+   "baseNaImagem": 0.9733
+  }
+ }
+}
