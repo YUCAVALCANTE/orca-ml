@@ -6,7 +6,7 @@
  "slogan": "From models to production.",
  "num": 17,
  "linha": "Core Learning Games",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "dark",
  "cores": {
   "fundo": "#06182a"
@@ -120,12 +120,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, do primeiro modelo à estação inteira em operação",
-   "en": "Four acts, from the first model to the whole station in operation"
+   "pt": "Quatro zonas, do primeiro modelo à estação inteira em operação",
+   "en": "Four zones, from the first model to the whole station in operation"
   },
   "texto": {
-   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um incidente em que você defende as suas decisões.",
-   "en": "Difficulty grows with the complexity of the problem, never with speed. Each act ends with an incident where you defend your decisions."
+   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada zona termina com um incidente em que você defende as suas decisões.",
+   "en": "Difficulty grows with the complexity of the problem, never with speed. Each zone ends with an incident where you defend your decisions."
+  },
+  "toque": {
+   "pt": "Toque numa parada da descida",
+   "en": "Tap a stop on the way down"
   }
  },
  "atos": [
@@ -187,7 +191,8 @@
    "sabe": {
     "pt": "Escrever o contrato de um modelo: o que ele faz, contra qual baseline e com quais riscos.",
     "en": "Write a model's contract: what it does, against which baseline and with which risks."
-   }
+   },
+   "nome_pt": "Ciclo de vida"
   },
   {
    "n": 2,
@@ -205,7 +210,8 @@
    "sabe": {
     "pt": "Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.",
     "en": "Version data and build splits anyone can reproduce without leakage."
-   }
+   },
+   "nome_pt": "Dados"
   },
   {
    "n": 3,
@@ -223,7 +229,8 @@
    "sabe": {
     "pt": "Rastrear experimentos e comparar resultados sem escolher só o que agrada.",
     "en": "Track experiments and compare results without cherry-picking."
-   }
+   },
+   "nome_pt": "Experimentos"
   },
   {
    "n": 4,
@@ -241,7 +248,8 @@
    "sabe": {
     "pt": "Registrar modelos e promover uma versão com critérios claros.",
     "en": "Register models and promote a version with clear criteria."
-   }
+   },
+   "nome_pt": "Registro"
   },
   {
    "n": 5,
@@ -259,7 +267,8 @@
    "sabe": {
     "pt": "Escolher entre lote e tempo real pela latência e pelo volume.",
     "en": "Choose between batch and real time by latency and volume."
-   }
+   },
+   "nome_pt": "Servir"
   },
   {
    "n": 6,
@@ -277,7 +286,8 @@
    "sabe": {
     "pt": "Implantar aos poucos com shadow e canary, e voltar atrás com segurança.",
     "en": "Roll out gradually with shadow and canary, and roll back safely."
-   }
+   },
+   "nome_pt": "Implantar"
   },
   {
    "n": 7,
@@ -295,7 +305,8 @@
    "sabe": {
     "pt": "Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova.",
     "en": "Monitor drift and quality knowing what an alert proves and what it doesn't."
-   }
+   },
+   "nome_pt": "Monitorar"
   },
   {
    "n": 8,
@@ -313,7 +324,8 @@
    "sabe": {
     "pt": "Garantir que o modelo recebe em produção o mesmo que viu no treino.",
     "en": "Make sure the model gets in production what it saw in training."
-   }
+   },
+   "nome_pt": "Atributos"
   },
   {
    "n": 9,
@@ -331,7 +343,8 @@
    "sabe": {
     "pt": "Montar um RAG e conferir se os trechos recuperados sustentam a resposta.",
     "en": "Build a RAG and check whether the retrieved passages support the answer."
-   }
+   },
+   "nome_pt": "Busca"
   },
   {
    "n": 10,
@@ -349,7 +362,8 @@
    "sabe": {
     "pt": "Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle.",
     "en": "Give an agent tools with minimal permissions and a person in control."
-   }
+   },
+   "nome_pt": "Agentes"
   },
   {
    "n": 11,
@@ -367,7 +381,8 @@
    "sabe": {
     "pt": "Avaliar sistemas com LLM separando qualidade, segurança e custo.",
     "en": "Evaluate LLM systems separating quality, safety and cost."
-   }
+   },
+   "nome_pt": "Avaliar"
   },
   {
    "n": 12,
@@ -385,7 +400,8 @@
    "sabe": {
     "pt": "Conduzir um incidente de IA e deixar tudo reproduzível e auditável.",
     "en": "Handle an AI incident and leave everything reproducible and auditable."
-   }
+   },
+   "nome_pt": "Operar"
   }
  ],
  "ciclo": [
@@ -639,5 +655,179 @@
    "en": "Sepia.lab is already live and free: logic, data science and artificial intelligence."
   }
  },
- "nivel": "Avançado"
+ "nivel": "Avançado",
+ "slogan_par": {
+  "pt": "Do modelo à operação.",
+  "en": "From models to production."
+ },
+ "pergunta": {
+  "tipo": "rodadas",
+  "amigo": "p-aprendiz",
+  "convite": {
+   "pt": "A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz.",
+   "en": "Dani the seal wants to act on every alert. Look at the three sonar readings and choose what the station does."
+  },
+  "aviso": {
+   "pt": "Dados simulados",
+   "en": "Simulated data"
+  },
+  "nome_rodada": {
+   "pt": "Leitura",
+   "en": "Reading"
+  },
+  "comeco": {
+   "pt": "Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?",
+   "en": "Listen to the signal before touching the model. What does it prove, and what does it not prove yet?"
+  },
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "situacao": {
+     "pt": "Os valores que chegam hoje são mais altos que os do treino. Os rótulos, que dizem se o modelo acertou, só chegam em duas semanas.",
+     "en": "The values coming in today are higher than in training. The labels, which tell whether the model got it right, only arrive in two weeks."
+    },
+    "pergunta": {
+     "pt": "O que fazer agora?",
+     "en": "What now?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Voltar já para a versão anterior",
+       "en": "Roll back right away"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Ainda não. A entrada mudou, mas ninguém provou que o modelo piorou. Tente outra saída.",
+       "en": "Not yet. The input changed, but nobody has shown the model got worse. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Investigar de onde vem a mudança",
+       "en": "Investigate where the change comes from"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Mudança na entrada é sinal, não prova de piora. Primeiro se descobre a causa.",
+       "en": "That's it. A shift in the input is a signal, not proof of a drop. First find the cause."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ignorar até os rótulos chegarem",
+       "en": "Ignore it until the labels arrive"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Arriscado. São duas semanas sem saber o que mudou. Tente outra saída.",
+       "en": "Risky. That is two weeks without knowing what changed. Try another way."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "situacao": {
+     "pt": "A investigação achou a causa: desde ontem, um sensor manda a profundidade em pés, e o modelo espera metros.",
+     "en": "The investigation found the cause: since yesterday, one sensor sends depth in feet, and the model expects metres."
+    },
+    "pergunta": {
+     "pt": "Qual é o conserto?",
+     "en": "What's the fix?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Retreinar o modelo com os dados novos",
+       "en": "Retrain the model on the new data"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Assim o modelo aprende o erro do sensor. Tente outra saída.",
+       "en": "Then the model learns the sensor's mistake. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desligar o alerta, que incomoda",
+       "en": "Turn off the alert, it is annoying"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O alerta acertou. Sem ele, o próximo problema passa calado. Tente outra saída.",
+       "en": "The alert was right. Without it, the next problem goes unnoticed. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Converter a unidade e conferir a entrada",
+       "en": "Convert the unit and validate the input"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. O defeito está no dado, então o conserto é no dado, com uma checagem para não repetir.",
+       "en": "That's it. The fault is in the data, so fix the data, and add a check so it doesn't happen again."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "situacao": {
+     "pt": "Um mês depois, com o sensor certo, os rótulos chegaram. De cada 100 casos importantes, o modelo achava 90. Agora acha 71. O mínimo combinado é 85.",
+     "en": "A month later, with the sensor fixed, the labels arrived. Out of every 100 important cases, the model used to find 90. Now it finds 71. The agreed minimum is 85."
+    },
+    "pergunta": {
+     "pt": "E agora?",
+     "en": "And now?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Voltar à versão anterior, que cumpre o mínimo, e reavaliar",
+       "en": "Roll back to the previous version, which meets the minimum, and re-evaluate"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Agora há prova da queda e um limite combinado antes. Reverter é a decisão defensável.",
+       "en": "That's it. Now there is proof of the drop and a limit agreed beforehand. Rolling back is the defensible call."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Baixar o mínimo para 70",
+       "en": "Lower the minimum to 70"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O limite existe para proteger quem usa. Mudar a régua não melhora o modelo.",
+       "en": "The limit protects the people who use it. Moving the bar does not improve the model."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar mais um mês",
+       "en": "Wait one more month"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "A queda já está confirmada. Esperar custa casos perdidos todo dia.",
+       "en": "The drop is confirmed. Waiting costs missed cases every day."
+      }
+     }
+    ]
+   }
+  ],
+  "fim": {
+   "titulo": {
+    "pt": "A estação segue confiável",
+    "en": "The station stays trustworthy"
+   },
+   "texto": {
+    "pt": "O mesmo alerta pediu três respostas diferentes: investigar, corrigir o dado e reverter. A Dani anotou a regra: primeiro a evidência, depois o botão.",
+    "en": "The same alert called for three different answers: investigate, fix the data and roll back. Dani wrote down the rule: evidence first, button later."
+   }
+  }
+ }
 }
