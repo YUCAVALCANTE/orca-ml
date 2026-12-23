@@ -1,4 +1,4 @@
-// Axolotl.dl: textos fixos da interface em PT e EN. tx() lê os textos {pt, en} do conteúdo.
+// Orca.ml: textos fixos da interface em PT e EN. tx() lê os textos {pt, en} do conteúdo.
 const CHAVE_IDIOMA = 'code-fauna-idioma';
 let lang = 'pt';
 export const getLang = () => lang;
@@ -19,7 +19,7 @@ export const L = (pt, en) => lang === 'en' ? en : pt;
 
 const T = {
   pt: {
-    titulo: 'Curso de deep learning grátis, jogando · Axolotl.dl',
+    titulo: 'Curso de deep learning grátis, jogando · Orca.ml',
     voltarCf: 'Voltar para a Code Fauna', ajustes: 'Ajustes', fechar: 'Fechar', idioma: 'Idioma', inicio: 'Início',
     lead: 'No laboratório Synapse, uma rede neural de vidro parou de aprender. Com o Axolotl, você conserta a rede peça por peça: tensores, neurônios, gradientes, convoluções, atenção e transformers, treinando redes de verdade no navegador.',
     comecar: 'Começar a jornada', continuar: 'Continuar', continuarMissao: 'Continuar: {m}', proximaMissao: 'Próxima missão:', primeiraVez: 'A primeira missão leva um minuto.',
@@ -43,12 +43,12 @@ const T = {
     textoMaior: 'Texto maior', contraste: 'Mais contraste', animacoes: 'Animações', sons: 'Sons', metricas: 'Métricas anônimas', metricasTx: 'Ajudam a descobrir onde as pessoas travam. Nada que você digita sai do aparelho.',
     apagar: 'Apagar meu progresso neste aparelho', apagarQ: 'Tem certeza? Clique de novo para apagar.', apagado: 'Progresso apagado.', sim: 'Ligado', nao: 'Desligado', auto: 'Seguir o sistema',
     quemAxolotl: 'Axolotl, guia do laboratório', quemTeo: 'Téo, aprendiz', quemHana: 'Profa. Hana, pesquisadora',
-    rodape: 'Axolotl.dl faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
+    rodape: 'Orca.ml faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
     nivelNome1: 'Larva', nivelNome2: 'Neurônio aceso', nivelNome3: 'Camada escondida', nivelNome4: 'Rede funda', nivelNome5: 'Treinador de redes', nivelNome6: 'Arquiteto de modelos', nivelNome7: 'Mestre do Synapse',
   },
   en: {
-    titulo: 'Free deep learning course, as a game · Axolotl.dl',
+    titulo: 'Free deep learning course, as a game · Orca.ml',
     voltarCf: 'Back to Code Fauna', ajustes: 'Settings', fechar: 'Close', idioma: 'Language', inicio: 'Home',
     lead: 'At the Synapse lab, a glass neural network has stopped learning. With Axolotl, you fix it piece by piece: tensors, neurons, gradients, convolutions, attention and transformers, training real networks in your browser.',
     comecar: 'Start the journey', continuar: 'Continue', continuarMissao: 'Continue: {m}', proximaMissao: 'Next mission:', primeiraVez: 'The first mission takes one minute.',
@@ -72,7 +72,7 @@ const T = {
     textoMaior: 'Larger text', contraste: 'More contrast', animacoes: 'Animations', sons: 'Sounds', metricas: 'Anonymous metrics', metricasTx: 'They help find where people get stuck. Nothing you type leaves your device.',
     apagar: 'Delete my progress on this device', apagarQ: 'Are you sure? Click again to delete.', apagado: 'Progress deleted.', sim: 'On', nao: 'Off', auto: 'Follow the system',
     quemAxolotl: 'Axolotl, lab guide', quemTeo: 'Téo, apprentice', quemHana: 'Prof. Hana, researcher',
-    rodape: 'Axolotl.dl is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
+    rodape: 'Orca.ml is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
     nivelNome1: 'Larva', nivelNome2: 'Lit neuron', nivelNome3: 'Hidden layer', nivelNome4: 'Deep network', nivelNome5: 'Network trainer', nivelNome6: 'Model architect', nivelNome7: 'Synapse master',
   },

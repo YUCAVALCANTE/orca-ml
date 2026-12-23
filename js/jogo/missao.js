@@ -1,11 +1,11 @@
-// Axolotl.dl: uma missão inteira em tela focada.
+// Orca.ml: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → caso novo (transferência) → regra para o diário → resultado.
 import { t, tx, L } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
-import { axolotlVivo } from './mascote.js';
+import { orcaViva } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
@@ -26,7 +26,7 @@ export function telaMissao(C, raiz, id) {
   const ganhasAntes = idsGanhas(C, E.estado());
   let xpGanho = 0;
   const F = abrirFoco(raiz, {});
-  const vivo = axolotlVivo({ classe: 'no-palco' });
+  const vivo = orcaViva({ classe: 'no-palco' });
   const reagir = tipo => vivo.reagir(tipo);
   const balao = h('div', { class: 'balao', role: 'status' });
   // ao lado: quem apresenta o caso, de corpo inteiro, flutuando; nas perguntas, as palavras do caso em etiquetas de vidro

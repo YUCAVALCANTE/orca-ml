@@ -1,39 +1,30 @@
-// Axolotl.dl: o Axolotl vivo, em camadas de vidro (brânquias do lado de lá, corpo, brânquias do lado de cá, rostos e
-// pálpebra) que o CSS anima: flutua devagar, as brânquias balançam e brilham, pisca.
-// feliz: sorri, as brânquias se abrem e acendem forte, as listras pulsam. pensa: olha para cima e solta bolhas.
-// murcha (erro): as brânquias caem para trás e apagam, a boca entorta. Com "reduzir movimento" só troca a pose.
+// Orca.ml: a Orca viva, gravada numa placa de acrílico acesa pela borda. Três gravações da mesma placa (normal, feliz,
+// pensa) ficam empilhadas e o CSS mostra uma de cada vez; a placa respira devagar (o brilho da borda sobe e desce) e o
+// LED da base muda de cor com o estado. feliz: ergue o focinho e a placa acende mais. pensa: baixa o focinho, LED âmbar.
+// Com "reduzir movimento" só troca a gravação.
 import { h } from './ui.js';
 
-const CAMADAS = ['longe', 'longe-murcha', 'corpo', 'branquias', 'branquias-murcha', 'rosto', 'rosto-alegre', 'rosto-pensa', 'rosto-murcha', 'piscar'];
-const ESTADOS = ['feliz', 'pensa', 'murcha'];
-const ROSTO = { feliz: 'alegre', pensa: 'pensa', murcha: 'murcha' };
+const ESTADOS = ['feliz', 'pensa'];
+// tamanho das placas (proporção das imagens de img/bichos; o CSS ajusta a largura)
+export const PLACA = { orca: [760, 480], dani: [440, 310], ilha: [860, 440] };
 
-export function axolotlVivo({ classe = '' } = {}) {
-  const camada = n => h('img', { class: `ax-${n}`, src: `img/ax-${n}.webp`, alt: '', width: 585, height: 297, decoding: 'async' });
-  const el = h('div', { class: `axolotl-vivo ${classe}`, 'aria-hidden': 'true' }, h('div', { class: 'ax-flutua' }, CAMADAS.map(camada)));
-  let tempo = null, vez = 0;
-  // o Axolotl só aparece quando todas as camadas carregaram: nunca uma boca sem corpo
-  el.classList.add('ax-esperando');
-  const imgs = [...el.querySelectorAll('img')];
-  Promise.all(imgs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => el.classList.remove('ax-esperando'));
+export function placaViva(quem = 'orca', { classe = '' } = {}) {
+  const [w, ht] = PLACA[quem] || PLACA.orca;
+  const gravacao = e => h('img', { class: `pl-${e}`, src: `img/bichos/${quem}-${e}.webp`, alt: '', width: w, height: ht, decoding: 'async' });
+  const el = h('div', { class: `placa-viva pv-${quem} ${classe}`, 'aria-hidden': 'true' },
+    h('div', { class: 'pv-flutua' }, gravacao('normal'), gravacao('feliz'), gravacao('pensa')), h('span', { class: 'pv-led' }));
+  let tempo = null;
   return {
     el,
     reagir(tipo) {
-      el.classList.remove(...ESTADOS);
+      el.classList.remove(...ESTADOS, 'murcha');
       void el.offsetWidth;
-      const minha = ++vez;
       if (!tipo) return;
-      // só troca de rosto depois que a nova camada estiver decodificada; senão o Axolotl ficaria um instante sem rosto
-      const nova = el.querySelector(`.ax-rosto-${ROSTO[tipo]}`);
-      const pronto = nova && nova.decode ? nova.decode().catch(() => {}) : Promise.resolve();
-      pronto.then(() => { if (minha === vez) aplicar(tipo); });
+      const e = tipo === 'murcha' ? 'pensa' : tipo;   // erro = a Orca pensa junto (nada de bicho triste)
+      el.classList.add(e);
+      clearTimeout(tempo);
+      if (tipo === 'pensa') tempo = setTimeout(() => el.classList.remove('pensa'), 2600);
     },
   };
-  function aplicar(tipo) {
-    el.classList.remove(...ESTADOS);
-    el.classList.add(tipo);
-    clearTimeout(tempo);
-    // a alegria e a tristeza ficam até a próxima resposta; o "pensando" passa sozinho
-    if (tipo === 'pensa') tempo = setTimeout(() => el.classList.remove(tipo), 2200);
-  }
 }
+export const orcaViva = (op = {}) => placaViva('orca', op);

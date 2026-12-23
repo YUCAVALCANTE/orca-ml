@@ -1,4 +1,4 @@
-// Axolotl.dl: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
+// Orca.ml: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na base do aquário.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
@@ -6,21 +6,23 @@ import { h, limpar } from './ui.js';
 export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   document.body.classList.add('em-foco');
   const barra = h('i');
+  const contador = h('span', { class: 'foco-conta', 'aria-hidden': 'true' });
   const caixa = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da missão', 'Mission progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra);
   const corpo = h('div', { class: 'foco-corpo' });
-  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Axolotl e as palavras do caso', 'Axolotl and the words of the case') });
+  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Orca e as palavras do caso', 'Orca and the words of the case') });
   const botoes = h('div', { class: 'piso-botoes' });
   const piso = h('div', { class: 'piso-dentro' }, botoes);
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-      h('span', { class: 'marca' }, 'Axolotl', h('b', {}, '.dl')),
-      caixa,
-      h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à rede', 'Close and go back to the network') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
+      h('span', { class: 'marca' }, 'Orca', h('b', {}, '.ml')),
+      h('div', { class: 'foco-trilho' }, caixa, contador),
+      h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à estação', 'Close and go back to the station') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     h('div', { class: 'palco' }, corpo, lado),
     h('div', { class: 'piso' }, piso)));
   return {
     corpo, lado, botoes, piso,
+    contar(a, b) { contador.textContent = b ? `${a} / ${b}` : ''; },
     progresso(frac) {
       const p = Math.max(0.03, Math.min(1, frac)); // um fio de luz já no começo: a barra nunca parece um campo vazio
       barra.style.width = `${(p * 100).toFixed(1)}%`;

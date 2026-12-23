@@ -1,4 +1,4 @@
-// Axolotl.dl: os tipos de exercício. Cada um monta a sua área e sabe conferir a própria resposta.
+// Orca.ml: os tipos de exercício. Cada um monta a sua área e sabe conferir a própria resposta.
 //   escolha     uma opção certa entre três ou quatro (rádio nativo, com o porquê de cada opção)
 //   multipla    marcar todas as opções que valem (caixas de marcar)
 //   classificar pôr cada item num grupo (um grupo de rádios por item)

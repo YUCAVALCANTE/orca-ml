@@ -1,4 +1,4 @@
-// Axolotl.dl: ícones de traço simples (24 × 24), como fio de vidro: mundos do mapa, contas de conquista e atalhos da bancada.
+// Orca.ml: ícones de traço simples (24 × 24), como fio de vidro: mundos do mapa, contas de conquista e atalhos da bancada.
 import { s } from './ui.js';
 export const ICONES = {
   tensor: 'M4 8l8-4 8 4-8 4zM4 8v8l8 4V12M20 8v8l-8 4M8 6v8M16 6v8',

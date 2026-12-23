@@ -1,17 +1,17 @@
-// Axolotl.dl: "Já sei um pouco". Quatro fichas de um ato; com 3 certas, as missões do ato ficam liberadas
+// Orca.ml: "Já sei um pouco". Quatro fichas de um ato; com 3 certas, as missões do ato ficam liberadas
 // (não contam como concluídas: o certificado continua pedindo cada missão).
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio } from './exercicios.js';
-import { axolotlVivo } from './mascote.js';
+import { orcaViva } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 
 export function telaDiagnostico(C, raiz, ato) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o teste', 'Close the test') });
-  const vivo = axolotlVivo({ classe: 'no-palco' });
+  const vivo = orcaViva({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));

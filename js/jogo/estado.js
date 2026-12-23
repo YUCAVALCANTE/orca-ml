@@ -1,5 +1,5 @@
-// Axolotl.dl: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
-const CHAVE = 'axolotl-dl:v1';
+// Orca.ml: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
+const CHAVE = 'orca-ml:v1';
 const VERSAO = 1;
 
 const novo = () => ({

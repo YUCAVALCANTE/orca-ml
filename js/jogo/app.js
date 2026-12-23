@@ -1,9 +1,9 @@
-// Axolotl.dl: abertura do jogo, rotas e telas do laboratório (início, mapa da rede, mundo, diário, contas de vidro).
+// Orca.ml: abertura do jogo, rotas e telas do laboratório (início, mapa da rede, mundo, diário, contas de vidro).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, s, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
-import { axolotlVivo } from './mascote.js';
+import { orcaViva } from './mascote.js';
 import { icone } from './icones.js';
 import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
@@ -83,7 +83,7 @@ function telaInicio() {
   const prox = proximaMissao(C);
   const nv = E.nivel();
   const novo = !Object.keys(st.missoes).length;
-  const vivo = axolotlVivo({ classe: 'na-cena' });
+  const vivo = orcaViva({ classe: 'na-cena' });
   setTimeout(() => vivo.reagir('feliz'), 900);
   const cena = h('figure', { class: 'cena' }, h('div', { class: 'cena-in' },
     h('picture', { class: 'cena-quadro' }, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 860, height: 860 }), h('img', { class: 'cena-fundo', src: 'img/cena-fundo.webp', width: 1440, height: 860, alt: L('O laboratório Synapse: um aquário sob luz negra com uma rede neural de esferas de vidro penduradas por fios, uma delas rachada; o Téo, peixe-zebra de listras acesas, nada à direita; a Profa. Hana, uma água-viva de água doce, flutua no alto; e o Axolotl, de vidro com brânquias cor-de-rosa, sorri no fundo.', 'The Synapse lab: a tank under black light with a neural network of glass spheres hanging from threads, one of them cracked; Téo, a zebrafish with glowing stripes, swims on the right; Prof. Hana, a freshwater jellyfish, floats at the top; and Axolotl, made of glass with pink gills, smiles at the bottom.') })),
@@ -229,7 +229,7 @@ function telaMundo(n) {
   if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
   const ato = C.atos[m.ato - 1];
   const cor = COR_ATO[m.ato - 1];
-  const vivo = axolotlVivo({ classe: 'no-mundo' });
+  const vivo = orcaViva({ classe: 'no-mundo' });
   const tudo = m.missoes.every(id => situacao(C, id) === 'concluida');
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
   limpar(raiz).append(h('div', { class: 'volume tanque' },
@@ -295,7 +295,7 @@ function ajustarFioDiario() {
 addEventListener('resize', ajustarFioDiario);
 
 function chaoComAxolote(estado) {
-  const vivo = axolotlVivo({ classe: 'no-chao' });
+  const vivo = orcaViva({ classe: 'no-chao' });
   // reage quando você chega até ele, não antes (senão a festa acontece fora da tela)
   if (estado && 'IntersectionObserver' in window) {
     const ob = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); setTimeout(() => vivo.reagir(estado), 300); } }, { threshold: .6 });

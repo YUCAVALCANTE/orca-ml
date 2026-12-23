@@ -1,4 +1,4 @@
-// Axolotl.dl: projeto final. Duas redes, uma comparação honesta, no laboratório Synapse (fictício),
+// Orca.ml: projeto final. Duas redes, uma comparação honesta, no laboratório Synapse (fictício),
 // decisão por decisão; no fim, o comitê dá a nota (de 0 a 100) com o comentário de cada escolha.
 // Aprovado com a nota mínima, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado).
 import { t, tx, L } from './i18n.js';
@@ -6,7 +6,7 @@ import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
-import { axolotlVivo } from './mascote.js';
+import { orcaViva } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas } from './progresso.js';
@@ -16,7 +16,7 @@ export function telaProjeto(C, raiz) {
   const P = C.projeto;
   if (totalFeitas(C) < C.ordem.length) { location.hash = '#/'; return; }
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
-  const vivo = axolotlVivo({ classe: 'no-palco' });
+  const vivo = orcaViva({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(rico(txt));

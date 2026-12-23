@@ -1,4 +1,4 @@
-// Axolotl.dl: contas de vidro. Celebram o que o próprio jogo consegue observar (fechar um ato, resolver casos novos
+// Orca.ml: contas de vidro. Celebram o que o próprio jogo consegue observar (fechar um ato, resolver casos novos
 // sem ajuda, revisar, ter certeza e acertar). Não liberam nada: XP não substitui domínio (GDD).
 import { L } from './i18n.js';
 import { h } from './ui.js';
