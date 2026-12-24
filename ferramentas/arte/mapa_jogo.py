@@ -26,7 +26,12 @@ def paradas(layout, w, h):
 
 def faixas(layout):
     """y (fração) das linhas de profundidade: superfície, 200 m, 1000 m, 3000 m (fundo)."""
-    return [.06, .285, .5, .935] if layout == "desktop" else [.035, .31, .56, .925]
+    # no celular as linhas de profundidade (depois do mundo 4 e do 8) caem na faixa livre entre o fim da descrição de
+    # uma parada e o anel da seguinte, para nunca cortar texto
+    if layout == "desktop":
+        return [.06, .285, .5, .935]
+    ys = [.07 + i * (.875 - .07) / 12 for i in range(13)]
+    return [.035, ys[3] + .049, ys[7] + .049, .925]
 
 
 def gravura(layout, w, h, semente=21):
@@ -42,10 +47,15 @@ def gravura(layout, w, h, semente=21):
         x = w * (.1 + k * .1) + rnd.uniform(-20, 20)
         g.append(f'<path d="M{f(x)},{f(sup + 6)} L{f(x + 40 + k * 4)},{f(l200 - 20)}" stroke-width=".8" opacity=".35" stroke-dasharray="1 6"/>')
     # boia de superfície e o cabo do elevador que desce até o fundo (a espinha da estação)
-    bx = w * .5 if layout == "desktop" else w * .5
+    # no celular a boia fica sobre a espinha das paradas (o cabo central cruzaria os nomes)
+    bx = w * .5 if layout == "desktop" else w * .13
     g.append(f'<path d="M{f(bx - 26)},{f(sup - 4)} h52 l-8,14 h-36 Z" stroke-width="1.6"/><path d="M{f(bx)},{f(sup - 4)} v-30 m-10,6 h20" stroke-width="1.4"/>'
              f'<circle cx="{f(bx)}" cy="{f(sup - 38)}" r="3" fill="currentColor"/>')
-    g.append(f'<path d="M{f(bx)},{f(sup + 10)} V{f(l3000 + 6)}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>')
+    # o cabo da âncora: no computador desce pelo meio só até acima da última fila (não corta "Projeto final");
+    # no celular a própria trilha das paradas faz esse papel
+    if layout == "desktop":
+        g.append(f'<path d="M{f(bx)},{f(sup + 10)} V{f(.69 * h)}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>'
+                 f'<path d="M{f(bx - 9)},{f(.69 * h)} h18 M{f(bx)},{f(.69 * h)} v8" stroke-width="1.4" opacity=".7"/>')
     # linhas de profundidade: régua tracejada com marcas (1, 2 e 3 traços = 200 m, 1000 m, 3000 m), sem texto
     for k, y in enumerate((l200, l1000, l3000)):
         g.append(f'<path d="M16,{f(y)} H{f(w - 16)}" stroke-width="1" stroke-dasharray="10 6" opacity=".55"/>')
@@ -113,7 +123,8 @@ def mapa(layout):
     if layout == "desktop":  # as viradas entre as filas passam por fora, longe das etiquetas
         caminho = pts[:3] + [(.985 * w, (pts[2][1] + pts[3][1]) / 2)] + pts[3:7] + [(.015 * w, (pts[6][1] + pts[7][1]) / 2)] + pts[7:11] + [(.985 * w, (pts[10][1] + pts[11][1]) / 2)] + pts[11:]
     g += trilha(pts, caminho)
-    dd, gg = A.placa(f"mapa-{layout}", mx, my, w, h, "".join(g), semente=9, base_h=base_h, lascas=2, brilho=1.0)
+    dd, gg = A.placa(f"mapa-{layout}", mx, my, w, h, "".join(g), semente=9, base_h=base_h, lascas=2, brilho=1.0, reflexo=False)
+    # (sem a faixa diagonal de reflexo: na placa alta do celular ela virava uma faixa clara de borda dura)
     # a placa grande é acesa por baixo e também por uma régua de LED em cima (senão a superfície ficaria apagada)
     corpo = f'<rect width="{W}" height="{H}" fill="{A.FUNDO}"/>' + gg
     pos = [[round(x + mx, 1), round(y + my, 1)] for x, y in pts]

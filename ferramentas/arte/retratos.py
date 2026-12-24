@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 # recorte (x0, y0, x1, y1) em frações da gravação grande: o bicho INTEIRO (focinho, nadadeiras e cauda) dentro do quadro;
 # a arte encaixa na plaquinha sem distorcer, centrada
-RECORTE = {"orca": (.06, .08, .94, .80), "dani": (.07, .12, .90, .85), "ilha": (.05, .06, .95, .885)}
+RECORTE = {"orca": (.05, .03, .95, .88), "dani": (.07, .12, .90, .85), "ilha": (.05, .06, .95, .885)}
 W, H, BASE = 240, 180, 14
 
 

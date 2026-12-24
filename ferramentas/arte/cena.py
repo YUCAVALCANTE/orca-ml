@@ -93,8 +93,9 @@ def _ala(ax, ay, e=1.0):
     c = "#123750"
     g = [f'<g transform="translate({A.f(ax)},{A.f(ay)}) scale({e})" fill="{c}">',
          '<path d="M-420,52 C-300,48 -170,46 -60,44 L-60,62 C-170,64 -300,66 -420,70 Z"/>',             # tubo de passagem
-         '<rect x="-60" y="18" width="240" height="70" rx="35"/>',                                        # módulo
-         '<path d="M10,20 C14,-18 106,-18 110,20 Z"/>',                                                    # cúpula
+         '<rect x="-60" y="18" width="240" height="70" rx="35" stroke="#4f7d9c" stroke-width="2"/>',      # módulo (casco com a borda pegando luz)
+         '<path d="M-40,26 H160" stroke="#7fb0cf" stroke-width="1.6" opacity=".7"/>',                       # reflexo no alto do casco
+         '<path d="M10,20 C14,-18 106,-18 110,20 Z" stroke="#4f7d9c" stroke-width="2"/>',                  # cúpula
          '<rect x="56" y="-58" width="6" height="44"/><path d="M48,-58 h22 v-4 h-22 Z"/>',              # mastro
          '<path d="M-36,84 L-58,150 h10 L-24,86 Z M156,84 L178,150 h-10 L144,86 Z M50,86 L46,150 h10 L60,86 Z"/>',  # pernas
          '<path d="M-300,176 C-200,130 -90,156 10,146 C120,136 220,156 320,126 C400,104 470,146 560,156 V240 H-300 Z" fill="#071a2a" opacity=".85"/>',   # fundo do mar
@@ -108,15 +109,18 @@ def _ala(ax, ay, e=1.0):
 
 
 def _cardume(rnd, x0, y0, n, larg, alt, e=1.0):
-    """Cardume em contraluz: corpos escuros com a luz de cima riscando o dorso (lê bem contra o mar)."""
+    """Cardume gravado no vidro da janela, na mesma técnica das placas: contorno partido em branco-gelo e duas ou três
+    linhas de hachura seguindo o corpo, sem silhueta preta chapada."""
     g = []
     for _ in range(n):
         fx, fy = x0 + rnd.uniform(0, larg), y0 + rnd.uniform(0, alt)
         sx = rnd.uniform(.85, 1.25) * e
-        g.append(f'<g transform="translate({A.f(fx)},{A.f(fy)}) scale({A.f(sx)})">'
-                 f'<path d="M0,0 q14,-8 30,0 l11,-8 v16 l-11,-8 q-16,8 -30,0 Z" fill="#03101b"/>'
-                 f'<path d="M2,-2 q13,-7 27,-1" fill="none" stroke="#8fc8ea" stroke-width="1.1" opacity=".55"/>'
-                 f'<circle cx="6" cy="-1" r="1.1" fill="#8fc8ea" opacity=".6"/></g>')
+        op = rnd.uniform(.45, .7)
+        g.append(f'<g transform="translate({A.f(fx)},{A.f(fy)}) scale({A.f(sx)})" fill="none" stroke="#cdeaff" stroke-linecap="round" opacity="{A.f(op)}">'
+                 f'<path d="M0,0 q14,-8 30,0 l11,-8 v16 l-11,-8 q-16,8 -30,0 Z" fill="#0a2a42" fill-opacity=".55" stroke-width="1.2" stroke-dasharray="26 1.6 14 1.4"/>'
+                 f'<path d="M4,-2.6 q12,-5 24,-.4 M5,0 q12,-1.6 24,0 M6,2.4 q11,3 22,.6" stroke-width=".7" opacity=".75"/>'
+                 f'<path d="M30,-5 v10" stroke-width=".8" opacity=".7"/>'
+                 f'<circle cx="6" cy="-1" r="1.2" fill="#cdeaff" stroke="none"/></g>')
     return "".join(g)
 
 
@@ -186,8 +190,9 @@ LAYOUT = {
                     bichos={"ilha": (24, 812, 610), "orca": (656, 812, 500), "dani": (1176, 812, 236)}),
     "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(24, 836, 520)], mesa=834,
                     ala=(560, 236, .7), cardume=(90, 80, 14, 300, 70, 1.0),
-                    diagramas=[("ciclo", (420, 270), "g_ciclo", 34, .56, {}),
-                               ("alerta", (170, 150), "g_alerta", 290, .76, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")})],
+                    # no celular o ciclo ficaria com letra miúda: entram o ALERTA ampliado e o DRIFT, com texto legível
+                    diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
+                               ("drift", (240, 180), "g_drift", 262, .84, {})],
                     bichos={"dani": (470, 520, 330), "ilha": (14, 834, 424), "orca": (458, 834, 384)}),
 }
 
@@ -215,7 +220,7 @@ def cena(layout="desktop", estado="normal", com_bichos=True):
     d, g = fundo(W, H, L["janela"], L["prat"], L["mesa"], ala=L["ala"], cardume=L["cardume"])
     D, G = [A.defs(), d], [g]
     for k, (pid, (w, h), fn, x, esc, kw) in enumerate(L["diagramas"]):
-        dd, gg = poe_diagrama(f"{layout}-{pid}", ((w, h), globals()[fn](w, h, texto=layout == "desktop")), x, L["prat"][0][2] if x < L["prat"][0][1] else L["prat"][-1][2], esc, semente=7 + k, **kw)
+        dd, gg = poe_diagrama(f"{layout}-{pid}", ((w, h), globals()[fn](w, h, texto=True)), x, L["prat"][0][2] if x < L["prat"][0][1] else L["prat"][-1][2], esc, semente=7 + k, **kw)
         D.append(dd); G.append(gg)
     if com_bichos:
         for nome, (x, base, larg) in L["bichos"].items():
