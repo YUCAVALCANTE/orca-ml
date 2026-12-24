@@ -5,25 +5,25 @@
   "ilha": {
    "x": 24,
    "base": 812,
-   "largura": 610,
-   "y": 518.2,
-   "altura": 302.2,
+   "largura": 590,
+   "y": 527.9,
+   "altura": 292.3,
    "baseNaImagem": 0.9721
   },
   "orca": {
-   "x": 656,
+   "x": 632,
    "base": 812,
-   "largura": 500,
-   "y": 519.2,
-   "altura": 300.8,
+   "largura": 480,
+   "y": 530.9,
+   "altura": 288.8,
    "baseNaImagem": 0.9733
   },
   "dani": {
-   "x": 1176,
+   "x": 1128,
    "base": 812,
-   "largura": 236,
-   "y": 665.6,
-   "altura": 152.8,
+   "largura": 292,
+   "y": 630.8,
+   "altura": 189.0,
    "baseNaImagem": 0.9586
   }
  },
@@ -32,9 +32,9 @@
   "altura": 860,
   "dani": {
    "x": 470,
-   "base": 520,
+   "base": 500,
    "largura": 330,
-   "y": 315.2,
+   "y": 295.2,
    "altura": 213.6,
    "baseNaImagem": 0.9586
   },

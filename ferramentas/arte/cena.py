@@ -87,15 +87,22 @@ def g_alerta(w=170, h=150, texto=True):
 
 
 # ---------------- sala ----------------
-def _ala(ax, ay, e=1.0):
+def _ala(ax, ay, e=1.0, ti=None):
     """Outra ala da Estação Pelágica, inteira e longe: módulo cilíndrico com cúpula, pernas no fundo, mastro com luz
     e o tubo de passagem que sai do quadro pela esquerda (vem até a sala onde estamos)."""
     # silhueta mais escura que a água iluminada (lê como casco de metal, não como disco voador), com a borda de cima
     # pegando luz; o tubo de passagem e as pernas também ganham o fio de luz, e as pernas pisam no fundo
     c = "#0a2133"
     g = [f'<g transform="translate({A.f(ax)},{A.f(ay)}) scale({e})" fill="{c}">',
-         '<path d="M-900,58 C-600,56 -420,53 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 C-600,75 -900,77 -900,77 Z" stroke="#3f6d8c" stroke-width="1.6"/>',
-         '<path d="M-400,51 v18 M-300,48.5 v17 M-200,46.5 v17 M-110,45 v17" stroke="#3f6d8c" stroke-width="2.5"/>',   # juntas do tubo             # tubo de passagem
+         '<path d="M-900,58 C-600,56 -420,53 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 C-600,75 -900,77 -900,77 Z" stroke="#3f6d8c" stroke-width="1.6"/>'
+         if ti is None else
+         # no celular o tubo não sai do quadro: começa num nó de junção apoiado no fundo, por uma perna própria
+         f'<path d="M{ti},52 C-420,53 -300,48 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 L{ti},71 Z" stroke="#3f6d8c" stroke-width="1.6"/>'
+         f'<path d="M{ti - 6},70 L{ti - 16},150 h10 L{ti + 4},72 Z M{ti + 8},70 L{ti + 18},150 h-10 L{ti - 2},72 Z" stroke="#3f6d8c" stroke-width="1.4"/>'
+         f'<path d="M{ti - 24},150 h20 M{ti + 4},150 h20" stroke="#4f7d9c" stroke-width="3" stroke-linecap="round"/>'
+         f'<circle cx="{ti}" cy="61" r="22" stroke="#4f7d9c" stroke-width="2"/><circle cx="{ti}" cy="61" r="12" stroke="#3f6d8c" stroke-width="1.4"/>'
+         f'<path d="M{ti - 16},48 A22,22 0 0 1 {ti + 16},46" stroke="#7fb0cf" stroke-width="1.4" fill="none" opacity=".7"/>',
+         ('<path d="M-400,51 v18 ' if ti is None else '<path d="') + 'M-300,48.5 v17 M-200,46.5 v17 M-110,45 v17" stroke="#3f6d8c" stroke-width="2.5"/>',   # juntas do tubo             # tubo de passagem
          '<rect x="-60" y="18" width="240" height="70" rx="35" stroke="#4f7d9c" stroke-width="2"/>',      # módulo (casco com a borda pegando luz)
          '<path d="M-40,26 H160" stroke="#7fb0cf" stroke-width="1.6" opacity=".7"/>',                       # reflexo no alto do casco
          '<path d="M10,20 C14,-18 106,-18 110,20 Z" stroke="#4f7d9c" stroke-width="2"/>',                  # cúpula
@@ -191,13 +198,13 @@ LAYOUT = {
                                ("alerta", (170, 150), "g_alerta", 450, .86, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 944, .86, {}),
                                ("canario", (220, 180), "g_canario", 1170, .86, {})],
-                    bichos={"ilha": (24, 812, 610), "orca": (656, 812, 500), "dani": (1176, 812, 236)}),
-    "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(24, 836, 520)], mesa=834,
-                    ala=(580, 146, .7), cardume=(90, 80, 14, 300, 70, 1.0),
+                    bichos={"ilha": (24, 812, 590), "orca": (632, 812, 480), "dani": (1128, 812, 292)}),
+    "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(10, 850, 500)], mesa=834,
+                    ala=(580, 146, .7, -440), cardume=(90, 80, 14, 300, 70, 1.0),
                     # no celular o ciclo ficaria com letra miúda: entram o ALERTA ampliado e o DRIFT, com texto legível
                     diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 262, .84, {})],
-                    bichos={"dani": (470, 520, 330), "ilha": (14, 834, 424), "orca": (458, 834, 384)}),
+                    bichos={"dani": (470, 500, 330), "ilha": (14, 834, 424), "orca": (458, 834, 384)}),
 }
 
 
@@ -230,7 +237,7 @@ def cena(layout="desktop", estado="normal", com_bichos=True):
         for nome, (x, base, larg) in L["bichos"].items():
             dd, gg, Wb, Hb, by = P.placa_bicho(nome, estado if nome == "orca" else "normal", pid=f"{layout}-{nome}")
             e = larg / Wb
-            D.append(dd); G.append(f'<g transform="translate({A.f(x)},{A.f(base - by * e)}) scale({A.f(e)})">{gg}</g>')
+            D.append(dd); G.append(f'<g transform="translate({A.f(x)},{A.f(base - by * e)}) scale({e:.4f})">{gg}</g>')
     return W, H, "".join(D), "".join(G)
 
 

@@ -49,30 +49,40 @@ def _caminho_fechado(top_pts, bot_pts, meio):
     return d + " Z"
 
 
-def _caudal(x0, ym, L, S, pid_, T):
-    """Nadadeira caudal HORIZONTAL de cetáceo em perspectiva: o bicho está de perfil e a cauda gira um pouco, então vemos
-    a face de cima dos dois lobos largos em forma de asa, varridos para trás, com o entalhe no meio da borda de fuga.
-    O lobo de cá (para baixo, perto de quem olha) aparece inteiro; o de lá (para cima) sai ENCURTADO pela perspectiva e
-    fica meio atrás do pedúnculo. Nunca a forquilha fina em "V" dos peixes.
-    x0, ym = onde o pedúnculo encontra a nadadeira; L = comprimento (corda + varredura); S = meia envergadura do lobo de cá.
+def _caudal(x0, ym, L, S, pid_, T, perto=None, longe=None, ped=12):
+    """Nadadeira caudal HORIZONTAL de cetáceo, com o bicho de perfil e visto um pouco de cima.
+    O plano da caudal fica deitado: a envergadura aponta para quem olha e quase some na perspectiva; o que se vê é a
+    CORDA, comprida, ao longo do corpo. Por isso a caudal é larga para trás e baixa na altura (nada de forquilha alta
+    de peixe):
+      - lobo de CÁ (perto de quem olha): uma asa larga que desce e vem para a frente, ponta para trás e para baixo;
+      - lobo de LÁ: só uma lasca curta acima do pedúnculo, quase escondida;
+      - borda de fuga com o entalhe no meio, perto do pedúnculo.
+    x0, ym = onde o pedúnculo encontra a nadadeira; L = corda total; S = escala da altura.
     Devolve (gravura do lobo de lá, gravura do lobo de cá)."""
-    # (u, v): u ao longo do corpo (fração de L), v para fora do eixo (fração de S); borda de ataque convexa até a ponta,
-    # borda de fuga em S (côncava perto da ponta, convexa perto do entalhe)
-    ataque = [(0, .1), (.1, .34), (.24, .62), (.42, .86), (.62, .99), (.8, 1.03), (.9, .98)]
-    fuga = [(.86, .86), (.76, .66), (.66, .46), (.62, .26), (.66, .1), (.74, .02)]
+    perto = S * .5 if perto is None else perto
+    longe = S * .07 if longe is None else longe
     out = []
-    for lado, k, op_h, op_c in ((-1, .56, .38, .62), (1, 1.0, .62, 1)):
-        def P(u, v):
-            return (x0 + u * L, ym + lado * v * S * k)
-        borda_a = T([P(u, v) for u, v in ataque])
-        borda_f = T([P(u, v) for u, v in fuga])
-        poly = amostrar(borda_a, 6) + amostrar(borda_f, 6) + T([P(.2, 0)])
-        ang = math.degrees(math.atan2(lado * S * k * .9, L * .55))
-        # as linhas da gravura correm da raiz para a ponta, seguindo os raios da nadadeira
-        out.append(f'<path d="{polilinha(poly)} Z" fill="{ESCURO}" stroke="none"/>'
-                   + _hachura_reta(poly, f(ang), 2.4, lambda t: op_h, f"{pid_}{lado}", .7)
-                   + f'<path d="{polilinha(poly)} Z" stroke-width="1.4" opacity="{op_c}" stroke-linejoin="round"/>'
-                   + f'<path d="{polilinha(amostrar(borda_a, 6))}" stroke-width="2.2" opacity="{f(op_c * .95)}"/>')
+    # os dois lobos nascem juntos no fim do pedúnculo e se encontram atrás, no ENTALHE (x0 + .52 L, na linha do meio)
+    ent = (x0 + L * .52, ym)
+    # lobo de lá: encurtado pela perspectiva, uma lasca baixa que sobe pouco acima da linha do dorso (fica atrás do corpo)
+    la_borda = [(x0 - L * .05, ym - ped * .8), (x0 + L * .14, ym - longe * .7), (x0 + L * .38, ym - longe * .98),
+                (x0 + L * .6, ym - longe * 1.04), (x0 + L * .76, ym - longe * .9), (x0 + L * .7, ym - longe * .5), ent]
+    la_fecho = [(x0 - L * .2, ym)]
+    # lobo de cá: asa larga. A raiz cobre o fim do pedúnculo (é o plano da caudal visto de cima); a borda de ataque
+    # desce para trás em curva, a ponta é arredondada e a borda de fuga volta em S até o entalhe
+    ca_raiz = [(x0 + L * .02, ym - ped * .85), (x0 + L * .2, ym - ped * .42),
+               (x0 + L * .4, ym - ped * .12), ent]
+    ca_borda = [ent, (x0 + L * .56, ym + perto * .12), (x0 + L * .62, ym + perto * .32), (x0 + L * .74, ym + perto * .54),
+                (x0 + L * .9, ym + perto * .7), (x0 + L * .98, ym + perto * .86), (x0 + L * .9, ym + perto * 1.0),
+                (x0 + L * .72, ym + perto * 1.02), (x0 + L * .48, ym + perto * .88), (x0 + L * .24, ym + perto * .62),
+                (x0 + L * .08, ym + perto * .3), (x0 - L * .02, ym + ped * .9)]
+    out = []
+    for fecho, borda, ang, op_h, op_c, nome in ((la_fecho, la_borda, 8, .34, .6, "la"), (ca_raiz, ca_borda, 18, .6, 1, "ca")):
+        cheio = amostrar(T(fecho + borda[1:] if nome == "ca" else la_fecho + la_borda + la_fecho), 6)
+        so_borda = amostrar(T(borda), 6)
+        out.append(f'<path d="{polilinha(cheio)} Z" fill="{ESCURO}" stroke="none"/>'
+                   + _hachura_reta(cheio, f(ang), 2.6, lambda t: op_h, f"{pid_}{nome}", .7)
+                   + f'<path d="{polilinha(so_borda)}" stroke-width="1.5" opacity="{op_c}" stroke-linejoin="round"/>')
     return out[0], out[1]
 
 
@@ -113,7 +123,7 @@ def orca(estado="normal", pid="orca", semente=11):
     bot_c = T(corpo_bot[:-1] + [(540, 15), (564, 13), (584, 12), (598, 11)])
     d_corpo = _caminho_fechado(top_c, bot_c, T([(604, -1.5)]))
     top, bot = amostrar(top_c, 6), amostrar(bot_c, 6)
-    lobo_la, lobo_ca = _caudal(590, -1.5, 112, 98, f"{pid}-cau", T)
+    lobo_la, lobo_ca = _caudal(588, -1.5, 138, 98, f"{pid}-cau", T)
 
     # nadadeira dorsal: alta e triangular, borda de trás levemente côncava, com o ENTALHE que identifica esta orca
     frente = amostrar(T([(196, -75), (210, -112), (228, -158), (242, -192), (252, -208)]), 8)
@@ -306,7 +316,7 @@ def jubarte(estado="normal", pid="jub", semente=31):
     bot_c = T(corpo_bot + [(676, 10), (694, 8), (708, 7)])
     d_corpo = _caminho_fechado(top_c, bot_c, T([(714, -2)]))
     top, bot = amostrar(top_c, 6), amostrar(bot_c, 6)
-    lobo_la, lobo_ca = _caudal(698, -2, 104, 92, f"{pid}-cau", T)
+    lobo_la, lobo_ca = _caudal(696, -2, 128, 92, f"{pid}-cau", T)
     d = [f'<clipPath id="{pid}-c"><path d="{d_corpo}"/></clipPath>']
     g = [lobo_la, f'<path d="{d_corpo}" fill="{ESCURO}" stroke="none"/>']
     op = lambda v: .9 if v < .1 else .62 if v < .25 else .42 if v < .5 else .26

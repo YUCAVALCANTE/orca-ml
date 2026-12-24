@@ -1,7 +1,7 @@
 """Orca.ml · selo do certificado (img/selo-orca.svg), gravado a laser como as placas: só traço, nada chapado.
 Anel duplo com o texto "ESTAÇÃO PELÁGICA · ORCA.ML" gravado ao redor; no miolo a orca (Orcinus orca) de perfil:
 o preto é hachura que segue o corpo, o branco (mancha do olho, ventre e flanco) fica em pontilhado, a sela cinza em
-pontos ralos atrás da dorsal alta com o entalhe; a caudal horizontal em perspectiva, com o lobo de lá encurtado.
+pontos ralos atrás da dorsal alta com o entalhe; a caudal horizontal vista de cima em perspectiva: o lobo de cá largo, o de lá só uma lasca.
 Uso: python3 selo.py [pasta img]"""
 import sys, random
 from pathlib import Path
@@ -17,8 +17,8 @@ def selo():
     ventre = "M39,83 C45,84.6 52,85.6 58,88 C66,90.2 75,90.2 82,88.4 C86,84.5 89,79.5 93,77.2 C96.5,76.4 99,78 98.6,81 C98,84 95.5,86.5 92,88 C84,90.8 72,92.6 58,91.8 C48,91 41,88 39,83 Z"
     olho_m = "M47.5,76 C50,74 55,73.2 58,74.2 C57,76 53,77 49.5,77.2 Z"
     sela = "M82,68.6 C88,69.4 94,71 99,73.4 C95,74.4 89,74 84,72.6 Z"
-    lobo_ca = "M112,80.5 C114,84 116.5,90 120,95.5 C121.5,97.5 123.5,98.5 125,98.6 C123.5,95.5 122.6,92.5 122.6,89.5 C122,86 121.5,83.5 122.5,81.6 C119,81.6 115.5,81.2 112,80.5 Z"
-    lobo_la = "M112.5,80 C114.5,77.5 117,74 120,71.5 C121.2,70.6 122.4,70.3 123.2,70.4 C122,72.5 121.6,74.5 121.8,76.6 C122,78.6 122.4,80 122.8,81 C119.5,80.8 116,80.5 112.5,80 Z"
+    lobo_ca = "M112.5,80 C115,80.7 118,80.9 121.4,81 C120.8,82.2 121.4,83.6 123.2,85 C125.6,86.8 128.4,88.2 129.6,89.8 C129,91 126,91.1 122.4,90 C118.4,88.7 114.8,86 112.5,83.6 Z"
+    lobo_la = "M112.8,79.2 C116.2,78.2 120,77.5 123.6,77.3 C125.1,77.3 125.5,77.9 124.6,78.5 C123,79.4 121.8,80.2 121.4,81 Z"
     peit = "M58,88 C57,92 58.5,96.5 62,99 C64.5,100.5 66.5,100 66.5,98 C65.5,94.5 63.5,91 61.5,88.6 Z"
 
     hach = "".join(f'<path d="M30,{f(y)} H128" stroke-width=".55" opacity="{f(.95 if y < 74 else .7 if y < 82 else .5)}"/>' for y in [44 + i * 1.6 for i in range(36)])
@@ -56,8 +56,8 @@ def selo():
       <path d="{peit}" stroke-width=".9"/>
       <path d="M59.5,90 L64,98 M61,89.5 L65.5,97" stroke-width=".45" opacity=".7"/>
       <path d="{lobo_ca}" stroke-width="1"/>
-      <path d="M114.5,83 L122,95 M117,82.5 L123,94.5 M119.5,82.2 L122.5,89" stroke-width=".45" opacity=".75"/>
-      <path d="M115,79.5 L121.5,72.5 M118,80 L122,74.5" stroke-width=".4" opacity=".6"/>
+      <path d="M114.5,83.6 L124,89.6 M116.8,82.6 L126.6,89 M119.4,82 L127.4,87.6" stroke-width=".45" opacity=".75"/>
+      <path d="M115.5,79.2 L122.5,78" stroke-width=".4" opacity=".6"/>
       <path d="M40,84.5 C46,86 52,85.5 57,83" stroke-width=".7"/>
       <circle cx="52" cy="79.4" r="1.1" fill="{ESCURO}" stroke-width=".7"/>
     </g>
