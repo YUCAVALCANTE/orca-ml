@@ -59,7 +59,7 @@ export function telaMissao(C, raiz, id) {
   // no celular o balão vem para cima da resposta (nunca fica atrás da barra de botões fixa)
   const celular = matchMedia('(max-width: 760px)');
   const encaixar = () => {
-    const alvo = F.corpo.querySelector('.vigia.resposta');
+    const alvo = F.corpo.querySelector('.vigia.resposta, .fim-equipe');
     if (celular.matches && alvo) { base.classList.add('no-corpo'); alvo.before(base); base.after(naCena); }
     else if (base.parentNode !== F.lado) { base.classList.remove('no-corpo'); F.lado.prepend(base); base.after(naCena); }
   };
@@ -147,7 +147,7 @@ export function telaMissao(C, raiz, id) {
   F.corpo.addEventListener('sim-rodou', e => {
     if (e.detail.ok) {
       const ex = passos[passo] === 'transf' ? mi.transf : mi.etapas[passos[passo]];
-      dizer(SIM_OK_MOD[ex?.modelo] && semente(`${id}${passo}`) % 3 ? L(...SIM_OK_MOD[ex.modelo]) : uma(SIM_OK, `${id}${passo}`)); reagir('feliz');
+      dizer(SIM_OK_MOD[ex?.modelo] ? L(...SIM_OK_MOD[ex.modelo]) : uma(SIM_OK, `${id}${passo}`)); reagir('feliz');
       const q = COBRA[ex?.modelo];
       F.corpo.querySelector('.cobra-ilha')?.remove();
       if (q) F.corpo.querySelector('.vigia.resposta')?.after(h('div', { class: 'cobra-ilha' }, fala('ilha', 'pensa', h('p', {}, L(...q)))));
@@ -161,7 +161,7 @@ export function telaMissao(C, raiz, id) {
   const elenco = (...textos) => {
     const q = citados(...textos);
     if (!q.length) return null;
-    return h('div', { class: 'elenco' }, q.map(k => h('figure', { class: `elenco-mini el-${k}` }, retrato(k, 'mini'), h('figcaption', {}, nomeCurto(k), h('small', {}, k === 'dani' ? L('a proposta é dela', 'her proposal') : L('quer evidência', 'wants evidence'))))));
+    return h('div', { class: 'elenco' }, q.map(k => h('figure', { class: `elenco-mini el-${k}` }, retrato(k, 'mini'), h('figcaption', {}, h('b', {}, nomeCurto(k)), h('span', { class: 'mini-fala' }, k === 'dani' ? L('A proposta é minha.', 'This proposal is mine.') : L('Quero evidência.', 'I want evidence.'))))));
   };
 
   function ir(n) {
@@ -184,6 +184,19 @@ export function telaMissao(C, raiz, id) {
   const DIZ_CITADO = { dani: [['Fui eu que preparei isso. Quero ver se aguenta.', 'I prepared this. I want to see if it holds up.'], ['Me ajuda a não pôr no ar errado?', 'Help me not ship it wrong?']],
     ilha: [['Eu assino no fim. Quero ver evidência.', 'I sign at the end. I want to see evidence.'], ['Vou cobrar o número, não a opinião.', 'I will ask for the number, not the opinion.']] };
 
+  // a placa da abertura mostra no máximo três frases (o começo do caso e a ideia em uma frase); o resto fica em "Ler o caso inteiro"
+  function placaCurta() {
+    const fa = frasesDe(mi.abertura), fi = frasesDe(mi.ideia);
+    const nLead = fa[0].length < 45 && fa.length > 1 ? 2 : 1;
+    const lead = fa.slice(0, nLead), restoA = fa.slice(nLead), restoI = fi.slice(1);
+    const mais = restoA.length || restoI.length ? h('details', { class: 'caso-mais caso-inteiro' }, h('summary', {}, L('Ler o caso inteiro', 'Read the whole case')),
+      restoA.length ? h('ul', { class: 'caso-linhas' }, restoA.map(f => rico(f, 'li'))) : null,
+      restoI.length ? h('div', { class: 'caso-ideia-resto' }, h('p', { class: 'caso-ideia-rot' }, L('Mais sobre a ideia', 'More on the idea')), h('ul', { class: 'caso-linhas' }, restoI.map(f => rico(f, 'li')))) : null) : null;
+    return [h('div', { class: 'caso-texto' }, lead.map(f => rico(f, 'p', { class: 'caso-lead' }))),
+      h('div', { class: 'caso-ideia' }, h('p', { class: 'caso-ideia-rot' }, L('A ideia deste caso', 'The idea in this case')), h('div', { class: 'caso-ideia-tx' }, rico(fi[0], 'p', { class: 'caso-lead' }))),
+      mais];
+  }
+
   function abertura() {
     palco?.classList.add('em-abertura');
     quemFala(apresentador);
@@ -196,8 +209,7 @@ export function telaMissao(C, raiz, id) {
       h('h1', { tabindex: '-1' }, tx(mi.titulo)),
       h('section', { class: 'vigia caso' },
         h('div', { class: 'vigia-diagrama' }, diagramaMundo(mundo.numero)),
-        textoEmLinhas(mi.abertura, 'caso-texto'),
-        h('div', { class: 'caso-ideia' }, h('p', { class: 'caso-ideia-rot' }, L('A ideia deste caso', 'The idea in this case')), textoEmLinhas(mi.ideia, 'caso-ideia-tx'))),
+        ...placaCurta()),
       outros.length ? h('div', { class: 'caso-elenco' }, outros.map(k => fala(k, h('p', {}, uma(DIZ_CITADO[k], id))))) : null,
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
     const frases = DIZ_ABERTURA[apresentador];
@@ -285,8 +297,12 @@ export function telaMissao(C, raiz, id) {
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
         E.registrarEtapa(id, indice, { pista, demo, transf });
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
+        // no balão, só a primeira frase do porquê (cabe em três linhas); o resto abre em "Por quê"
+        const fr = [...(r.porque ? frasesDe(semEco(r.porque)) : []), ...(ex.explica ? frasesDe(ex.explica) : [])];
+        const resto = fr.slice(1);
         dizer(h('div', { class: 'retorno ok' }, h('p', { class: 'retorno-tit' }, t('certo')),
-          ex.falaOk ? rico(ex.falaOk) : null, calibra, r.porque ? rico(semEco(r.porque)) : null, rico(ex.explica)));
+          calibra, fr[0] ? rico(fr[0]) : null,
+          ex.falaOk || resto.length ? h('details', { class: 'retorno-mais' }, h('summary', {}, L('Por quê', 'Why')), ex.falaOk ? rico(ex.falaOk) : null, resto.length ? rico(resto.join(' ')) : null) : null));
         reagir('feliz'); som.certo();
         if (ex.tipo !== 'sim') danaReage('certo', chaveEx); else limpar(naCena);
         limpar(F.botoes).append(botao(t('seguir'), 'primario', () => ir(passo + 1)));

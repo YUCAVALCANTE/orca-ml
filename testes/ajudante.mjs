@@ -32,14 +32,16 @@ export async function responder(p, ex, certo = true) {
       }
     }
   } else if (ex.tipo === 'sim') {
-    // aplica a solução do conteúdo nos controles (faixa: teclado; opções: clique) e roda a simulação
+    // aplica a solução do conteúdo nos controles (régua: valor; régua de números: posição; chave giratória: clique na posição) e roda a simulação
     const cfg = { ...ex.inicial, ...ex.solucao };
     for (const [i, k] of ex.controles.entries()) {
       const d = MODELOS[ex.modelo].controles[k];
       const campo = corpo.locator('.sim-campo').nth(i);
       if (d.tipo === 'faixa') {
         await campo.locator('input[type=range]').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, cfg[k]);
-      } else await campo.locator('.sim-op').nth(d.valores.indexOf(cfg[k])).click();
+      } else if (d.valores.every(v => typeof v === 'number')) {
+        await campo.locator('input[type=range]').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, d.valores.indexOf(cfg[k]));
+      } else await campo.locator('.giro-pos').nth(d.valores.indexOf(cfg[k])).click();
     }
     await corpo.locator('.sim-rodar').click();
     await corpo.locator('.sim-status', { hasText: /Todas as metas|Every goal/ }).waitFor({ timeout: 5000 });

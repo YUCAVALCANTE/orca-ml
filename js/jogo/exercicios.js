@@ -8,7 +8,7 @@
 // Cada tipo devolve: el, focar(), pronto() (já dá para verificar?), conferir(), marcar(r) (o certo/errado na própria
 // alternativa) e travar(). Contextos (antes das opções): recibos, tabela, nota, ficha, fluxo, codigo e barras.
 import { t, tx, L } from './i18n.js';
-import { h, rico, numeroBR } from './ui.js';
+import { h, s, rico, numeroBR } from './ui.js';
 import { MODELOS, calcular, cumpre } from './simulador.js';
 import { diagramaSim } from './diagramas.js';
 
@@ -50,13 +50,23 @@ function tabela(colunas, linhas, legenda) {
       h('dl', { class: 'instr-leituras', style: null }, l.slice(1).map((v, i) => {
         const j = i + 1;
         if (!numerica[j]) return h('div', { class: 'leitura-tx' }, h('dt', {}, tx(colunas[j])), h('dd', { class: v === '' || v == null ? 'vazio' : null }, val(v)));
-        const n = Math.abs(numDe(val(v))), frac = maxCol[j] ? n / maxCol[j] : 0;
-        const anel = h('span', { class: 'mini-anel' }, h('span', {}, val(v)));
-        anel.style.setProperty('--p', String(Math.round(frac * 100)));
-        return h('div', { class: `leitura-dial${frac >= .999 ? ' maior' : ''}` }, h('dd', {}, anel), h('dt', {}, tx(colunas[j])));
+        // o número grande, gravado; embaixo, uma régua que enche na escala certa (porcentagem de 0 a 100%, o resto
+        // em relação ao maior valor da coluna). O maior da coluna fica aceso.
+        const n = Math.abs(numDe(val(v))), pct = /%/.test(val(v));
+        const frac = pct ? Math.min(1, n / 100) : maxCol[j] ? n / maxCol[j] : 0;
+        const regua = h('span', { class: 'mini-regua' }, h('i'));
+        regua.firstChild.style.width = `${Math.round(frac * 100)}%`;
+        const maior = maxCol[j] && n >= maxCol[j] - 1e-9 && linhas.some(l => Math.abs(numDe(val(l[j]))) < maxCol[j]);
+        return h('div', { class: `leitura-dial${maior ? ' maior' : ''}` }, h('dd', {}, h('span', { class: 'mini-num' }, val(v)), regua), h('dt', {}, tx(colunas[j])));
       })))));
   placas.querySelectorAll('.instr-leituras').forEach(dl => dl.style.setProperty('--n', String(Math.min(4, dl.childElementCount))));
-  return h('figure', { class: 'tabela-instr' }, legenda ? h('figcaption', { 'aria-hidden': 'true' }, tx(legenda)) : null, placas, real);
+  // a legenda com " · " vira um quadro de dados: cada dado numa plaquinha, com o número em destaque
+  const leg = legenda ? tx(legenda) : '';
+  const quadro = leg.includes(' · ') ? h('ul', { class: 'dados-caso', 'aria-hidden': 'true' }, leg.split(' · ').map(p => {
+    const m = p.match(/^(.*?)(\d[\d.,]*(?:%|\s?(?:h|d|dias|days)\b)?)(.*)$/);
+    return h('li', {}, m ? [m[1], h('b', {}, m[2]), m[3]] : p);
+  })) : null;
+  return h('figure', { class: 'tabela-instr' }, leg ? (quadro || h('figcaption', { 'aria-hidden': 'true' }, leg)) : null, placas, real);
 }
 
 // Linhagem desenhada como papel preso: colunas de caixas ligadas da esquerda para a direita
@@ -247,7 +257,7 @@ function codigo(c) {
   return h('figure', { class: 'codigo' },
     h('figcaption', { class: 'codigo-cab' }, h('span', { class: 'codigo-arq' }, tit || L('Código', 'Code')), ling ? h('span', { class: 'codigo-ling' }, ling) : null,
       dest.size ? h('span', { class: 'codigo-leg' }, h('i', { 'aria-hidden': 'true' }), L('linha em destaque', 'highlighted line')) : null),
-    h('pre', { lang: 'en' }, h('code', {}, linhas.map((l, i) => {
+    h('pre', { lang: 'en', class: 'codigo-rolagem', tabindex: '0' }, h('code', {}, linhas.map((l, i) => {
       const recuo = (l.match(/^\s*/)[0] || '').length;
       const el = h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
         h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)),
@@ -302,7 +312,7 @@ const CTRL = {
   pedaco: { pt: 'Tamanho do pedaço (tokens)', en: 'Chunk size (tokens)' }, k: { pt: 'Trechos recuperados (k)', en: 'Retrieved chunks (k)' }, reranker: { pt: 'Reordenador', en: 'Reranker' },
   referencia: { pt: 'Referência', en: 'Reference' }, modelo: { pt: 'Modelo', en: 'Model' }, cache: { pt: 'Cache', en: 'Cache' }, saida: { pt: 'Limite de saída (tokens)', en: 'Output limit (tokens)' },
 };
-const CTRL_MODELO = { drift: { limiar: { pt: 'Limiar do PSI', en: 'PSI threshold' }, janela: { pt: 'Janela (horas)', en: 'Window (hours)' } }, canary: { limite: { pt: 'Limite (erro relativo, %)', en: 'Limit (relative error, %)' } } };
+const CTRL_MODELO = { drift: { limiar: { pt: 'Limiar do PSI', en: 'PSI threshold' }, janela: { pt: 'Janela (horas)', en: 'Window (hours)' } }, canary: { limite: { pt: 'Limite de erro (+%)', en: 'Error limit (+%)' } } };
 // valores das chaves: rótulo curto (cabe na chave) e, quando precisa, uma nota que aparece embaixo da posição escolhida
 const VAL = {
   chegada: { pt: 'chegada', en: 'arrival', nota: ['revisa na ordem em que os alertas chegam', 'reviews alerts in the order they arrive'] }, escore: { pt: 'maior escore', en: 'top score', nota: ['revisa primeiro os alertas de escore mais alto', 'reviews the highest-scoring alerts first'] },
@@ -324,7 +334,7 @@ const MET = {
   pedidos: ['Pedidos na janela', 'Requests in window', 'int'], poder: ['Poder', 'Power', 'pct'], alarme_falso: ['Alarme falso', 'False alarm', 'pct'], expostos: ['Pedidos expostos', 'Exposed requests', 'int'], afetados: ['Afetados se houver defeito', 'Affected if faulty', 'int'],
   falsos_mes: ['Alarmes falsos por mês', 'False alarms per month', 'dec2'], deteccao: ['Chance de detectar', 'Chance to detect', 'pct'], atraso_h: ['Atraso até detectar', 'Delay to detect', 'h'],
   mrr: ['MRR', 'MRR', 'dec2'], tokens: ['Tokens de entrada', 'Input tokens', 'int'], latencia_ms: ['Latência', 'Latency', 'ms'], custo_mil_perguntas: ['Custo por mil perguntas', 'Cost per thousand questions', 'brl2'],
-  qualidade: ['Qualidade', 'Quality', 'dec2'], respostas_erradas_cache: ['Respostas erradas do cache', 'Wrong cached answers', 'int'], custo_mes: ['Custo por mês', 'Cost per month', 'brl'],
+  qualidade: ['Qualidade', 'Quality', 'dec2'], respostas_erradas_cache: ['Erros do cache', 'Cache errors', 'int'], custo_mes: ['Custo por mês', 'Cost per month', 'brl'],
   fatia: ['Fatia', 'Slice', 'pctInt'], minutos: ['Duração', 'Duration', 'min'],
 };
 const MET_MODELO = { rag: { recall: ['Recall@k', 'Recall@k', 'dec2'] }, sementes: { diferenca: ['Diferença medida', 'Measured difference', 'dec3'] } };
@@ -348,16 +358,53 @@ function fmt(tipo, v) {
   if (tipo === 'simnao') return v ? L('sim', 'yes') : L('não', 'no');
   return milhar(v);
 }
-// no mostrador redondo o valor precisa caber numa linha: dinheiro acima de mil vira "R$ 5,7 mil"
-function fmtCurto(tipo, v) {
-  if ((tipo === 'brl') && Math.abs(v) >= 1000) return Math.abs(v) >= 1e6 ? `R$ ${dec(v / 1e6, 1)} mi` : `R$ ${dec(v / 1000, 1)} mil`;
-  if (tipo === 'int' && Math.abs(v) >= 10000) return `${dec(v / 1000, 1)} mil`;
-  return fmt(tipo, v);
-}
 // leituras que repetem outra (mesmo valor e mesmo sentido) não aparecem duas vezes
 const DUPLA = [['recall', 'recall_efetivo'], ['pedidos', 'expostos'], ['alertas', 'revisados']];
 const OP = { '>=': ['pelo menos', 'at least', '≥'], '<=': ['no máximo', 'at most', '≤'], '==': ['igual a', 'equal to', '='] };
 
+
+// O mostrador de uma meta: o arco é o valor numa escala fixa (meta "pelo menos" em porcentagem: de 0 a 100%; nas outras,
+// a meta fica sempre em 3/4 do arco, e o que passa dela é o quanto estourou ou sobrou), com a marca da meta gravada no lugar dela. A cor diz só o estado: verde-água cumprida, âmbar não.
+function escalaMeta(tipo, g, v) {
+  if (typeof v === 'boolean' || g.op === '==') return { f: v == null ? 0 : 1, m: null };
+  const S = g.op === '>=' && tipo === 'pct' ? 1 : g.op === '>=' && tipo === 'pctInt' ? 100 : g.v > 0 ? g.v / .75 : null;
+  const val = v == null ? 0 : Math.max(0, Math.abs(v));
+  if (S == null) return { f: val > 0 ? 1 : 0, m: 0 }; // meta "no máximo 0": vazio enquanto for zero
+  return { f: Math.min(1, val / S), m: Math.min(1, Math.abs(g.v) / S) };
+}
+const ARCO0 = 135, ARCO = 270;
+const pArco = (f, r) => { const a = (ARCO0 + ARCO * f) * Math.PI / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
+const arco = (f, r) => { const [x0, y0] = pArco(0, r), [x1, y1] = pArco(f, r); return `M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${ARCO * f > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+// o número do mostrador cabe numa linha grande; a unidade vai embaixo, pequena
+function fmtDial(tipo, v) {
+  if (typeof v === 'boolean' || tipo === 'simnao') return [v ? L('sim', 'yes') : L('não', 'no'), ''];
+  if (tipo === 'brl') return Math.abs(v) >= 1e6 ? [`R$ ${dec(v / 1e6, 1)}`, L('milhões', 'million')] : Math.abs(v) >= 1000 ? [`R$ ${dec(v / 1000, 1)}`, L('mil', 'thousand')] : [`R$ ${milhar(v)}`, ''];
+  if (tipo === 'brl2') return [`R$ ${dec(v, 2)}`, ''];
+  if (tipo === 'ms') return v >= 99999 ? ['∞', 'ms'] : v >= 1000 ? [dec(v / 1000, 1), 's'] : [milhar(v), 'ms'];
+  if (tipo === 'h') return [milhar(v), 'h'];
+  if (tipo === 'min') return [milhar(v), 'min'];
+  if (tipo === 'int' && Math.abs(v) >= 10000) return [dec(v / 1000, 1), L('mil', 'thousand')];
+  return [fmt(tipo, v), ''];
+}
+function mostrador(tipo, g, v, est) {
+  const { f, m } = escalaMeta(tipo, g, v);
+  const [num, un] = v == null ? ['— —', ''] : fmtDial(tipo, v);
+  const filhos = [s('path', { d: arco(1, 40), class: 'md-trilho' })];
+  if (v != null && f > .002) filhos.push(s('path', { d: arco(f, 40), class: 'md-valor' }));
+  if (m != null) { const [x0, y0] = pArco(m, 35.5), [x1, y1] = pArco(m, 49); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
+  return h('span', { class: 'sm-dial', 'aria-hidden': 'true' },
+    s('svg', { viewBox: '0 0 100 100', class: 'md-svg', focusable: 'false' }, filhos),
+    h('span', { class: `sm-val${num.length > 4 ? ' longo' : ''}` }, num, un ? h('small', {}, un) : null));
+}
+// quanto sobra até o teto (meta "no máximo") ou quanto falta até o piso (meta "pelo menos")
+function folga(tipo, g, v, ok) {
+  if (v == null || typeof v === 'boolean' || g.op === '==' || tipo === 'simnao') return null;
+  const dif = Math.abs(g.v - v);
+  if (ok && !dif) return null; // no limite exato (como "nenhum erro"), não há folga para mostrar
+  if (g.op === '<=') return h('span', { class: `sm-folga${ok ? '' : ' passou'}` }, ok ? `${L('folga', 'headroom')} ${fmt(tipo, dif)}` : `${L('passou', 'over by')} ${fmt(tipo, dif)}`);
+  if (!ok) return h('span', { class: 'sm-folga passou' }, `${L('faltam', 'short by')} ${fmt(tipo, dif)}`);
+  return null;
+}
 
 // A simulação é um console da estação: em cima o desenho do modelo (muda na hora com os controles); embaixo os
 // instrumentos gravados no acrílico: régua com marcas (faixa), régua de posições (números) ou chave giratória (palavras),
@@ -389,30 +436,76 @@ function simulacao(ex) {
         h('div', { class: 'sim-trilho' }, marcas, inp),
         h('div', { class: 'sim-lim', 'aria-hidden': 'true' }, h('span', {}, numeroBR(d.min)), h('span', {}, numeroBR(d.max)))) };
     }
-    const nome = novoId('simop');
-    const inps = [];
     const rotId = novoId('simrot');
     const numerico = d.valores.every(v => typeof v === 'number');
     const nota = h('p', { class: 'sim-nota' });
+    if (numerico) {
+      // números: uma régua com entalhes (o valor é a posição do entalhe); os números gravados embaixo também mexem a régua
+      const id = novoId('sim');
+      const n = d.valores.length;
+      const idx = () => Math.max(0, d.valores.indexOf(cfg[k]));
+      const saida = h('output', { for: id, class: 'sim-valor' }, numeroBR(cfg[k]));
+      const inp = h('input', { type: 'range', id, min: 0, max: n - 1, step: 1, value: idx(), class: 'sim-faixa' });
+      const entalhes = h('div', { class: 'sim-entalhes', 'aria-hidden': 'true' });
+      const marcas = h('div', { class: 'sim-marcas' });
+      const pintar = () => {
+        saida.textContent = numeroBR(cfg[k]); inp.setAttribute('aria-valuetext', numeroBR(cfg[k]));
+        [...entalhes.children].forEach((el, i) => el.classList.toggle('ativo', i === idx()));
+      };
+      d.valores.forEach((v, i) => {
+        marcas.append(h('i', { class: 'm-longa' }));
+        const e = h('span', { onclick: () => { if (inp.disabled) return; inp.value = String(i); ler(); } }, numeroBR(v));
+        e.style.left = `calc(13px + (100% - 26px) * ${n > 1 ? i / (n - 1) : 0})`;
+        entalhes.append(e);
+      });
+      const ler = () => { cfg[k] = d.valores[+inp.value]; pintar(); mudou(); };
+      inp.addEventListener('input', ler);
+      pintar();
+      return { k, inps: [inp], el: h('div', { class: 'sim-campo sim-regua sim-degraus' }, h('div', { class: 'sim-rot' }, h('label', { for: id }, rot), h('span', { class: 'sim-visor' }, saida)),
+        h('div', { class: 'sim-trilho' }, marcas, inp), entalhes) };
+    }
+    // palavras: uma chave giratória. As posições ficam gravadas em leque à direita do botão; tocar no botão gira para a
+    // próxima, tocar numa posição vai direto. Por baixo há rádios (teclado e leitor de tela), escondidos.
+    const nome = novoId('simop');
+    const inps = [];
+    const n = d.valores.length;
+    const abre = n <= 2 ? 34 : n === 3 ? 48 : 60, R = n <= 2 ? 50 : n === 3 ? 54 : 58;
+    const ang = i => (n > 1 ? -abre + i * 2 * abre / (n - 1) : 0);
+    const altura = Math.round(2 * R * Math.sin(abre * Math.PI / 180) + 40);
+    const cx = 34, cy = altura / 2;
     const ponteiro = h('span', { class: 'chave-ponteiro' });
     const giro = () => {
       const i = Math.max(0, d.valores.indexOf(cfg[k]));
-      const n = d.valores.length;
-      ponteiro.style.setProperty('--giro', `${n > 1 ? -60 + i * 120 / (n - 1) : 0}deg`);
+      ponteiro.style.setProperty('--giro', `${ang(i)}deg`);
       nota.textContent = notaVal(cfg[k]);
       nota.hidden = !nota.textContent;
     };
-    const ops = d.valores.map(v => {
+    const escolher = v => { cfg[k] = v; inps.forEach(r => { r.checked = r.value === String(v); }); giro(); mudou(); };
+    const riscos = [];
+    const ops = d.valores.map((v, i) => {
       const id = novoId('sv');
-      const r = h('input', { type: 'radio', name: nome, id, value: String(v), class: 'visualmente-oculto', onchange: () => { cfg[k] = v; giro(); mudou(); } });
+      const r = h('input', { type: 'radio', name: nome, id, value: String(v), class: 'visualmente-oculto', onchange: () => escolher(v) });
       r.checked = v === cfg[k];
       inps.push(r);
-      return h('label', { class: 'sim-op', for: id }, r, h('i', { class: 'op-led', 'aria-hidden': 'true' }), h('span', {}, nomeVal(v)));
+      const a = ang(i) * Math.PI / 180;
+      riscos.push(s('path', { d: `M${cx + 31 * Math.cos(a)},${cy + 31 * Math.sin(a)} L${cx + (R - 8) * Math.cos(a)},${cy + (R - 8) * Math.sin(a)}` }));
+      const lab = h('label', { class: 'giro-pos', for: id }, r, h('span', {}, nomeVal(v)));
+      lab.style.left = `${cx + R * Math.cos(a) - 4}px`;
+      lab.style.top = `${cy + R * Math.sin(a) - 15}px`;
+      return lab;
     });
+    const botaoGiro = h('span', { class: 'chave-botao', 'aria-hidden': 'true', onclick: () => {
+      if (inps[0]?.disabled) return;
+      const i = Math.max(0, d.valores.indexOf(cfg[k]));
+      escolher(d.valores[(i + 1) % n]);
+    } }, ponteiro);
+    botaoGiro.style.left = `${cx - 26}px`;
+    botaoGiro.style.top = `${cy - 26}px`;
+    const gravado = s('svg', { class: 'giro-riscos', 'aria-hidden': 'true', focusable: 'false', width: 240, height: altura, viewBox: `0 0 240 ${altura}` }, s('circle', { cx, cy, r: 31 }), riscos);
+    const instr = h('div', { class: 'sim-giro' }, gravado, botaoGiro, ops);
+    instr.style.height = `${altura}px`;
     giro();
-    const forma = numerico ? 'sim-posicoes' : 'sim-chave';
-    return { k, inps, el: h('div', { class: `sim-campo sim-opcoes ${forma}`, role: 'radiogroup', 'aria-labelledby': rotId }, h('p', { class: 'sim-rot', id: rotId }, rot),
-      h('div', { class: 'sim-instr' }, numerico ? null : h('span', { class: 'chave-botao', 'aria-hidden': 'true' }, ponteiro), h('div', { class: `sim-ops n${ops.length}` }, ops)), nota) };
+    return { k, inps, el: h('div', { class: 'sim-campo sim-opcoes sim-chave', role: 'radiogroup', 'aria-labelledby': rotId }, h('p', { class: 'sim-rot', id: rotId }, rot), instr, nota) };
   });
   const metas = h('ul', { class: 'sim-metas' });
   const outras = h('dl', { class: 'sim-outras' });
@@ -422,13 +515,11 @@ function simulacao(ex) {
       const ok = resultado ? cumpre([g], resultado) : null;
       const est = ok == null ? 'espera' : ok ? 'ok' : 'nao';
       const v = resultado ? resultado[g.m] : null;
-      // o anel: quanto do caminho até a meta (no máximo, estourar enche e acende âmbar; no mínimo, atingir enche)
-      const frac = v == null ? 0 : typeof v === 'boolean' ? (ok ? 1 : .5) : g.op === '==' ? (ok ? 1 : .5) : g.v ? Math.max(0, Math.min(1, Math.abs(v) / Math.abs(g.v))) : (ok ? 1 : 0);
-      const dial = h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: `sm-val${v != null && fmtCurto(tipo, v).length > 7 ? ' longo' : ''}` }, v != null ? fmtCurto(tipo, v) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×'));
-      dial.style.setProperty('--p', String(Math.round(frac * 100)));
+      const dial = mostrador(tipo, g, v, est);
       return h('li', { class: `sim-meta ${est}` }, dial,
-        h('span', { class: 'sm-nome' }, L(pt, en)),
+        h('span', { class: 'sm-nome' }, ok == null ? null : h('span', { class: 'sm-marca', 'aria-hidden': 'true' }, ok ? '✓' : '×'), L(pt, en)),
         h('span', { class: 'sm-alvo' }, `${L('meta', 'goal')} ${OP[g.op][2]} ${fmt(tipo, g.v)}`),
+        folga(tipo, g, v, ok),
         h('span', { class: 'visualmente-oculto' }, resultado ? `: ${fmt(tipo, resultado[g.m])}, ${ok ? L('cumprida', 'met') : L('não cumprida', 'not met')}` : `: ${L('ainda não rodou', 'not run yet')}`));
     }));
     const naMeta = new Set(ex.meta.map(g => g.m));
@@ -445,7 +536,7 @@ function simulacao(ex) {
   }
   function mudou() {
     redesenhar();
-    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); botao.classList.add('pedindo'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
+    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); botao.classList.add('pedindo'); botao.classList.remove('ligado'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
     area.dispatchEvent(new Event('change', { bubbles: true }));
   }
   // a chave de rodar: um interruptor embutido no console (alavanca + luz), não um botão de formulário
@@ -457,13 +548,12 @@ function simulacao(ex) {
     rodada = JSON.stringify(cfg);
     area.classList.remove('desatualizada');
     area.classList.add('rodou');
-    botao.classList.add('girou');
-    setTimeout(() => botao.classList.remove('girou'), 500);
+    botao.classList.add('ligado');
+    botao.classList.remove('pedindo');
     pintarMetas();
     const f = ex.meta.filter(g => !cumpre([g], resultado)).length;
     status.textContent = !f ? L('Todas as metas cumpridas. Aperte Verificar.', 'Every goal met. Press Check.')
       : L(`${f} de ${ex.meta.length} metas ainda não cumpridas.`, `${f} of ${ex.meta.length} goals not met yet.`);
-    botao.classList.toggle('pedindo', !!f);
     area.dispatchEvent(new CustomEvent('sim-rodou', { bubbles: true, detail: { ok: !f, faltam: f, total: ex.meta.length } }));
   }
   redesenhar();

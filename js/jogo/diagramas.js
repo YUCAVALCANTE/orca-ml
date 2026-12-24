@@ -69,7 +69,7 @@ const MUNDOS = {
     out.push(T(340, 30, L('tempo real', 'online')));
     for (let i = 0; i < 4; i++) out.push(seta(220, 60 + i * 30, 290, 60 + i * 30));
     for (let i = 0; i < 3; i++) out.push(R(300, 50 + i * 40, 60, 28), T(330, 69 + i * 40, `r${i + 1}`, 'dg-p'));
-    out.push(P('M380,160 C400,40 420,40 440,160', 'dg-forte'), P('M425,60 V160', 'dg-alerta'), T(430, 180, 'p95', 'dg-alerta'));
+    out.push(P('M380,160 C400,40 420,40 440,160', 'dg-forte'), P('M425,60 V160', 'dg-forte dg-tracejado'), T(430, 180, 'p95', 'dg-forte'));
     return out;
   },
   6() { // implantação gradual: o tráfego se divide, o canário e a volta
@@ -139,12 +139,12 @@ const SIM = {
     const out = [P(`M30,${y0} H490`), P(sino(30, 490, x(.25), 55, 100, y0), 'dg-fosco-l'), P(sino(30, 490, x(.72), 45, 46, y0), 'dg-forte')];
     const lx = x(c.limiar);
     out.push(R(lx, 22, 490 - lx, y0 - 22, 'dg-area', 0), P(`M490,22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'), T(Math.max(60, Math.min(460, lx)), 12, `${L('limiar', 'threshold')} ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
-    out.push(T(x(.25), y0 - 104, L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - 52, L('casos reais', 'real cases'), 'dg-p'), T(Math.min(470, lx + 50), 40, L('alertas →', 'alerts →'), 'dg-p'));
+    out.push(T(x(.25), y0 - 104, L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - 52, L('casos reais', 'real cases'), 'dg-p'), (lx > 380 ? T(lx - 14, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 14, 46, L('alertas →', 'alerts →'), 'dg-p', 'start')));
     // a fila de revisão: chegada (misturada) ou maior escore primeiro
     const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
     const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
-    fila.forEach((v, i) => out.push(R(40 + i * 24, 200 - v * 28, 16, v * 28, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
-    out.push(P('M34,168 v34 M134,168 v34', 'dg-forte'), T(84, 166, L('revisados', 'reviewed'), 'dg-forte'), T(512, 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
+    fila.forEach((v, i) => out.push(R(40 + i * 24, 204 - v * 22, 16, v * 22, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
+    out.push(P('M34,178 v28 M134,178 v28', 'dg-forte'), T(84, 174, L('revisados', 'reviewed'), 'dg-forte'), T(512, 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
     return out;
   },
   vazamento(c) {
@@ -154,7 +154,7 @@ const SIM = {
       const val = c.divisao === 'temporal' ? i >= 15 : c.divisao === 'grupo' ? [3, 4, 9, 13, 18].includes(i) : i % 4 === 1;
       out.push(R(20 + i * 24, 36, 20, 40, val ? 'dg-cheio' : 'dg-fosco', 1));
     }
-    if (c.divisao === 'temporal') out.push(P('M378,28 V86', 'dg-forte dg-grosso'), T(430, 100, L('validação = futuro', 'validation = future'), 'dg-forte'));
+    if (c.divisao === 'temporal') out.push(P('M378,28 V86', 'dg-forte dg-grosso'), T(500, 102, L('validação = futuro', 'validation = future'), 'dg-forte', 'end'));
     else out.push(T(260, 100, c.divisao === 'grupo' ? L('viagens inteiras, mas meses misturados', 'whole trips, but months mixed') : L('mesma viagem dos dois lados', 'same trip on both sides'), 'dg-alerta'));
     const largo = c.ajuste === 'antes';
     out.push(R(20, 116, largo ? 476 : 356, 28, largo ? 'dg-alerta' : 'dg-forte'), T(largo ? 258 : 198, 135, largo ? L('o pré-processamento vê a validação', 'pre-processing sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-forte'));
@@ -172,7 +172,7 @@ const SIM = {
     [['A', 140], ['B', 350]].forEach(([k, x]) => {
       ys[k].forEach((y, i) => out.push(C(x - 60 + (i + .5) * 120 / Math.max(n, 1), y, 5, 'dg-ponto')));
       if (c.regra === 'melhor') { const y = Math.min(...ys[k]); out.push(P(`M${x - 70},${y} H${x + 70}`, 'dg-alerta dg-grosso'), T(x + 76, y + 4, L('melhor', 'best'), 'dg-alerta', 'start')); }
-      else { const m = ys[k].reduce((a, b) => a + b, 0) / n; out.push(P(`M${x - 70},${m} H${x + 70}`, 'dg-forte dg-grosso'), T(x + 76, m + 4, L('média', 'mean'), 'dg-p', 'start')); }
+      else { const m = ys[k].reduce((a, b) => a + b, 0) / n; out.push(P(`M${x - 70},${m} H${x + 70}`, 'dg-forte dg-grosso'), R(x + 72, m - 13, 70, 22, 'dg-fundo', 3), T(x + 76, m + 4, L('média', 'mean'), 'dg-p', 'start')); }
       out.push(T(x, 200, `${L('modelo', 'model')} ${k}`));
     });
     if (c.regra === 'pareada') ys.A.forEach((y, i) => { const xa = 140 - 60 + (i + .5) * 120 / n, xb = 350 - 60 + (i + .5) * 120 / n; out.push(P(`M${xa},${y} L${xb},${ys.B[i]}`, 'dg-tracejado dg-fino')); });
@@ -188,7 +188,7 @@ const SIM = {
     out.push(seta(70, 64, 100, 64));
     // relógio da espera
     const a = c.espera / 50 * Math.PI * 2 * .999, cx = 124, cy = 64;
-    out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`), T(cx, 102, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p'));
+    out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`), T(20, 118, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p', 'start'));
     out.push(seta(146, 64, 172, 64));
     const n = c.replicas, col = Math.min(n, 6), lin = Math.ceil(n / 6), larg = Math.min(46, 250 / col - 6), alt = lin > 1 ? 52 : 70;
     const slots = Math.min(c.lote, 16), cheios = Math.min(slots, Math.round(r.lote_efetivo / Math.max(1, c.lote) * slots));
@@ -212,13 +212,13 @@ const SIM = {
     const total = 44, fc = Math.max(1.5, total * c.fatia / 100), fp = Math.max(1.5, total - fc);
     const out = [P('M20,70 H150', 'dg-fluxo'), P('M150,70 C210,70 210,50 270,50 H360', 'dg-fluxo'), P('M150,70 C210,70 210,110 270,110 H360', 'dg-fluxo dg-canario')];
     out[0].style.strokeWidth = `${total}px`; out[1].style.strokeWidth = `${fp}px`; out[2].style.strokeWidth = `${fc}px`;
-    out.push(...caixa(370, 34, 80, 32, 'v7'), ...caixa(370, 94, 80, 32, 'v8', 'dg-forte'), T(300, 18, `${100 - c.fatia}%`, 'dg-p'), T(300, 150, `${c.fatia}%`, 'dg-forte'));
+    out.push(...caixa(370, 34, 80, 32, 'v7'), ...caixa(370, 94, 80, 32, 'v8', 'dg-forte'), T(300, 18, `${100 - c.fatia}%`, 'dg-p'), T(286, 150, `${c.fatia}%`, 'dg-forte'));
     // a régua da janela com a varredura
     const xm = m => 40 + Math.log(m / 10 + 1) / Math.log(25) * 420;
     out.push(P('M40,176 H460'), ...[10, 30, 60, 120, 240].map(m => [P(`M${xm(m)},170 v12`), T(xm(m), 200, `${m}`, 'dg-p')]).flat());
-    out.push(R(40, 168, xm(c.janela) - 40, 16, 'dg-cheio', 2), T(20, 164, L('janela (min)', 'window (min)'), 'dg-p', 'start'));
+    out.push(R(40, 168, xm(c.janela) - 40, 16, 'dg-cheio', 2), T(20, 162, L('janela (min)', 'window (min)'), '', 'start'));
     // o limite de erros, linha sobre a taxa do v8
-    out.push(P('M462,94 V130', 'dg-p'), P(`M456,${130 - Math.min(36, c.limite / 100 * 36)} h14`, 'dg-forte dg-grosso'), T(492, 116, `+${c.limite}%`, 'dg-forte'), T(492, 140, L('limite', 'limit'), 'dg-p'));
+    out.push(P('M462,94 V130', 'dg-p'), P(`M456,${130 - Math.min(36, c.limite / 100 * 36)} h14`, 'dg-forte dg-grosso'), T(410, 148, `${L('limite', 'limit')} +${c.limite}%`, 'dg-forte'));
     return out;
   },
   drift(c) {
@@ -234,8 +234,7 @@ const SIM = {
     const ang = v => Math.PI * (1 - v / .3), cx = 430, cy = 140, r = 64;
     const pt = (v, rr) => `${cx + rr * Math.cos(ang(v))},${cy - rr * Math.sin(ang(v))}`;
     out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[0, .1, .2, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)), P(`M${pt(c.limiar, r + 6)} L${pt(c.limiar, r - 16)}`, 'dg-forte dg-grosso'));
-    out.push(T(cx, cy + 22, `${L('alarme', 'alarm')}: PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
-    if (c.referencia === 'sazonal') { for (let i = 0; i < 24; i++) out.push(C(cx - 46 + (i % 12) * 8.4, 34 + Math.floor(i / 12) * 10, 2.4, i % 12 === 9 ? 'dg-forte' : 'dg-ponto')); out.push(T(514, 66, L('mesma hora, dia a dia', 'same hour, day by day'), 'dg-p', 'end')); }
+    out.push(T(cx, cy + 22, L('alarme', 'alarm'), 'dg-p'), T(cx, cy + 44, `PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
     return out;
   },
   rag(c) {

@@ -170,13 +170,13 @@ function telaInicio() {
     return h('li', {}, h('a', { class: `instrumento${alerta ? ' alerta' : ''}`, href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub)));
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
-    instrumento('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada'), dev ? 1 : 0, dev > 0),
+    instrumento('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada'), dev ? 1 : 0, false),
     instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C) }), totalFeitas(C) / C.ordem.length),
     instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length),
     instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), 0),
     instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length)),
     h('span', { class: 'painel-regua', 'aria-hidden': 'true' }));
-  limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, placar), painel, descida(), rodape()));
+  limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, h('div', { class: 'casa-col' }, placar, painel)), descida(), rodape()));
 }
 
 // ---------- a descida: a placa do mapa, com as 12 paradas (uma por mundo) e o projeto final no fundo ----------
@@ -255,7 +255,7 @@ function telaMundo(n) {
           return h('li', { class: `cap ${sit}${i === proxI ? ' proxima' : ''}` },
             h('span', { class: 'cap-n', 'aria-hidden': 'true' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1)),
             h('div', { class: 'cap-tx' },
-              h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag alerta' }, t('desafioAto')) : null),
+              h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag tag-incidente' }, t('desafioAto')) : null),
               h('p', { class: 'cap-sit' }, sit === 'travada' ? L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`) : ESTADO[sit] || sit,
                 d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null)),
             sit === 'travada' ? null

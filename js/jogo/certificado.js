@@ -6,7 +6,7 @@ import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCert } from './conta.js';
 import { calcularConquistas, selo } from './conquistas.js';
-import { assinaturaIlha, seloEstacao } from './diagramas.js';
+import { assinaturaIlha } from './diagramas.js';
 import { icone } from './icones.js';
 
 // O curso fecha com todas as missões e, se o conteúdo tiver projeto final, com ele aprovado (missoes['projeto-final'])
@@ -115,11 +115,11 @@ export function telaCertificado(C, raiz) {
     h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze mundos', 'The twelve worlds') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
       h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, icone(m.icone)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
       h('span', { class: 'visualmente-oculto' }, `: ${tx(m.tema)}`)))),
-    conquistas.length ? h('ul', { class: `cert-selos n${Math.min(conquistas.length, 8)}`, 'aria-label': L('Insígnias', 'Insignia') }, conquistas.map(c => h('li', {}, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
+    conquistas.length ? h('ul', { class: 'cert-selos', 'aria-label': L('Insígnias', 'Insignia') }, [...conquistas.filter(c => c.id !== 'projeto'), ...conquistas.filter(c => c.id === 'projeto')].map(c => h('li', { class: c.id === 'projeto' ? 'cert-selo-projeto' : null }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('div', { class: 'cert-pe' },
       h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
-      h('div', { class: 'cert-selo-est' }, seloEstacao()),
-      h('div', { class: 'cert-assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('mentora de campo, Estação Pelágica', 'field mentor, Pelagic Station')))),
+      h('div', { class: 'cert-selo-est' }, h('img', { class: 'selo-estacao', src: 'img/selo-orca.svg', alt: '', width: 120, height: 120 })),
+      h('div', { class: 'cert-assina' }, h('img', { class: 'cert-ilha', src: 'img/bichos/cabeca-ilha.webp', alt: '', width: 120, height: 90 }), h('div', { class: 'cert-assina-tx' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('mentora de campo, Estação Pelágica', 'field mentor, Pelagic Station'))))),
     validacao,
     h('p', { class: 'cert-nota' }, L('Orca.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Orca.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
     h('span', { class: 'cert-base', 'aria-hidden': 'true' }));
