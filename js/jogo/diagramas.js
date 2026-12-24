@@ -4,6 +4,7 @@
 // a tela recebe a mesma informação no texto ao lado (o SVG é aria-hidden).
 import { s } from './ui.js';
 import { L } from './i18n.js';
+import { calcular } from './simulador.js';
 
 const P = (d, cls = '') => s('path', { d, class: cls || null });
 const T = (x, y, txt, cls = '', anc = 'middle') => s('text', { x, y, 'text-anchor': anc, class: `dg-t ${cls}`.trim() }, txt);
@@ -23,7 +24,7 @@ const sorte = semente => () => { semente = (semente * 1103515245 + 12345) % 2147
 // ---------- mundos ----------
 const MUNDOS = {
   1() { // ciclo de vida: do contrato ao monitor e de volta
-    const nos = [['CONTRATO', 240, 34], ['DADOS', 400, 70], ['TREINO', 400, 150], ['REGISTRO', 240, 186], ['DEPLOY', 80, 150], ['MONITOR', 80, 70]];
+    const nos = [['CONTRATO', 240, 34], ['DADOS', 400, 70], ['TREINO', 400, 150], ['REGISTRO', 240, 186], ['NO AR', 80, 150], ['MONITOR', 80, 70]];
     const out = [];
     nos.forEach(([t, x, y], i) => {
       const [, x2, y2] = nos[(i + 1) % nos.length];
@@ -137,13 +138,13 @@ const SIM = {
     const x = v => 30 + v * 460, y0 = 150;
     const out = [P(`M30,${y0} H490`), P(sino(30, 490, x(.25), 55, 100, y0), 'dg-fosco-l'), P(sino(30, 490, x(.72), 45, 46, y0), 'dg-forte')];
     const lx = x(c.limiar);
-    out.push(R(lx, 20, 490 - lx, y0 - 20, 'dg-area', 0), P(`M${lx},14 V${y0 + 6}`, 'dg-alerta dg-grosso'), T(lx, 12, `${L('limiar', 'threshold')} ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-alerta'));
+    out.push(R(lx, 22, 490 - lx, y0 - 22, 'dg-area', 0), P(`M490,22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'), T(Math.max(60, Math.min(460, lx)), 12, `${L('limiar', 'threshold')} ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
     out.push(T(x(.25), y0 - 104, L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - 52, L('casos reais', 'real cases'), 'dg-p'), T(Math.min(470, lx + 50), 40, L('alertas →', 'alerts →'), 'dg-p'));
     // a fila de revisão: chegada (misturada) ou maior escore primeiro
     const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
     const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
     fila.forEach((v, i) => out.push(R(40 + i * 24, 200 - v * 28, 16, v * 28, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
-    out.push(P('M34,168 v34 M134,168 v34', 'dg-certo'), T(84, 166, L('revisados', 'reviewed'), 'dg-certo'), T(300, 196, c.fila === 'escore' ? L('fila: maior escore primeiro', 'queue: highest score first') : L('fila: ordem de chegada', 'queue: arrival order'), 'dg-p', 'start'));
+    out.push(P('M34,168 v34 M134,168 v34', 'dg-forte'), T(84, 166, L('revisados', 'reviewed'), 'dg-forte'), T(300, 196, c.fila === 'escore' ? L('fila: maior escore primeiro', 'queue: highest score first') : L('fila: ordem de chegada', 'queue: arrival order'), 'dg-p', 'start'));
     return out;
   },
   vazamento(c) {
@@ -153,18 +154,18 @@ const SIM = {
       const val = c.divisao === 'temporal' ? i >= 15 : c.divisao === 'grupo' ? [3, 4, 9, 13, 18].includes(i) : i % 4 === 1;
       out.push(R(20 + i * 24, 36, 20, 40, val ? 'dg-cheio' : 'dg-fosco', 1));
     }
-    if (c.divisao === 'temporal') out.push(P('M378,28 V86', 'dg-certo dg-grosso'), T(430, 100, L('validação = futuro', 'validation = future'), 'dg-certo'));
+    if (c.divisao === 'temporal') out.push(P('M378,28 V86', 'dg-forte dg-grosso'), T(430, 100, L('validação = futuro', 'validation = future'), 'dg-forte'));
     else out.push(T(260, 100, c.divisao === 'grupo' ? L('viagens inteiras, mas meses misturados', 'whole trips, but months mixed') : L('mesma viagem dos dois lados', 'same trip on both sides'), 'dg-alerta'));
     const largo = c.ajuste === 'antes';
-    out.push(R(20, 116, largo ? 476 : 356, 28, largo ? 'dg-alerta' : 'dg-certo'), T(largo ? 258 : 198, 135, largo ? L('ajuste do pré-processamento vê a validação', 'pre-processing fit sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-certo'));
+    out.push(R(20, 116, largo ? 476 : 356, 28, largo ? 'dg-alerta' : 'dg-forte'), T(largo ? 258 : 198, 135, largo ? L('o pré-processamento vê a validação', 'pre-processing sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-forte'));
     const inc = c.coluna === 'incluir';
     out.push(R(20, 162, 200, 30, inc ? 'dg-alerta' : 'dg-fosco'), T(120, 182, 'inspecionado_em', inc ? 'dg-alerta' : 'dg-p'));
     if (inc) out.push(seta(330, 177, 226, 177, 'dg-alerta'), T(400, 182, L('vem do futuro', 'comes from the future'), 'dg-alerta'));
-    else out.push(P('M24,177 H216', 'dg-p'), T(330, 182, L('removida', 'removed'), 'dg-certo'));
+    else out.push(P('M24,177 H216', 'dg-forte'), T(330, 182, L('coluna removida', 'column removed'), 'dg-forte'));
     return out;
   },
   sementes(c, d) {
-    const out = [P('M40,180 H500'), T(40, 18, 'AUC', 'dg-p', 'start')];
+    const out = [P('M40,180 H500'), P('M40,30 V180'), ...[46, 106, 166].map((y, i) => [P(`M34,${y} h6`), T(30, y + 4, ['+', '·', '−'][i], 'dg-p', 'end')]).flat(), T(46, 22, L('AUC por semente', 'AUC per seed'), 'dg-p', 'start')];
     const n = c.sementes, rA = sorte(11), rB = sorte(29);
     const ys = { A: [], B: [] };
     for (let i = 0; i < n; i++) { const e = (rA() - .5) * 120; ys.A.push(106 + e); ys.B.push(100 + (c.regra === 'pareada' ? e + (rB() - .5) * 16 : (rB() - .5) * 120)); }
@@ -175,21 +176,35 @@ const SIM = {
       out.push(T(x, 200, `${L('modelo', 'model')} ${k}`));
     });
     if (c.regra === 'pareada') ys.A.forEach((y, i) => { const xa = 140 - 60 + (i + .5) * 120 / n, xb = 350 - 60 + (i + .5) * 120 / n; out.push(P(`M${xa},${y} L${xb},${ys.B[i]}`, 'dg-tracejado dg-fino')); });
-    out.push(T(260, 40, `${n} ${n === 1 ? L('semente', 'seed') : L('sementes', 'seeds')}`, 'dg-p'));
+    out.push(T(500, 22, `${n} ${n === 1 ? L('semente', 'seed') : L('sementes', 'seeds')}`, 'dg-p', 'end'));
     return out;
   },
-  capacidade(c) {
-    const out = [T(20, 22, L('réplicas', 'replicas'), 'dg-p', 'start')];
-    for (let i = 0; i < c.replicas; i++) {
-      const x = 20 + (i % 6) * 70, y = 34 + Math.floor(i / 6) * 74;
-      out.push(R(x, y, 60, 62));
-      const slots = Math.min(c.lote, 16);
-      for (let k = 0; k < slots; k++) out.push(R(x + 6 + (k % 4) * 12, y + 8 + Math.floor(k / 4) * 12, 9, 9, 'dg-cheio', 1));
-      if (c.lote > 16) out.push(T(x + 30, y + 58, '×2', 'dg-p'));
+  capacidade(c, d) {
+    // pedidos chegam pela esquerda, esperam juntar o lote (relógio), entram nas réplicas (os quadradinhos acesos são o lote
+    // médio de verdade; os apagados, o lote máximo) e saem pela direita com a latência p95
+    const r = calcular('capacidade', c, d);
+    const out = [T(20, 22, L('pedidos', 'requests'), 'dg-p', 'start')];
+    for (let i = 0; i < 9; i++) out.push(C(24 + (i % 3) * 14, 46 + Math.floor(i / 3) * 14 + (i % 2) * 4, 3.4, 'dg-ponto'));
+    out.push(seta(70, 64, 100, 64));
+    // relógio da espera
+    const a = c.espera / 50 * Math.PI * 2 * .999, cx = 124, cy = 64;
+    out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`), T(cx, 102, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p'));
+    out.push(seta(146, 64, 172, 64));
+    const n = c.replicas, col = Math.min(n, 6), lin = Math.ceil(n / 6), larg = Math.min(46, 250 / col - 6), alt = lin > 1 ? 52 : 70;
+    const slots = Math.min(c.lote, 16), cheios = Math.min(slots, Math.round(r.lote_efetivo / Math.max(1, c.lote) * slots));
+    for (let i = 0; i < n; i++) {
+      const x = 178 + (i % 6) * (larg + 6), y = 30 + Math.floor(i / 6) * (alt + 8);
+      out.push(R(x, y, larg, alt, r.utilizacao >= 1 ? 'dg-alerta' : ''));
+      const lado = Math.min(8, (larg - 8) / 4 - 2);
+      for (let k = 0; k < slots; k++) out.push(R(x + 5 + (k % 4) * (lado + 2), y + 6 + Math.floor(k / 4) * (lado + 2), lado, lado, k < cheios ? 'dg-cheio' : 'dg-fosco', 1));
+      // a carga: uma barra na base de cada réplica
+      const u = Math.min(1, r.utilizacao);
+      out.push(R(x + 4, y + alt - 9, (larg - 8) * u, 4, r.utilizacao >= 1 ? 'dg-alerta dg-cheio' : 'dg-cheio', 1));
     }
-    const a = c.espera / 50 * Math.PI * 2 * .999, cx = 470, cy = 100;
-    out.push(C(cx, cy, 30), c.espera ? P(`M${cx},${cy - 30} A30,30 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 30 * Math.sin(a)},${cy - 30 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 18}`));
-    out.push(T(cx, 150, `${c.espera} ms`, 'dg-p'), T(cx, 168, L('espera', 'wait'), 'dg-p'), T(220, 200, `${L('lote máx.', 'max batch')} ${c.lote}`, 'dg-p'));
+    const xf = 178 + col * (larg + 6) + 4;
+    out.push(seta(xf, 64, xf + 28, 64), T(514, 100, L('respostas', 'responses'), 'dg-p', 'end'), T(514, 122, `p95 ${r.p95_ms >= 99999 ? '∞' : r.p95_ms} ms`, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte', 'end'));
+    out.push(T(20, 182, `${n} ${n === 1 ? L('réplica', 'replica') : L('réplicas', 'replicas')} · ${L('lote médio', 'avg batch')} ${String(r.lote_efetivo).replace('.', L(',', '.'))} ${L('de', 'of')} ${c.lote}`, 'dg-p', 'start'),
+      T(20, 204, `${L('carga de cada réplica', 'load per replica')}: ${Math.round(Math.min(9.99, r.utilizacao) * 100)}%`, r.utilizacao >= 1 ? 'dg-alerta' : 'dg-p', 'start'));
     return out.filter(Boolean);
   },
   canary(c) {
@@ -197,13 +212,13 @@ const SIM = {
     const total = 44, fc = Math.max(1.5, total * c.fatia / 100), fp = Math.max(1.5, total - fc);
     const out = [P('M20,70 H150', 'dg-fluxo'), P('M150,70 C210,70 210,50 270,50 H360', 'dg-fluxo'), P('M150,70 C210,70 210,110 270,110 H360', 'dg-fluxo dg-canario')];
     out[0].style.strokeWidth = `${total}px`; out[1].style.strokeWidth = `${fp}px`; out[2].style.strokeWidth = `${fc}px`;
-    out.push(...caixa(370, 34, 80, 32, 'v7'), ...caixa(370, 94, 80, 32, 'v8', 'dg-forte'), T(300, 30, `${100 - c.fatia}%`, 'dg-p'), T(300, 138, `${c.fatia}%`, 'dg-forte'));
+    out.push(...caixa(370, 34, 80, 32, 'v7'), ...caixa(370, 94, 80, 32, 'v8', 'dg-forte'), T(300, 18, `${100 - c.fatia}%`, 'dg-p'), T(300, 150, `${c.fatia}%`, 'dg-forte'));
     // a régua da janela com a varredura
     const xm = m => 40 + Math.log(m / 10 + 1) / Math.log(25) * 420;
     out.push(P('M40,176 H460'), ...[10, 30, 60, 120, 240].map(m => [P(`M${xm(m)},170 v12`), T(xm(m), 200, `${m}`, 'dg-p')]).flat());
     out.push(R(40, 168, xm(c.janela) - 40, 16, 'dg-cheio', 2), T(20, 164, L('janela (min)', 'window (min)'), 'dg-p', 'start'));
     // o limite de erros, linha sobre a taxa do v8
-    out.push(P('M462,94 V130', 'dg-p'), P(`M456,${130 - Math.min(36, c.limite / 100 * 36)} h14`, 'dg-alerta dg-grosso'), T(500, 116, `+${c.limite}%`, 'dg-alerta'));
+    out.push(P('M462,94 V130', 'dg-p'), P(`M456,${130 - Math.min(36, c.limite / 100 * 36)} h14`, 'dg-forte dg-grosso'), T(492, 116, `+${c.limite}%`, 'dg-forte'), T(492, 140, L('limite', 'limit'), 'dg-p'));
     return out;
   },
   drift(c) {
@@ -218,36 +233,40 @@ const SIM = {
     // o mostrador do PSI com a marca do limiar
     const ang = v => Math.PI * (1 - v / .3), cx = 430, cy = 140, r = 64;
     const pt = (v, rr) => `${cx + rr * Math.cos(ang(v))},${cy - rr * Math.sin(ang(v))}`;
-    out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[0, .1, .2, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)), P(`M${pt(c.limiar, r + 6)} L${pt(c.limiar, r - 16)}`, 'dg-alerta dg-grosso'));
-    out.push(T(cx, cy + 22, `PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-alerta'));
-    if (c.referencia === 'sazonal') for (let i = 0; i < 24; i++) out.push(C(cx - 46 + (i % 12) * 8.4, 30 + Math.floor(i / 12) * 10, 2.4, i % 12 === 9 ? 'dg-forte' : 'dg-ponto'));
+    out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[0, .1, .2, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)), P(`M${pt(c.limiar, r + 6)} L${pt(c.limiar, r - 16)}`, 'dg-forte dg-grosso'));
+    out.push(T(cx, cy + 22, `${L('alarme', 'alarm')}: PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
+    if (c.referencia === 'sazonal') { for (let i = 0; i < 24; i++) out.push(C(cx - 46 + (i % 12) * 8.4, 34 + Math.floor(i / 12) * 10, 2.4, i % 12 === 9 ? 'dg-forte' : 'dg-ponto')); out.push(T(cx, 66, L('24 h: compara a mesma hora', '24 h: same hour compared'), 'dg-p')); }
     return out;
   },
   rag(c) {
     const out = [T(20, 20, L('manual dividido em pedaços', 'manual split into chunks'), 'dg-p', 'start')];
     const larg = 6 + c.pedaco / 2048 * 74, n = Math.floor(470 / (larg + 4));
     for (let i = 0; i < n; i++) out.push(R(20 + i * (larg + 4), 30, larg, 30, i === 2 ? 'dg-forte' : 'dg-fosco', 1));
-    out.push(T(500, 52, `${c.pedaco}`, 'dg-p', 'end'));
+    out.push(T(500, 20, `${c.pedaco} ${L('tokens por pedaço', 'tokens per chunk')}`, 'dg-p', 'end'));
     let y = 96;
     if (c.reranker === 'sim') { out.push(P('M150,80 L370,80 L300,120 L220,120 Z'), T(260, 104, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); y = 140; }
     else out.push(seta(260, 70, 260, 120));
-    const k = Math.min(c.k, 20), kw = Math.min(22, 440 / k - 4);
-    for (let i = 0; i < k; i++) out.push(R(30 + i * (kw + 4), y + (c.reranker === 'sim' ? 0 : 34), kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-fosco', 1));
-    out.push(T(30, 200, `k = ${c.k} ${L('trechos no contexto', 'chunks in context')}`, 'dg-p', 'start'));
+    const k = Math.min(c.k, 20), kw = Math.min(14, 300 / k - 3), yk = y + (c.reranker === 'sim' ? 0 : 34);
+    for (let i = 0; i < k; i++) out.push(R(30 + i * (kw + 3), yk, kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-fosco', 1));
+    out.push(T(30, 200, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
+    // à direita, a janela de contexto do LLM enche com k × pedaço
+    const tok = c.k * c.pedaco, cheio = Math.min(1, tok / 16000);
+    out.push(seta(30 + k * (kw + 3) + 6, yk + 12, 368, yk + 12), R(372, 84, 128, 96), R(378, 174 - 84 * cheio, 116, 84 * cheio, tok > 16000 ? 'dg-alerta dg-cheio' : 'dg-cheio', 2),
+      T(436, 78, L('contexto do LLM', 'LLM context'), 'dg-p'), T(436, 200, `${tok.toLocaleString(L('pt-BR', 'en-GB'))} tokens`, tok > 16000 ? 'dg-alerta' : 'dg-p'));
     return out;
   },
   roteamento(c) {
     const out = [...caixa(10, 84, 74, 36, L('pedido', 'request')), seta(86, 102, 112, 102)];
     const cache = c.cache !== 'nao';
-    out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, { nao: L('desligado', 'off'), exato: L('exato', 'exact'), semantico: L('semântico', 'semantic') }[c.cache], cache && c.cache === 'semantico' ? 'dg-alerta' : 'dg-p'));
+    out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, { nao: L('desligado', 'off'), exato: L('exato', 'exact'), semantico: L('semântico', 'semantic') }[c.cache], 'dg-p'));
     out.push(seta(208, 102, 240, 102), C(262, 102, 20, c.modelo === 'roteado' ? 'dg-forte' : ''), T(262, 140, L('roteador', 'router'), 'dg-p'));
     const ms = [['pequeno', 40], ['medio', 102], ['grande', 164]];
     ms.forEach(([m, y]) => {
       const ativo = c.modelo === m || (c.modelo === 'roteado' && m !== 'medio');
       out.push(P(`M282,102 L340,${y + 16}`, ativo ? 'dg-forte' : 'dg-fino dg-tracejado'), R(344, y, 96, 32, ativo ? 'dg-forte' : 'dg-fosco'), T(392, y + 21, { pequeno: L('pequeno', 'small'), medio: L('médio', 'medium'), grande: L('grande', 'large') }[m], ativo ? '' : 'dg-p'));
     });
-    const sw = c.saida / 1024 * 64;
-    out.push(R(450, 90, 64, 10, '', 2), R(450, 90, sw, 10, 'dg-cheio', 2), T(482, 118, `${c.saida} tok`, 'dg-p'));
+    const sw = c.saida / 1024 * 56;
+    out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw * 2, 56, sw * 2, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida} tok`, 'dg-p'));
     return out;
   },
 };
@@ -271,8 +290,10 @@ export function assinaturaIlha() {
 }
 // selo da estação: anel com a orca e as iniciais
 export function seloEstacao() {
-  const out = [C(60, 60, 54), C(60, 60, 46, 'dg-tracejado'), C(60, 60, 34, 'dg-fosco')];
-  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; out.push(P(`M${60 + 50 * Math.cos(a)},${60 + 50 * Math.sin(a)} L${60 + 54 * Math.cos(a)},${60 + 54 * Math.sin(a)}`)); }
-  const o = orcaMini(); o.setAttribute('x', '28'); o.setAttribute('y', '42'); o.setAttribute('width', '64'); o.setAttribute('height', '32');
-  return s('svg', { viewBox: '0 0 120 120', class: 'selo-estacao', 'aria-hidden': 'true', focusable: 'false' }, out, o, T(60, 94, 'ORC', 'dg-p'));
+  const out = [C(60, 60, 56), C(60, 60, 48, 'dg-tracejado')];
+  for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2; out.push(P(`M${60 + 52 * Math.cos(a)},${60 + 52 * Math.sin(a)} L${60 + 56 * Math.cos(a)},${60 + 56 * Math.sin(a)}`)); }
+  // a silhueta da orca (dorsal alta, mancha do olho, sela atrás da dorsal), nadando dentro do anel
+  const orca = [P('M22,64 C26,54 40,49 56,50 L62,30 L67,51 C78,52 86,55 92,57 L108,52 L101,59 L108,66 L92,62 C82,67 70,72 52,72 C36,72 24,70 22,64 Z', 'selo-orca'),
+    P('M31,59 C34,56 41,56 44,59 C41,61 34,61 31,59 Z', 'selo-mancha'), P('M66,53 C72,52 78,54 82,57 C76,58 70,57 66,53 Z', 'selo-sela'), P('M26,66 C38,70 54,70 70,66', 'selo-ventre'), P('M40,66 C44,72 50,76 56,74 C52,70 48,68 46,66', 'selo-ventre')];
+  return s('svg', { viewBox: '0 0 120 120', class: 'selo-estacao', 'aria-hidden': 'true', focusable: 'false' }, out, orca, T(60, 96, 'ORC', 'selo-sigla'));
 }

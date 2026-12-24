@@ -9,13 +9,13 @@ TXT = 'font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none"'
 
 
 # ---------------- gravuras dos diagramas ----------------
-# Texto gravado: só termos técnicos em inglês (DATA, TRAIN, REGISTRY, DEPLOY, MONITOR, DRIFT, CANARY, ALERT),
+# Texto gravado em português, igual às lições (DADOS, TREINO, REGISTRO, NO AR, MONITOR, DRIFT, CANÁRIO, ALERTA),
 # sempre com 14 px ou mais na tela do computador. Rótulos de gráfico e legendas ficam no HTML do jogo.
 def g_ciclo(w=420, h=270, texto=True):
     """Ciclo de vida do modelo: cinco etapas numa elipse, com uma seta entre cada par (DATA → TRAIN → ... → DATA)."""
     cx, cy, rx, ry = w / 2, h / 2 + 4, 146, 98
-    nomes = ["DATA", "TRAIN", "REGISTRY", "DEPLOY", "MONITOR"]
-    larg = {"DATA": 90, "TRAIN": 100, "REGISTRY": 142, "DEPLOY": 114, "MONITOR": 126} if texto else {n: 40 for n in nomes}
+    nomes = ["DADOS", "TREINO", "REGISTRO", "NO AR", "MONITOR"]
+    larg = {"DADOS": 100, "TREINO": 112, "REGISTRO": 142, "NO AR": 100, "MONITOR": 126} if texto else {n: 40 for n in nomes}
     ang = [-math.pi / 2 + k * 2 * math.pi / 5 for k in range(5)]
     caixas = [(cx + rx * math.cos(a), cy + ry * math.sin(a), larg[n]) for a, n in zip(ang, nomes)]
     fora = lambda p: all(abs(p[0] - x) > lw / 2 + 9 or abs(p[1] - y) > 16 + 9 for x, y, lw in caixas)
@@ -73,7 +73,7 @@ def g_canario(w=220, h=180, texto=True):
     for t in (.25, .5, .75):
         x = x0 + t * (x1 - x0)
         g.append(f'<path d="M{x},{y0} V{y1 - 4}" stroke-width=".8" stroke-dasharray="2 3" opacity=".6"/>')
-    g.append(f'<text x="{x0}" y="28" font-size="17" letter-spacing="1" {TXT}>CANARY</text>')
+    g.append(f'<text x="{x0}" y="28" font-size="17" letter-spacing="1" {TXT}>CANÁRIO</text>')
     return "".join(g)
 
 
@@ -82,7 +82,7 @@ def g_alerta(w=170, h=150, texto=True):
     cx = w / 2
     g = [f'<path d="M{cx},20 L{cx + 40},88 H{cx - 40} Z" stroke-width="2.6" stroke-linejoin="round" fill="currentColor" fill-opacity=".16"/>',
          f'<path d="M{cx},42 V68" stroke-width="4" stroke-linecap="round"/><circle cx="{cx}" cy="78" r="2.8" fill="currentColor" stroke="none"/>',
-         f'<text x="{cx}" y="124" font-size="18" text-anchor="middle" letter-spacing="2" {TXT}>ALERT</text>' if texto else '']
+         f'<text x="{cx}" y="124" font-size="18" text-anchor="middle" letter-spacing="2" {TXT}>ALERTA</text>' if texto else '']
     return "".join(g)
 
 
@@ -100,8 +100,8 @@ def _ala(ax, ay, e=1.0):
          '<path d="M-300,176 C-200,130 -90,156 10,146 C120,136 220,156 320,126 C400,104 470,146 560,156 V240 H-300 Z" fill="#071a2a" opacity=".85"/>',   # fundo do mar
          '</g>']
     for k in range(6):
-        g.append(f'<circle cx="{A.f(ax + (-28 + k * 36) * e)}" cy="{A.f(ay + 52 * e)}" r="{A.f(7 * e)}" fill="#ffb36b" opacity=".6"/>'
-                 f'<circle cx="{A.f(ax + (-28 + k * 36) * e)}" cy="{A.f(ay + 52 * e)}" r="{A.f(14 * e)}" fill="#ffb36b" opacity=".12"/>')
+        g.append(f'<circle cx="{A.f(ax + (-28 + k * 36) * e)}" cy="{A.f(ay + 52 * e)}" r="{A.f(7 * e)}" fill="#dff3ff" opacity=".55"/>'
+                 f'<circle cx="{A.f(ax + (-28 + k * 36) * e)}" cy="{A.f(ay + 52 * e)}" r="{A.f(14 * e)}" fill="#a9d8f0" opacity=".12"/>')
     g.append(f'<circle cx="{A.f(ax + 59 * e)}" cy="{A.f(ay - 64 * e)}" r="{A.f(3.5 * e)}" fill="#e6f6ff" opacity=".9"/>'
              f'<circle cx="{A.f(ax + 59 * e)}" cy="{A.f(ay - 64 * e)}" r="{A.f(12 * e)}" fill="#8fc8ea" opacity=".25"/>')
     return "".join(g)

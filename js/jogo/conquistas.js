@@ -40,6 +40,7 @@ export function selo(c, ganha = true) {
 }
 export function avisoNovas(novas) {
   if (!novas.length) return null;
-  return h('div', { class: 'novas' }, h('p', { class: 'retorno-tit' }, L('Insígnia nova!', 'New insignia!')),
-    h('ul', {}, novas.map(c => h('li', {}, selo(c), h('span', {}, L(c.nome.pt, c.nome.en))))));
+  // uma lâmina de acrílico que acende: a insígnia gravada grande, com halo, e o nome embaixo
+  return h('div', { class: 'novas lamina-insignia' }, h('p', { class: 'retorno-tit' }, novas.length > 1 ? L(`${novas.length} insígnias novas acesas`, `${novas.length} new insignia lit`) : L('Insígnia nova acesa', 'New insignia lit')),
+    h('ul', {}, novas.map(c => h('li', {}, selo(c, true), h('span', {}, h('b', {}, L(c.nome.pt, c.nome.en)), h('small', {}, L(c.desc.pt, c.desc.en)))))));
 }

@@ -30,18 +30,32 @@ export function contexto(c) {
   return null;
 }
 
-// Tabela = placas de instrumento: uma placa por linha, cada coluna uma leitura (rótulo gravado em cima, valor embaixo).
-// No celular as leituras se empilham. Quem usa leitor de tela recebe a tabela de verdade (escondida da vista).
+// Tabela = painéis de instrumento comparados: uma placa por linha (o nome gravado em cima) e, em cada coluna numérica,
+// um mostrador cujo anel enche na proporção do maior valor da coluna (o maior fica aceso). Colunas de texto viram leituras.
+// No celular as placas se empilham. Quem usa leitor de tela recebe a tabela de verdade (escondida da vista).
+const numDe = v => { const m = String(v).replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : null; };
+const formaDe = v => String(v).replace(/[\d.,]+/g, '#').trim();
 function tabela(colunas, linhas, legenda) {
   const val = v => v === '' || v == null ? '—' : typeof v === 'number' ? numeroBR(v) : tx(v);
   const real = h('div', { class: 'visualmente-oculto' }, h('table', {},
     legenda ? h('caption', {}, tx(legenda)) : null,
     h('thead', {}, h('tr', {}, colunas.map(c => h('th', { scope: 'col' }, tx(c))))),
     h('tbody', {}, linhas.map(l => h('tr', {}, l.map(v => h('td', {}, v === '' || v == null ? L('vazio', 'empty') : val(v))))))));
-  const placas = h('div', { class: 'instrumentos', 'aria-hidden': 'true' },
-    linhas.map(l => h('div', { class: `instr instr-${Math.min(colunas.length, 5)}` },
+  // coluna numérica: todos os valores têm número e a mesma forma (mesma unidade), e há pelo menos duas linhas
+  const numerica = colunas.map((_, j) => j > 0 && linhas.length > 1 && linhas.every(l => l[j] !== '' && l[j] != null && numDe(val(l[j])) != null) && new Set(linhas.map(l => formaDe(val(l[j])))).size === 1);
+  const maxCol = colunas.map((_, j) => numerica[j] ? Math.max(...linhas.map(l => Math.abs(numDe(val(l[j]))))) : 0);
+  const placas = h('div', { class: 'instrumentos paineis', 'aria-hidden': 'true' },
+    linhas.map(l => h('div', { class: 'instr painel-comp' },
       h('p', { class: 'instr-tit' }, h('span', { class: 'instr-rot' }, tx(colunas[0])), h('b', {}, val(l[0]))),
-      h('dl', { class: 'instr-leituras' }, l.slice(1).map((v, i) => h('div', { class: typeof v === 'number' ? 'num' : null }, h('dt', {}, tx(colunas[i + 1])), h('dd', { class: v === '' || v == null ? 'vazio' : null }, val(v))))))));
+      h('dl', { class: 'instr-leituras', style: null }, l.slice(1).map((v, i) => {
+        const j = i + 1;
+        if (!numerica[j]) return h('div', { class: 'leitura-tx' }, h('dt', {}, tx(colunas[j])), h('dd', { class: v === '' || v == null ? 'vazio' : null }, val(v)));
+        const n = Math.abs(numDe(val(v))), frac = maxCol[j] ? n / maxCol[j] : 0;
+        const anel = h('span', { class: 'mini-anel' }, h('span', {}, val(v)));
+        anel.style.setProperty('--p', String(Math.round(frac * 100)));
+        return h('div', { class: `leitura-dial${frac >= .999 ? ' maior' : ''}` }, h('dd', {}, anel), h('dt', {}, tx(colunas[j])));
+      })))));
+  placas.querySelectorAll('.instr-leituras').forEach(dl => dl.style.setProperty('--n', String(Math.min(4, dl.childElementCount))));
   return h('figure', { class: 'tabela-instr' }, legenda ? h('figcaption', { 'aria-hidden': 'true' }, tx(legenda)) : null, placas, real);
 }
 
@@ -86,6 +100,8 @@ const TIPOS = {
         return { ok: !!o.certa, porque: o.porque, detalhe: `opcao ${'ABCDEFG'[i]}` };
       },
       marcar(r) { if (ultima >= 0) F.marcarEm(ultima, !!r.ok); },
+      // depois de um erro a escolha é solta (a marca × fica): Verificar só volta quando outra opção for escolhida
+      soltar() { F.inputs.forEach(x => { x.checked = false; }); },
       travar() { F.inputs.forEach(x => { x.disabled = true; }); },
     };
   },
@@ -265,7 +281,7 @@ function barras(c) {
     rotulos.push(h('span', { class: 'gr-rot' }, tx(r)));
   });
   const legenda = h('ul', { class: 'gr-legenda', 'aria-hidden': 'true' }, series.map((se, k) => h('li', {}, h('span', { class: `gr-amostra ${k ? 'a2' : 'a1'}` }), tx(se.nome))),
-    un ? h('li', { class: 'gr-un' }, L(`valores em ${un}`, `values in ${un}`)) : null);
+    un && !String(tx(c.legenda)).includes(un) ? h('li', { class: 'gr-un' }, L(`valores em ${un}`, `values in ${un}`)) : null);
   const tabelaOculta = h('div', { class: 'visualmente-oculto' }, h('table', {}, h('caption', {}, tx(c.legenda) || L('Gráfico de barras', 'Bar chart')),
     h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Faixa', 'Range')), series.map(se => h('th', { scope: 'col' }, tx(se.nome))))),
     h('tbody', {}, c.rotulos.map((r, i) => h('tr', {}, h('th', { scope: 'row' }, tx(r)), series.map(se => h('td', {}, `${numeroBR(se.v[i])}${un ? ` ${un}` : ''}`)))))));
@@ -279,23 +295,24 @@ function barras(c) {
 // Nomes dos controles e das leituras de cada modelo (o mesmo nome pode significar coisas diferentes em modelos diferentes)
 const CTRL = {
   limiar: { pt: 'Limiar de alerta', en: 'Alert threshold' }, fila: { pt: 'Ordem da revisão', en: 'Review order' },
-  divisao: { pt: 'Divisão treino/validação', en: 'Train/validation split' }, ajuste: { pt: 'Ajuste do pré-processamento', en: 'Pre-processing fit' }, coluna: { pt: 'Coluna inspecionado_em', en: 'inspecionado_em column' },
+  divisao: { pt: 'Divisão treino/validação', en: 'Train/validation split' }, ajuste: { pt: 'Pré-processamento', en: 'Pre-processing' }, coluna: { pt: 'Coluna inspecionado_em', en: 'inspecionado_em column' },
   sementes: { pt: 'Sementes por modelo', en: 'Seeds per model' }, regra: { pt: 'Como comparar', en: 'How to compare' },
   replicas: { pt: 'Réplicas', en: 'Replicas' }, lote: { pt: 'Tamanho máximo do lote', en: 'Maximum batch size' }, espera: { pt: 'Espera para juntar o lote (ms)', en: 'Wait to fill the batch (ms)' },
   fatia: { pt: 'Fatia do tráfego (%)', en: 'Traffic slice (%)' }, janela: { pt: 'Janela (minutos)', en: 'Window (minutes)' }, limite: { pt: 'Limite de erros', en: 'Error limit' },
   pedaco: { pt: 'Tamanho do pedaço (tokens)', en: 'Chunk size (tokens)' }, k: { pt: 'Trechos recuperados (k)', en: 'Retrieved chunks (k)' }, reranker: { pt: 'Reordenador', en: 'Reranker' },
-  modelo: { pt: 'Modelo', en: 'Model' }, cache: { pt: 'Cache', en: 'Cache' }, saida: { pt: 'Limite de saída (tokens)', en: 'Output limit (tokens)' },
+  referencia: { pt: 'Referência', en: 'Reference' }, modelo: { pt: 'Modelo', en: 'Model' }, cache: { pt: 'Cache', en: 'Cache' }, saida: { pt: 'Limite de saída (tokens)', en: 'Output limit (tokens)' },
 };
 const CTRL_MODELO = { drift: { limiar: { pt: 'Limiar do PSI', en: 'PSI threshold' }, janela: { pt: 'Janela (horas)', en: 'Window (hours)' } }, canary: { limite: { pt: 'Limite (erro relativo, %)', en: 'Limit (relative error, %)' } } };
+// valores das chaves: rótulo curto (cabe na chave) e, quando precisa, uma nota que aparece embaixo da posição escolhida
 const VAL = {
-  chegada: { pt: 'ordem de chegada', en: 'arrival order' }, escore: { pt: 'maior escore primeiro', en: 'highest score first' },
-  aleatoria: { pt: 'aleatória', en: 'random' }, grupo: { pt: 'por viagem (grupo)', en: 'by voyage (group)' }, temporal: { pt: 'temporal', en: 'by time' },
-  antes: { pt: 'no conjunto inteiro, antes de dividir', en: 'on the whole set, before splitting' }, depois: { pt: 'só no treino, depois de dividir', en: 'on training only, after splitting' },
+  chegada: { pt: 'chegada', en: 'arrival', nota: ['revisa na ordem em que os alertas chegam', 'reviews alerts in the order they arrive'] }, escore: { pt: 'maior escore', en: 'top score', nota: ['revisa primeiro os alertas de escore mais alto', 'reviews the highest-scoring alerts first'] },
+  aleatoria: { pt: 'aleatória', en: 'random', nota: ['linhas sorteadas: a mesma viagem cai dos dois lados', 'random rows: the same trip lands on both sides'] }, grupo: { pt: 'por viagem', en: 'by voyage', nota: ['viagens inteiras de um lado só, meses misturados', 'whole voyages on one side, months mixed'] }, temporal: { pt: 'temporal', en: 'by time', nota: ['validação só com as viagens mais recentes', 'validation only with the most recent voyages'] },
+  antes: { pt: 'conjunto todo', en: 'whole set', nota: ['ajustado antes de dividir: enxerga a validação', 'fitted before splitting: it sees validation'] }, depois: { pt: 'só no treino', en: 'training only', nota: ['ajustado depois de dividir, só com o treino', 'fitted after splitting, on training only'] },
   incluir: { pt: 'incluir', en: 'include' }, remover: { pt: 'remover', en: 'remove' },
-  melhor: { pt: 'melhor rodada de cada', en: 'best run of each' }, media: { pt: 'média de cada', en: 'mean of each' }, pareada: { pt: 'pareada (mesmas sementes)', en: 'paired (same seeds)' },
-  fixa: { pt: 'fixa, todas as horas juntas', en: 'fixed, all hours together' }, sazonal: { pt: 'sazonal, da mesma hora', en: 'seasonal, same hour' },
+  melhor: { pt: 'melhor rodada', en: 'best run', nota: ['compara a melhor rodada de cada modelo', 'compares the best run of each model'] }, media: { pt: 'média', en: 'mean', nota: ['compara a média das sementes de cada modelo', 'compares the mean over seeds of each model'] }, pareada: { pt: 'pareada', en: 'paired', nota: ['as mesmas sementes nos dois modelos, diferença par a par', 'the same seeds on both models, difference pair by pair'] },
+  fixa: { pt: 'fixa', en: 'fixed', nota: ['todas as horas do dia juntas', 'all hours of the day together'] }, sazonal: { pt: 'sazonal', en: 'seasonal', nota: ['compara com a mesma hora de outros dias', 'compares with the same hour on other days'] },
   nao: { pt: 'não', en: 'no' }, sim: { pt: 'sim', en: 'yes' }, exato: { pt: 'exato', en: 'exact' }, semantico: { pt: 'semântico', en: 'semantic' },
-  pequeno: { pt: 'pequeno', en: 'small' }, medio: { pt: 'médio', en: 'medium' }, grande: { pt: 'grande', en: 'large' }, roteado: { pt: 'roteado (pequeno → grande)', en: 'routed (small → large)' },
+  pequeno: { pt: 'pequeno', en: 'small' }, medio: { pt: 'médio', en: 'medium' }, grande: { pt: 'grande', en: 'large' }, roteado: { pt: 'roteado', en: 'routed', nota: ['o pequeno responde; o grande só quando precisa', 'the small one answers; the large one only when needed'] },
 };
 // formato de cada leitura: pct, dec2, dec3, brl, ms, int, h, simnao
 const MET = {
@@ -312,7 +329,8 @@ const MET = {
 };
 const MET_MODELO = { rag: { recall: ['Recall@k', 'Recall@k', 'dec2'] }, sementes: { diferenca: ['Diferença medida', 'Measured difference', 'dec3'] } };
 const nomeCtrl = (m, k) => tx(CTRL_MODELO[m]?.[k] || CTRL[k]) || k;
-const nomeVal = v => (VAL[v] ? tx(VAL[v]) : numeroBR(v));
+const nomeVal = v => (VAL[v] ? L(VAL[v].pt, VAL[v].en) : numeroBR(v));
+const notaVal = v => (VAL[v]?.nota ? L(...VAL[v].nota) : '');
 const defMet = (m, k) => MET_MODELO[m]?.[k] || MET[k] || [k, k, 'dec2'];
 const milhar = n => Math.round(n).toLocaleString(L('pt-BR', 'en-GB'));
 const dec = (n, c) => Number(n).toLocaleString(L('pt-BR', 'en-GB'), { minimumFractionDigits: c, maximumFractionDigits: c });
@@ -330,18 +348,27 @@ function fmt(tipo, v) {
   if (tipo === 'simnao') return v ? L('sim', 'yes') : L('não', 'no');
   return milhar(v);
 }
+// no mostrador redondo o valor precisa caber numa linha: dinheiro acima de mil vira "R$ 5,7 mil"
+function fmtCurto(tipo, v) {
+  if ((tipo === 'brl') && Math.abs(v) >= 1000) return Math.abs(v) >= 1e6 ? `R$ ${dec(v / 1e6, 1)} mi` : `R$ ${dec(v / 1000, 1)} mil`;
+  if (tipo === 'int' && Math.abs(v) >= 10000) return `${dec(v / 1000, 1)} mil`;
+  return fmt(tipo, v);
+}
+// leituras que repetem outra (mesmo valor e mesmo sentido) não aparecem duas vezes
+const DUPLA = [['recall', 'recall_efetivo'], ['pedidos', 'expostos'], ['alertas', 'revisados']];
 const OP = { '>=': ['pelo menos', 'at least', '≥'], '<=': ['no máximo', 'at most', '≤'], '==': ['igual a', 'equal to', '='] };
 
 
-// A simulação é uma placa holográfica: em cima o desenho do modelo (muda na hora com os controles), embaixo os
-// controles gravados (régua deslizante ou chave seletora) e a tecla Rodar. Ao lado, as metas são mostradores que
-// ficam apagados até a primeira rodada e acendem verde-água (cumprida) ou âmbar (não cumprida).
+// A simulação é um console da estação: em cima o desenho do modelo (muda na hora com os controles); embaixo os
+// instrumentos gravados no acrílico: régua com marcas (faixa), régua de posições (números) ou chave giratória (palavras),
+// e a chave de rodar embutida no console. Ao lado ficam os mostradores das metas: apagados até a primeira rodada, depois
+// o anel enche na proporção do valor em relação à meta e acende verde-água (cumprida) ou âmbar (estourada).
 function simulacao(ex) {
   const M = MODELOS[ex.modelo];
   const m = ex.modelo;
   const cfg = { ...(M.padrao || {}), ...ex.inicial };
   let resultado = null, rodada = null, travado = false;
-  const status = h('p', { class: 'sim-status visualmente-oculto', 'aria-live': 'polite' }, L('Mexa nos controles e aperte Rodar simulação.', 'Change the controls and press Run simulation.'));
+  const status = h('p', { class: 'sim-status visualmente-oculto', 'aria-live': 'polite' }, L('Mexa nos controles e ligue a chave Rodar simulação.', 'Change the controls and flip the Run simulation switch.'));
   const desenho = h('div', { class: 'sim-desenho' });
   const redesenhar = () => desenho.replaceChildren(diagramaSim(m, cfg, ex.dados));
   const campos = ex.controles.map(k => {
@@ -352,23 +379,40 @@ function simulacao(ex) {
       const saida = h('output', { for: id, class: 'sim-valor' }, numeroBR(cfg[k]));
       const inp = h('input', { type: 'range', id, min: d.min, max: d.max, step: d.passo, value: cfg[k], class: 'sim-faixa' });
       const casas = String(d.passo).split('.')[1]?.length || 0;
+      const marcas = h('div', { class: 'sim-marcas', 'aria-hidden': 'true' });
+      const nM = Math.min(20, Math.round((d.max - d.min) / d.passo));
+      for (let i = 0; i <= nM; i++) marcas.append(h('i', { class: i % (nM > 10 ? 5 : 1) === 0 ? 'm-longa' : '' }));
       const ler = () => { cfg[k] = +(+inp.value).toFixed(casas); saida.textContent = numeroBR(cfg[k]); inp.setAttribute('aria-valuetext', numeroBR(cfg[k])); mudou(); };
       inp.setAttribute('aria-valuetext', numeroBR(cfg[k]));
       inp.addEventListener('input', ler);
-      return { k, inps: [inp], el: h('div', { class: 'sim-campo' }, h('div', { class: 'sim-rot' }, h('label', { for: id }, rot), saida), inp,
+      return { k, inps: [inp], el: h('div', { class: 'sim-campo sim-regua' }, h('div', { class: 'sim-rot' }, h('label', { for: id }, rot), h('span', { class: 'sim-visor' }, saida)),
+        h('div', { class: 'sim-trilho' }, marcas, inp),
         h('div', { class: 'sim-lim', 'aria-hidden': 'true' }, h('span', {}, numeroBR(d.min)), h('span', {}, numeroBR(d.max)))) };
     }
     const nome = novoId('simop');
     const inps = [];
     const rotId = novoId('simrot');
+    const numerico = d.valores.every(v => typeof v === 'number');
+    const nota = h('p', { class: 'sim-nota' });
+    const ponteiro = h('span', { class: 'chave-ponteiro' });
+    const giro = () => {
+      const i = Math.max(0, d.valores.indexOf(cfg[k]));
+      const n = d.valores.length;
+      ponteiro.style.setProperty('--giro', `${n > 1 ? -60 + i * 120 / (n - 1) : 0}deg`);
+      nota.textContent = notaVal(cfg[k]);
+      nota.hidden = !nota.textContent;
+    };
     const ops = d.valores.map(v => {
       const id = novoId('sv');
-      const r = h('input', { type: 'radio', name: nome, id, value: String(v), class: 'visualmente-oculto', onchange: () => { cfg[k] = v; mudou(); } });
+      const r = h('input', { type: 'radio', name: nome, id, value: String(v), class: 'visualmente-oculto', onchange: () => { cfg[k] = v; giro(); mudou(); } });
       r.checked = v === cfg[k];
       inps.push(r);
-      return h('label', { class: 'sim-op', for: id }, r, h('span', {}, nomeVal(v)));
+      return h('label', { class: 'sim-op', for: id }, r, h('i', { class: 'op-led', 'aria-hidden': 'true' }), h('span', {}, nomeVal(v)));
     });
-    return { k, inps, el: h('div', { class: 'sim-campo sim-opcoes', role: 'radiogroup', 'aria-labelledby': rotId }, h('p', { class: 'sim-rot', id: rotId }, rot), h('div', { class: `sim-ops n${ops.length}` }, ops)) };
+    giro();
+    const forma = numerico ? 'sim-posicoes' : 'sim-chave';
+    return { k, inps, el: h('div', { class: `sim-campo sim-opcoes ${forma}`, role: 'radiogroup', 'aria-labelledby': rotId }, h('p', { class: 'sim-rot', id: rotId }, rot),
+      h('div', { class: 'sim-instr' }, numerico ? null : h('span', { class: 'chave-botao', 'aria-hidden': 'true' }, ponteiro), h('div', { class: `sim-ops n${ops.length}` }, ops)), nota) };
   });
   const metas = h('ul', { class: 'sim-metas' });
   const outras = h('dl', { class: 'sim-outras' });
@@ -377,42 +421,59 @@ function simulacao(ex) {
       const [pt, en, tipo] = defMet(m, g.m);
       const ok = resultado ? cumpre([g], resultado) : null;
       const est = ok == null ? 'espera' : ok ? 'ok' : 'nao';
-      return h('li', { class: `sim-meta ${est}` },
-        h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: 'sm-val' }, resultado ? fmt(tipo, resultado[g.m]) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×')),
+      const v = resultado ? resultado[g.m] : null;
+      // o anel: quanto do caminho até a meta (no máximo, estourar enche e acende âmbar; no mínimo, atingir enche)
+      const frac = v == null ? 0 : typeof v === 'boolean' ? (ok ? 1 : .5) : g.op === '==' ? (ok ? 1 : .5) : g.v ? Math.max(0, Math.min(1, Math.abs(v) / Math.abs(g.v))) : (ok ? 1 : 0);
+      const dial = h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: 'sm-val' }, v != null ? fmtCurto(tipo, v) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×'));
+      dial.style.setProperty('--p', String(Math.round(frac * 100)));
+      return h('li', { class: `sim-meta ${est}` }, dial,
         h('span', { class: 'sm-nome' }, L(pt, en)),
         h('span', { class: 'sm-alvo' }, `${L('meta', 'goal')} ${OP[g.op][2]} ${fmt(tipo, g.v)}`),
         h('span', { class: 'visualmente-oculto' }, resultado ? `: ${fmt(tipo, resultado[g.m])}, ${ok ? L('cumprida', 'met') : L('não cumprida', 'not met')}` : `: ${L('ainda não rodou', 'not run yet')}`));
     }));
     const naMeta = new Set(ex.meta.map(g => g.m));
-    limpar(outras, resultado ? Object.entries(resultado).filter(([k]) => !naMeta.has(k)).map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', {}, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }) : []);
-    outras.hidden = !resultado;
+    const vistos = new Set(naMeta);
+    const lista = resultado ? Object.entries(resultado).filter(([k, v]) => {
+      if (naMeta.has(k)) return false;
+      const par = DUPLA.find(p => p.includes(k));
+      const outro = par && par.find(x => x !== k);
+      if (outro && vistos.has(outro) && resultado[outro] === v) return false;
+      vistos.add(k); return true;
+    }) : [];
+    limpar(outras, lista.map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', {}, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }));
+    outras.hidden = !lista.length;
   }
   function mudou() {
     redesenhar();
-    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); botao.classList.add('primario'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
+    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); botao.classList.add('pedindo'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
     area.dispatchEvent(new Event('change', { bubbles: true }));
   }
-  const botao = h('button', { type: 'button', class: 'btn primario sim-rodar', onclick: rodar }, L('Rodar simulação', 'Run simulation'));
+  // a chave de rodar: um interruptor embutido no console (alavanca + luz), não um botão de formulário
+  const botao = h('button', { type: 'button', class: 'sim-rodar interruptor pedindo', onclick: rodar },
+    h('span', { class: 'int-alavanca', 'aria-hidden': 'true' }, h('i')), h('span', { class: 'int-rot' }, L('Rodar simulação', 'Run simulation')), h('span', { class: 'int-luz', 'aria-hidden': 'true' }));
   function rodar() {
     if (travado) return;
     resultado = calcular(m, cfg, ex.dados);
     rodada = JSON.stringify(cfg);
     area.classList.remove('desatualizada');
     area.classList.add('rodou');
+    botao.classList.add('girou');
+    setTimeout(() => botao.classList.remove('girou'), 500);
     pintarMetas();
     const f = ex.meta.filter(g => !cumpre([g], resultado)).length;
     status.textContent = !f ? L('Todas as metas cumpridas. Aperte Verificar.', 'Every goal met. Press Check.')
       : L(`${f} de ${ex.meta.length} metas ainda não cumpridas.`, `${f} of ${ex.meta.length} goals not met yet.`);
-    botao.classList.toggle('primario', !!f);
+    botao.classList.toggle('pedindo', !!f);
     area.dispatchEvent(new CustomEvent('sim-rodou', { bubbles: true, detail: { ok: !f, faltam: f, total: ex.meta.length } }));
   }
   redesenhar();
   pintarMetas();
   const area = h('div', { class: 'sim' },
-    h('section', { class: 'sim-placa', 'aria-label': L('Placa da simulação', 'Simulation plate') },
+    h('section', { class: 'sim-placa', 'aria-label': L('Console da simulação', 'Simulation console') },
       desenho,
-      h('div', { class: 'sim-controles', role: 'group', 'aria-label': L('Controles', 'Controls') }, campos.map(c => c.el)),
-      h('div', { class: 'sim-acao' }, botao)),
+      h('div', { class: 'sim-console' },
+        h('div', { class: 'sim-controles', role: 'group', 'aria-label': L('Controles', 'Controls') }, campos.map(c => c.el)),
+        h('div', { class: 'sim-acao' }, botao))),
     h('section', { class: 'sim-painel', 'aria-label': L('Metas da simulação', 'Simulation goals') },
       h('p', { class: 'sim-painel-tit' }, L('Metas', 'Goals')), metas, outras, status));
   return {

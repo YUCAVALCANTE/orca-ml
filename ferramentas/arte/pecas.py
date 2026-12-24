@@ -46,7 +46,7 @@ def placa_bicho(nome, estado, pid=None, semente=3, fundo=False):
     esc = w / 700
     if estado == "pensa":
         g += _interrogacao(w, h, max(.8, esc * 1.2))
-        kw = dict(borda="ambar", leds=(None, None, "ambar"), brilho=.8)
+        kw = dict(leds=(None, None, "gelo"), brilho=.8)   # pensar não é alerta: a borda fica gelo, o "?" e a cabeça baixa dizem o estado
     elif estado == "feliz":
         g += _brilhos(w, h, max(.8, esc * 1.2))
         kw = dict(leds=(None, "certo", None), brilho=1.4)

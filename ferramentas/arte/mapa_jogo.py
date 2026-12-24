@@ -13,7 +13,7 @@ from acrilico import f, suave
 # 8–11 na zona escura, 12 e o projeto final no fundo, junto do módulo mais fundo da estação
 def paradas(layout, w, h):
     if layout == "desktop":
-        filas = [(.16, [.16, .42, .70]), (.39, [.83, .61, .38, .17]), (.62, [.18, .41, .63, .82]), (.765, [.62, .36])]
+        filas = [(.15, [.16, .42, .70]), (.365, [.83, .61, .38, .17]), (.58, [.18, .41, .63, .82]), (.80, [.73, .40])]
         pts = []
         for fy, xs in filas:
             for k, fx in enumerate(xs):
@@ -26,7 +26,7 @@ def paradas(layout, w, h):
 
 def faixas(layout):
     """y (fração) das linhas de profundidade: superfície, 200 m, 1000 m, 3000 m (fundo)."""
-    return [.06, .30, .545, .89] if layout == "desktop" else [.035, .31, .56, .925]
+    return [.06, .285, .5, .935] if layout == "desktop" else [.035, .31, .56, .925]
 
 
 def gravura(layout, w, h, semente=21):

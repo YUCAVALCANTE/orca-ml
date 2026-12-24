@@ -7,6 +7,7 @@ import * as E from './estado.js';
 import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCert } from './conta.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { assinaturaIlha, seloEstacao } from './diagramas.js';
+import { icone } from './icones.js';
 
 // O curso fecha com todas as missões e, se o conteúdo tiver projeto final, com ele aprovado (missoes['projeto-final'])
 export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida) && (!C.projeto || !!E.estado().missoes[C.projeto.id]?.concluida);
@@ -108,10 +109,13 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-certifica' }, L('A Estação Pelágica certifica que', 'Pelagic Station certifies that')),
     h('p', { class: 'cert-nome' }, h('label', { for: 'cert-nome', class: 'visualmente-oculto' }, L('Nome no certificado (pode editar)', 'Name on the certificate (editable)')), campo, nomeImpresso),
     h('p', { class: 'cert-texto' },
-      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · MLOps e LLMOps: contrato e linha de base, dados versionados e sem vazamento, experimentos rastreados e comparados com honestidade, registro e promoção com evidência, serviço em lote e em tempo real, implantação gradual com shadow, canário e rollback, monitoramento de drift e de rótulos atrasados, consistência de atributos, RAG avaliado, agentes com permissões e controle humano, avaliação de LLMs com segurança e custo, governança e resposta a incidentes, resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
-        `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps: contract and baseline, versioned leak-free data, tracked and honestly compared experiments, evidence-based registry and promotion, batch and online serving, gradual rollout with shadow, canary and rollback, monitoring of drift and delayed labels, feature consistency, evaluated RAG, agents with permissions and human control, LLM evaluation with safety and cost, governance and incident response, solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome), h('span', { class: 'cert-tema' }, ` · ${tx(m.tema)}`)))),
-    conquistas.length ? h('ul', { class: 'cert-selos', 'aria-label': L('Insígnias', 'Insignia') }, conquistas.map(c => h('li', {}, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
+      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · MLOps e LLMOps${notaProjeto != null ? `, com o projeto final aprovado com ${notaProjeto} de 100` : ''}.`,
+        `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps${notaProjeto != null ? `, with the final project passed at ${notaProjeto} out of 100` : ''}.`)),
+    // os 12 conveses como marcas gravadas (o tema de cada um fica para o leitor de tela e para quem passa o mouse)
+    h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze mundos', 'The twelve worlds') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
+      h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, icone(m.icone)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
+      h('span', { class: 'visualmente-oculto' }, `: ${tx(m.tema)}`)))),
+    conquistas.length ? h('ul', { class: `cert-selos n${Math.min(conquistas.length, 8)}`, 'aria-label': L('Insígnias', 'Insignia') }, conquistas.map(c => h('li', {}, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('div', { class: 'cert-pe' },
       h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
       h('div', { class: 'cert-selo-est' }, seloEstacao()),

@@ -253,12 +253,12 @@ function telaMundo(n) {
           const d = dominio(C, id);
           const acao = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
           return h('li', { class: `cap ${sit}${i === proxI ? ' proxima' : ''}` },
-            h('span', { class: 'cap-n', 'aria-hidden': 'true' }, sit === 'concluida' ? '✓' : String(i + 1)),
+            h('span', { class: 'cap-n', 'aria-hidden': 'true' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1)),
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag alerta' }, t('desafioAto')) : null),
               h('p', { class: 'cap-sit' }, sit === 'travada' ? L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`) : ESTADO[sit] || sit,
-                d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null)),
-            sit === 'travada' ? h('span', { class: 'cap-trava', 'aria-hidden': 'true' }, icone('cadeado'))
+                d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null)),
+            sit === 'travada' ? null
               : h('a', { class: `btn ${i === proxI ? 'primario' : 'secundario'} mini`, href: `#/missao/${id}`, 'aria-label': `${acao}: ${tx(mi.titulo)}` }, acao));
         }))),
       h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el)),

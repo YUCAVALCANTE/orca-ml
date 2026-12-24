@@ -102,7 +102,7 @@ def orca(estado="normal", pid="orca", semente=11):
     ventre = amostrar(T([(3, 8), (34, 10), (70, 11), (104, 22), (150, 40), (182, 50), (232, 56), (288, 56), (318, 46),
                          (338, 16), (360, -8), (384, -18), (408, -12), (422, 2), (426, 18), (416, 30), (382, 42),
                          (330, 58), (270, 70), (208, 74), (148, 69), (88, 57), (42, 43), (16, 29), (4, 17)]) + T([(3, 8)]), 6)
-    sela = amostrar(T([(296, -66), (322, -62), (352, -55), (384, -45), (398, -36), (372, -36), (342, -42), (314, -48), (300, -56)]) + T([(296, -66)]), 8)
+    sela = amostrar(T([(292, -68), (322, -64), (354, -57), (388, -46), (406, -34), (384, -30), (352, -36), (318, -44), (298, -54)]) + T([(292, -68)]), 8)
 
     d = [f'<clipPath id="{pid}-corpo"><path d="{d_corpo}"/></clipPath>',
          f'<mask id="{pid}-preto" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="400"><rect width="700" height="400" fill="#000"/>'
@@ -122,9 +122,9 @@ def orca(estado="normal", pid="orca", semente=11):
         g.append(f'<g clip-path="url(#{pid}-corpo)">{pontilhar(rnd, poly, n, borda=10, base=.3)}</g>')
         g.append(f'<path d="{polilinha(poly)} Z" stroke-width="1.1" opacity=".9"/>')
     # sela: cinza = meio-tom (área fosca fraca + pontilhado médio + borda suave), bem visível atrás da dorsal
-    g.append(f'<path d="{polilinha(sela)} Z" fill="currentColor" stroke="none" opacity=".2"/>')
-    g.append(pontilhar(rnd, sela, 520, borda=6, base=.5, op=(.35, .8)))
-    g.append(f'<path d="{polilinha(sela)} Z" stroke-width=".7" opacity=".55" stroke-dasharray="3 2"/>')
+    g.append(f'<path d="{polilinha(sela)} Z" fill="currentColor" stroke="none" opacity=".34"/>')
+    g.append(pontilhar(rnd, sela, 900, borda=6, base=.55, op=(.45, .9)))
+    g.append(f'<path d="{polilinha(sela)} Z" stroke-width="1" opacity=".8" stroke-dasharray="4 2"/>')
     # ---- nadadeiras ----
     g.append(_hachura_reta(dorsal + [dorsal[0]], -72, 3.4, lambda t: .75 if t < -.15 else .42, f"{pid}-dor"))
     g.append(f'<path d="{polilinha(dorsal)} Z" stroke-width="1.3" opacity=".95"/>')
@@ -152,35 +152,37 @@ def orca(estado="normal", pid="orca", semente=11):
 # ============================== FOCA-COMUM (filhote) ==============================
 def foca(estado="normal", pid="foca", semente=21):
     """Foca-comum filhote deitada de barriga, de perfil, cabeça redonda erguida à esquerda, curiosa. Caixa 400 × 240."""
+    X = lambda x: x if x <= 150 else 150 + (x - 150) * .78     # o corpo encurta; a cabeça fica do mesmo tamanho
+    XY = lambda pts: [(X(x), y) for x, y in pts]
     rnd = random.Random(semente)
     feliz, pensa = estado == "feliz", estado == "pensa"
     # perfil de cima (focinho → testa redonda → nuca → dorso → base das nadadeiras traseiras)
-    top_c = [(38, 112), (42, 98), (52, 78), (70, 58), (96, 46), (124, 50), (144, 66), (156, 86), (184, 100), (228, 112),
-             (272, 126), (306, 140), (334, 154)]
+    top_c = XY([(38, 112), (42, 96), (52, 74), (70, 52), (98, 40), (126, 44), (146, 62), (158, 86), (184, 100), (228, 112),
+             (272, 126), (306, 140), (334, 154)])
     # perfil de baixo (queixo → peito → barriga reta no chão → base das traseiras)
-    bot_c = [(38, 112), (44, 122), (56, 134), (72, 154), (92, 174), (124, 190), (170, 200), (222, 202), (270, 196),
-             (308, 186), (334, 172)]
+    bot_c = XY([(38, 112), (44, 122), (56, 134), (72, 154), (92, 174), (124, 190), (170, 200), (222, 202), (270, 196),
+             (308, 186), (334, 172)])
     top, bot = amostrar(top_c, 10), amostrar(bot_c, 10)
-    traseira = [(332, 154), (346, 146), (364, 138), (380, 134), (376, 148), (362, 158), (378, 166), (388, 178), (370, 182),
-                (352, 178), (334, 172)]
+    traseira = [(X(332) + (x - 332), y) for x, y in [(332, 154), (346, 146), (364, 138), (380, 134), (376, 148), (362, 158), (378, 166), (388, 178), (370, 182),
+                (352, 178), (334, 172)]]
     d_corpo = suave(top_c) + "".join(f" L{f(x)},{f(y)}" for x, y in []) + " " + suave(bot_c[::-1]).replace("M", "L", 1) + " Z"
     d = [f'<clipPath id="{pid}-c"><path d="{d_corpo}"/></clipPath>']
     g = []
     # pelagem: hachura que segue o corpo, acesa no dorso (luz de cima) e rala na barriga, que é mais clara de pelo mas
     # fica na sombra do próprio corpo
     op = lambda v: .9 if v < .12 else .66 if v < .3 else .44 if v < .55 else .3 if v < .8 else .5
-    g.append(f'<g clip-path="url(#{pid}-c)">{_hachura_corpo(top, bot, 38, 336, [i / 30 for i in range(1, 30)], rnd, op, .8, 2.5)}</g>')
+    g.append(f'<g clip-path="url(#{pid}-c)">{_hachura_corpo(top, bot, 38, X(336), [i / 30 for i in range(1, 30)], rnd, op, .8, 2.5)}</g>')
     # a cabeça redonda ganha arcos concêntricos de volume (testa e bochecha), como a gravura de um globo
-    cx, cy = 100, 92
+    cx, cy = 100, 90
     g.append(f'<g clip-path="url(#{pid}-c)">' + "".join(
         f'<path d="M{f(cx - r * .95)},{f(cy - r * .1)} A{r},{r} 0 0 1 {f(cx + r * .6)},{f(cy - r * .78)}" stroke-width=".7" opacity="{f(.55 - k * .07)}"/>'
-        for k, r in enumerate((14, 22, 30, 38, 46))) + '</g>')
+        for k, r in enumerate((14, 22, 30, 38, 46, 52))) + '</g>')
     # pintas da foca-comum: pequenas, irregulares, mais densas no dorso; cada uma é um tufo de hachura cruzada mais
     # densa (gravura), nunca preto sólido
     pintas = []
     for _ in range(60):
         for _t in range(80):
-            px = rnd.uniform(120, 330)
+            px = rnd.uniform(120, X(330))
             yt, yb = interp(top, px), interp(bot, px)
             v = rnd.random() ** 1.6                           # mais perto do dorso
             py = yt + 6 + v * (yb - yt - 16)
@@ -203,13 +205,14 @@ def foca(estado="normal", pid="foca", semente=21):
     trs = amostrar(traseira, 4)
     g.append(_hachura_reta(trs, -12, 2.6, lambda t: .7 if t < 0 else .5, f"{pid}-tr"))
     g.append(f'<path d="{polilinha(trs)}" stroke-width="1.3"/>')
-    g.append(f'<path d="M336,163 C350,160 360,160 372,163" stroke-width=".9" opacity=".8"/>')   # divisão entre as duas
-    g.append("".join(f'<path d="M{348 + i * 7},{150 - i * 3} l7,-4" stroke-width=".7" opacity=".7"/>' for i in range(4)))
+    dx = X(332) - 332
+    g.append(f'<path d="M{f(336 + dx)},163 C{f(350 + dx)},160 {f(360 + dx)},160 {f(372 + dx)},163" stroke-width=".9" opacity=".8"/>')   # divisão entre as duas
+    g.append("".join(f'<path d="M{f(348 + dx + i * 7)},{150 - i * 3} l7,-4" stroke-width=".7" opacity=".7"/>' for i in range(4)))
     # nadadeira dianteira: curta, presa ao flanco, apoiada no chão, com as unhas à mostra
-    fr = amostrar([(146, 168), (142, 184), (148, 200), (164, 208), (180, 206), (174, 194), (168, 180), (164, 168)], 4)
+    fr = amostrar(XY([(146, 168), (142, 184), (148, 200), (164, 208), (180, 206), (174, 194), (168, 180), (164, 168)]), 4)
     g.append(_hachura_reta(fr, 70, 2.4, lambda t: .75, f"{pid}-fr"))
     g.append(f'<path d="{polilinha(fr)}" stroke-width="1.3"/>')
-    g.append("".join(f'<path d="M{164 + i * 4},{207 - i * .5} l1.5,4" stroke-width="1.2" stroke-linecap="round"/>' for i in range(4)))
+    g.append("".join(f'<path d="M{f(X(164) + i * 3.4)},{207 - i * .5} l1.5,4" stroke-width="1.2" stroke-linecap="round"/>' for i in range(4)))
     # rosto: focinho curto e definido, almofadas dos bigodes, narinas em V no alto do focinho, olho grande e escuro
     g.append(f'<path d="M40,100 q-6,8 -1,15" stroke-width="1.4"/>')
     g.append(f'<path d="M45,92 l-4,6 M51,91 l1,6" stroke-width="1.5" stroke-linecap="round"/>')        # narinas em V
@@ -220,7 +223,7 @@ def foca(estado="normal", pid="foca", semente=21):
         sy = 104 + k * 2
         g.append(f'<path d="M{46 - (k % 2) * 3},{sy} q-14,{-4 + k * 1.4} -30,{-6 + k * 3.2}" stroke-width=".7" opacity=".85"/>')
     g.append(f'<path d="M48,{122 if not feliz else 121} q8,{5 if feliz else 2} 16,{-1 if feliz else 0}" stroke-width="1.2"/>')  # boca
-    _olho(g, 88, 80, 9.5, 10.5, estado, 3.2)
+    _olho(g, 88, 78, 10.5, 11.5, estado, 3.4)
     g.append(f'<path d="M80,64 q6,-4 12,-1 M84,58 l2,-5" stroke-width=".8" opacity=".8"/>')          # pelos de sobrancelha
     g.append(f'<circle cx="118" cy="86" r="1.8" fill="currentColor" stroke="none"/>')                # ouvido sem orelha
     giro = -6 if feliz else (4 if pensa else 0)
@@ -239,9 +242,9 @@ def jubarte(estado="normal", pid="jub", semente=31):
     ox, oy = 26, 150
     ergue = -14 if feliz else (4 if pensa else 0)
     T = lambda pts: [(ox + x, oy + y + (ergue * max(0, (x - 420) / 300) ** 2 if x > 420 else 0)) for x, y in pts]
-    top_c = T([(0, 4), (14, -22), (50, -52), (108, -80), (180, -98), (256, -106), (330, -102), (392, -90), (436, -78),
+    top_c = T([(0, 4), (14, -20), (50, -46), (108, -68), (180, -82), (256, -88), (330, -86), (392, -78), (436, -70),
                (478, -60), (522, -40), (566, -23), (604, -13), (640, -10), (676, -12), (712, -15), (742, -17)])
-    bot_c = T([(0, 4), (10, 32), (44, 70), (100, 104), (172, 124), (250, 128), (322, 114), (388, 88), (448, 58), (506, 32),
+    bot_c = T([(0, 4), (10, 30), (44, 62), (100, 90), (172, 106), (250, 108), (322, 98), (388, 78), (448, 52), (506, 30),
                (556, 17), (600, 10), (640, 8), (676, 10), (712, 13), (746, 16)])
     # entalhe com a borda de fuga serrilhada dos dois lobos (marca da jubarte)
     serra = []
@@ -263,13 +266,14 @@ def jubarte(estado="normal", pid="jub", semente=31):
              + _hachura_reta([(ox + 630, oy - 24), (ox + 760, oy - 24), (ox + 760, oy + 24), (ox + 630, oy + 24)], 4, 3.2, lambda t: .55, f"{pid}-cau")
              + '</g>')
     # pregas ventrais: muitas linhas do queixo até o umbigo, a barriga é clara
-    for k in range(12):
-        y0 = 16 + k * 5.6
-        g.append(f'<path d="M{ox + 14 + k * 3},{oy + y0} C{ox + 110},{oy + y0 + 26 + k * 2} {ox + 230},{oy + y0 + 36 + k} {ox + 340 - k * 6},{oy + 70 + k * 3}" '
-                 f'stroke-width=".9" opacity=".85" clip-path="url(#{pid}-c)"/>')
+    g.append(f'<path d="M{ox + 8},{oy + 14} C{ox + 120},{oy + 60} {ox + 250},{oy + 84} {ox + 360},{oy + 104} L{ox + 360},{oy + 140} L{ox},{oy + 140} Z" fill="currentColor" stroke="none" opacity=".16" clip-path="url(#{pid}-c)"/>')
+    for k in range(16):
+        y0 = 14 + k * 4.6
+        g.append(f'<path d="M{ox + 12 + k * 2.6},{oy + y0} C{ox + 110},{oy + y0 + 22 + k * 1.6} {ox + 230},{oy + y0 + 30 + k * .8} {ox + 350 - k * 5},{oy + 62 + k * 2.6}" '
+                 f'stroke-width="1.25" opacity=".95" clip-path="url(#{pid}-c)"/>')
     # tubérculos: calombos grandes, em fileiras no alto da cabeça e na mandíbula
     for k in range(12):
-        tx, ty = ox + 16 + k * 12, oy - 16 - k * 5.6 + (k % 2) * 5
+        tx, ty = ox + 16 + k * 12, oy - 15 - k * 4.8 + (k % 2) * 5
         g.append(f'<circle cx="{f(tx)}" cy="{f(ty)}" r="4.4" fill="currentColor" fill-opacity=".4" stroke-width="1.3"/>'
                  f'<circle cx="{f(tx - .8)}" cy="{f(ty - .8)}" r="1" fill="currentColor" stroke="none"/>')
     for k in range(8):
@@ -281,21 +285,21 @@ def jubarte(estado="normal", pid="jub", semente=31):
         g.append(f'<circle cx="{f(cx_)}" cy="{f(cy_)}" r="{f(r)}" stroke-width="1.1" fill="currentColor" fill-opacity=".45"/>'
                  f'<circle cx="{f(cx_)}" cy="{f(cy_)}" r="{f(r * .35)}" fill="{ESCURO}" stroke="none"/>')
     for k in range(3):
-        sx, sy = ox + 300 + k * 26, oy - 96 + k * 5
+        sx, sy = ox + 300 + k * 26, oy - 80 + k * 5
         g.append(f'<path d="M{sx},{sy} l34,14 M{sx + 4},{sy - 4} l30,13" stroke-width="1.3" opacity=".85" clip-path="url(#{pid}-c)"/>')
     # dorsal pequena sobre a corcova
-    dor = T([(436, -78), (452, -92), (468, -106), (478, -101), (490, -70)])
+    dor = T([(436, -70), (452, -84), (468, -98), (478, -93), (490, -62)])
     g.append(f'<path d="{suave(dor)}" stroke-width="1.3" fill="currentColor" fill-opacity=".2"/>')
     # peitoral: MUITO longa (um terço do corpo), branca, com a borda de ataque ondulada por nódulos
     ataque = []
-    a0, a1 = (ox + 150, oy + 86), (ox + 420, oy + 206)
+    a0, a1 = (ox + 150, oy + 76), (ox + 420, oy + 196)
     for k in range(41):
         t = k / 40
         x, y = a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t
         nx, ny = -.4, .9                       # para fora (frente/baixo)
         b = 4.2 * abs(math.sin(t * math.pi * 10)) * (1 - t * .5)
         ataque.append((x + nx * b, y + ny * b))
-    fuga = amostrar([(ox + 420, oy + 206), (ox + 404, oy + 192), (ox + 352, oy + 160), (ox + 296, oy + 130), (ox + 240, oy + 106), (ox + 190, oy + 90)], 6)
+    fuga = amostrar([(ox + 420, oy + 196), (ox + 404, oy + 182), (ox + 352, oy + 150), (ox + 296, oy + 120), (ox + 240, oy + 96), (ox + 190, oy + 80)], 6)
     pei = ataque + fuga
     g.append(f'<path d="{polilinha(pei)} Z" fill="currentColor" stroke="none" opacity=".55"/>')
     g.append(pontilhar(rnd, pei, 520, borda=8, base=.35))
@@ -306,11 +310,11 @@ def jubarte(estado="normal", pid="jub", semente=31):
     _olho(g, ox + 182, oy + 4, 7, 5.4, estado, 2.4)
     if not feliz:  # sobrancelha séria de comandante
         g.append(f'<path d="M{ox + 170},{oy - 9} Q{ox + 180},{oy - 14} {ox + 192},{oy - 9}" stroke-width="1.3" opacity=".85"/>')
-    g.append(f'<path d="M{ox + 150},{oy - 96} q6,-4 12,0 M{ox + 152},{oy - 92} q5,-3 10,0" stroke-width="1"/>')   # respiradouro duplo
+    g.append(f'<path d="M{ox + 150},{oy - 80} q6,-4 12,0 M{ox + 152},{oy - 76} q5,-3 10,0" stroke-width="1"/>')   # respiradouro duplo
     giro = -5 if feliz else (4 if pensa else 0)
     corpo_g = f'<g transform="rotate({giro} 420 200)">{"".join(g)}</g>'
     if feliz:  # o borrifo da jubarte: coluna larga e espessa de gotas, gravada em pontos
-        bx, by = ox + 150, oy - 104
+        bx, by = ox + 150, oy - 88
         gotas = []
         for _ in range(260):
             h = rnd.random() ** .7

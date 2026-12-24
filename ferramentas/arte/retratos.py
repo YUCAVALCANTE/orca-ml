@@ -5,19 +5,25 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
-# recorte (x0, y0, x1, y1) em pixels da gravação grande: cabeça, olho e dorsal dentro do quadro, proporção 4:3
-RECORTE = {"orca": (30, 34, 370, 289), "dani": (26, 40, 252, 210), "ilha": (16, 2, 256, 182)}
+# recorte (x0, y0, x1, y1) em frações da gravação grande: o bicho INTEIRO (focinho, nadadeiras e cauda) dentro do quadro;
+# a arte encaixa na plaquinha sem distorcer, centrada
+RECORTE = {"orca": (.06, .08, .94, .80), "dani": (.07, .12, .90, .85), "ilha": (.05, .06, .95, .885)}
 W, H, BASE = 240, 180, 14
 
 
 def retrato(src, caixa):
-    arte = Image.open(src).convert("RGBA").crop(caixa).resize((W - 12, H - BASE - 10), Image.LANCZOS)
+    im = Image.open(src).convert("RGBA")
+    x0, y0, x1, y1 = caixa
+    arte = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+    cw, ch = W - 16, H - BASE - 14
+    e = min(cw / arte.width, ch / arte.height)
+    arte = arte.resize((round(arte.width * e), round(arte.height * e)), Image.LANCZOS)
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(out)
     # a plaquinha: acrílico quase invisível, filete aceso em cima e nas laterais
     d.rounded_rectangle((2, 2, W - 3, H - BASE), radius=5, fill=(10, 36, 56, 235), outline=(169, 216, 240, 150), width=1)
     d.line((8, 3, W - 9, 3), fill=(223, 243, 255, 230), width=1)
-    out.alpha_composite(arte, (6, 6))
+    out.alpha_composite(arte, ((W - arte.width) // 2, 6 + (ch - arte.height) // 2 + 2))
     # brilho da luz que sobe da base
     luz = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(luz).rectangle((10, H - BASE - 10, W - 10, H - BASE - 2), fill=(169, 216, 240, 90))
