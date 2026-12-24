@@ -28,9 +28,9 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fontes/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fontes.css?v=4">
-<link rel="stylesheet" href="../css/ementa.css?v=4">
-<link rel="stylesheet" href="../css/ementa-mapa.css?v=4">
+<link rel="stylesheet" href="../css/fontes.css?v=5">
+<link rel="stylesheet" href="../css/ementa.css?v=5">
+<link rel="stylesheet" href="../css/ementa-mapa.css?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -204,7 +204,7 @@
       <ol class="atos"><li><b><span data-pt="Ato 1" data-en="Act 1">Ato 1</span></b> <span data-pt="Reconhecer" data-en="Recognise">Reconhecer</span> <span class="atos-n"><span data-pt="mundos 1–3" data-en="worlds 1–3">mundos 1–3</span></span></li><li><b><span data-pt="Ato 2" data-en="Act 2">Ato 2</span></b> <span data-pt="Construir" data-en="Build">Construir</span> <span class="atos-n"><span data-pt="mundos 4–6" data-en="worlds 4–6">mundos 4–6</span></span></li><li><b><span data-pt="Ato 3" data-en="Act 3">Ato 3</span></b> <span data-pt="Diagnosticar" data-en="Diagnose">Diagnosticar</span> <span class="atos-n"><span data-pt="mundos 7–9" data-en="worlds 7–9">mundos 7–9</span></span></li><li><b><span data-pt="Ato 4" data-en="Act 4">Ato 4</span></b> <span data-pt="Defender" data-en="Defend">Defender</span> <span class="atos-n"><span data-pt="mundos 10–12" data-en="worlds 10–12">mundos 10–12</span></span></li></ol>
       <div class="mapa mapa-celular" data-mapa>
         <div class="descida">
-          <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-fundo-cel.webp" width="780" height="2000"><img src="../img/mapa-fundo.webp" alt="" width="1440" height="1100" loading="lazy"></picture>
+          <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-jogo-cel.webp" width="780" height="2600"><img src="../img/mapa-jogo.webp" alt="" width="1440" height="1100" loading="lazy"></picture>
           <ol class="paradas" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">
             <li class="parada pd-1">
               <button type="button" class="no" data-mundo="1" aria-controls="placa" aria-pressed="true">
@@ -284,7 +284,7 @@
           </ol>
         </div>
         <div class="placa placa-acr" id="placa" aria-live="polite">
-          <img class="placa-retrato" src="../img/bichos/retrato-orca.webp" alt="" width="160" height="160" loading="lazy">
+          <img class="placa-retrato" src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180" loading="lazy">
           
           <article class="m-det" id="mundo-01" data-mundo="1" aria-labelledby="mt-1">
             <p class="m-ato"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></p>
@@ -442,7 +442,7 @@
   <section id="missao" class="faixa" aria-labelledby="missao-t">
     <p class="kicker"><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></p>
     <h2 id="missao-t" data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</h2>
-    <ol class="ciclo"><li><span class="c-n" aria-hidden="true">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Receber o alerta e achar o problema." data-en="Get the alert and spot the problem.">Receber o alerta e achar o problema.</span></li><li><span class="c-n" aria-hidden="true">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Registrar a hipótese ou o resultado esperado." data-en="Write down the hypothesis or expected result.">Registrar a hipótese ou o resultado esperado.</span></li><li><span class="c-n" aria-hidden="true">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Mexer no pipeline, nas versões ou nos alertas." data-en="Change the pipeline, versions or alerts.">Mexer no pipeline, nas versões ou nos alertas.</span></li><li><span class="c-n" aria-hidden="true">04</span><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Comparar o que aconteceu com os critérios." data-en="Compare what happened with the criteria.">Comparar o que aconteceu com os critérios.</span></li><li><span class="c-n" aria-hidden="true">05</span><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></li><li><span class="c-n" aria-hidden="true">06</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
+    <div class="placa-acr trilha-placa"><ol class="trilha ciclo"><li><span class="c-n" aria-hidden="true">01</span><span class="c-tx"><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Receber o alerta e achar o problema." data-en="Get the alert and spot the problem.">Receber o alerta e achar o problema.</span></span></li><li><span class="c-n" aria-hidden="true">02</span><span class="c-tx"><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Registrar a hipótese ou o resultado esperado." data-en="Write down the hypothesis or expected result.">Registrar a hipótese ou o resultado esperado.</span></span></li><li><span class="c-n" aria-hidden="true">03</span><span class="c-tx"><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Mexer no pipeline, nas versões ou nos alertas." data-en="Change the pipeline, versions or alerts.">Mexer no pipeline, nas versões ou nos alertas.</span></span></li><li><span class="c-n" aria-hidden="true">04</span><span class="c-tx"><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Comparar o que aconteceu com os critérios." data-en="Compare what happened with the criteria.">Comparar o que aconteceu com os critérios.</span></span></li><li><span class="c-n" aria-hidden="true">05</span><span class="c-tx"><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></span></li><li><span class="c-n" aria-hidden="true">06</span><span class="c-tx"><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></span></li></ol></div>
 
       <div class="pg placa-acr" id="jogar" data-pergunta="rodadas">
         <div class="pg-topo">
@@ -450,7 +450,7 @@
           <h3 data-pt="O modelo silencioso" data-en="The silent model">O modelo silencioso</h3>
           <p class="pg-convite" data-pt="A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz." data-en="Dani the seal wants to act on every alert. Look at the three sonar readings and choose what the station does.">A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz.</p>
         </div>
-        <div class="pg-fala"><img class="pg-guia" src="../img/bichos/retrato-orca.webp" alt="" width="160" height="160" loading="lazy"><div class="pg-balao"><div role="status" data-certo-pt="É essa. Leia o porquê na resposta." data-certo-en="That is the one. Read why on the answer." data-errado-pt="Ainda não. Leia o motivo na resposta e tente outra." data-errado-en="Not yet. Read why on the answer and try another." data-acabou-pt="Missão cumprida!" data-acabou-en="Mission done!"><p data-fala><span data-pt="Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?" data-en="Listen to the signal before touching the model. What does it prove, and what does it not prove yet?">Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?</span></p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>
+        <div class="pg-fala"><span class="mini-placa pg-guia"><img src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180"></span><div class="pg-balao"><div role="status" data-certo-pt="É essa. Leia o porquê na resposta." data-certo-en="That is the one. Read why on the answer." data-errado-pt="Ainda não. Leia o motivo na resposta e tente outra." data-errado-en="Not yet. Read why on the answer and try another." data-acabou-pt="Missão cumprida!" data-acabou-en="Mission done!"><p data-fala><span data-pt="Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?" data-en="Listen to the signal before touching the model. What does it prove, and what does it not prove yet?">Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?</span></p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>
         <div class="pg-rodada" data-rodada="1">
           <div class="pg-tela">
             <p class="pg-aviso"><span data-pt="Dados simulados" data-en="Simulated data">Dados simulados</span></p>
@@ -500,20 +500,20 @@
           </div>
         </div>
         <div class="pg-fim" data-fim hidden>
-          <img class="pg-amigo" src="../img/bichos/retrato-dani.webp" alt="" width="160" height="160" loading="lazy">
+          <span class="mini-placa pg-amigo"><img src="../img/bichos/cabeca-dani-feliz.webp" alt="" width="240" height="180"></span>
           <div><h4 data-pt="A estação segue confiável" data-en="The station stays trustworthy">A estação segue confiável</h4><p data-pt="O mesmo alerta pediu três respostas diferentes: investigar, corrigir o dado e reverter. A Dani anotou a regra: primeiro a evidência, depois o botão." data-en="The same alert called for three different answers: investigate, fix the data and roll back. Dani wrote down the rule: evidence first, button later.">O mesmo alerta pediu três respostas diferentes: investigar, corrigir o dado e reverter. A Dani anotou a regra: primeiro a evidência, depois o botão.</p>
           <button type="button" class="btn" data-denovo><span data-pt="Jogar de novo" data-en="Play again">Jogar de novo</span></button></div>
         </div>
         <noscript><p>Para jogar aqui, ligue o JavaScript do navegador. / Turn on JavaScript to play here.</p></noscript>
-      </div>
-      <details class="pg-mais placa-acr"><summary><span data-pt="Como essa missão funciona no jogo" data-en="How this mission works in the game">Como essa missão funciona no jogo</span></summary>
+        <details class="pg-mais"><summary><span data-pt="Como essa missão funciona no jogo" data-en="How this mission works in the game">Como essa missão funciona no jogo</span></summary>
         <ol class="demo-linha">
           <li><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso." data-en="A classifier had 90% recall on validation. In operation, one variable&#x27;s distribution shifts and labels arrive late.">Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso.</p></li>
           <li><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação." data-en="You compare histograms, volume, latency and the available metrics and choose an alert and an investigation plan.">Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação.</p></li>
           <li class="ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter." data-en="Input drift is a signal, not proof of degradation. Without representative labels you can&#x27;t confirm current recall: investigate before retraining or rolling back.">Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter.</p></li>
           <li><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?" data-en="The labels arrived and the drop is confirmed. Which rollback and re-evaluation criteria do you propose?">Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?</p></li>
         </ol>
-      </details>
+        </details>
+      </div>
   </section>
 
   <section id="personagens" class="faixa" aria-labelledby="pers-t">
@@ -521,15 +521,15 @@
     <h2 id="pers-t" data-pt="Quem está com você na Estação Pelágica" data-en="Who is with you at Pelagic Station">Quem está com você na Estação Pelágica</h2>
     <ul class="pers">
         <li class="pers-orca">
-          <div class="p-placa"><img src="../img/bichos/orca-normal-fundo.webp" alt="" width="640" height="385" loading="lazy"></div>
+          <div class="p-placa"><img src="../img/bichos/orca-normal-fundo.webp" alt="" width="640" height="385" decoding="async"></div>
           <div class="p-tx"><h3>Orca</h3><p class="p-papel" data-pt="Guia · orca, operadora da estação" data-en="Guide · orca, station operator">Guia · orca, operadora da estação</p><p class="p-desc" data-pt="Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua." data-en="Listens to the ocean of data like sonar. She shows the signals and asks what they prove, but the call to roll back is yours.">Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua.</p></div>
         </li>
         <li class="pers-dani">
-          <div class="p-placa"><img src="../img/bichos/dani-normal-fundo.webp" alt="" width="420" height="272" loading="lazy"></div>
+          <div class="p-placa"><img src="../img/bichos/dani-normal-fundo.webp" alt="" width="420" height="272" decoding="async"></div>
           <div class="p-tx"><h3>Dani</h3><p class="p-papel" data-pt="Aprendiz · foca-filhote" data-en="Apprentice · harbour seal pup">Aprendiz · foca-filhote</p><p class="p-desc" data-pt="Engenheira júnior da estação. Quer retreinar a cada alerta, e as reações apressadas dela são o ponto de partida dos incidentes." data-en="The station&#x27;s junior engineer. She wants to retrain at every alert, and her hasty reactions are where incidents start.">Engenheira júnior da estação. Quer retreinar a cada alerta, e as reações apressadas dela são o ponto de partida dos incidentes.</p></div>
         </li>
         <li class="pers-ilha">
-          <div class="p-placa"><img src="../img/bichos/ilha-normal-fundo.webp" alt="" width="420" height="208" loading="lazy"></div>
+          <div class="p-placa"><img src="../img/bichos/ilha-normal-fundo.webp" alt="" width="420" height="208" decoding="async"></div>
           <div class="p-tx"><h3>Comandante Ilha</h3><p class="p-papel" data-pt="Mentora · baleia-jubarte, chefe de operações" data-en="Mentor · humpback whale, head of operations">Mentora · baleia-jubarte, chefe de operações</p><p class="p-desc" data-pt="Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final." data-en="Answers for the station when something goes wrong. She questions every result: what if there are no labels? Who approves this agent? She is the one who signs off the final project.">Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final.</p></div>
         </li>
     </ul>
@@ -555,7 +555,7 @@
   <section id="principios" class="faixa" aria-labelledby="princ-t">
     <p class="kicker"><span data-pt="Princípios" data-en="Principles">Princípios</span></p>
     <h2 id="princ-t" data-pt="Operar com responsabilidade" data-en="Operate responsibly">Operar com responsabilidade</h2>
-    <ul class="princ"><li><span class="c-n" aria-hidden="true">01</span><b data-pt="Nada de dado pessoal" data-en="No personal data">Nada de dado pessoal</b><span data-pt="Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado." data-en="No personal data goes to AI services. Everything at the station is simulated.">Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado.</span></li><li><span class="c-n" aria-hidden="true">02</span><b data-pt="Autonomia com limites" data-en="Autonomy with limits">Autonomia com limites</b><span data-pt="Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente." data-en="Agents get minimal permissions and a person in control. Quality and cost are assessed separately.">Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente.</span></li><li><span class="c-n" aria-hidden="true">03</span><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no ranking, no lost progress for being away for days.">Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.</span></li><li><span class="c-n" aria-hidden="true">04</span><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone.">Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.</span></li></ul>
+    <div class="placa-acr trilha-placa"><ol class="trilha princ"><li><span class="c-n" aria-hidden="true">01</span><span class="c-tx"><b data-pt="Nada de dado pessoal" data-en="No personal data">Nada de dado pessoal</b><span data-pt="Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado." data-en="No personal data goes to AI services. Everything at the station is simulated.">Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado.</span></span></li><li><span class="c-n" aria-hidden="true">02</span><span class="c-tx"><b data-pt="Autonomia com limites" data-en="Autonomy with limits">Autonomia com limites</b><span data-pt="Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente." data-en="Agents get minimal permissions and a person in control. Quality and cost are assessed separately.">Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente.</span></span></li><li><span class="c-n" aria-hidden="true">03</span><span class="c-tx"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no ranking, no lost progress for being away for days.">Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.</span></span></li><li><span class="c-n" aria-hidden="true">04</span><span class="c-tx"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone.">Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.</span></span></li></ol></div>
   </section>
 </main>
 
@@ -565,6 +565,6 @@
   <p class="links"><a href="/orca-ml/"><span data-pt="Jogar" data-en="Play">Jogar</span></a><a href="../aulas/"><span data-pt="Aulas em texto" data-en="Lessons in text">Aulas em texto</span></a><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/orca-ml.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a><a href="https://github.com/YUCAVALCANTE/orca-ml"><span data-pt="Código" data-en="Code">Código</span></a></p>
   <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
 </footer>
-<script src="../js/site.js?v=4"></script>
+<script src="../js/site.js?v=5"></script>
 </body>
 </html>

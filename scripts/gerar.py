@@ -2,7 +2,7 @@
 """Gera ementa/index.html com a mesma identidade do jogo: a sala de controle da Estação Pelágica, as placas de
 acrílico gravadas e acesas pela borda, a Orca, a Dani e a Comandante Ilha nas suas placas e o mapa da descida com as
 13 paradas. As imagens vêm de img/ (as mesmas do jogo); o estilo fica em css/ementa.css; as posições das placas e das
-paradas, lidas de img/cena-lugares.json e img/mapa-paradas.json, vão para css/ementa-mapa.css (a CSP não aceita
+paradas, lidas de img/cena-lugares.json e img/mapa-jogo-paradas.json, vão para css/ementa-mapa.css (a CSP não aceita
 estilo inline).
 
 Fonte única: nomes de mundos, temas, atos, missões, simulações e a rubrica do projeto final vêm de conteudo/jogo.json
@@ -23,7 +23,7 @@ ler = lambda p: json.loads((RAIZ / p).read_text(encoding="utf-8"))
 S = ler("conteudo/site.json")
 J = ler("conteudo/jogo.json")
 LUG = ler("img/cena-lugares.json")
-PAR = ler("img/mapa-paradas.json")
+PAR = ler("img/mapa-jogo-paradas.json")  # o mesmo mapa do jogo
 MED = ler("img/bichos/medidas.json")
 HORAS = int(re.search(r'"courseWorkload": "PT(\d+)H"', (RAIZ / "ferramentas" / "gerar_pagina.py").read_text(encoding="utf-8")).group(1))
 
@@ -43,7 +43,7 @@ def tam_webp(nome_arq):
     raise ValueError(nome_arq)
 
 
-TAMD, TAMC = tam_webp("mapa-fundo.webp"), tam_webp("mapa-fundo-cel.webp")
+TAMD, TAMC = tam_webp("mapa-jogo.webp"), tam_webp("mapa-jogo-cel.webp")
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
 URL = f"https://yucavalcante.com/{S['slug']}/ementa/"
@@ -144,12 +144,12 @@ mapa_html = f'''
       <ol class="atos">{atos_html}</ol>
       <div class="mapa mapa-celular" data-mapa>
         <div class="descida">
-          <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-fundo-cel.webp" width="{TAMC[0]}" height="{TAMC[1]}"><img src="../img/mapa-fundo.webp" alt="" width="{TAMD[0]}" height="{TAMD[1]}" loading="lazy"></picture>
+          <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-jogo-cel.webp" width="{TAMC[0]}" height="{TAMC[1]}"><img src="../img/mapa-jogo.webp" alt="" width="{TAMD[0]}" height="{TAMD[1]}" loading="lazy"></picture>
           <ol class="paradas" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{"".join(paradas)}
           </ol>
         </div>
         <div class="placa placa-acr" id="placa" aria-live="polite">
-          <img class="placa-retrato" src="../img/bichos/retrato-orca.webp" alt="" width="160" height="160" loading="lazy">
+          <img class="placa-retrato" src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180" loading="lazy">
           {"".join(det(m) for m in MUNDOS)}
           <div class="placa-nav">
             <button type="button" class="btn" data-passo="-1">{T(L("← Anterior", "← Previous"))}</button>
@@ -160,7 +160,7 @@ mapa_html = f'''
       </div>'''
 
 # ---------- ciclo de uma missão e a missão de exemplo para jogar ----------
-ciclo_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span>{T(c["nome"], "b")}{T(c["desc"])}</li>' for k, c in enumerate(S["ciclo"], 1))
+ciclo_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span><span class="c-tx">{T(c["nome"], "b")}{T(c["desc"])}</span></li>' for k, c in enumerate(S["ciclo"], 1))
 md, PG = S["missao_demo"], S["pergunta"]
 # os gráficos das leituras são desenhos simples; aqui ganham as cores do jogo (gelo e halo; âmbar só no alerta)
 TROCA = {"#7fb2ff": "#a9d8f0", "#9cc4ff": "#a9d8f0", "#e8f4ff": "#dff3ff", "IBM Plex Sans, sans-serif": "IBM Plex Mono, monospace"}
@@ -207,43 +207,42 @@ missao_html = f'''
           {T(md["titulo"], "h3")}
           {T(PG["convite"], "p", "pg-convite")}
         </div>
-        <div class="pg-fala"><img class="pg-guia" src="../img/bichos/retrato-orca.webp" alt="" width="160" height="160" loading="lazy"><div class="pg-balao"><div role="status" data-certo-pt="{a(certo["pt"])}" data-certo-en="{a(certo["en"])}" data-errado-pt="{a(errado["pt"])}" data-errado-en="{a(errado["en"])}" data-acabou-pt="{a(acabou["pt"])}" data-acabou-en="{a(acabou["en"])}"><p data-fala>{T(PG["comeco"])}</p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>{rodadas}
+        <div class="pg-fala"><span class="mini-placa pg-guia"><img src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180"></span><div class="pg-balao"><div role="status" data-certo-pt="{a(certo["pt"])}" data-certo-en="{a(certo["en"])}" data-errado-pt="{a(errado["pt"])}" data-errado-en="{a(errado["en"])}" data-acabou-pt="{a(acabou["pt"])}" data-acabou-en="{a(acabou["en"])}"><p data-fala>{T(PG["comeco"])}</p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>{rodadas}
         <div class="pg-fim" data-fim hidden>
-          <img class="pg-amigo" src="../img/bichos/retrato-{PG["amigo"]}.webp" alt="" width="160" height="160" loading="lazy">
+          <span class="mini-placa pg-amigo"><img src="../img/bichos/cabeca-{PG["amigo"]}-feliz.webp" alt="" width="240" height="180"></span>
           <div>{T(PG["fim"]["titulo"], "h4")}{T(PG["fim"]["texto"], "p")}
           <button type="button" class="btn" data-denovo>{T(L("Jogar de novo", "Play again"))}</button></div>
         </div>
         <noscript><p>Para jogar aqui, ligue o JavaScript do navegador. / Turn on JavaScript to play here.</p></noscript>
-      </div>
-      <details class="pg-mais placa-acr"><summary>{T(L("Como essa missão funciona no jogo", "How this mission works in the game"))}</summary>
+        <details class="pg-mais"><summary>{T(L("Como essa missão funciona no jogo", "How this mission works in the game"))}</summary>
         <ol class="demo-linha">
           <li>{T(L("A situação", "The situation"), "h4")}{T(md["cena"], "p")}</li>
           <li>{T(L("O que você faz", "What you do"), "h4")}{T(md["acao"], "p")}</li>
           <li class="ok">{T(L("Como sabe que acertou", "How you know you got it"), "h4")}{T(md["criterio"], "p")}</li>
           <li>{T(L("E se mudar?", "What if it changes?"), "h4")}{T(md["transferencia"], "p")}</li>
         </ol>
-      </details>'''
+        </details>
+      </div>'''
 
 # ---------- personagens: as mesmas placas do jogo ----------
 pers_html = "".join(
     f'''
         <li class="pers-{p["arte"]}">
-          <div class="p-placa"><img src="../img/bichos/{p["arte"]}-normal-fundo.webp" alt="" width="{MED[p["arte"]]["largura"]}" height="{MED[p["arte"]]["altura"]}" loading="lazy"></div>
+          <div class="p-placa"><img src="../img/bichos/{p["arte"]}-normal-fundo.webp" alt="" width="{MED[p["arte"]]["largura"]}" height="{MED[p["arte"]]["altura"]}" decoding="async"></div>
           <div class="p-tx"><h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p", "p-desc")}</div>
         </li>''' for p in S["personagens"])
 
 # ---------- projeto final: rubrica do jogo ----------
-maior = max(d["peso"] for d in DIM)
 rub_html = "".join(
     f'<li class="rb-{d["id"]}"><span class="r-topo">{T(d["nome"], "b")}<span class="r-peso">{d["peso"]}%</span></span><span class="r-barra" aria-hidden="true"><i></i></span>{T(r["ev"], "span", "r-ev")}</li>'
     for d, r in zip(DIM, S["rubrica"]))
 nota = L(f"Aprovação a partir de {minimo} pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as {n_missoes} missões e o projeto recebe um certificado de curso livre de {HORAS} horas.",
          f"You pass from {minimo} points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the {n_missoes} missions and the project earns a {HORAS}-hour free-course certificate.")
-princ_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span>{T(p["t"], "b")}{T(p["d"])}</li>' for k, p in enumerate(S["principios"], 1))
+princ_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span><span class="c-tx">{T(p["t"], "b")}{T(p["d"])}</span></li>' for k, p in enumerate(S["principios"], 1))
 
 # ---------- posições (CSS gerado: a página não usa estilo inline) ----------
 pct = lambda v, t: f"{v * 100 / t:.2f}%"
-css = ["/* Gerado por scripts/gerar.py a partir de img/cena-lugares.json e img/mapa-paradas.json. Não edite à mão. */"]
+css = ["/* Gerado por scripts/gerar.py a partir de img/cena-lugares.json e img/mapa-jogo-paradas.json. Não edite à mão. */"]
 D, Cc = LUG["desktop"], LUG["celular"]
 for q, _ in BICHOS:
     p = D[q]
@@ -251,7 +250,7 @@ for q, _ in BICHOS:
 for k, (x, y) in enumerate(PAR["desktop"], 1):
     css.append(f".pd-{k} {{ left: {pct(x, TAMD[0])}; top: {pct(y, TAMD[1])}; }}")
 for d in DIM:
-    css.append(f".rb-{d['id']} .r-barra i {{ width: {d['peso'] * 100 / maior:.2f}%; }}")
+    css.append(f".rb-{d['id']} .r-barra i {{ width: {d['peso']}%; }}")
 cel = ["@media (max-width: 760px) {"]
 for q, _ in BICHOS:
     if q in Cc:
@@ -260,9 +259,7 @@ for q, _ in BICHOS:
 cel.append("}")
 cel.append("@media (max-width: 900px) {")
 for k, (x, y) in enumerate(PAR["celular"], 1):
-    cel.append(f"  .pd-{k} {{ left: {pct(x, TAMC[0])}; top: {pct(y, TAMC[1])}; }}")
-    if x / TAMC[0] > .55:
-        cel.append(f"  .pd-{k} {{ transform: translate(calc(-100% + 22px), -22px); }} .pd-{k} .no, .pd-{k} a {{ flex-direction: row-reverse; text-align: right; }}")
+    cel.append(f"  .parada.pd-{k} {{ left: {pct(x, TAMC[0])}; top: {pct(y, TAMC[1])}; width: calc({pct(TAMC[0] - x, TAMC[0])} - 8px); }}")
 cel.append(f"  .descida {{ aspect-ratio: {TAMC[0]} / {TAMC[1]}; }}")
 cel.append("}")
 css.append(f".descida {{ aspect-ratio: {TAMD[0]} / {TAMD[1]}; }}")
@@ -383,7 +380,7 @@ pagina = f'''<!doctype html>
   <section id="missao" class="faixa" aria-labelledby="missao-t">
     <p class="kicker">{T(L("Ciclo de jogo", "Game loop"))}</p>
     {T(L("Como funciona uma missão", "How a mission works"), "h2", "", ' id="missao-t"')}
-    <ol class="ciclo">{ciclo_html}</ol>
+    <div class="placa-acr trilha-placa"><ol class="trilha ciclo">{ciclo_html}</ol></div>
 {missao_html}
   </section>
 
@@ -414,7 +411,7 @@ pagina = f'''<!doctype html>
   <section id="principios" class="faixa" aria-labelledby="princ-t">
     <p class="kicker">{T(L("Princípios", "Principles"))}</p>
     {T(S["principios_titulo"], "h2", "", ' id="princ-t"')}
-    <ul class="princ">{princ_html}</ul>
+    <div class="placa-acr trilha-placa"><ol class="trilha princ">{princ_html}</ol></div>
   </section>
 </main>
 

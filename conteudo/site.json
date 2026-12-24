@@ -7,7 +7,7 @@
   "pt": "Colocar modelos no ar. E manter.",
   "en": "Put models into production. And keep them there."
  },
- "versao_css": 4,
+ "versao_css": 5,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
