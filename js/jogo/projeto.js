@@ -3,11 +3,12 @@
 // uma escolha crítica (que põe a operação em risco grave) reprova sozinha. Dá para refazer; vale a melhor nota aprovada.
 // Aprovado, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado).
 import { t, tx, L } from './i18n.js';
-import { h, rico, fala, anunciar, limpar } from './ui.js';
+import { h, rico, anunciar, limpar, nomeCurto } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
-import { orcaViva } from './mascote.js';
+import { placaViva } from './mascote.js';
+import { diagramaProjeto, assinaturaIlha } from './diagramas.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas } from './progresso.js';
@@ -30,14 +31,27 @@ export function avaliarProjeto(P, escolhas) {
   return { nota, dims, criticas, essFalhas, aprovado: nota >= P.minimo && !criticas.length && !essFalhas.length };
 }
 
+// um mostrador redondo: o anel acende na fração (verde-água cheio, âmbar parcial; apagado antes de ter valor)
+export function mostrador(rot, valor, max, { grande = false, sub = '' } = {}) {
+  const frac = valor == null ? 0 : Math.max(0, Math.min(1, valor / max));
+  const est = valor == null ? 'apagado' : frac >= .999 ? 'cheio' : frac >= .5 ? 'parcial' : 'baixo';
+  const anel = h('span', { class: 'dial-anel', 'aria-hidden': 'true' }, h('b', {}, valor == null ? String(max) : String(valor)), h('small', {}, valor == null ? L('pts', 'pts') : `/${max}`));
+  anel.style.setProperty('--p', String(Math.round(frac * 100)));
+  return h('li', { class: `dial ${est}${grande ? ' grande' : ''}` }, anel, h('span', { class: 'dial-rot' }, rot, sub ? h('small', {}, sub) : null),
+    h('span', { class: 'visualmente-oculto' }, valor == null ? `: ${max} ${L('pontos', 'points')}` : `: ${valor} ${L('de', 'of')} ${max}`));
+}
+
 export function telaProjeto(C, raiz) {
   const P = C.projeto;
   if (totalFeitas(C) < C.ordem.length) { location.hash = '#/'; return; }
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
-  const vivo = orcaViva({ classe: 'no-palco' });
-  const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
-  const dizer = txt => limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt));
+  raiz.querySelector('.palco')?.classList.add('palco-projeto');
+  // no projeto final a Comandante Ilha é quem está em cena: ela pergunta, ela avalia e ela assina
+  const ilha = placaViva('ilha', { classe: 'no-palco' });
+  const balaoCorpo = h('div', { class: 'balao-corpo' });
+  const balao = h('div', { class: 'balao balao-ponta', role: 'status' }, h('p', { class: 'balao-quem' }, nomeCurto('ilha')), balaoCorpo);
+  F.lado.append(h('div', { class: 'lado-base fala-ilha' }, balao, h('div', { class: 'lado-figura' }, ilha.el)));
+  const dizer = (...k) => limpar(balaoCorpo).append(...k.map(x => typeof x === 'string' ? h('p', {}, x) : x));
   const escolhas = [];
   const antes = idsGanhas(C, E.estado());
   const dimNome = id => tx((P.dimensoes || []).find(d => d.id === id)?.nome) || id;
@@ -46,34 +60,41 @@ export function telaProjeto(C, raiz) {
 
   function abertura() {
     F.progresso(0); F.contar(0, P.decisoes.length);
+    ilha.reagir(null);
     const melhor = E.estado().missoes[P.id]?.nota;
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)),
-      fala('ilha', rico(P.cenario)),
-      h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como),
-        P.dimensoes ? h('ul', { class: 'dim-lista' }, P.dimensoes.map(d => h('li', {}, h('b', {}, tx(d.nome)), ` · ${d.peso} ${L('pontos', 'points')}`))) : null),
+      h('section', { class: 'vigia caso' }, h('div', { class: 'vigia-diagrama' }, diagramaProjeto()), rico(P.cenario, 'div', { class: 'caso-texto' })),
+      h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
+      h('section', { class: 'painel-dims', 'aria-labelledby': 'dims-t' }, h('h2', { id: 'dims-t', class: 'rot-gravado' }, L('Como eu vou avaliar', 'How I will grade it')),
+        h('ul', { class: 'dials' }, (P.dimensoes || []).map(d => mostrador(tx(d.nome), null, d.peso)))),
       melhor ? h('p', { class: 'small' }, L(`Sua melhor nota aprovada até agora: ${melhor}.`, `Your best passing score so far: ${melhor}.`)) : null);
-    dizer(L(`${P.decisoes.length} decisões, sem dicas. Aqui é você quem decide; eu só observo.`, `${P.decisoes.length} decisions, no hints. You decide here; I just watch.`));
+    dizer(L(`Quero o seu desenho do Rota v4 antes de assinar. São ${P.decisoes.length} decisões, sem dicas.`, `I want your design for Rota v4 before I sign. ${P.decisoes.length} decisions, no hints.`),
+      L(`Eu aprovo a partir de ${P.minimo} pontos, desde que cada decisão essencial tenha pelo menos metade dos pontos. Uma escolha que ponha a operação em risco grave reprova sozinha.`, `I approve from ${P.minimo} points, as long as every essential decision gets at least half its points. A choice that puts the operation at serious risk fails on its own.`));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn primario', onclick: () => { i = 0; decisao(); } }, L('Começar o projeto', 'Start the project')));
     focar();
   }
 
+  const PERGUNTAS = [['Com que evidência você decide isso?', 'On what evidence do you decide this?'], ['E se der errado, quem percebe e em quanto tempo?', 'And if it goes wrong, who notices and how fast?'],
+    ['Me convença com número, não com opinião.', 'Convince me with numbers, not opinion.'], ['O que isso custa para a fiscalização?', 'What does this cost the inspection team?']];
   function decisao() {
     F.progresso((i + 1) / (P.decisoes.length + 1)); F.contar(i + 1, P.decisoes.length);
+    ilha.reagir('pensa');
     const d = P.decisoes[i];
     const x = montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
-    const aviso = h('p', { class: 'retorno aviso', hidden: true, role: 'status' });
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${L('decisão', 'decision')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)} · ${dimNome(d.dimensao)}`),
-      h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), x.el, aviso);
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${L('decisão', 'decision')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)}`),
+      h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), h('div', { class: 'vigia resposta' }, x.el), h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
     if (escolhas[i] != null) { const r = F.corpo.querySelectorAll('input[type=radio]')[escolhas[i]]; if (r) r.checked = true; }
-    dizer(L('Pense no que a Comandante Ilha vai perguntar: com que evidência, e o que acontece se der errado?', 'Think about what Commander Ilha will ask: on what evidence, and what happens if it goes wrong?'));
-    limpar(F.botoes).append(
-      i > 0 ? h('button', { type: 'button', class: 'btn', onclick: () => { i--; decisao(); } }, L('Voltar', 'Back')) : null,
-      h('button', { type: 'button', class: 'btn primario', onclick: () => {
-        const marcada = [...F.corpo.querySelectorAll('input[type=radio]')].findIndex(r => r.checked);
-        if (marcada < 0) { aviso.hidden = false; aviso.textContent = t('escolhaUma'); anunciar(t('escolhaUma')); return; }
-        escolhas[i] = marcada;
-        i++; i < P.decisoes.length ? decisao() : parecer();
-      } }, i === P.decisoes.length - 1 ? L('Entregar o projeto', 'Hand in the project') : L('Registrar a decisão', 'Record the decision')));
+    dizer(L(...PERGUNTAS[i % PERGUNTAS.length]));
+    const ultima = i === P.decisoes.length - 1;
+    const bOk = h('button', { type: 'button', class: 'btn primario verificar', onclick: () => {
+      const marcada = [...F.corpo.querySelectorAll('input[type=radio]')].findIndex(r => r.checked);
+      if (marcada < 0) { dizer(h('div', { class: 'retorno aviso' }, h('p', { class: 'retorno-tit' }, t('escolhaUma')))); anunciar(t('escolhaUma')); return; }
+      escolhas[i] = marcada;
+      i++; i < P.decisoes.length ? decisao() : parecer();
+    } }, ultima ? L('Entregar o projeto', 'Hand in the project') : L('Registrar', 'Record'));
+    const atualizar = () => { const pronto = x.pronto(); bOk.setAttribute('aria-disabled', String(!pronto)); bOk.classList.toggle('apagado', !pronto); };
+    x.el.addEventListener('change', atualizar); atualizar();
+    limpar(F.botoes).append(i > 0 ? h('button', { type: 'button', class: 'btn secundario', onclick: () => { i--; decisao(); } }, L('Voltar', 'Back')) : null, bOk);
     focar();
   }
 
@@ -86,38 +107,44 @@ export function telaProjeto(C, raiz) {
       m.nota = Math.max(m.nota || 0, A.nota);
       E.concluirMissao(P.id);
       E.registrarAtividade(); E.salvar();
-      som.fim(); vivo.reagir('feliz');
-    } else { E.registrarAtividade(); E.salvar(); vivo.reagir('pensa'); }
+      som.fim(); ilha.reagir('feliz');
+    } else { E.registrarAtividade(); E.salvar(); ilha.reagir('pensa'); }
     const novas = novasDesde(C, E.estado(), antes);
     const motivos = [];
     if (A.nota < P.minimo) motivos.push(L(`A nota ficou abaixo de ${P.minimo}.`, `The score is below ${P.minimo}.`));
     A.criticas.forEach(d => motivos.push(L(`Escolha crítica em “${tx(d.tema)}”: ela põe a operação em risco grave e reprova sozinha.`, `Critical choice in “${tx(d.tema)}”: it puts the operation at serious risk and fails on its own.`)));
     A.essFalhas.forEach(d => motivos.push(L(`“${tx(d.tema)}” é essencial e ficou com menos da metade dos pontos.`, `“${tx(d.tema)}” is essential and got less than half its points.`)));
+    const perdeu = P.decisoes.filter((d, k) => d.opcoes[escolhas[k]].pontos < maxDe(d)).length;
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')),
       h('h1', { tabindex: '-1' }, A.aprovado ? L('A Comandante Ilha aprovou o Rota v4', 'Commander Ilha approved Rota v4') : L('A Comandante Ilha pediu ajustes', 'Commander Ilha asked for changes')),
-      h('div', { class: `nota-placa ${A.aprovado ? 'ok' : 'nao'}` },
-        h('p', { class: 'nota-num' }, h('b', {}, String(A.nota)), h('span', {}, L(` de 100 · mínimo ${P.minimo}`, ` out of 100 · minimum ${P.minimo}`))),
-        h('p', { class: 'nota-est' }, h('span', { 'aria-hidden': 'true' }, A.aprovado ? '✓ ' : '✕ '), A.aprovado ? L('Aprovado', 'Passed') : L('Ainda não aprovado', 'Not passed yet')),
-        h('ul', { class: 'dims' }, A.dims.map(d => {
-          const barra = h('i'); barra.style.width = `${d.peso ? Math.round(d.pontos / d.peso * 100) : 0}%`;
-          return h('li', {}, h('span', { class: 'dim-n' }, tx(d.nome)), h('span', { class: 'dim-trilho', 'aria-hidden': 'true' }, barra), h('span', { class: 'dim-v' }, `${d.pontos}/${d.peso}`));
-        }))),
-      motivos.length ? h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Por que não passou', 'Why it did not pass')), h('ul', {}, motivos.map(m => h('li', {}, m)))) : null,
+      h('section', { class: `vigia nota-placa ${A.aprovado ? 'ok' : 'nao'}` },
+        h('div', { class: 'nota-cab' },
+          h('p', { class: 'nota-num' }, h('b', {}, String(A.nota)), h('span', {}, L(` de 100 · aprovação a partir de ${P.minimo}`, ` out of 100 · pass from ${P.minimo}`))),
+          h('p', { class: 'nota-est' }, h('span', { 'aria-hidden': 'true' }, A.aprovado ? '✓ ' : '× '), A.aprovado ? L('Aprovado', 'Passed') : L('Ainda não aprovado', 'Not passed yet'))),
+        h('ul', { class: 'dims dials' }, A.dims.map(d => mostrador(tx(d.nome), d.pontos, d.peso)))),
+      h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
       avisoNovas(novas),
       h('h2', {}, L('O porquê de cada escolha', 'The reason behind each choice')),
+      h('p', { class: 'sub' }, perdeu === 1 ? L('Abri a decisão em que você perdeu pontos; as outras estão fechadas.', 'I opened the decision where you lost points; the others are closed.') : perdeu ? L(`Abri as ${perdeu} decisões em que você perdeu pontos; as outras estão fechadas.`, `I opened the ${perdeu} decisions where you lost points; the others are closed.`) : L('Você levou todos os pontos em todas as decisões.', 'You took every point in every decision.')),
       h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => {
         const o = d.opcoes[escolhas[k]], mx = maxDe(d);
         const cls = o.critica ? 'critica' : o.pontos === mx ? 'cheio' : 'parcial';
-        return h('li', { class: cls },
-          h('p', { class: 'par-tit' }, h('span', { 'aria-hidden': 'true' }, o.critica ? '✕ ' : o.pontos === mx ? '✓ ' : '◐ '), `${tx(d.tema)} · ${dimNome(d.dimensao)} · ${o.pontos}/${mx}`,
+        const det = h('details', {},
+          h('summary', {}, h('span', { class: 'par-glifo', 'aria-hidden': 'true' }, o.critica ? '×' : o.pontos === mx ? '✓' : '!'),
+            h('span', { class: 'par-tema' }, `${k + 1}. ${tx(d.tema)}`),
             (P.essenciais || []).includes(d.id) ? h('span', { class: 'tag' }, L('essencial', 'essential')) : null,
-            o.critica ? h('span', { class: 'tag alerta' }, L('crítica', 'critical')) : null),
-          rico(o.texto, 'p', { class: 'par-esc' }), rico(o.porque));
+            o.critica ? h('span', { class: 'tag alerta' }, L('crítica', 'critical')) : null,
+            h('span', { class: 'par-pts' }, `${o.pontos}/${mx}`)),
+          h('p', { class: 'par-dim' }, dimNome(d.dimensao)), rico(o.texto, 'p', { class: 'par-esc' }), rico(o.porque));
+        det.open = o.pontos < mx;
+        return h('li', { class: cls }, det);
       })));
-    dizer(A.aprovado ? L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. É isso que mantém um modelo no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. That is what keeps a model live.')
-      : L('Leia o porquê de cada escolha e refaça. Vale a melhor tentativa.', 'Read the reason behind each choice and redo it. Your best attempt counts.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn', onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o projeto', 'Redo the project')),
-      E.estado().missoes[P.id]?.concluida ? h('a', { class: 'btn primario', href: '#/certificado' }, t('certificado')) : null);
+    // a Ilha fala e assina
+    dizer(...(A.aprovado ? [L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. Pode pôr no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. You can ship it.')]
+      : [h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Ainda não assino, por isto:', 'I won\'t sign yet, because:')), h('ul', {}, motivos.map(m => h('li', {}, m)))), L('Leia o porquê de cada escolha e refaça. Vale a melhor tentativa.', 'Read the reason behind each choice and redo it. Your best attempt counts.')]),
+    A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha, mentora de campo', 'Commander Ilha, field mentor'))) : null);
+    limpar(F.botoes).append(h('button', { type: 'button', class: `btn ${A.aprovado ? 'secundario' : 'primario'}`, onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o projeto', 'Redo the project')),
+      E.estado().missoes[P.id]?.concluida ? h('a', { class: `btn ${A.aprovado ? 'primario' : 'secundario'}`, href: '#/certificado' }, t('certificado')) : null);
     focar();
     anunciar(`${F.corpo.querySelector('h1').textContent}. ${A.nota}/100`);
   }

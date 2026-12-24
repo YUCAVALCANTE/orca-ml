@@ -46,6 +46,9 @@ export async function responder(p, ex, certo = true) {
   } else if (ex.tipo === 'numero') {
     await corpo.locator('input.num-campo').fill(String(ex.resposta).replace('.', ','));
   } else throw new Error('tipo ' + ex.tipo);
+  // a certeza (pedida nas etapas, menos na simulação e no caso novo)
+  const cz = corpo.locator('.certeza .cz');
+  if (await cz.count() && !(await corpo.locator('.certeza input:checked').count())) await cz.nth(1).click();
 }
 
 export const botao = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome });
@@ -78,7 +81,7 @@ export async function fazerProjeto(p, base) {
   for (const [k, d] of C.projeto.decisoes.entries()) {
     const melhor = d.opcoes.reduce((m, o, i) => o.pontos > d.opcoes[m].pontos ? i : m, 0);
     await p.locator('.foco-corpo .fichas label').nth(melhor).click();
-    await botao(p, k === C.projeto.decisoes.length - 1 ? 'Entregar o projeto' : 'Registrar a decisão').click();
+    await botao(p, k === C.projeto.decisoes.length - 1 ? 'Entregar o projeto' : 'Registrar').click();
   }
   await p.locator('.parecer').waitFor();
 }

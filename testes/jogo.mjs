@@ -84,7 +84,7 @@ const kCrit = P.decisoes.findIndex(d => d.opcoes.some(o => o.critica));
 for (const [k, d] of P.decisoes.entries()) {
   const i = k === kCrit ? d.opcoes.findIndex(o => o.critica) : d.opcoes.reduce((m, o, j) => o.pontos > d.opcoes[m].pontos ? j : m, 0);
   await p.locator('.foco-corpo .fichas label').nth(i).click();
-  await botao(p, k === P.decisoes.length - 1 ? 'Entregar o projeto' : 'Registrar a decisão').click();
+  await botao(p, k === P.decisoes.length - 1 ? 'Entregar o projeto' : 'Registrar').click();
 }
 await p.locator('.parecer').waitFor();
 ok((await p.locator('.foco-corpo h1').textContent()).includes('pediu ajustes'), 'escolha crítica reprova sozinha');

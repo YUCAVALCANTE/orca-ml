@@ -101,7 +101,7 @@ for (const [rot, disp] of telas) {
         await auditar(p, n(`pergunta (${a.tipo})`));
         if (a.tipo === 'sim') { await p.locator('.sim-rodar').click(); await auditar(p, n('simulação rodada')); }
         await botao(p, 'Verificar').click(); await auditar(p, n(`aviso (${a.tipo})`));
-        await botao(p, 'Pedir dica').click();
+        await p.locator('.piso-botoes .btn').first().click();
         await responder(p, mi.etapas[a.k]); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor();
         await auditar(p, n(`acerto (${a.tipo})`));
       }

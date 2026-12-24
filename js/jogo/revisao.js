@@ -63,6 +63,7 @@ export function telaRevisao(C, raiz) {
       const r = x.conferir();
       ret.hidden = false;
       if (r.vazio) { ret.className = 'retorno aviso'; limpar(ret).append(h('p', { class: 'retorno-tit' }, r.vazio)); return; }
+      x.marcar?.(r);
       if (!treino && !tentou) E.responderRevisao(it.id, !!r.ok);
       ev('treino', { licao: it.mid, exercicio: it.id.slice(0, 20), acertou: !!r.ok });
       if (r.ok) {

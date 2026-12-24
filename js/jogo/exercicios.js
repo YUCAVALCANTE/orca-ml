@@ -1,17 +1,21 @@
 // Orca.ml: os tipos de exercício. Cada um monta a sua área e sabe conferir a própria resposta.
-//   escolha     uma opção certa entre três ou quatro (rádio nativo, com o porquê de cada opção)
+//   escolha     uma opção certa entre três ou quatro (etiquetas de acrílico com rádio nativo escondido)
 //   multipla    marcar todas as opções que valem (caixas de marcar)
-//   classificar pôr cada item num grupo (um grupo de rádios por item)
+//   classificar pôr cada item num grupo (uma chave seletora por item)
 //   ordenar     pôr em ordem com Subir e Descer (etapas de um processo)
-//   sim         simulação: um modelo determinístico (js/jogo/simulador.js); a pessoa mexe nos controles, roda e confere as metas
+//   sim         simulação: um modelo determinístico (js/jogo/simulador.js) desenhado numa placa holográfica
 //   numero      calcular um valor (custo, recall, poder, tokens…)
-// Contextos (antes das opções): recibos, tabela, nota, ficha, fluxo, codigo e barras.
+// Cada tipo devolve: el, focar(), pronto() (já dá para verificar?), conferir(), marcar(r) (o certo/errado na própria
+// alternativa) e travar(). Contextos (antes das opções): recibos, tabela, nota, ficha, fluxo, codigo e barras.
 import { t, tx, L } from './i18n.js';
-import { h, s, rico, numeroBR } from './ui.js';
+import { h, rico, numeroBR } from './ui.js';
 import { MODELOS, calcular, cumpre } from './simulador.js';
+import { diagramaSim } from './diagramas.js';
 
 let serie = 0;
 const novoId = p => `${p}-${++serie}`;
+const marcaGlifo = ok => h('span', { class: 'ficha-marca', 'aria-hidden': 'true' }, ok ? '✓' : '×');
+const marcaTexto = ok => h('span', { class: 'visualmente-oculto ficha-marca-tx' }, ok ? L(' (sua escolha: certa)', ' (your choice: right)') : L(' (sua escolha: não é esta)', ' (your choice: not this one)'));
 
 // ---------- contextos ----------
 export function contexto(c) {
@@ -26,18 +30,19 @@ export function contexto(c) {
   return null;
 }
 
-function tabela(colunas, linhas, legenda, marcar) {
-  return h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': tx(legenda) || L('Tabela', 'Table') },
-    h('table', { class: 'tab-papel' },
-      legenda ? h('caption', {}, tx(legenda)) : null,
-      h('thead', {}, h('tr', {}, colunas.map(c => h('th', { scope: 'col' }, tx(c))))),
-      h('tbody', {}, linhas.map((l, i) => {
-        const tr = h('tr', {}, l.map(v => v === '' || v == null
-          ? h('td', { class: 'vazio' }, h('span', { 'aria-hidden': 'true' }, '—'), h('span', { class: 'visualmente-oculto' }, L('vazio', 'empty')))
-          : h('td', { class: typeof v === 'number' ? 'num' : null }, typeof v === 'number' ? numeroBR(v) : tx(v))));
-        if (marcar) marcar(tr, i);
-        return tr;
-      }))));
+// Tabela = placas de instrumento: uma placa por linha, cada coluna uma leitura (rótulo gravado em cima, valor embaixo).
+// No celular as leituras se empilham. Quem usa leitor de tela recebe a tabela de verdade (escondida da vista).
+function tabela(colunas, linhas, legenda) {
+  const val = v => v === '' || v == null ? '—' : typeof v === 'number' ? numeroBR(v) : tx(v);
+  const real = h('div', { class: 'visualmente-oculto' }, h('table', {},
+    legenda ? h('caption', {}, tx(legenda)) : null,
+    h('thead', {}, h('tr', {}, colunas.map(c => h('th', { scope: 'col' }, tx(c))))),
+    h('tbody', {}, linhas.map(l => h('tr', {}, l.map(v => h('td', {}, v === '' || v == null ? L('vazio', 'empty') : val(v))))))));
+  const placas = h('div', { class: 'instrumentos', 'aria-hidden': 'true' },
+    linhas.map(l => h('div', { class: `instr instr-${Math.min(colunas.length, 5)}` },
+      h('p', { class: 'instr-tit' }, h('span', { class: 'instr-rot' }, tx(colunas[0])), h('b', {}, val(l[0]))),
+      h('dl', { class: 'instr-leituras' }, l.slice(1).map((v, i) => h('div', { class: typeof v === 'number' ? 'num' : null }, h('dt', {}, tx(colunas[i + 1])), h('dd', { class: v === '' || v == null ? 'vazio' : null }, val(v))))))));
+  return h('figure', { class: 'tabela-instr' }, legenda ? h('figcaption', { 'aria-hidden': 'true' }, tx(legenda)) : null, placas, real);
 }
 
 // Linhagem desenhada como papel preso: colunas de caixas ligadas da esquerda para a direita
@@ -47,51 +52,66 @@ function fluxo(c) {
     c.legenda ? h('figcaption', {}, tx(c.legenda)) : null);
 }
 
-// ---------- fichas (rádio e caixa) ----------
+// ---------- etiquetas de opção (rádio e caixa) ----------
 function fichas(tipo, opcoes, nome, rotulo) {
   const lista = h('div', { class: 'fichas', role: tipo === 'radio' ? 'radiogroup' : 'group', 'aria-label': rotulo });
+  const labels = [];
   const inputs = opcoes.map((o, i) => {
     const id = novoId('op');
     const inp = h('input', { type: tipo, id, name: nome, value: String(i), class: 'visualmente-oculto' });
-    lista.append(h('label', { class: `ficha ficha-${tipo}`, for: id }, inp, h('span', { class: 'l', 'aria-hidden': 'true' }, 'ABCDEFG'[i]), rico(o.texto, 'span', { class: 'ft' }), h('span', { class: 'marc', 'aria-hidden': 'true' })));
+    const lab = h('label', { class: `ficha ficha-${tipo}`, for: id }, inp, h('span', { class: 'l', 'aria-hidden': 'true' }, 'ABCDEFG'[i]), rico(o.texto, 'span', { class: 'ft' }));
+    labels.push(lab); lista.append(lab);
     return inp;
   });
-  return { lista, inputs };
+  // mudar a escolha depois de um erro apaga as marcas
+  const limparMarcas = () => labels.forEach(l => { l.classList.remove('certa', 'errada'); l.querySelectorAll('.ficha-marca, .ficha-marca-tx').forEach(x => x.remove()); });
+  lista.addEventListener('change', limparMarcas);
+  const marcarEm = (i, ok) => { limparMarcas(); labels[i].classList.add(ok ? 'certa' : 'errada'); labels[i].append(marcaGlifo(ok), marcaTexto(ok)); };
+  return { lista, inputs, labels, marcarEm, limparMarcas };
 }
 
 // ---------- tipos ----------
 const TIPOS = {
   escolha(ex) {
-    const { lista, inputs } = fichas('radio', ex.opcoes, novoId('esc'), tx(ex.enunciado));
+    const F = fichas('radio', ex.opcoes, novoId('esc'), tx(ex.enunciado));
+    let ultima = -1;
     return {
-      el: lista, focar: () => inputs[0],
+      el: F.lista, focar: () => F.inputs[0],
+      pronto: () => F.inputs.some(x => x.checked),
       conferir() {
-        const i = inputs.findIndex(x => x.checked);
+        const i = F.inputs.findIndex(x => x.checked);
         if (i < 0) return { vazio: t('escolhaUma') };
+        ultima = i;
         const o = ex.opcoes[i];
         return { ok: !!o.certa, porque: o.porque, detalhe: `opcao ${'ABCDEFG'[i]}` };
       },
-      travar() { inputs.forEach(x => { x.disabled = true; }); },
+      marcar(r) { if (ultima >= 0) F.marcarEm(ultima, !!r.ok); },
+      travar() { F.inputs.forEach(x => { x.disabled = true; }); },
     };
   },
   multipla(ex) {
-    const { lista, inputs } = fichas('checkbox', ex.opcoes, novoId('mul'), tx(ex.enunciado));
+    const F = fichas('checkbox', ex.opcoes, novoId('mul'), tx(ex.enunciado));
     return {
-      el: h('div', {}, h('p', { class: 'instrucao' }, L('Marque todas as que valem.', 'Mark every one that applies.')), lista), focar: () => inputs[0],
+      el: h('div', {}, h('p', { class: 'instrucao' }, L('Marque todas as que valem.', 'Mark every one that applies.')), F.lista), focar: () => F.inputs[0],
+      pronto: () => F.inputs.some(x => x.checked),
       conferir() {
-        const marc = inputs.map(x => x.checked);
+        const marc = F.inputs.map(x => x.checked);
         if (!marc.some(Boolean)) return { vazio: t('escolhaAlgo') };
         const faltam = ex.opcoes.filter((o, i) => o.certa && !marc[i]).length;
         const sobram = ex.opcoes.filter((o, i) => !o.certa && marc[i]).length;
         if (!faltam && !sobram) return { ok: true };
-        const msg = [faltam ? L(`Falta marcar ${faltam}.`, `${faltam} still unmarked.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''}.`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply.`) : ''].join(' ').trim();
+        const msg = [faltam ? L(`Falta marcar ${faltam}.`, `${faltam} still unmarked.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''} (com ×).`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply (with ×).`) : ''].join(' ').trim();
         return { ok: false, quase: faltam + sobram === 1, msg, detalhe: `faltam ${faltam} sobram ${sobram}` };
       },
-      travar() { inputs.forEach(x => { x.disabled = true; }); },
+      marcar(r) {
+        F.limparMarcas();
+        ex.opcoes.forEach((o, i) => { if (!F.inputs[i].checked) return; if (r.ok || !o.certa) { F.labels[i].classList.add(o.certa ? 'certa' : 'errada'); F.labels[i].append(marcaGlifo(!!o.certa), marcaTexto(!!o.certa)); } });
+      },
+      travar() { F.inputs.forEach(x => { x.disabled = true; }); },
     };
   },
   classificar(ex) {
-    const grupos = ex.itens.map((it, i) => {
+    const grupos = ex.itens.map(it => {
       const nome = novoId('cl');
       const radios = ex.categorias.map(c => {
         const id = novoId('cat');
@@ -99,19 +119,28 @@ const TIPOS = {
         return { r, lab: h('label', { class: 'gaveta-op', for: id }, r, h('span', {}, tx(c.nome))) };
       });
       const fs = h('fieldset', { class: 'item-cl' }, h('legend', {}, rico(it.texto, 'span')), h('div', { class: 'gavetas-op' }, radios.map(x => x.lab)));
+      fs.addEventListener('change', () => { fs.classList.remove('errado', 'certo'); fs.querySelector('.ficha-marca')?.remove(); });
       return { fs, radios, it };
     });
     return {
       el: h('div', { class: 'classificar' }, grupos.map(g => g.fs)), focar: () => grupos[0].radios[0].r,
+      pronto: () => grupos.every(g => g.radios.some(x => x.r.checked)),
       conferir() {
         const esc = grupos.map(g => g.radios.find(x => x.r.checked)?.r.value);
         if (esc.some(v => !v)) return { vazio: t('classifiqueTodos') };
         const erradas = grupos.filter((g, i) => esc[i] !== g.it.cat);
-        grupos.forEach((g, i) => g.fs.classList.toggle('errado', esc[i] !== g.it.cat));
         if (!erradas.length) return { ok: true };
-        return { ok: false, quase: erradas.length === 1, msg: L(`${erradas.length} ${erradas.length > 1 ? 'itens estão na gaveta errada' : 'item está na gaveta errada'} (marcados em vermelho).`, `${erradas.length} item${erradas.length > 1 ? 's are' : ' is'} in the wrong drawer (marked in red).`), detalhe: `erradas ${erradas.length}` };
+        return { ok: false, quase: erradas.length === 1, msg: L(`${erradas.length} ${erradas.length > 1 ? 'itens estão no grupo errado' : 'item está no grupo errado'} (marcados com ×).`, `${erradas.length} item${erradas.length > 1 ? 's are' : ' is'} in the wrong group (marked with ×).`), detalhe: `erradas ${erradas.length}` };
       },
-      travar() { grupos.forEach(g => { g.fs.classList.remove('errado'); g.radios.forEach(x => { x.r.disabled = true; }); }); },
+      marcar(r) {
+        grupos.forEach(g => {
+          const certo = g.radios.find(x => x.r.checked)?.r.value === g.it.cat;
+          g.fs.querySelector('.ficha-marca')?.remove();
+          g.fs.classList.toggle('errado', !certo); g.fs.classList.toggle('certo', !!r.ok);
+          if (!certo || r.ok) g.fs.querySelector('legend').append(marcaGlifo(certo));
+        });
+      },
+      travar() { grupos.forEach(g => g.radios.forEach(x => { x.r.disabled = true; })); },
     };
   },
   ordenar(ex) {
@@ -123,12 +152,14 @@ const TIPOS = {
     for (let i = n - 1; i > 0; i--) { const j = Math.floor(sorte() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
     if (ordem.every((x, i) => x === i)) ordem.reverse();
     const lista = h('ol', { class: 'ordenar' });
-    let travado = false;
+    let travado = false, mexeu = false, marcas = null;
     const pintar = (foco) => {
       lista.replaceChildren(...ordem.map((idx, pos) => {
         const cima = h('button', { type: 'button', class: 'ord-btn', disabled: pos === 0 || travado, 'aria-label': `${t('ordemCima')}: ${tx(ex.itens[idx])}`, onclick: () => mover(pos, -1) }, h('span', { 'aria-hidden': 'true' }, '▲'));
         const baixo = h('button', { type: 'button', class: 'ord-btn', disabled: pos === n - 1 || travado, 'aria-label': `${t('ordemBaixo')}: ${tx(ex.itens[idx])}`, onclick: () => mover(pos, 1) }, h('span', { 'aria-hidden': 'true' }, '▼'));
-        return h('li', { class: 'ord-item' }, h('span', { class: 'ord-n', 'aria-hidden': 'true' }, String(pos + 1)), rico(ex.itens[idx], 'span', { class: 'ft' }), h('span', { class: 'ord-acoes' }, cima, baixo));
+        const ok = marcas ? idx === pos : null;
+        return h('li', { class: `ord-item${ok === true ? ' certa' : ok === false ? ' errada' : ''}` }, h('span', { class: 'ord-n', 'aria-hidden': 'true' }, String(pos + 1)), rico(ex.itens[idx], 'span', { class: 'ft' }),
+          ok == null ? null : [marcaGlifo(ok), marcaTexto(ok)], travado ? null : h('span', { class: 'ord-acoes' }, cima, baixo));
       }));
       if (foco) {
         const [pos, dir] = foco;
@@ -139,7 +170,9 @@ const TIPOS = {
     const mover = (pos, d) => {
       const novo = pos + d;
       [ordem[pos], ordem[novo]] = [ordem[novo], ordem[pos]];
+      mexeu = true; marcas = null;
       pintar([novo, d]);
+      lista.dispatchEvent(new Event('change', { bubbles: true }));
       const vivo = document.getElementById('anuncio');
       if (vivo) vivo.textContent = `${tx(ex.itens[ordem[novo]])}: ${t('posicao', { a: novo + 1, b: n })}`;
     };
@@ -147,11 +180,14 @@ const TIPOS = {
     return {
       el: h('div', {}, h('p', { class: 'instrucao' }, L('Use Subir e Descer até a ordem fazer sentido.', 'Use Up and Down until the order makes sense.')), lista),
       focar: () => lista.querySelector('button:not([disabled])'),
+      pronto: () => mexeu,
       conferir() {
+        if (!mexeu) return { vazio: L('Mude pelo menos um item de lugar antes de verificar.', 'Move at least one item before checking.') };
         const fora = ordem.filter((x, i) => x !== i).length;
         if (!fora) return { ok: true };
-        return { ok: false, quase: fora === 2, msg: L(`${fora} etapas fora do lugar.`, `${fora} steps out of place.`), detalhe: `fora ${fora}` };
+        return { ok: false, quase: fora === 2, msg: L(`${fora} etapas fora do lugar (marcadas com ×).`, `${fora} steps out of place (marked with ×).`), detalhe: `fora ${fora}` };
       },
+      marcar() { marcas = true; pintar(); },
       travar() { travado = true; pintar(); },
     };
   },
@@ -159,9 +195,12 @@ const TIPOS = {
   numero(ex) {
     const id = novoId('num');
     const inp = h('input', { id, type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'num-campo' });
+    const caixa = h('span', { class: 'num-caixa' }, inp, ex.unidade ? h('span', { class: 'num-un' }, tx(ex.unidade)) : null);
+    inp.addEventListener('input', () => { caixa.classList.remove('certa', 'errada'); caixa.querySelector('.ficha-marca')?.remove(); });
     return {
-      el: h('p', { class: 'num-linha' }, h('label', { for: id }, tx(ex.rotulo) || L('Sua resposta', 'Your answer')), h('span', { class: 'num-caixa' }, inp, ex.unidade ? h('span', { class: 'num-un' }, tx(ex.unidade)) : null)),
+      el: h('p', { class: 'num-linha' }, h('label', { for: id }, tx(ex.rotulo) || L('Sua resposta', 'Your answer')), caixa),
       focar: () => inp,
+      pronto: () => inp.value.trim() !== '',
       conferir() {
         let bruto = inp.value.replace(/\s/g, '').replace('%', '');
         if (/^-?\d{1,3}([.,]\d{3})+$/.test(bruto) && Math.abs(ex.resposta) >= 1000) bruto = bruto.replace(/[.,]/g, ''); // 25.088 ou 25,088 = vinte e cinco mil
@@ -171,6 +210,7 @@ const TIPOS = {
         if (ok) return { ok: true };
         return { ok: false, porque: ex.dicaErro, detalhe: 'numero' };
       },
+      marcar(r) { caixa.classList.add(r.ok ? 'certa' : 'errada'); caixa.querySelector('.ficha-marca')?.remove(); caixa.append(marcaGlifo(!!r.ok)); },
       travar() { inp.disabled = true; },
     };
   },
@@ -182,8 +222,7 @@ export function montarExercicio(ex) {
   return tipo(ex);
 }
 
-
-// ---------- contexto: código com números de linha e as linhas em destaque ----------
+// ---------- contexto: código gravado numa placa, com números de linha; as linhas longas quebram com recuo ----------
 function codigo(c) {
   const linhas = String(c.texto).split('\n');
   const dest = new Set(c.destaque || []);
@@ -192,42 +231,48 @@ function codigo(c) {
   return h('figure', { class: 'codigo' },
     h('figcaption', { class: 'codigo-cab' }, h('span', { class: 'codigo-arq' }, tit || L('Código', 'Code')), ling ? h('span', { class: 'codigo-ling' }, ling) : null,
       dest.size ? h('span', { class: 'codigo-leg' }, h('i', { 'aria-hidden': 'true' }), L('linha em destaque', 'highlighted line')) : null),
-    h('div', { class: 'codigo-rolagem', tabindex: '0', role: 'region', 'aria-label': `${tit || L('Código', 'Code')}${L(' (role para o lado se precisar)', ' (scroll sideways if needed)')}` },
-      h('pre', { lang: 'en' }, h('code', {}, linhas.map((l, i) => h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
+    h('pre', { lang: 'en' }, h('code', {}, linhas.map((l, i) => {
+      const recuo = (l.match(/^\s*/)[0] || '').length;
+      const el = h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
         h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)),
         dest.has(i + 1) ? h('span', { class: 'visualmente-oculto' }, L(`Linha ${i + 1}, em destaque: `, `Line ${i + 1}, highlighted: `)) : null,
-        h('span', { class: 'cl-t' }, l || ' '), '\n'))))));
+        h('span', { class: 'cl-t' }, l || ' '), '\n');
+      el.style.setProperty('--recuo', `${Math.min(recuo, 16)}ch`);
+      return el;
+    }))));
 }
 
-// ---------- contexto: histograma em SVG (uma ou duas séries; a segunda é hachurada, não só outra cor) ----------
-let serieGraf = 0;
+// ---------- contexto: histograma em HTML (as faixas cabem em qualquer largura; a 2ª série é hachurada) ----------
+// Se as faixas pulam (ex.: 20–25 e depois 50–59), o eixo mostra a quebra entre elas.
 function barras(c) {
-  const id = `gr${++serieGraf}`;
-  const series = c.series.slice(0, 2), n = c.rotulos.length;
+  const series = c.series.slice(0, 2);
   const un = tx(c.unidade);
   const max = Math.max(1, ...series.flatMap(x => x.v));
   const topo = Math.ceil(max / 10) * 10 || max;
-  const W = 560, H = 250, esq = 44, dir = 10, cima = 14, baixo = 40;
-  const lw = (W - esq - dir) / n, bw = Math.min(34, (lw - 10) / series.length);
-  const y = v => cima + (H - cima - baixo) * (1 - v / topo);
-  const marcas = [0, topo / 2, topo];
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'barras-svg', 'aria-hidden': 'true', focusable: 'false' },
-    s('defs', {}, s('pattern', { id: `${id}-hach`, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
-      s('rect', { width: 6, height: 6, class: 'b2-fundo' }), s('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'b2-linha' }))),
-    marcas.map(v => [s('line', { x1: esq, x2: W - dir, y1: y(v), y2: y(v), class: 'gr-grade' }),
-      s('text', { x: esq - 6, y: y(v) + 4, class: 'gr-eixo', 'text-anchor': 'end' }, `${numeroBR(v)}${un === '%' ? '%' : ''}`)]),
-    c.rotulos.map((r, i) => [
-      series.map((se, k) => { const v = se.v[i], x0 = esq + i * lw + (lw - bw * series.length) / 2 + k * bw;
-        return s('rect', { x: x0 + 1, y: y(v), width: bw - 2, height: Math.max(0, y(0) - y(v)), class: k ? 'b2' : 'b1', fill: k ? `url(#${id}-hach)` : null }); }),
-      s('text', { x: esq + i * lw + lw / 2, y: H - baixo + 18, class: 'gr-rot', 'text-anchor': 'middle' }, tx(r))]),
-    s('line', { x1: esq, x2: W - dir, y1: y(0), y2: y(0), class: 'gr-base' }));
+  const num = r => { const m = String(tx(r)).match(/^(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)/); return m ? [parseFloat(m[1].replace(',', '.')), parseFloat(m[2].replace(',', '.'))] : null; };
+  const faixas = c.rotulos.map(num);
+  const colunas = [], rotulos = [];
+  c.rotulos.forEach((r, i) => {
+    if (i && faixas[i] && faixas[i - 1] && Math.abs(faixas[i][0] - faixas[i - 1][1]) > 1e-9) {
+      colunas.push(h('div', { class: 'gr-salto' }, h('span', {}, '≈')));
+      rotulos.push(h('span', { class: 'gr-salto-rot' }, L('salto', 'gap')));
+    }
+    colunas.push(h('div', { class: 'gr-col' }, series.map((se, k) => {
+      const b = h('i', { class: `gr-b b${k + 1}` }, se.v[i] ? h('span', { class: 'gr-v' }, `${numeroBR(se.v[i])}`) : null);
+      b.style.height = `${(se.v[i] / topo * 100).toFixed(1)}%`;
+      return b;
+    })));
+    rotulos.push(h('span', { class: 'gr-rot' }, tx(r)));
+  });
   const legenda = h('ul', { class: 'gr-legenda', 'aria-hidden': 'true' }, series.map((se, k) => h('li', {}, h('span', { class: `gr-amostra ${k ? 'a2' : 'a1'}` }), tx(se.nome))),
-    un ? h('li', { class: 'gr-un' }, L(`unidade: ${un}`, `unit: ${un}`)) : null);
+    un ? h('li', { class: 'gr-un' }, L(`valores em ${un}`, `values in ${un}`)) : null);
   const tabelaOculta = h('div', { class: 'visualmente-oculto' }, h('table', {}, h('caption', {}, tx(c.legenda) || L('Gráfico de barras', 'Bar chart')),
     h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Faixa', 'Range')), series.map(se => h('th', { scope: 'col' }, tx(se.nome))))),
     h('tbody', {}, c.rotulos.map((r, i) => h('tr', {}, h('th', { scope: 'row' }, tx(r)), series.map(se => h('td', {}, `${numeroBR(se.v[i])}${un ? ` ${un}` : ''}`)))))));
   return h('figure', { class: 'barras' }, c.legenda ? h('figcaption', {}, tx(c.legenda)) : null, legenda,
-    h('div', { class: 'barras-caixa', tabindex: '0', role: 'region', 'aria-label': `${tx(c.legenda) || L('Gráfico', 'Chart')}${L(' (role para o lado se precisar)', ' (scroll sideways if needed)')}` }, svg), tabelaOculta);
+    h('div', { class: 'gr', 'aria-hidden': 'true' },
+      h('div', { class: 'gr-y' }, [topo, topo / 2, 0].map(v => h('span', {}, `${numeroBR(v)}${un === '%' ? '%' : ''}`))),
+      h('div', { class: 'gr-area' }, colunas), h('div', { class: 'gr-rots' }, rotulos)), tabelaOculta);
 }
 
 // ---------- simulação ----------
@@ -287,12 +332,18 @@ function fmt(tipo, v) {
 }
 const OP = { '>=': ['pelo menos', 'at least', '≥'], '<=': ['no máximo', 'at most', '≤'], '==': ['igual a', 'equal to', '='] };
 
+
+// A simulação é uma placa holográfica: em cima o desenho do modelo (muda na hora com os controles), embaixo os
+// controles gravados (régua deslizante ou chave seletora) e a tecla Rodar. Ao lado, as metas são mostradores que
+// ficam apagados até a primeira rodada e acendem verde-água (cumprida) ou âmbar (não cumprida).
 function simulacao(ex) {
   const M = MODELOS[ex.modelo];
   const m = ex.modelo;
   const cfg = { ...(M.padrao || {}), ...ex.inicial };
   let resultado = null, rodada = null, travado = false;
-  const status = h('p', { class: 'sim-status', 'aria-live': 'polite' }, L('Mexa nos controles e aperte Rodar simulação.', 'Change the controls and press Run simulation.'));
+  const status = h('p', { class: 'sim-status visualmente-oculto', 'aria-live': 'polite' }, L('Mexa nos controles e aperte Rodar simulação.', 'Change the controls and press Run simulation.'));
+  const desenho = h('div', { class: 'sim-desenho' });
+  const redesenhar = () => desenho.replaceChildren(diagramaSim(m, cfg, ex.dados));
   const campos = ex.controles.map(k => {
     const d = M.controles[k];
     const rot = nomeCtrl(m, k);
@@ -309,6 +360,7 @@ function simulacao(ex) {
     }
     const nome = novoId('simop');
     const inps = [];
+    const rotId = novoId('simrot');
     const ops = d.valores.map(v => {
       const id = novoId('sv');
       const r = h('input', { type: 'radio', name: nome, id, value: String(v), class: 'visualmente-oculto', onchange: () => { cfg[k] = v; mudou(); } });
@@ -316,7 +368,7 @@ function simulacao(ex) {
       inps.push(r);
       return h('label', { class: 'sim-op', for: id }, r, h('span', {}, nomeVal(v)));
     });
-    return { k, inps, el: h('fieldset', { class: 'sim-campo sim-opcoes' }, h('legend', {}, rot), h('div', { class: 'sim-ops' }, ops)) };
+    return { k, inps, el: h('div', { class: 'sim-campo sim-opcoes', role: 'radiogroup', 'aria-labelledby': rotId }, h('p', { class: 'sim-rot', id: rotId }, rot), h('div', { class: `sim-ops n${ops.length}` }, ops)) };
   });
   const metas = h('ul', { class: 'sim-metas' });
   const outras = h('dl', { class: 'sim-outras' });
@@ -326,38 +378,46 @@ function simulacao(ex) {
       const ok = resultado ? cumpre([g], resultado) : null;
       const est = ok == null ? 'espera' : ok ? 'ok' : 'nao';
       return h('li', { class: `sim-meta ${est}` },
-        h('span', { class: 'sm-ico', 'aria-hidden': 'true' }, ok == null ? '·' : ok ? '✓' : '✕'),
+        h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: 'sm-val' }, resultado ? fmt(tipo, resultado[g.m]) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×')),
         h('span', { class: 'sm-nome' }, L(pt, en)),
         h('span', { class: 'sm-alvo' }, `${L('meta', 'goal')} ${OP[g.op][2]} ${fmt(tipo, g.v)}`),
-        h('span', { class: 'sm-val' }, resultado ? fmt(tipo, resultado[g.m]) : '—'),
-        h('span', { class: 'sm-est' }, ok == null ? L('ainda não rodou', 'not run yet') : ok ? L('cumprida', 'met') : L('não cumprida', 'not met')));
+        h('span', { class: 'visualmente-oculto' }, resultado ? `: ${fmt(tipo, resultado[g.m])}, ${ok ? L('cumprida', 'met') : L('não cumprida', 'not met')}` : `: ${L('ainda não rodou', 'not run yet')}`));
     }));
     const naMeta = new Set(ex.meta.map(g => g.m));
     limpar(outras, resultado ? Object.entries(resultado).filter(([k]) => !naMeta.has(k)).map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', {}, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }) : []);
     outras.hidden = !resultado;
   }
   function mudou() {
-    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
+    redesenhar();
+    if (resultado && rodada !== JSON.stringify(cfg)) { area.classList.add('desatualizada'); botao.classList.add('primario'); status.textContent = L('Você mudou um controle: rode de novo para ver o efeito.', 'You changed a control: run again to see the effect.'); }
+    area.dispatchEvent(new Event('change', { bubbles: true }));
   }
-  const botao = h('button', { type: 'button', class: 'btn sim-rodar', onclick: rodar }, L('Rodar simulação', 'Run simulation'));
+  const botao = h('button', { type: 'button', class: 'btn primario sim-rodar', onclick: rodar }, L('Rodar simulação', 'Run simulation'));
   function rodar() {
     if (travado) return;
     resultado = calcular(m, cfg, ex.dados);
     rodada = JSON.stringify(cfg);
     area.classList.remove('desatualizada');
+    area.classList.add('rodou');
     pintarMetas();
     const f = ex.meta.filter(g => !cumpre([g], resultado)).length;
     status.textContent = !f ? L('Todas as metas cumpridas. Aperte Verificar.', 'Every goal met. Press Check.')
       : L(`${f} de ${ex.meta.length} metas ainda não cumpridas.`, `${f} of ${ex.meta.length} goals not met yet.`);
-    area.dispatchEvent(new CustomEvent('sim-rodou', { bubbles: true, detail: { ok: !f } }));
+    botao.classList.toggle('primario', !!f);
+    area.dispatchEvent(new CustomEvent('sim-rodou', { bubbles: true, detail: { ok: !f, faltam: f, total: ex.meta.length } }));
   }
+  redesenhar();
   pintarMetas();
   const area = h('div', { class: 'sim' },
-    h('fieldset', { class: 'sim-controles' }, h('legend', {}, L('Controles', 'Controls')), campos.map(c => c.el), botao),
-    h('section', { class: 'sim-painel', 'aria-label': L('Leituras da simulação', 'Simulation readings') },
+    h('section', { class: 'sim-placa', 'aria-label': L('Placa da simulação', 'Simulation plate') },
+      desenho,
+      h('div', { class: 'sim-controles', role: 'group', 'aria-label': L('Controles', 'Controls') }, campos.map(c => c.el)),
+      h('div', { class: 'sim-acao' }, botao)),
+    h('section', { class: 'sim-painel', 'aria-label': L('Metas da simulação', 'Simulation goals') },
       h('p', { class: 'sim-painel-tit' }, L('Metas', 'Goals')), metas, outras, status));
   return {
     el: area, focar: () => campos[0]?.inps[0],
+    pronto: () => !!resultado && rodada === JSON.stringify(cfg),
     conferir() {
       if (!resultado) return { vazio: L('Rode a simulação antes de verificar.', 'Run the simulation before checking.') };
       if (rodada !== JSON.stringify(cfg)) return { vazio: L('Você mudou um controle: rode de novo antes de verificar.', 'You changed a control: run again before checking.') };
@@ -365,6 +425,7 @@ function simulacao(ex) {
       if (!falt.length) return { ok: true, detalhe: `sim ${rodada}`.slice(0, 300) };
       return { ok: false, quase: falt.length === 1, msg: L(`Ainda falta: ${falt.map(g => L(...defMet(m, g.m))).join(', ')}.`, `Still missing: ${falt.map(g => L(...defMet(m, g.m))).join(', ')}.`), detalhe: `sim ${rodada}`.slice(0, 300) };
     },
+    marcar() {},
     travar() { travado = true; botao.disabled = true; campos.forEach(c => c.inps.forEach(i => { i.disabled = true; })); },
   };
 }

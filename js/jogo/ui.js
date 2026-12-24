@@ -45,13 +45,21 @@ export function rico(o, tag = 'p', attrs = {}) {
 }
 
 const QUEM = { orca: 'quemOrca', dani: 'quemDani', ilha: 'quemIlha' };
+const NOME_CURTO = { orca: 'Orca', dani: 'Dani', ilha: 'Comandante Ilha' };
 export const nomeQuem = q => t(QUEM[q] || 'quemOrca');
-export const retrato = (quem, classe = '') => h('img', { class: `retrato ${classe}`, src: `img/bichos/retrato-${QUEM[quem] ? quem : 'orca'}.webp`, alt: '', width: 72, height: 72 });
+export const nomeCurto = q => NOME_CURTO[q] || 'Orca';
+// retrato: a plaquinha 4:3 com a cabeça e a dorsal enquadradas (img/bichos/cabeca-*.webp, 240×180)
+export const retrato = (quem, classe = '', estado = '') => h('img', { class: `retrato ${classe}`, src: `img/bichos/cabeca-${QUEM[quem] ? quem : 'orca'}${estado ? `-${estado}` : ''}.webp`, alt: '', width: 240, height: 180 });
+// quem é citado no texto (a Dani e a Comandante Ilha entram em cena quando o enunciado fala delas)
+export function citados(...textos) {
+  const tudo = textos.map(x => tx(x)).join(' ');
+  return ['dani', 'ilha'].filter(q => (q === 'dani' ? /\bDani\b/ : /\bIlha\b/).test(tudo));
+}
 
-// Fala de um personagem: o retrato gravado (placa pequena) e a fala numa lâmina de acrílico ao lado
+// Fala de um personagem: o retrato gravado e o balão com a ponta virada para ele
 export function fala(quem, ...conteudo) {
   const q = QUEM[quem] ? quem : 'orca';
-  return h('div', { class: `fala fala-${q}` }, retrato(q, 'fala-retrato'), h('div', { class: 'fala-lamina' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
+  return h('div', { class: `fala fala-${q}` }, retrato(q, 'fala-retrato'), h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
 }
 
 export const numeroBR = n => String(n).replace('.', L(',', '.'));

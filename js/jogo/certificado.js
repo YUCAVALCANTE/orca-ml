@@ -6,6 +6,7 @@ import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCert } from './conta.js';
 import { calcularConquistas, selo } from './conquistas.js';
+import { assinaturaIlha, seloEstacao } from './diagramas.js';
 
 // O curso fecha com todas as missões e, se o conteúdo tiver projeto final, com ele aprovado (missoes['projeto-final'])
 export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida) && (!C.projeto || !!E.estado().missoes[C.projeto.id]?.concluida);
@@ -47,11 +48,12 @@ export function telaCertificado(C, raiz) {
 
   const quando = Math.max(...[...C.ordem, ...(C.projeto ? [C.projeto.id] : [])].map(id => st.missoes[id].concluidaEm || Date.now()));
   const notaProjeto = C.projeto ? st.missoes[C.projeto.id]?.nota : null;
-  const nomeTxt = h('span', { class: 'cert-nome' });
-  const nomeAtual = () => (st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
-  const pintarNome = () => { nomeTxt.textContent = st.certificado?.nome || nomeAtual() || L('(seu nome)', '(your name)'); };
-  const campo = h('input', { id: 'cert-nome', type: 'text', maxlength: '80', autocomplete: 'name', value: nomeAtual() });
-  campo.addEventListener('input', () => { E.ajustar('nome', campo.value.slice(0, 80)); if (!st.certificado) pintarNome(); });
+  const nomeAtual = () => (st.certificado?.nome || st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
+  // o nome é escrito na própria placa: um campo gravado na linha do nome (e impresso como texto)
+  const campo = h('input', { id: 'cert-nome', class: 'cert-nome-campo', type: 'text', maxlength: '80', autocomplete: 'name', value: nomeAtual(), placeholder: L('Escreva seu nome aqui', 'Write your name here') });
+  const nomeImpresso = h('span', { class: 'cert-nome-impresso', 'aria-hidden': 'true' });
+  const pintarNome = () => { nomeImpresso.textContent = campo.value.trim() || L('(seu nome)', '(your name)'); };
+  campo.addEventListener('input', () => { E.ajustar('nome', campo.value.slice(0, 80)); pintarNome(); });
   const validacao = h('div', { class: 'cert-validacao', hidden: true });
   const status = h('div', { class: 'cert-status', 'aria-live': 'polite' });
   const carga = h('p', { class: 'cert-carga', hidden: true });
@@ -69,7 +71,6 @@ export function telaCertificado(C, raiz) {
       h('p', { class: 'cert-codigo' }, cert.codigo),
       h('p', { class: 'cert-verifique' }, L('Confira a autenticidade em', 'Verify at'), ' ', h('a', { href: url }, 'yucavalcante.com/code-fauna/validar/'))));
     validacao.hidden = false;
-    pintarNome();
   }
 
   const emitir = h('button', { class: 'btn primario', type: 'button', onclick: async () => {
@@ -79,44 +80,45 @@ export function telaCertificado(C, raiz) {
       const cert = await emitirCertificado(campo.value.trim() || nomeAtual());
       st.certificado = { codigo: cert.codigo, nome: cert.nome, url: cert.url, qr: cert.qr, em: cert.emitido_em };
       E.salvar();
+      campo.value = cert.nome || campo.value; pintarNome();
       mostrarCodigo(st.certificado);
       const ok = L('Certificado emitido.', 'Certificate issued.');
       limpar(status).append(h('p', { class: 'ok' }, ok));
       anunciar(`${ok} ${cert.codigo}`);
     } catch (e) {
       limpar(status).append(h('p', { class: 'erro' }, (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
-        e.motivo === 'precisa_entrar' ? h('button', { class: 'btn mini', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in')) : null);
+        e.motivo === 'precisa_entrar' ? h('button', { class: 'btn secundario', type: 'button', onclick: () => abrirConta() }, L('Entrar com a conta Code Fauna', 'Sign in with your Code Fauna account')) : null);
     } finally { emitir.disabled = false; }
-  } }, st.certificado?.codigo ? L('Emitir de novo (o código continua o mesmo)', 'Issue again (same code)') : L('Emitir com código', 'Issue with code'));
+  } }, st.certificado?.codigo ? L('Emitir de novo com este nome (o código continua o mesmo)', 'Issue again with this name (same code)') : L('Emitir com código de validação', 'Issue with verification code'));
 
-  const blocoEmitir = usuario()
-    ? h('section', { class: 'cartao cert-emitir' },
-        h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, L(`O banco confere no progresso salvo na sua conta se as ${total} missões${C.projeto ? ' e o projeto final' : ''} foram concluídos e gera um código único, com QR code.`, `The database checks the progress saved in your account for all ${total} missions${C.projeto ? ' and the final project' : ''} and generates a unique code, with a QR code.`)),
-        h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo,
-          h('small', {}, L('Pode ser diferente do nome da conta. Emitir de novo corrige o nome e mantém o código.', 'It can differ from the account name. Issuing again fixes the name and keeps the code.'))),
-        h('div', { class: 'acoes esq' }, emitir), status)
-    : h('section', { class: 'cartao cert-emitir' },
-        h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, MOTIVOS.precisa_entrar()),
-        h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo),
-        h('div', { class: 'acoes esq' }, h('button', { class: 'btn primario', type: 'button', onclick: () => abrirConta() }, L('Entrar', 'Sign in'))),
-        h('p', { class: 'small' }, L('Sem conta, o certificado abaixo pode ser impresso, mas não tem código: só o emitido pela conta pode ser validado.', 'Without an account, the certificate below can be printed but has no code: only one issued by the account can be verified.')));
+  // a conta fica fora da placa: é ela que dá o código e o QR
+  const blocoConta = h('section', { class: 'cert-conta', 'aria-labelledby': 'cert-conta-t' },
+    h('h2', { id: 'cert-conta-t' }, L('Código de validação', 'Verification code')),
+    usuario()
+      ? [h('p', {}, L(`O banco confere no progresso salvo na sua conta as ${total} missões${C.projeto ? ' e o projeto final' : ''} e grava um código único, com QR code. Para corrigir o nome, edite na placa e emita de novo: o código continua o mesmo.`, `The database checks your saved progress for all ${total} missions${C.projeto ? ' and the final project' : ''} and records a unique code, with a QR code. To fix the name, edit it on the plate and issue again: the code stays the same.`)),
+        h('div', { class: 'acoes esq' }, emitir), status]
+      : [h('p', {}, L('Sem conta, a placa pode ser impressa, mas não tem código: só a emitida pela conta pode ser conferida por outra pessoa.', 'Without an account, the plate can be printed but has no code: only one issued by the account can be verified by someone else.')),
+        h('div', { class: 'acoes esq' }, h('button', { class: 'btn secundario', type: 'button', onclick: () => abrirConta() }, L('Entrar com a conta Code Fauna', 'Sign in with your Code Fauna account')))]);
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
-    h('img', { class: 'cert-ave', src: 'img/bichos/orca-feliz.webp', alt: '', width: 380, height: 240 }),
-    h('p', { class: 'cert-marca' }, 'Code Fauna · Orca.ml'),
+    h('span', { class: 'cert-canto c1', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c2', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c3', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c4', 'aria-hidden': 'true' }),
+    h('p', { class: 'cert-marca' }, 'Estação Pelágica · Code Fauna · Orca.ml'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
-    h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
+    h('p', { class: 'cert-certifica' }, L('A Estação Pelágica certifica que', 'Pelagic Station certifies that')),
+    h('p', { class: 'cert-nome' }, h('label', { for: 'cert-nome', class: 'visualmente-oculto' }, L('Nome no certificado (pode editar)', 'Name on the certificate (editable)')), campo, nomeImpresso),
+    h('p', { class: 'cert-texto' },
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · MLOps e LLMOps: contrato e linha de base, dados versionados e sem vazamento, experimentos rastreados e comparados com honestidade, registro e promoção com evidência, serviço em lote e em tempo real, implantação gradual com shadow, canário e rollback, monitoramento de drift e de rótulos atrasados, consistência de atributos, RAG avaliado, agentes com permissões e controle humano, avaliação de LLMs com segurança e custo, governança e resposta a incidentes, resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps: contract and baseline, versioned leak-free data, tracked and honestly compared experiments, evidence-based registry and promotion, batch and online serving, gradual rollout with shadow, canary and rollback, monitoring of drift and delayed labels, feature consistency, evaluated RAG, agents with permissions and human control, LLM evaluation with safety and cost, governance and incident response, solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
-    carga,
-    conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
-    h('p', { class: 'cert-data' }, dataLonga(quando)),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, String(m.numero).padStart(2, '0')), ' ', h('span', { lang: 'en' }, m.nome), h('span', { class: 'cert-tema' }, ` · ${tx(m.tema)}`)))),
+    conquistas.length ? h('ul', { class: 'cert-selos', 'aria-label': L('Insígnias', 'Insignia') }, conquistas.map(c => h('li', {}, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
+    h('div', { class: 'cert-pe' },
+      h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
+      h('div', { class: 'cert-selo-est' }, seloEstacao()),
+      h('div', { class: 'cert-assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('mentora de campo, Estação Pelágica', 'field mentor, Pelagic Station')))),
     validacao,
-    h('p', { class: 'cert-nota' }, L('Orca.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Orca.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
+    h('p', { class: 'cert-nota' }, L('Orca.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Orca.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
+    h('span', { class: 'cert-base', 'aria-hidden': 'true' }));
 
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
@@ -128,6 +130,8 @@ export function telaCertificado(C, raiz) {
 
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
     h('p', { class: 'sobre' }, 'Orca.ml'), h('h1', { tabindex: '-1' }, titulo),
-    blocoEmitir, certificado,
-    h('div', { class: 'acoes esq' }, h('button', { class: 'btn', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))));
+    h('p', { class: 'sub' }, L('Toque no nome gravado na placa para escrever o seu.', 'Tap the name engraved on the plate to write yours.')),
+    certificado,
+    h('div', { class: 'acoes esq cert-imprimir' }, h('button', { class: 'btn secundario', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF'))),
+    blocoConta));
 }
