@@ -135,9 +135,13 @@
         b.addEventListener('click', function () {
           if (r.dataset.feita) return;
           b.querySelector('.pg-porque').hidden = false;
-          if (b.dataset.certa === '1' && k === rodadas.length - 1) dizer(reacao.acabouPt, reacao.acabouEn, b.dataset.dizPt, b.dataset.dizEn);
-          else if (b.dataset.certa === '1') dizer(reacao.certoPt, reacao.certoEn, b.dataset.dizPt, b.dataset.dizEn);
-          else dizer(reacao.erradoPt, reacao.erradoEn, b.dataset.dizPt, b.dataset.dizEn);
+          // a certeza marcada na chave entra na fala: acerto no chute e erro com certeza merecem um aviso
+          var cz = r.querySelector('.certeza input:checked'), nivel = cz ? +cz.value : 0, ok = b.dataset.certa === '1';
+          var extra = ok && nivel === 1 ? [' Acertou no chute: vale ler o porquê.', ' A lucky guess: read why.']
+            : !ok && nivel === 3 ? [' Errou com certeza: é aqui que mora o perigo.', ' Wrong and sure: that is where the danger lives.'] : ['', ''];
+          if (ok && k === rodadas.length - 1) dizer(reacao.acabouPt + extra[0], reacao.acabouEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
+          else if (ok) dizer(reacao.certoPt + extra[0], reacao.certoEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
+          else dizer(reacao.erradoPt + extra[0], reacao.erradoEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
           if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); b.classList.add('errada'); return; }
           r.dataset.feita = '1';
           b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false;
@@ -150,6 +154,7 @@
     pg.querySelector('[data-denovo]').addEventListener('click', function () {
       rodadas.forEach(function (r) {
         delete r.dataset.feita; r.querySelector('[data-segue]').hidden = true;
+        r.querySelectorAll('.certeza input').forEach(function (i) { i.checked = false; });
         r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa', 'errada'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
       });
       fim.hidden = true; dizer(comeco.pt, comeco.en); mostrar(0, true);

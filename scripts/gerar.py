@@ -209,6 +209,7 @@ rodadas = "".join(f'''
             <h4 tabindex="-1"><span class="pg-conta">{T(L(f"{PG['nome_rodada']['pt']} {k} de {n_rod}", f"{PG['nome_rodada']['en']} {k} of {n_rod}"))}</span> {T(x["pergunta"])}</h4>
             <ul class="pg-ops">{"".join(pg_opcao(dict(o, letra="ABCDEF"[i])) for i, o in enumerate(x["opcoes"]))}
             </ul>
+            <div class="certeza" role="radiogroup" aria-labelledby="cz-rot-{k}"><p class="cz-rot" id="cz-rot-{k}">{T(L("Minha certeza", "How sure I am"))}</p><div class="cz-chave">{"".join(f'<label class="cz" for="cz-{k}-{n}"><input type="radio" class="sr" name="certeza-{k}" id="cz-{k}-{n}" value="{n}">{T(r)}</label>' for n, r in enumerate([L("Chute", "Guess"), L("Acho que sim", "I think so"), L("Tenho certeza", "I'm sure")], 1))}</div></div>
             <button type="button" class="btn primario" data-segue hidden>{T(L("Continuar", "Continue"))}</button>
           </div>
         </div>''' for k, x in enumerate(PG["rodadas"], 1))

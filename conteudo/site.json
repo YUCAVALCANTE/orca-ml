@@ -7,7 +7,7 @@
   "pt": "Colocar modelos no ar. E manter.",
   "en": "Put models into production. And keep them there."
  },
- "versao_css": 7,
+ "versao_css": 8,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
@@ -34,8 +34,8 @@
    "en": "MLOps and LLMOps, from contract to incident"
   },
   "lead": {
-   "pt": "A Estação Pelágica precisa colocar modelos para trabalhar sem perder a confiança de ninguém. Com a orca Orca, você acompanha versões, lê alertas no meio do oceano de dados e decide, com evidência, quando reverter e quando retreinar.",
-   "en": "Pelagic Station needs to put models to work without losing anyone's trust. With Orca the orca, you track versions, read alerts in the middle of an ocean of data and decide, with evidence, when to roll back and when to retrain."
+   "pt": "Na Estação Pelágica, modelos de IA cuidam de baleias, navios, sensores e da enfermaria. Com a Orca, você coloca esses modelos no ar e os mantém de pé: contratos, dados, experimentos, registro, implantação gradual, monitoramento, RAG, agentes, avaliação de LLMs e incidentes, com simulações de verdade.",
+   "en": "At Pelagic Station, AI models look after whales, ships, sensors and the infirmary. With Orca, you put those models into production and keep them standing: contracts, data, experiments, registry, gradual rollout, monitoring, RAG, agents, LLM evaluation and incidents, with real simulations."
   }
  },
  "sobre": {

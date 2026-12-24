@@ -1,7 +1,7 @@
 /* Gerado por scripts/gerar.py a partir de img/cena-lugares.json e img/mapa-jogo-paradas.json. Não edite à mão. */
-.na-cena.pv-ilha { left: 1.67%; top: 60.26%; width: 42.36%; }
-.na-cena.pv-orca { left: 45.56%; top: 60.37%; width: 34.72%; }
-.na-cena.pv-dani { left: 81.67%; top: 77.40%; width: 16.39%; }
+.na-cena.pv-ilha { left: 1.67%; top: 61.38%; width: 40.97%; }
+.na-cena.pv-orca { left: 43.89%; top: 61.73%; width: 33.33%; }
+.na-cena.pv-dani { left: 78.33%; top: 73.35%; width: 20.28%; }
 .pd-1 { left: 17.42%; top: 15.19%; }
 .pd-2 { left: 42.33%; top: 16.65%; }
 .pd-3 { left: 69.17%; top: 15.19%; }
@@ -19,7 +19,7 @@
 @media (max-width: 760px) {
   .na-cena.pv-ilha { left: 1.63%; top: 73.23%; width: 49.30%; }
   .na-cena.pv-orca { left: 53.26%; top: 70.83%; width: 44.65%; }
-  .na-cena.pv-dani { left: 54.65%; top: 36.65%; width: 38.37%; }
+  .na-cena.pv-dani { left: 54.65%; top: 34.33%; width: 38.37%; }
 }
 @media (max-width: 900px) {
   .parada.pd-1 { left: 14.51%; top: 7.46%; width: calc(85.49% - 8px); }
