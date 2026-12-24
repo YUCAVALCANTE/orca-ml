@@ -51,7 +51,7 @@ def bichos():
 
 
 # recorte da cabeça de cada bicho para o retrato: (x, y, lado) na caixa da gravura
-CABECA = {"orca": (-6, 116, 310), "dani": (4, 30, 230), "ilha": (-24, 36, 340)}
+CABECA = {"orca": (6, 92, 300), "dani": (4, 30, 230), "ilha": (-8, 40, 320)}
 
 
 def retratos():

@@ -90,15 +90,19 @@ def g_alerta(w=170, h=150, texto=True):
 def _ala(ax, ay, e=1.0):
     """Outra ala da Estação Pelágica, inteira e longe: módulo cilíndrico com cúpula, pernas no fundo, mastro com luz
     e o tubo de passagem que sai do quadro pela esquerda (vem até a sala onde estamos)."""
-    c = "#123750"
+    # silhueta mais escura que a água iluminada (lê como casco de metal, não como disco voador), com a borda de cima
+    # pegando luz; o tubo de passagem e as pernas também ganham o fio de luz, e as pernas pisam no fundo
+    c = "#0a2133"
     g = [f'<g transform="translate({A.f(ax)},{A.f(ay)}) scale({e})" fill="{c}">',
-         '<path d="M-420,52 C-300,48 -170,46 -60,44 L-60,62 C-170,64 -300,66 -420,70 Z"/>',             # tubo de passagem
+         '<path d="M-900,58 C-600,56 -420,53 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 C-600,75 -900,77 -900,77 Z" stroke="#3f6d8c" stroke-width="1.6"/>',
+         '<path d="M-400,51 v18 M-300,48.5 v17 M-200,46.5 v17 M-110,45 v17" stroke="#3f6d8c" stroke-width="2.5"/>',   # juntas do tubo             # tubo de passagem
          '<rect x="-60" y="18" width="240" height="70" rx="35" stroke="#4f7d9c" stroke-width="2"/>',      # módulo (casco com a borda pegando luz)
          '<path d="M-40,26 H160" stroke="#7fb0cf" stroke-width="1.6" opacity=".7"/>',                       # reflexo no alto do casco
          '<path d="M10,20 C14,-18 106,-18 110,20 Z" stroke="#4f7d9c" stroke-width="2"/>',                  # cúpula
          '<rect x="56" y="-58" width="6" height="44"/><path d="M48,-58 h22 v-4 h-22 Z"/>',              # mastro
-         '<path d="M-36,84 L-58,150 h10 L-24,86 Z M156,84 L178,150 h-10 L144,86 Z M50,86 L46,150 h10 L60,86 Z"/>',  # pernas
-         '<path d="M-300,176 C-200,130 -90,156 10,146 C120,136 220,156 320,126 C400,104 470,146 560,156 V240 H-300 Z" fill="#071a2a" opacity=".85"/>',   # fundo do mar
+         '<path d="M-36,84 L-58,150 h10 L-24,86 Z M156,84 L178,150 h-10 L144,86 Z M50,86 L46,150 h10 L60,86 Z" stroke="#3f6d8c" stroke-width="1.4"/>',  # pernas
+         '<path d="M-66,150 h26 M160,150 h26 M40,150 h22" stroke="#4f7d9c" stroke-width="3" stroke-linecap="round"/>',     # sapatas
+         '<path d="M-900,170 C-700,158 -500,168 -300,160 C-200,154 -90,156 10,152 C120,148 220,156 320,136 C400,122 470,146 560,156 V240 H-900 Z" fill="#071a2a" opacity=".85"/>',   # fundo do mar
          '</g>']
     for k in range(6):
         g.append(f'<circle cx="{A.f(ax + (-28 + k * 36) * e)}" cy="{A.f(ay + 52 * e)}" r="{A.f(7 * e)}" fill="#dff3ff" opacity=".55"/>'
@@ -189,7 +193,7 @@ LAYOUT = {
                                ("canario", (220, 180), "g_canario", 1170, .86, {})],
                     bichos={"ilha": (24, 812, 610), "orca": (656, 812, 500), "dani": (1176, 812, 236)}),
     "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(24, 836, 520)], mesa=834,
-                    ala=(560, 236, .7), cardume=(90, 80, 14, 300, 70, 1.0),
+                    ala=(580, 146, .7), cardume=(90, 80, 14, 300, 70, 1.0),
                     # no celular o ciclo ficaria com letra miúda: entram o ALERTA ampliado e o DRIFT, com texto legível
                     diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 262, .84, {})],

@@ -31,7 +31,7 @@ def faixas(layout):
     if layout == "desktop":
         return [.06, .285, .5, .935]
     ys = [.07 + i * (.875 - .07) / 12 for i in range(13)]
-    return [.035, ys[3] + .049, ys[7] + .049, .925]
+    return [.035, ys[3] + .034, ys[7] + .042, .925]
 
 
 def gravura(layout, w, h, semente=21):
@@ -54,8 +54,16 @@ def gravura(layout, w, h, semente=21):
     # o cabo da âncora: no computador desce pelo meio só até acima da última fila (não corta "Projeto final");
     # no celular a própria trilha das paradas faz esse papel
     if layout == "desktop":
-        g.append(f'<path d="M{f(bx)},{f(sup + 10)} V{f(.69 * h)}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>'
-                 f'<path d="M{f(bx - 9)},{f(.69 * h)} h18 M{f(bx)},{f(.69 * h)} v8" stroke-width="1.4" opacity=".7"/>')
+        # o cabo termina numa ÂNCORA gravada (argola, cepo, haste e braços com unhas), acima da trilha da 3ª fila
+        ay = .524 * h
+        g.append(f'<path d="M{f(bx)},{f(sup + 10)} V{f(ay - 5)}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>'
+                 f'<g stroke-width="1.6" opacity=".85" stroke-linecap="round" stroke-linejoin="round">'
+                 f'<circle cx="{f(bx)}" cy="{f(ay)}" r="4.5"/>'
+                 f'<path d="M{f(bx - 11)},{f(ay + 10)} H{f(bx + 11)}"/>'
+                 f'<path d="M{f(bx)},{f(ay + 4.5)} V{f(ay + 36)}"/>'
+                 f'<path d="M{f(bx - 17)},{f(ay + 24)} Q{f(bx - 15)},{f(ay + 36)} {f(bx)},{f(ay + 37)} Q{f(bx + 15)},{f(ay + 36)} {f(bx + 17)},{f(ay + 24)}"/>'
+                 f'<path d="M{f(bx - 21)},{f(ay + 27)} L{f(bx - 17)},{f(ay + 22)} L{f(bx - 13)},{f(ay + 27)} M{f(bx + 13)},{f(ay + 27)} L{f(bx + 17)},{f(ay + 22)} L{f(bx + 21)},{f(ay + 27)}"/>'
+                 f'</g>')
     # linhas de profundidade: régua tracejada com marcas (1, 2 e 3 traços = 200 m, 1000 m, 3000 m), sem texto
     for k, y in enumerate((l200, l1000, l3000)):
         g.append(f'<path d="M16,{f(y)} H{f(w - 16)}" stroke-width="1" stroke-dasharray="10 6" opacity=".55"/>')

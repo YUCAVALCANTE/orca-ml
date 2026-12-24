@@ -50,23 +50,29 @@ def _caminho_fechado(top_pts, bot_pts, meio):
 
 
 def _caudal(x0, ym, L, S, pid_, T):
-    """Nadadeira caudal HORIZONTAL de cetáceo vista de lado e um pouco de cima, com o bicho levemente virado: o lobo de
-    cá desce em direção a quem olha e mostra a face (hachurada, borda de ataque acesa); o de lá sobe, menor, meio atrás
-    do pedúnculo. Assimétrica de propósito: é o que separa a caudal de baleia da cauda vertical de peixe.
-    x0, ym = onde o pedúnculo encontra a nadadeira. Devolve (gravura do lobo de lá, gravura do lobo de cá)."""
-    e, giro = .34, .24
-    borda = [(.18, .06), (.42, .36), (.72, .74), (1.0, 1.0), (.9, .94), (.74, .6), (.62, .22), (.56, 0)]
-    def lobo(lado):
-        return T([(x0 + u * L + lado * v * S * giro, ym + lado * v * S * e) for u, v in borda] + [(x0 + .1 * L, ym)])
+    """Nadadeira caudal HORIZONTAL de cetáceo em perspectiva: o bicho está de perfil e a cauda gira um pouco, então vemos
+    a face de cima dos dois lobos largos em forma de asa, varridos para trás, com o entalhe no meio da borda de fuga.
+    O lobo de cá (para baixo, perto de quem olha) aparece inteiro; o de lá (para cima) sai ENCURTADO pela perspectiva e
+    fica meio atrás do pedúnculo. Nunca a forquilha fina em "V" dos peixes.
+    x0, ym = onde o pedúnculo encontra a nadadeira; L = comprimento (corda + varredura); S = meia envergadura do lobo de cá.
+    Devolve (gravura do lobo de lá, gravura do lobo de cá)."""
+    # (u, v): u ao longo do corpo (fração de L), v para fora do eixo (fração de S); borda de ataque convexa até a ponta,
+    # borda de fuga em S (côncava perto da ponta, convexa perto do entalhe)
+    ataque = [(0, .1), (.1, .34), (.24, .62), (.42, .86), (.62, .99), (.8, 1.03), (.9, .98)]
+    fuga = [(.86, .86), (.76, .66), (.66, .46), (.62, .26), (.66, .1), (.74, .02)]
     out = []
-    for lado, op_h, op_c in ((-1, .32, .6), (1, .62, 1)):
-        poly = amostrar(lobo(lado), 4)
-        ang = math.degrees(math.atan2(lado * S * e, L + lado * S * giro))
-        ataque = amostrar(lobo(lado)[:4], 6)
+    for lado, k, op_h, op_c in ((-1, .56, .38, .62), (1, 1.0, .62, 1)):
+        def P(u, v):
+            return (x0 + u * L, ym + lado * v * S * k)
+        borda_a = T([P(u, v) for u, v in ataque])
+        borda_f = T([P(u, v) for u, v in fuga])
+        poly = amostrar(borda_a, 6) + amostrar(borda_f, 6) + T([P(.2, 0)])
+        ang = math.degrees(math.atan2(lado * S * k * .9, L * .55))
+        # as linhas da gravura correm da raiz para a ponta, seguindo os raios da nadadeira
         out.append(f'<path d="{polilinha(poly)} Z" fill="{ESCURO}" stroke="none"/>'
-                   + _hachura_reta(poly, f(ang), 2.3, lambda t: op_h, f"{pid_}{lado}", .7)
-                   + f'<path d="{polilinha(poly)} Z" stroke-width="1.3" opacity="{op_c}" stroke-linejoin="round"/>'
-                   + f'<path d="{polilinha(ataque)}" stroke-width="2" opacity="{f(op_c * .95)}"/>')
+                   + _hachura_reta(poly, f(ang), 2.4, lambda t: op_h, f"{pid_}{lado}", .7)
+                   + f'<path d="{polilinha(poly)} Z" stroke-width="1.4" opacity="{op_c}" stroke-linejoin="round"/>'
+                   + f'<path d="{polilinha(amostrar(borda_a, 6))}" stroke-width="2.2" opacity="{f(op_c * .95)}"/>')
     return out[0], out[1]
 
 
@@ -90,7 +96,7 @@ def orca(estado="normal", pid="orca", semente=11):
     rnd = random.Random(semente)
     ox, oy = 40, 236
     feliz, pensa = estado == "feliz", estado == "pensa"
-    ergue = -16 if feliz else (5 if pensa else 0)   # a cauda sobe na alegria e cai quando pensa
+    ergue = -16 if feliz else (2 if pensa else 0)   # a cauda sobe na alegria e cai quando pensa
 
     def T(pts):
         return [(ox + x, oy + y + (ergue * max(0, (x - 300) / 240) ** 2 if x > 300 else 0)) for x, y in pts]
@@ -103,11 +109,11 @@ def orca(estado="normal", pid="orca", semente=11):
     corpo_bot = [(0, 5), (4, 17), (16, 29), (42, 43), (88, 57), (148, 69), (208, 74), (270, 70), (330, 58), (382, 44),
                  (426, 33), (462, 25), (496, 19), (524, 15), (548, 12)]
     # o pedúnculo afina até o meio da caudal; a caudal (horizontal) vem em _caudal
-    top_c = T(corpo_top[:-1] + [(540, -15), (562, -9), (580, -4.5), (590, -3)])
-    bot_c = T(corpo_bot[:-1] + [(540, 12), (562, 6), (580, 1), (590, -1)])
-    d_corpo = _caminho_fechado(top_c, bot_c, T([(594, -2)]))
+    top_c = T(corpo_top[:-1] + [(540, -18), (564, -16), (584, -15), (598, -14)])
+    bot_c = T(corpo_bot[:-1] + [(540, 15), (564, 13), (584, 12), (598, 11)])
+    d_corpo = _caminho_fechado(top_c, bot_c, T([(604, -1.5)]))
     top, bot = amostrar(top_c, 6), amostrar(bot_c, 6)
-    lobo_la, lobo_ca = _caudal(546, -2, 90, 68, f"{pid}-cau", T)
+    lobo_la, lobo_ca = _caudal(590, -1.5, 112, 98, f"{pid}-cau", T)
 
     # nadadeira dorsal: alta e triangular, borda de trás levemente côncava, com o ENTALHE que identifica esta orca
     frente = amostrar(T([(196, -75), (210, -112), (228, -158), (242, -192), (252, -208)]), 8)
@@ -162,12 +168,13 @@ def orca(estado="normal", pid="orca", semente=11):
     _olho(g, olho[0], olho[1], 6, 4.4, estado, 2)
     g.append(f'<path d="M{f(ox + 128)},{f(oy - 70)} q5,-3 10,0" stroke-width="1.1"/>')   # respiradouro
     giro = -7 if feliz else (5 if pensa else 0)
-    corpo_g = f'<g transform="rotate({giro} 330 236)">{"".join(g)}</g>'
+    # a caudal larga não cabe na caixa no tamanho antigo: o bicho inteiro encolhe um pouco
+    corpo_g = f'<g transform="translate(16,30) scale(.89) rotate({giro} 330 236)">{"".join(g)}</g>'
     if feliz:  # bolhas saindo do respiradouro, subindo
         bx2, by2 = ox + 124, oy - 78
-        corpo_g += "".join(f'<circle cx="{f(bx2 + k * 11)}" cy="{f(by2 - k * 28)}" r="{f(3.5 + k * 2)}" stroke-width="1.3" opacity="{f(.95 - k * .14)}"/>'
+        corpo_g += '<g transform="translate(16,30) scale(.89)">' + "".join(f'<circle cx="{f(bx2 + k * 11)}" cy="{f(by2 - k * 28)}" r="{f(3.5 + k * 2)}" stroke-width="1.3" opacity="{f(.95 - k * .14)}"/>'
                            f'<path d="M{f(bx2 + k * 11 - 1.5 - k * .5)},{f(by2 - k * 28 - 1.5 - k * .6)} a{f(1.8 + k * .8)},{f(1.8 + k * .8)} 0 0 1 {f(2 + k)},-{f(1 + k * .4)}" stroke-width="1" opacity=".8"/>'
-                           for k in range(4))
+                           for k in range(4)) + '</g>'
     return "".join(d), corpo_g, 700, 400
 
 
@@ -225,41 +232,35 @@ def foca(estado="normal", pid="foca", semente=21):
     # membrana, com os dedos de fora mais longos (a borda de trás fica côncava) e unhas pequenas. A de lá fica atrás,
     # mais apagada e meio encoberta pela de cá.
     dx = X(332) - 332
-    def leque(raiz_c, raiz_b, ang, comp, larg, pid_):
-        """Nadadeira traseira de foca: tornozelo estreito na raiz, abre num remo de cinco dedos com membrana; a borda de
-        trás é ondulada (pontas dos dedos arredondadas, os de fora um pouco mais longos), nunca pontas em espinho."""
+    def remo(raiz_c, raiz_b, ang, comp, larg, op_preenche):
+        """Nadadeira traseira de foca: um REMO de pele, tornozelo estreito que alarga pouco até a ponta larga e
+        arredondada (a borda da ponta é levemente ondulada), com três unhas miúdas. Sem raios nem leque: é pele com
+        pelo, gravada com a mesma hachura do corpo."""
         ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         nx, ny = -sa, ca
         mx, my = (raiz_c[0] + raiz_b[0]) / 2, (raiz_c[1] + raiz_b[1]) / 2
         P = lambda u, v: (mx + ca * u + nx * v, my + sa * u + ny * v)
-        meia = abs((raiz_b[1] - raiz_c[1])) / 2
-        # lado de cima: raiz -> tornozelo (estreita) -> abre até o dedo de cima
-        cima = [P(0, -meia), P(comp * .4, -meia * .5), P(comp * .7, -larg * .4), P(comp * .9, -larg * .5)]
-        baixo = [P(comp * .9, larg * .5), P(comp * .7, larg * .4), P(comp * .4, meia * .5), P(0, meia)]
-        dedos, borda = [], []
-        for k in range(5):
-            t = k / 4 - .5
-            u = comp * (.94 + .07 * abs(t) * 2)
-            dedos.append((u, t * larg))
-        for k, (u, v) in enumerate(dedos):
-            borda.append(P(u, v))
-            if k < 4:
-                u2, v2 = dedos[k + 1]
-                borda.append(P((u + u2) / 2 - 2.2, (v + v2) / 2))
-        poly = amostrar(cima, 5) + amostrar(borda, 4) + amostrar(baixo, 5)
-        out = [f'<path d="{polilinha(poly)} Z" fill="{ESCURO}" fill-opacity=".92" stroke="none"/>',
-               f'<path d="{polilinha(poly)} Z" fill="currentColor" fill-opacity=".16" stroke-width="1.3" stroke-linejoin="round"/>',
-               pontilhar(rnd, poly, 60, borda=4, base=.3, op=(.35, .7))]
-        for u, v in dedos:                                   # os dedos por baixo da pele e a unha na ponta
-            a0, a1 = P(comp * .34, v * .25), P(u - 5, v * .96)
-            out.append(f'<path d="M{f(a0[0])},{f(a0[1])} L{f(a1[0])},{f(a1[1])}" stroke-width=".8" opacity=".55"/>')
-            c0 = P(u - 4, v * .96)
-            out.append(f'<circle cx="{f(c0[0])}" cy="{f(c0[1])}" r="1.1" fill="currentColor" stroke="none"/>')
+        meia = abs(raiz_b[1] - raiz_c[1]) / 2
+        cont = [P(0, -meia), P(comp * .35, -meia * .78), P(comp * .7, -larg * .46), P(comp * .92, -larg * .5),
+                P(comp * 1.0, -larg * .2), P(comp * .97, 0), P(comp * 1.0, larg * .2), P(comp * .92, larg * .5),
+                P(comp * .7, larg * .46), P(comp * .35, meia * .78), P(0, meia)]
+        poly = amostrar(cont, 5)
+        out = [f'<path d="{polilinha(poly)} Z" fill="{ESCURO}" stroke="none"/>' if op_preenche < .3 else "",
+               f'<path d="{polilinha(poly)} Z" fill="currentColor" fill-opacity="{op_preenche}" stroke="none"/>']
+        for k in range(1, 6):                              # pelo: hachura ao longo do remo, como no corpo
+            v = (k / 6 - .5)
+            p0, p1, p2 = P(2, v * meia * 1.6), P(comp * .55, v * larg * .85), P(comp * .9, v * larg * .9)
+            out.append(f'<path d="M{f(p0[0])},{f(p0[1])} Q{f(p1[0])},{f(p1[1])} {f(p2[0])},{f(p2[1])}" stroke-width=".7" opacity=".45" stroke-dasharray="14 2 6 2"/>')
+        out.append(f'<path d="{polilinha(poly)}" stroke-width="1.4" stroke-linejoin="round"/>')   # sem fechar: a raiz some no corpo
+        for v in (-.28, 0, .28):                            # unhas
+            c0 = P(comp * .9, v * larg)
+            out.append(f'<circle cx="{f(c0[0])}" cy="{f(c0[1])}" r="1.2" fill="currentColor" stroke="none"/>')
         return "".join(out)
     rx_ = 334 + dx
-    # as duas juntas, sola com sola, como a foca deitada carrega: a de lá aparece só acima da de cá
-    g.append(f'<g opacity=".55">{leque((rx_ - 8, 152), (rx_ - 6, 164), -2, 56, 18, f"{pid}-tr2")}</g>')
-    g.append(leque((rx_ - 8, 160), (rx_ - 6, 174), 13, 60, 20, f"{pid}-tr1"))
+    # DUAS nadadeiras, cada uma com a própria raiz, quase paralelas e com um VÃO escuro entre elas (a de lá, mais
+    # apagada, um pouco acima): nunca uma forquilha saindo de um ponto só, que é cauda de peixe
+    g.append(f'<g opacity=".7">{remo((rx_ - 4, 144), (rx_ - 2, 158), -9, 46, 21, .32)}</g>')
+    g.append(remo((rx_ - 4, 162), (rx_ - 2, 177), 7, 50, 24, .4))
     # nadadeira dianteira: curta, presa ao flanco, apoiada no chão, com as unhas à mostra
     fr = amostrar(XY([(146, 168), (142, 184), (148, 200), (164, 208), (180, 206), (174, 194), (168, 180), (164, 168)]), 4)
     g.append(_hachura_reta(fr, 70, 2.4, lambda t: .75, f"{pid}-fr"))
@@ -301,11 +302,11 @@ def jubarte(estado="normal", pid="jub", semente=31):
                  (476, -84), (500, -84), (530, -72), (566, -52), (604, -34), (636, -21), (656, -15)]
     corpo_bot = [(0, 4), (10, 34), (48, 74), (108, 106), (186, 122), (266, 122), (336, 110), (396, 90), (452, 66),
                  (510, 44), (562, 28), (606, 17), (636, 11), (656, 8)]
-    top_c = T(corpo_top + [(676, -8), (694, -4), (706, -2.5)])
-    bot_c = T(corpo_bot + [(676, 5), (694, 0), (706, -1.5)])
-    d_corpo = _caminho_fechado(top_c, bot_c, T([(710, -2)]))
+    top_c = T(corpo_top + [(676, -14), (694, -12), (708, -11)])
+    bot_c = T(corpo_bot + [(676, 10), (694, 8), (708, 7)])
+    d_corpo = _caminho_fechado(top_c, bot_c, T([(714, -2)]))
     top, bot = amostrar(top_c, 6), amostrar(bot_c, 6)
-    lobo_la, lobo_ca = _caudal(660, -2, 100, 86, f"{pid}-cau", T)
+    lobo_la, lobo_ca = _caudal(698, -2, 104, 92, f"{pid}-cau", T)
     d = [f'<clipPath id="{pid}-c"><path d="{d_corpo}"/></clipPath>']
     g = [lobo_la, f'<path d="{d_corpo}" fill="{ESCURO}" stroke="none"/>']
     op = lambda v: .9 if v < .1 else .62 if v < .25 else .42 if v < .5 else .26
@@ -362,15 +363,8 @@ def jubarte(estado="normal", pid="jub", semente=31):
     _olho(g, ox + 182, oy + 4, 7, 5.4, estado, 2.4)
     if not feliz:  # sobrancelha séria de comandante
         g.append(f'<path d="M{ox + 170},{oy - 9} Q{ox + 180},{oy - 14} {ox + 192},{oy - 9}" stroke-width="1.3" opacity=".85"/>')
-    g.append(f'<path d="M{ox + 150},{oy - 80} q6,-4 12,0 M{ox + 152},{oy - 76} q5,-3 10,0" stroke-width="1"/>')   # respiradouro duplo
+    ry_ = interp(top, ox + 156)                       # respiradouro duplo, NO dorso (não flutuando acima da cabeça)
+    g.append(f'<path d="M{ox + 150},{f(ry_ + 4)} q6,-3 12,0 M{ox + 152},{f(ry_ + 8)} q5,-2.5 10,0" stroke-width="1.1"/>')
     giro = -5 if feliz else (4 if pensa else 0)
-    corpo_g = f'<g transform="rotate({giro} 420 200)">{"".join(g)}</g>'
-    if feliz:  # o borrifo da jubarte: coluna larga e espessa de gotas, gravada em pontos
-        bx, by = ox + 150, oy - 88
-        gotas = []
-        for _ in range(260):
-            h = rnd.random() ** .7
-            larg = 5 + 26 * h * h
-            gotas.append(f'<circle cx="{f(bx + rnd.uniform(-larg, larg) + h * 8)}" cy="{f(by - 2 - h * 40)}" r="{f(rnd.uniform(.6, 1.7))}" fill="currentColor" stroke="none" opacity="{f(rnd.uniform(.4, .95) * (1 - h * .4))}"/>')
-        corpo_g += f'<g transform="rotate(-5 420 200)">{"".join(gotas)}</g>'
+    corpo_g = f'<g transform="translate(14,22) scale(.9) rotate({giro} 420 200)">{"".join(g)}</g>'
     return "".join(d), corpo_g, 820, 380
