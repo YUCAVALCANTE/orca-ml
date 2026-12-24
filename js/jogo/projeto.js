@@ -9,6 +9,7 @@ import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
 import { placaViva } from './mascote.js';
 import { diagramaProjeto, assinaturaIlha } from './diagramas.js';
+import { montarSala } from './sala.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas } from './progresso.js';
@@ -52,6 +53,8 @@ export function telaProjeto(C, raiz) {
   const balaoCorpo = h('div', { class: 'balao-corpo' });
   const balao = h('div', { class: 'balao balao-ponta', role: 'status' }, h('p', { class: 'balao-quem' }, nomeCurto('ilha')), balaoCorpo);
   F.lado.append(h('div', { class: 'lado-base fala-ilha' }, balao, h('div', { class: 'lado-figura' }, ilha.el)));
+  // o lugar do projeto: a ponte de comando, com o mar do último convés e um LED por decisão
+  const sala = montarSala(raiz, F, { numero: 12, nome: '', rotulo: L('Ponte de comando · projeto final', 'Command bridge · final project'), passos: P.decisoes.length });
   const dizer = (...k) => limpar(balaoCorpo).append(...k.map(x => typeof x === 'string' ? h('p', {}, x) : x));
   const escolhas = [];
   const antes = idsGanhas(C, E.estado());
@@ -61,6 +64,7 @@ export function telaProjeto(C, raiz) {
 
   function abertura() {
     F.progresso(0); F.contar(0, P.decisoes.length);
+    sala.atualizar(0, -1);
     ilha.reagir(null);
     const melhor = E.estado().missoes[P.id]?.nota;
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)),
@@ -82,9 +86,10 @@ export function telaProjeto(C, raiz) {
     ['Me convença com número, não com opinião.', 'Convince me with numbers, not opinion.'], ['O que isso custa para a fiscalização?', 'What does this cost the inspection team?']];
   function decisao() {
     F.progresso((i + 1) / (P.decisoes.length + 1)); F.contar(i + 1, P.decisoes.length);
+    sala.atualizar(i, i);
     ilha.reagir('pensa');
     const d = P.decisoes[i];
-    const x = montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
+    const x = montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes.map(o => ({ ...o, texto: o.curto || o.texto })) }); // no cartucho, a versão curta; a frase inteira volta no resultado
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${L('decisão', 'decision')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)}`),
       h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), h('div', { class: 'vigia resposta' }, x.el), h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
     if (escolhas[i] != null) { const r = F.corpo.querySelectorAll('input[type=radio]')[escolhas[i]]; if (r) r.checked = true; }
@@ -118,19 +123,21 @@ export function telaProjeto(C, raiz) {
       const o = d.opcoes[escolhas[k]], mx = maxDe(d);
       const cls = o.critica ? 'critica' : o.pontos === mx ? 'cheio' : 'parcial';
       const b = h('button', { type: 'button', class: `lampada ${cls}`, 'aria-pressed': 'false', onclick: () => abrir(k) },
-        h('span', { class: 'lamp-luz', 'aria-hidden': 'true' }, o.critica ? '×' : o.pontos === mx ? '✓' : '!'),
+        h('span', { class: 'lamp-luz', 'aria-hidden': 'true' }, h('span', { class: 'lamp-glifo' }, o.critica ? '×' : o.pontos === mx ? '✓' : '!'), h('span', { class: 'lamp-num' }, String(k + 1))),
         h('span', { class: 'lamp-n' }, String(k + 1)), h('span', { class: 'lamp-tema' }, tx(d.tema)),
-        h('span', { class: 'lamp-pts' }, `${o.pontos}/${mx}`, (P.essenciais || []).includes(d.id) ? h('i', { class: 'lamp-ess', title: L('essencial', 'essential') }, h('span', { class: 'visualmente-oculto' }, L(', essencial', ', essential')), h('span', { 'aria-hidden': 'true' }, '◆')) : null));
+        h('span', { class: 'lamp-pts' }, h('span', { class: 'lamp-est', 'aria-hidden': 'true' }, o.critica ? '× ' : o.pontos === mx ? '✓ ' : '! '), `${o.pontos}/${mx}`, (P.essenciais || []).includes(d.id) ? h('i', { class: 'lamp-ess', title: L('essencial', 'essential') }, h('span', { class: 'visualmente-oculto' }, L(', essencial', ', essential')), h('span', { 'aria-hidden': 'true' }, '◆')) : null));
       botoes.push(b);
       return h('li', {}, b);
     }));
     const primeira = P.decisoes.findIndex((d, k) => d.opcoes[escolhas[k]].pontos < maxDe(d));
     abrir(primeira >= 0 ? primeira : 0);
-    return h('div', { class: 'painel-lampadas' }, grade, h('p', { class: 'lamp-leg small' }, h('span', { 'aria-hidden': 'true' }, '◆ '), L('decisão essencial', 'essential decision')), detalhe);
+    // a legenda fica dentro da chapa do quadro, gravada no pé dela
+    return h('div', { class: 'painel-lampadas' }, h('div', { class: 'quadro-lampadas' }, grade, h('p', { class: 'lamp-leg small' }, h('span', { 'aria-hidden': 'true' }, '◆ '), L('decisão essencial', 'essential decision'))), detalhe);
   }
 
   function parecer() {
     F.progresso(1); F.contar(P.decisoes.length, P.decisoes.length);
+    sala.atualizar(P.decisoes.length, -1);
     const A = avaliarProjeto(P, escolhas);
     ev('resposta', { licao: 'projeto-final', acertou: A.aprovado, detalhe: `nota ${A.nota}${A.criticas.length ? ' critica' : ''}${A.essFalhas.length ? ' essencial' : ''}` });
     if (A.aprovado) {
@@ -161,7 +168,7 @@ export function telaProjeto(C, raiz) {
     // a Ilha fala e assina
     dizer(...(A.aprovado ? [L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. Pode pôr no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. You can ship it.')]
       : [h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Ainda não assino, por isto:', 'I won\'t sign yet, because:')), h('ul', {}, motivos.map(m => h('li', {}, m)))), L('Leia o porquê de cada escolha e refaça. Vale a melhor tentativa.', 'Read the reason behind each choice and redo it. Your best attempt counts.')]),
-    A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha, mentora de campo', 'Commander Ilha, field mentor'))) : null);
+    A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha, chefe de operações', 'Commander Ilha, head of operations'))) : null);
     limpar(F.botoes).append(h('button', { type: 'button', class: `btn ${A.aprovado ? 'secundario' : 'primario'}`, onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o projeto', 'Redo the project')),
       E.estado().missoes[P.id]?.concluida ? h('a', { class: `btn ${A.aprovado ? 'primario' : 'secundario'}`, href: '#/certificado' }, t('certificado')) : null);
     focar();

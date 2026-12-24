@@ -6,9 +6,10 @@ import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, nomeCurto, citados, fala } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
-import { montarExercicio, contexto } from './exercicios.js';
+import { montarExercicio, contexto, etiquetaMetas } from './exercicios.js';
 import { orcaViva, placaViva } from './mascote.js';
 import { diagramaMundo, orcaMini } from './diagramas.js';
+import { montarSala } from './sala.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada, feitasNoMundo } from './progresso.js';
@@ -56,6 +57,9 @@ export function telaMissao(C, raiz, id) {
   const base = h('div', { class: 'lado-base' }, balao, figura);
   const naCena = h('div', { class: 'elenco-lado' });
   F.lado.append(base, naCena);
+  // o lugar: a placa do convés, a escotilha com o mar deste mundo e o console com um LED por etapa
+  const nEtapas = mi.etapas.length + 1;
+  const sala = montarSala(raiz, F, { numero: mundo.numero, nome: mundo.nome, passos: nEtapas });
   // no celular o balão vem para cima da resposta (nunca fica atrás da barra de botões fixa)
   const celular = matchMedia('(max-width: 760px)');
   const encaixar = () => {
@@ -138,7 +142,7 @@ export function telaMissao(C, raiz, id) {
     certo: [['Anotei no meu caderno!', 'Into my notebook it goes!'], ['Ah, agora fez sentido.', 'Oh, now it makes sense.'], ['Essa eu vou lembrar no próximo turno.', 'I will remember this one next shift.']],
   };
   const danaReage = (tipo, chave) => {
-    F.corpo.querySelector('.elenco-mini.el-dani')?.remove();   // a Dani sai da miniatura e passa a falar no lado
+    F.corpo.querySelector('.elenco .fala-dani')?.remove();   // a Dani sai da miniatura e passa a falar no lado
     limpar(naCena).append(h('div', { class: `fala fala-dani reacao-dani ${tipo}` }, retrato('dani', 'fala-retrato', tipo === 'certo' ? 'feliz' : 'pensa'),
       h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeCurto('dani')), h('p', {}, uma(DANI[tipo], chave)))));
   };
@@ -155,19 +159,23 @@ export function telaMissao(C, raiz, id) {
   });
   ev('licao_inicio', { licao: id });
 
-  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('missão', 'mission')} ${posNoMundo}/${mundo.missoes.length}${extra ? ` · ${extra}` : ''}`);
+  // no celular a etapa desce para uma linha própria (sem "·" sobrando no fim da primeira)
+  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
+    extra ? [h('span', { class: 'kq-sep', 'aria-hidden': 'true' }, ' · '), h('span', { class: 'kq-etapa' }, extra)] : null);
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
   // elenco em cena: quem o enunciado cita aparece em miniatura, com o nome
   const elenco = (...textos) => {
     const q = citados(...textos);
     if (!q.length) return null;
-    return h('div', { class: 'elenco' }, q.map(k => h('figure', { class: `elenco-mini el-${k}` }, retrato(k, 'mini'), h('figcaption', {}, h('b', {}, nomeCurto(k)), h('span', { class: 'mini-fala' }, k === 'dani' ? L('A proposta é minha.', 'This proposal is mine.') : L('Quero evidência.', 'I want evidence.'))))));
+    // quem o enunciado cita fala num balão igual ao dos outros (retrato gravado + lâmina com ponta), embaixo do título
+    return h('div', { class: 'elenco elenco-falas' }, q.map(k => fala(k, h('p', {}, k === 'dani' ? L('A proposta é minha. Confere comigo?', 'This proposal is mine. Will you check it with me?') : L('Quero evidência, não opinião.', 'I want evidence, not opinion.')))));
   };
 
   function ir(n) {
     passo = n;
     E.salvarPasso(id, Math.min(passo, total - 1));
     F.progresso(passo / total);
+    sala.atualizar(Math.max(0, Math.min(nEtapas, passo - 1)), passo >= 1 && passo <= nEtapas ? passo - 1 : -1);
     som.pagina();
     const p = passos[passo];
     if (p === 'abertura') return abertura();
@@ -237,7 +245,10 @@ export function telaMissao(C, raiz, id) {
       h('div', { class: 'cz-chave' }, [1, 2, 3].map(n => { const idc = `cz-${indice}-${n}`; const r = h('input', { type: 'radio', name: `certeza-${indice}`, id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; atualizar(); } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); }))) : null;
     limpar(F.corpo).append(
       cabecalho(transf ? h('p', { class: 'kicker' }, `${t('casoNovo')} · ${L('outro sistema, a mesma ideia', 'another system, the same idea')}`) : kicker(L(`etapa\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)), G),
-      h('div', { class: 'pergunta-cab' }, h('h1', { tabindex: '-1' }, tx(ex.enunciado)), elenco(ex.enunciado, ex.apoio)),
+      // simulação: título curto (duas linhas no máximo), as metas numa etiqueta e o pedido inteiro para abrir
+      h('div', { class: 'pergunta-cab' }, h('h1', { tabindex: '-1' }, tx(ex.curto || ex.enunciado)), ex.curto ? etiquetaMetas(ex) : null,
+        ex.curto ? h('details', { class: 'caso-mais pedido-inteiro' }, h('summary', {}, L('O pedido inteiro', 'The full request')), rico(ex.enunciado, 'p')) : null,
+        elenco(ex.enunciado, ex.apoio)),
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       h('div', { class: 'vigia resposta' }, x.el, certezaEl),
@@ -355,6 +366,7 @@ export function telaMissao(C, raiz, id) {
     if (primeira) { xpGanho += XP_MISSAO; E.ganharXp(XP_MISSAO); }
     ev('licao_fim', { licao: id });
     F.progresso(1);
+    sala.atualizar(nEtapas, -1);
     som.fim();
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
@@ -379,7 +391,8 @@ export function telaMissao(C, raiz, id) {
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
       h('h1', { tabindex: '-1' }, fechou ? L('Convés concluído', 'Deck complete') : t('fimTitulo')),
-      h('section', { class: `vigia fim-placa${fechou ? ' fechou' : ''}` },
+      h('section', { class: `vigia fim-placa compartimento${fechou ? ' fechou' : ''}` },
+        h('span', { class: 'comp-porta', 'aria-hidden': 'true' }), h('span', { class: 'comp-luz', 'aria-hidden': 'true' }),
         h('p', { class: 'fim-missao' }, tx(mi.titulo)), leds, trilha,
         h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
         h('p', { class: 'fim-dominio', 'data-rot': L('domínio', 'mastery') }, h('span', { class: 'fim-pips', 'aria-hidden': 'true' }, [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '' }))), h('span', { class: 'fim-dom-tx' }, dom))),

@@ -20,6 +20,9 @@ try:
 except ModuleNotFoundError:
     PROJETO = None
 
+from curtos_sim import aplicar as _curtos
+_curtos(missoes)
+
 ids = [m["id"] for m in missoes]
 assert len(ids) == len(set(ids)), "ids repetidos"
 mundos = []

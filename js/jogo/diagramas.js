@@ -126,152 +126,228 @@ export function diagramaMundo(n) {
 // O projeto final: a trilha de um navio que some do AIS perto da área protegida
 export function diagramaProjeto() {
   const out = [P('M300,30 h150 v140 h-150 z', 'dg-tracejado'), T(375, 190, L('área protegida', 'protected area'), 'dg-p'),
-    P('M20,160 C80,150 120,120 180,110', 'dg-forte'), P('M180,110 C220,104 250,96 280,90', 'dg-tracejado dg-alerta'), T(232, 80, L('AIS desligado', 'AIS off'), 'dg-alerta'),
+    P('M20,160 C80,150 120,120 180,110', 'dg-forte'), P('M180,110 C220,104 250,96 280,90', 'dg-tracejado dg-alerta'), T(196, 72, L('AIS desligado', 'AIS off'), 'dg-alerta'),
     P('M280,90 C320,84 360,100 390,120', 'dg-forte'), P('M384,112 l10,8 -12,4', 'dg-forte'), ...[0, 1, 2, 3].map(i => C(40 + i * 40, 158 - i * 14, 3, 'dg-ponto'))];
   return svg(480, 200, out, 'diag-mundo');
 }
 
 // ---------- simulador: um desenho por modelo, refeito a cada mudança nos controles ----------
-const W = 520, H = 210;
-const SIM = {
-  limiar(c) {
-    const x = v => 30 + v * 460, y0 = 150;
-    const out = [P(`M30,${y0} H490`), P(sino(30, 490, x(.25), 55, 100, y0), 'dg-fosco-l'), P(sino(30, 490, x(.72), 45, 46, y0), 'dg-forte')];
-    const lx = x(c.limiar);
-    out.push(R(lx, 22, 490 - lx, y0 - 22, 'dg-area', 0), P(`M490,22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'), T(Math.max(60, Math.min(460, lx)), 12, `${L('limiar', 'threshold')} ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
-    out.push(T(x(.25), y0 - 104, L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - 52, L('casos reais', 'real cases'), 'dg-p'), (lx > 380 ? T(lx - 14, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 14, 46, L('alertas →', 'alerts →'), 'dg-p', 'start')));
-    // a fila de revisão: chegada (misturada) ou maior escore primeiro
-    const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
-    const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
-    fila.forEach((v, i) => out.push(R(40 + i * 24, 204 - v * 22, 16, v * 22, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
-    out.push(P('M34,178 v28 M134,178 v28', 'dg-forte'), T(84, 174, L('revisados', 'reviewed'), 'dg-forte'), T(512, 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
-    return out;
-  },
-  vazamento(c) {
-    const out = [T(20, 24, L('linha do tempo das viagens', 'trip timeline'), 'dg-p', 'start')];
-    const n = 20;
-    for (let i = 0; i < n; i++) {
-      const val = c.divisao === 'temporal' ? i >= 15 : c.divisao === 'grupo' ? [3, 4, 9, 13, 18].includes(i) : i % 4 === 1;
-      out.push(R(20 + i * 24, 36, 20, 40, val ? 'dg-cheio' : 'dg-fosco', 1));
-    }
-    if (c.divisao === 'temporal') out.push(P('M378,28 V86', 'dg-forte dg-grosso'), T(500, 102, L('validação = futuro', 'validation = future'), 'dg-forte', 'end'));
-    else out.push(T(260, 100, c.divisao === 'grupo' ? L('viagens inteiras, mas meses misturados', 'whole trips, but months mixed') : L('mesma viagem dos dois lados', 'same trip on both sides'), 'dg-alerta'));
-    const largo = c.ajuste === 'antes';
-    out.push(R(20, 116, largo ? 476 : 356, 28, largo ? 'dg-alerta' : 'dg-forte'), T(largo ? 258 : 198, 135, largo ? L('o pré-processamento vê a validação', 'pre-processing sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-forte'));
-    const inc = c.coluna === 'incluir';
-    out.push(R(20, 162, 200, 30, inc ? 'dg-alerta' : 'dg-fosco'), T(120, 182, 'inspecionado_em', inc ? 'dg-alerta' : 'dg-removida'));
-    if (inc) out.push(seta(330, 177, 226, 177, 'dg-alerta'), T(400, 182, L('vem do futuro', 'comes from the future'), 'dg-alerta'));
-    else out.push(P('M24,177 H216', 'dg-risco'), T(330, 182, L('coluna removida', 'column removed'), 'dg-forte'));
-    return out;
-  },
-  sementes(c, d) {
-    const out = [P('M40,180 H500'), P('M40,30 V180'), P('M34,38 L40,28 L46,38'), ...[66, 106, 146].map(y => P(`M36,${y} h4`)), T(52, 22, L('AUC por semente (↑ maior)', 'AUC per seed (↑ higher)'), 'dg-p', 'start')];
-    const n = c.sementes, rA = sorte(11), rB = sorte(29);
-    const ys = { A: [], B: [] };
-    for (let i = 0; i < n; i++) { const e = (rA() - .5) * 120; ys.A.push(106 + e); ys.B.push(100 + (c.regra === 'pareada' ? e + (rB() - .5) * 16 : (rB() - .5) * 120)); }
-    [['A', 140], ['B', 350]].forEach(([k, x]) => {
-      ys[k].forEach((y, i) => out.push(C(x - 60 + (i + .5) * 120 / Math.max(n, 1), y, 5, 'dg-ponto')));
-      if (c.regra === 'melhor') { const y = Math.min(...ys[k]); out.push(P(`M${x - 70},${y} H${x + 70}`, 'dg-alerta dg-grosso'), T(x + 76, y + 4, L('melhor', 'best'), 'dg-alerta', 'start')); }
-      else { const m = ys[k].reduce((a, b) => a + b, 0) / n; out.push(P(`M${x - 70},${m} H${x + 70}`, 'dg-forte dg-grosso'), R(x + 72, m - 13, 70, 22, 'dg-fundo', 3), T(x + 76, m + 4, L('média', 'mean'), 'dg-p', 'start')); }
-      out.push(T(x, 200, `${L('modelo', 'model')} ${k}`));
+// Cada modelo tem dois desenhos: o largo (computador) e o estreito (celular, 340 de largura, em pé), para que no
+// celular nenhum rótulo fique menor que ~11 px nem encoste em outro traço.
+const W = 520, H = 210, WC = 340;
+const br = v => String(v).replace('.', L(',', '.'));
+const mil = n => Math.round(n).toLocaleString(L('pt-BR', 'en-GB'));
+// o teto de uma meta "no máximo" (o tamanho da caixa de contexto, por exemplo); sem meta, um padrão
+const teto = (meta, k, padrao) => { const g = (meta || []).find(x => x.m === k && x.op === '<='); return g ? g.v : padrao; };
+// os k pedaços que a busca trouxe, espalhados pelo manual (sempre os mesmos para o mesmo k)
+const escolhidos = (n, k) => { const s = new Set(); if (k >= n) { for (let i = 0; i < n; i++) s.add(i); return s; } for (let j = 0; j < k; j++) s.add(Math.min(n - 1, Math.floor((j + .5) * n / k))); return s; };
+// uma faixa de fluxo cheia (a espessura é a fatia): sai de [y0a, y0b] em x0 e chega a [y1a, y1b] em x1, segue até xf
+const ramo = (x0, y0a, y0b, x1, y1a, y1b, xf, cls) => { const xm = (x0 + x1) / 2; return P(`M${x0},${y0a} C${xm},${y0a} ${xm},${y1a} ${x1},${y1a} H${xf} V${y1b} H${x1} C${xm},${y1b} ${xm},${y0b} ${x0},${y0b} Z`, cls); };
+
+function limiarDes(c, d, meta, e) {
+  const w = e ? WC : W, x0 = e ? 16 : 30, x1 = w - (e ? 16 : 30), x = v => x0 + v * (x1 - x0), y0 = e ? 128 : 150;
+  const out = [P(`M${x0},${y0} H${x1}`), P(sino(x0, x1, x(.25), (x1 - x0) * .12, e ? 86 : 100, y0), 'dg-fosco-l'), P(sino(x0, x1, x(.72), (x1 - x0) * .1, e ? 40 : 46, y0), 'dg-forte')];
+  const lx = x(c.limiar);
+  out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${x1},22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
+    T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br(c.limiar)}`, 'dg-forte'));
+  out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'),
+    lx > x1 - (e ? 90 : 130) ? T(lx - 10, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 10, 46, L('alertas →', 'alerts →'), 'dg-p', 'start'));
+  // a fila de revisão: chegada (misturada) ou maior escore primeiro; a equipe revisa as quatro primeiras
+  const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
+  const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
+  const passo = e ? 22 : 24, larg = e ? 14 : 16, base = e ? 208 : 204, ah = e ? 28 : 22, fx = e ? 20 : 40;
+  fila.forEach((v, i) => out.push(R(fx + i * passo, base - v * ah, larg, v * ah, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
+  const topo = base - ah - 6;
+  out.push(P(`M${fx - 5},${topo} v${ah + 8} M${fx + 4 * passo - 3},${topo} v${ah + 8}`, 'dg-forte'), T(fx + 2 * passo - 4, topo - 8, L('revisados', 'reviewed'), 'dg-forte'),
+    T(e ? x1 : 512, e ? 232 : 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
+  return { o: out, h: e ? 240 : H };
+}
+
+function vazamentoDes(c, d, meta, e) {
+  const w = e ? WC : W, n = 20, pas = e ? 15.4 : 24, lb = e ? 12 : 20, x0 = e ? 16 : 20;
+  const out = [T(x0, e ? 14 : 24, L('linha do tempo das viagens', 'trip timeline'), 'dg-p', 'start')];
+  const yb = e ? 26 : 36, hb = e ? 34 : 40;
+  for (let i = 0; i < n; i++) {
+    const val = c.divisao === 'temporal' ? i >= 15 : c.divisao === 'grupo' ? [3, 4, 9, 13, 18].includes(i) : i % 4 === 1;
+    out.push(R(x0 + i * pas, yb, lb, hb, val ? 'dg-cheio' : 'dg-fosco', 1));
+  }
+  const yt = yb + hb + 22;
+  if (c.divisao === 'temporal') { const xc = x0 + 15 * pas - (pas - lb) / 2; out.push(P(`M${xc},${yb - 8} V${yb + hb + 8}`, 'dg-forte dg-grosso'), T(w - (e ? 16 : 20), yt, L('validação = futuro', 'validation = future'), 'dg-forte', 'end')); }
+  else out.push(T(w / 2, yt, c.divisao === 'grupo' ? L('viagens inteiras, mas meses misturados', 'whole trips, but months mixed') : L('mesma viagem dos dois lados', 'same trip on both sides'), 'dg-alerta'));
+  const largo = c.ajuste === 'antes', ya = yt + 16, wa = largo ? w - 2 * x0 : (e ? 220 : 356);
+  out.push(R(x0, ya, wa, 28, largo ? 'dg-alerta' : 'dg-forte'), T(x0 + wa / 2, ya + 19, largo ? L('o pré-processamento vê a validação', 'pre-processing sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-forte'));
+  const inc = c.coluna === 'incluir', yc = ya + 46, wc = e ? 170 : 200;
+  out.push(R(x0, yc, wc, 30, inc ? 'dg-alerta' : 'dg-fosco'), T(x0 + wc / 2, yc + 20, 'inspecionado_em', inc ? 'dg-alerta' : 'dg-removida'));
+  if (inc) out.push(e ? T(x0 + wc + 10, yc + 20, L('← vem do futuro', '← from the future'), 'dg-alerta', 'start') : [seta(330, yc + 15, x0 + wc + 6, yc + 15, 'dg-alerta'), T(400, yc + 20, L('vem do futuro', 'comes from the future'), 'dg-alerta')]);
+  else out.push(P(`M${x0 + 4},${yc + 15} H${x0 + wc - 4}`, 'dg-risco'), T(x0 + wc + 10, yc + 20, L('coluna removida', 'column removed'), 'dg-forte', 'start'));
+  return { o: out.flat(), h: yc + 40 };
+}
+
+function sementesDes(c, d, meta, e) {
+  const w = e ? WC : W, xe = e ? 28 : 40, xd = w - (e ? 10 : 20), yb = e ? 186 : 180;
+  const out = [P(`M${xe},${yb} H${xd}`), P(`M${xe},34 V${yb}`), P(`M${xe - 6},42 L${xe},32 L${xe + 6},42`), ...[70, 110, 150].map(y => P(`M${xe - 4},${y} h4`)),
+    T(xe + 10, 18, L('AUC por semente (↑ maior)', 'AUC per seed (↑ higher)'), 'dg-p', 'start')];
+  const n = c.sementes, rA = sorte(11), rB = sorte(29);
+  const sp = e ? 90 : 120, esp = e ? 100 : 120;
+  const pares = [];
+  for (let i = 0; i < n; i++) { const ea = (rA() - .5) * esp; pares.push({ a: 110 + ea, b: 104 + (c.regra === 'pareada' ? ea + (rB() - .5) * 8 : (rB() - .5) * esp) }); }
+  // na regra pareada, a mesma semente fica na mesma coluna dos dois lados, em ordem: as linhas dos pares não se cruzam
+  if (c.regra === 'pareada') pares.sort((p, q) => p.a - q.a);
+  const cols = e ? [['A', 98], ['B', 248]] : [['A', 150], ['B', 360]];
+  const xp = (x, i) => x - sp / 2 + (i + .5) * sp / Math.max(n, 1);
+  if (c.regra === 'pareada') pares.forEach((p, i) => out.push(P(`M${xp(cols[0][1], i)},${p.a} L${xp(cols[1][1], i)},${p.b}`, 'dg-par')));
+  cols.forEach(([k, x]) => {
+    const ys = pares.map(p => (k === 'A' ? p.a : p.b));
+    ys.forEach((y, i) => out.push(C(xp(x, i), y, e ? 4 : 5, 'dg-ponto')));
+    const y = c.regra === 'melhor' ? Math.min(...ys) : ys.reduce((a, b) => a + b, 0) / n;
+    const cls = c.regra === 'melhor' ? 'dg-alerta dg-grosso' : 'dg-forte dg-grosso';
+    out.push(P(`M${x - sp / 2 - 8},${y} H${x + sp / 2 + 8} M${x - sp / 2 - 8},${y - 6} v12 M${x + sp / 2 + 8},${y - 6} v12`, cls), T(x, yb + 20, `${L('modelo', 'model')} ${k}`));
+  });
+  // a legenda fica embaixo, num lugar só (nada de rótulo no meio das linhas)
+  const leg = c.regra === 'melhor' ? L('melhor rodada de cada modelo', 'best run of each model') : L('média de cada modelo', 'mean of each model');
+  out.push(P(`M${xd - (e ? 150 : 190)},${yb + 40} h22`, c.regra === 'melhor' ? 'dg-alerta dg-grosso' : 'dg-forte dg-grosso'), T(xd - (e ? 122 : 162), yb + 45, e ? (c.regra === 'melhor' ? L('melhor rodada', 'best run') : L('média', 'mean')) : leg, c.regra === 'melhor' ? 'dg-alerta' : 'dg-p', 'start'));
+  out.push(e ? T(xe, yb + 45, `${n} ${n === 1 ? L('semente', 'seed') : L('sementes', 'seeds')}`, 'dg-p', 'start') : T(xd, 18, `${n} ${n === 1 ? L('semente', 'seed') : L('sementes', 'seeds')}`, 'dg-p', 'end'));
+  return { o: out, h: yb + 52 };
+}
+
+function capacidadeDes(c, d, meta, e) {
+  // pedidos chegam pela esquerda, esperam juntar o lote (relógio), entram nas réplicas (os quadradinhos acesos são o lote
+  // médio de verdade; os apagados, o lote máximo; a régua na base de cada uma é a carga) e saem com a latência p95
+  const r = calcular('capacidade', c, d);
+  const out = [T(16, 18, L('pedidos', 'requests'), 'dg-p', 'start')];
+  for (let i = 0; i < 9; i++) out.push(C(22 + (i % 3) * 14, 40 + Math.floor(i / 3) * 14 + (i % 2) * 4, 3.4, 'dg-ponto'));
+  out.push(seta(66, 58, 90, 58));
+  const a = c.espera / 50 * Math.PI * 2 * .999, cx = 114, cy = 58;
+  out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`),
+    T(cx, cy + 42, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p'));
+  out.push(seta(136, 58, e ? 156 : 166, 58));
+  const n = c.replicas, porLinha = e ? 4 : 6, col = Math.min(n, porLinha), lin = Math.ceil(n / porLinha);
+  const xr = e ? 162 : 172, area = e ? 164 : 250, larg = Math.min(e ? 38 : 46, area / col - 6), alt = e ? 46 : lin > 1 ? 52 : 70, gy = 8;
+  const slots = Math.min(c.lote, 16), cheios = Math.min(slots, Math.round(r.lote_efetivo / Math.max(1, c.lote) * slots));
+  const u = Math.min(1, r.utilizacao), estourou = r.utilizacao >= 1;
+  for (let i = 0; i < n; i++) {
+    const x = xr + (i % porLinha) * (larg + 6), y = (e ? 14 : 24) + Math.floor(i / porLinha) * (alt + gy);
+    out.push(R(x, y, larg, alt, estourou ? 'dg-alerta' : ''));
+    const lado = Math.min(e ? 6 : 8, (larg - 8) / 4 - 2);
+    for (let k = 0; k < slots; k++) out.push(R(x + 5 + (k % 4) * (lado + 2), y + 6 + Math.floor(k / 4) * (lado + 2), lado, lado, k < cheios ? 'dg-cheio' : 'dg-fosco', 1));
+    // a carga da réplica: uma régua na base do rack (trilho apagado + o quanto está ocupada)
+    out.push(R(x + 4, y + alt - 10, larg - 8, 5, 'dg-fosco', 1), R(x + 4, y + alt - 10, Math.max(1, (larg - 8) * u), 5, estourou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1));
+  }
+  const baseR = (e ? 14 : 24) + lin * (alt + gy) - gy;
+  const rotCarga = `${L('carga', 'load')} ${Math.round(Math.min(9.99, r.utilizacao) * 100)}% · ${L('lote', 'batch')} ${br(r.lote_efetivo)} ${L('de', 'of')} ${c.lote}`;
+  const p95 = `p95 ${r.p95_ms >= 99999 ? '∞' : mil(r.p95_ms)} ms`;
+  if (e) {
+    const xm = xr + (col * (larg + 6) - 6) / 2;
+    out.push(T(16, 150, `${L('carga', 'load')} ${Math.round(Math.min(9.99, r.utilizacao) * 100)}%`, estourou ? 'dg-alerta' : 'dg-forte', 'start'), T(16, 170, `${L('lote', 'batch')} ${br(r.lote_efetivo)} ${L('de', 'of')} ${c.lote}`, 'dg-p', 'start'),
+      seta(xm, baseR + 6, xm, baseR + 30), T(xm, baseR + 50, L('respostas', 'responses'), 'dg-p'), T(xm, baseR + 70, p95, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte'));
+    return { o: out.filter(Boolean), h: Math.max(184, baseR + 80) };
+  }
+  const xf = xr + col * (larg + 6);
+  out.push(seta(xf, 58, xf + 30, 58), T(xf + 36, 54, L('respostas', 'responses'), 'dg-p', 'start'), T(xf + 36, 76, p95, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte', 'start'),
+    T(xr, baseR + 22, rotCarga, estourou ? 'dg-alerta' : 'dg-p', 'start'));
+  return { o: out.filter(Boolean), h: Math.max(H, baseR + 32) };
+}
+
+function canaryDes(c, d, meta, e) {
+  // o fluxo se divide em duas faixas cheias: a espessura de cada uma é a fatia do tráfego
+  const T0 = e ? 56 : 64, f = c.fatia / 100, tc = Math.max(2, T0 * f), tp = T0 - tc;
+  const xa = e ? 16 : 20, xs = e ? 96 : 150, xb = e ? 196 : 300, xbox = e ? 232 : 370, wb = e ? 72 : 80;
+  const yc = e ? 94 : 96, y7 = e ? 54 : 56, y8 = e ? 138 : 136;
+  const out = [R(xa, yc - T0 / 2, xs - xa, T0, 'dg-faixa', 0),
+    ramo(xs, yc - T0 / 2, yc - T0 / 2 + tp, xb, y7 - tp / 2, y7 + tp / 2, xbox - 6, 'dg-faixa'),
+    ramo(xs, yc - T0 / 2 + tp, yc + T0 / 2, xb, y8 - tc / 2, y8 + tc / 2, xbox - 6, 'dg-faixa dg-faixa-v8'),
+    ...caixa(xbox, y7 - 16, wb, 32, 'v7'), ...caixa(xbox, y8 - 16, wb, 32, 'v8', 'dg-forte'),
+    T((xs + xb) / 2 + 20, y7 - tp / 2 - 8, `${100 - c.fatia}%`, 'dg-p'), T((xs + xb) / 2 + 20, y8 + tc / 2 + 18, `${c.fatia}%`, 'dg-forte')];
+  // o limite: uma linha de corte na saída da v8 (se o erro passar disso, a v8 é desligada)
+  const xl = xbox + wb + (e ? 6 : 12);
+  out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-alerta dg-tracejado dg-grosso'),
+    e ? T(xbox + wb, y8 + 40, `${L('corta com erro', 'cut at error')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
+  // a régua da janela: a mesma escala dos controles (as cinco posições igualmente espaçadas)
+  const V = [10, 30, 60, 120, 240], rx0 = e ? 30 : 60, rx1 = e ? 310 : 460, yr = e ? 216 : 218;
+  const xm = i => rx0 + i * (rx1 - rx0) / (V.length - 1), ia = Math.max(0, V.indexOf(c.janela));
+  out.push(T(e ? 16 : 20, yr - 18, L('janela (min)', 'window (min)'), 'dg-p', 'start'), P(`M${rx0},${yr} H${rx1}`),
+    R(rx0, yr - 6, xm(ia) - rx0, 12, 'dg-cheio', 2), ...V.map((m, i) => [P(`M${xm(i)},${yr - 8} v16`, i === ia ? 'dg-forte' : ''), T(xm(i), yr + 26, `${m}`, i === ia ? 'dg-forte' : 'dg-p')]).flat());
+  return { o: out, h: yr + 34 };
+}
+
+function driftDes(c, d, meta, e) {
+  const out = [], b0 = e ? 16 : 30, pas = e ? 44 : 42, yb = e ? 140 : 150;
+  const ref = [18, 40, 70, 90, 64, 36, 16], hoje = [12, 26, 52, 78, 88, 58, 26];
+  out.push(P(`M${b0 - 6},${yb} H${b0 + 6 * pas + 40}`));
+  ref.forEach((v, i) => out.push(R(b0 + i * pas, yb - v, 34, v, 'dg-tracejado', 0)));
+  hoje.forEach((v, i) => out.push(R(b0 + 8 + i * pas, yb - v, 18, v, 'dg-fosco', 0)));
+  out.push(T(b0, 18, c.referencia === 'sazonal' ? L('referência: a mesma hora em outros dias', 'reference: same hour other days') : L('referência: fixa, todas as horas', 'reference: fixed, all hours'), 'dg-p', 'start'));
+  // janela: colchete proporcional (escala log)
+  const jw = 40 + Math.log(c.janela) / Math.log(72) * (e ? 250 : 260);
+  out.push(P(`M${b0},${yb + 22} v8 H${b0 + jw} v-8`, 'dg-forte'), T(b0 + jw / 2, yb + 48, `${L('janela', 'window')} ${c.janela} h`, 'dg-p'));
+  // o mostrador do alarme: escala de 0,05 a 0,30 escrita nas pontas, ponteiro no limiar escolhido
+  const cx = e ? 96 : 430, cy = e ? yb + 140 : 132, r = e ? 56 : 62, v0 = .05, v1 = .3;
+  const ang = v => Math.PI * (1 - (v - v0) / (v1 - v0));
+  const pt = (v, rr) => `${(cx + rr * Math.cos(ang(v))).toFixed(1)},${(cy - rr * Math.sin(ang(v))).toFixed(1)}`;
+  out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[.05, .1, .15, .2, .25, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)),
+    P(`M${cx},${cy} L${pt(c.limiar, r - 12)}`, 'dg-forte dg-grosso'), C(cx, cy, 5, 'dg-ponto'),
+    T(cx - r, cy + 20, br(v0.toFixed(2)), 'dg-p'), T(cx + r, cy + 20, br(v1.toFixed(2)), 'dg-p'));
+  if (e) out.push(T(cx + r + 26, cy - 30, L('alarme', 'alarm'), 'dg-p', 'start'), T(cx + r + 26, cy - 8, `PSI ≥ ${br(c.limiar)}`, 'dg-forte', 'start'));
+  else out.push(T(cx, cy - r - 24, `${L('alarme', 'alarm')}: PSI ≥ ${br(c.limiar)}`, 'dg-forte'));
+  return { o: out, h: e ? cy + 32 : H };
+}
+
+function ragDes(c, d, meta, e) {
+  const w = e ? WC : W, x0 = e ? 16 : 20;
+  const out = [T(x0, 16, L('manual em pedaços', 'manual in chunks'), 'dg-p', 'start'), T(w - x0, 16, `${c.pedaco} ${L('tok/pedaço', 'tok/chunk')}`, 'dg-p', 'end')];
+  const larg = 6 + c.pedaco / 2048 * (e ? 46 : 74), n = Math.floor((w - 2 * x0) / (larg + 4));
+  const k = Math.min(c.k, 20), sel = escolhidos(n, k);
+  // em cima, acesos, os k pedaços que a busca trouxe do manual
+  for (let i = 0; i < n; i++) out.push(R(x0 + i * (larg + 4), 26, larg, 28, sel.has(i) ? 'dg-forte dg-aceso' : 'dg-fosco', 1));
+  let yk;
+  if (c.reranker === 'sim') { out.push(P(`M${w * .25},64 L${w * .7},64 L${w * .58},98 L${w * .37},98 Z`), T(w * .475, 86, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); yk = 116; }
+  else { out.push(seta(w * .3, 62, w * .3, 104)); yk = 116; }
+  const kw = Math.min(14, (e ? 160 : 260) / k - 3);
+  for (let i = 0; i < k; i++) out.push(R(x0 + i * (kw + 3), yk, kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-cheio dg-meio', 1));
+  out.push(T(x0, yk + 44, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
+  // à direita, a janela de contexto: a caixa é o teto da meta; enche com os pedaços (k × pedaço) e as instruções
+  const prompt = d.prompt_tokens ?? 600, ped = c.k * c.pedaco, tok = ped + prompt, cap = teto(meta, 'tokens', 16000);
+  const bx = e ? 214 : 360, bw = e ? 110 : 140, by = e ? 98 : 84, bh = e ? 90 : 96;
+  const fP = Math.min(1, ped / cap), fI = Math.min(1 - fP, prompt / cap), passou = tok > cap;
+  const hP = (bh - 8) * fP, hI = (bh - 8) * fI;
+  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, yk + 12), T(bx + bw / 2, by - 8, L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
+    R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
+    hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-meio', 1) : null,
+    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'), T(bx + bw / 2, by + bh + 40, `(${mil(ped)} + ${mil(prompt)})`, 'dg-p'));
+  if (passou) out.push(T(bx + bw / 2, by + 18, L('não cabe', 'overflows'), 'dg-alerta'));
+  return { o: out.filter(Boolean), h: by + bh + 48 };
+}
+
+function roteamentoDes(c, d, meta, e) {
+  const cache = c.cache !== 'nao', nomeCache = { nao: L('desligado', 'off'), exato: L('exato', 'exact'), semantico: L('semântico', 'semantic') }[c.cache];
+  const nomes = { pequeno: L('pequeno', 'small'), medio: L('médio', 'medium'), grande: L('grande', 'large') };
+  const ativo = m => c.modelo === m || (c.modelo === 'roteado' && m !== 'medio');
+  if (e) {
+    const out = [...caixa(16, 22, 84, 36, L('pedido', 'request')), seta(104, 40, 128, 40), R(132, 12, 110, 56, cache ? 'dg-forte' : 'dg-tracejado'), T(187, 36, 'cache'), T(187, 56, nomeCache, 'dg-p'),
+      seta(187, 72, 187, 96), C(187, 116, 18, c.modelo === 'roteado' ? 'dg-forte' : ''), T(161, 121, L('roteador', 'router'), 'dg-p', 'end')];
+    [['pequeno', 16], ['medio', 126], ['grande', 236]].forEach(([m, x]) => {
+      out.push(P(`M187,134 L${x + 44},162`, ativo(m) ? 'dg-forte' : 'dg-fino dg-tracejado'), R(x, 164, 88, 32, ativo(m) ? 'dg-forte' : 'dg-fosco'), T(x + 44, 185, nomes[m], ativo(m) ? '' : 'dg-p'));
     });
-    if (c.regra === 'pareada') ys.A.forEach((y, i) => { const xa = 140 - 60 + (i + .5) * 120 / n, xb = 350 - 60 + (i + .5) * 120 / n; out.push(P(`M${xa},${y} L${xb},${ys.B[i]}`, 'dg-tracejado dg-fino')); });
-    out.push(T(500, 22, `${n} ${n === 1 ? L('semente', 'seed') : L('sementes', 'seeds')}`, 'dg-p', 'end'));
-    return out;
-  },
-  capacidade(c, d) {
-    // pedidos chegam pela esquerda, esperam juntar o lote (relógio), entram nas réplicas (os quadradinhos acesos são o lote
-    // médio de verdade; os apagados, o lote máximo) e saem pela direita com a latência p95
-    const r = calcular('capacidade', c, d);
-    const out = [T(20, 22, L('pedidos', 'requests'), 'dg-p', 'start')];
-    for (let i = 0; i < 9; i++) out.push(C(24 + (i % 3) * 14, 46 + Math.floor(i / 3) * 14 + (i % 2) * 4, 3.4, 'dg-ponto'));
-    out.push(seta(70, 64, 100, 64));
-    // relógio da espera
-    const a = c.espera / 50 * Math.PI * 2 * .999, cx = 124, cy = 64;
-    out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`), T(20, 118, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p', 'start'));
-    out.push(seta(146, 64, 172, 64));
-    const n = c.replicas, col = Math.min(n, 6), lin = Math.ceil(n / 6), larg = Math.min(46, 250 / col - 6), alt = lin > 1 ? 52 : 70;
-    const slots = Math.min(c.lote, 16), cheios = Math.min(slots, Math.round(r.lote_efetivo / Math.max(1, c.lote) * slots));
-    for (let i = 0; i < n; i++) {
-      const x = 178 + (i % 6) * (larg + 6), y = 30 + Math.floor(i / 6) * (alt + 8);
-      out.push(R(x, y, larg, alt, r.utilizacao >= 1 ? 'dg-alerta' : ''));
-      const lado = Math.min(8, (larg - 8) / 4 - 2);
-      for (let k = 0; k < slots; k++) out.push(R(x + 5 + (k % 4) * (lado + 2), y + 6 + Math.floor(k / 4) * (lado + 2), lado, lado, k < cheios ? 'dg-cheio' : 'dg-fosco', 1));
-      // a carga: uma barra na base de cada réplica
-      const u = Math.min(1, r.utilizacao);
-      out.push(R(x + 4, y + alt - 9, (larg - 8) * u, 4, r.utilizacao >= 1 ? 'dg-alerta dg-cheio' : 'dg-cheio', 1));
-    }
-    const xf = 178 + col * (larg + 6) + 4;
-    out.push(seta(xf, 64, xf + 28, 64), T(514, 100, L('respostas', 'responses'), 'dg-p', 'end'), T(514, 122, `p95 ${r.p95_ms >= 99999 ? '∞' : r.p95_ms} ms`, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte', 'end'));
-    out.push(T(20, 182, `${n} ${n === 1 ? L('réplica', 'replica') : L('réplicas', 'replicas')} · ${L('lote médio', 'avg batch')} ${String(r.lote_efetivo).replace('.', L(',', '.'))} ${L('de', 'of')} ${c.lote}`, 'dg-p', 'start'),
-      T(20, 204, `${L('carga de cada réplica', 'load per replica')}: ${Math.round(Math.min(9.99, r.utilizacao) * 100)}%`, r.utilizacao >= 1 ? 'dg-alerta' : 'dg-p', 'start'));
-    return out.filter(Boolean);
-  },
-  canary(c) {
-    // o fluxo se divide: a espessura de cada ramo é a fatia
-    const total = 44, fc = Math.max(1.5, total * c.fatia / 100), fp = Math.max(1.5, total - fc);
-    const out = [P('M20,70 H150', 'dg-fluxo'), P('M150,70 C210,70 210,50 270,50 H360', 'dg-fluxo'), P('M150,70 C210,70 210,110 270,110 H360', 'dg-fluxo dg-canario')];
-    out[0].style.strokeWidth = `${total}px`; out[1].style.strokeWidth = `${fp}px`; out[2].style.strokeWidth = `${fc}px`;
-    out.push(...caixa(370, 34, 80, 32, 'v7'), ...caixa(370, 94, 80, 32, 'v8', 'dg-forte'), T(300, 18, `${100 - c.fatia}%`, 'dg-p'), T(286, 150, `${c.fatia}%`, 'dg-forte'));
-    // a régua da janela com a varredura
-    const xm = m => 40 + Math.log(m / 10 + 1) / Math.log(25) * 420;
-    out.push(P('M40,176 H460'), ...[10, 30, 60, 120, 240].map(m => [P(`M${xm(m)},170 v12`), T(xm(m), 200, `${m}`, 'dg-p')]).flat());
-    out.push(R(40, 168, xm(c.janela) - 40, 16, 'dg-cheio', 2), T(20, 162, L('janela (min)', 'window (min)'), '', 'start'));
-    // o limite de erros, linha sobre a taxa do v8
-    out.push(P('M462,94 V130', 'dg-p'), P(`M456,${130 - Math.min(36, c.limite / 100 * 36)} h14`, 'dg-forte dg-grosso'), T(410, 148, `${L('limite', 'limit')} +${c.limite}%`, 'dg-forte'));
-    return out;
-  },
-  drift(c) {
-    const out = [P('M20,150 H330')];
-    const ref = [18, 40, 70, 90, 64, 36, 16], hoje = [12, 26, 52, 78, 88, 58, 26];
-    ref.forEach((v, i) => out.push(R(30 + i * 42, 150 - v, 34, v, 'dg-tracejado', 0)));
-    hoje.forEach((v, i) => out.push(R(38 + i * 42, 150 - v, 18, v, 'dg-fosco', 0)));
-    out.push(T(30, 20, c.referencia === 'sazonal' ? L('referência: a mesma hora em outros dias', 'reference: same hour other days') : L('referência: fixa, todas as horas', 'reference: fixed, all hours'), 'dg-p', 'start'));
-    // janela: colchete proporcional (escala log)
-    const jw = 40 + Math.log(c.janela) / Math.log(72) * 260;
-    out.push(P(`M30,176 v8 H${30 + jw} v-8`, 'dg-forte'), T(30 + jw / 2, 202, `${L('janela', 'window')} ${c.janela} h`, 'dg-p'));
-    // o mostrador do PSI com a marca do limiar
-    const ang = v => Math.PI * (1 - v / .3), cx = 430, cy = 140, r = 64;
-    const pt = (v, rr) => `${cx + rr * Math.cos(ang(v))},${cy - rr * Math.sin(ang(v))}`;
-    out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[0, .1, .2, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)), P(`M${pt(c.limiar, r + 6)} L${pt(c.limiar, r - 16)}`, 'dg-forte dg-grosso'));
-    out.push(T(cx, cy + 22, L('alarme', 'alarm'), 'dg-p'), T(cx, cy + 44, `PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
-    return out;
-  },
-  rag(c) {
-    const out = [T(20, 20, L('manual em pedaços', 'manual in chunks'), 'dg-p', 'start')];
-    const larg = 6 + c.pedaco / 2048 * 74, n = Math.floor(470 / (larg + 4));
-    for (let i = 0; i < n; i++) out.push(R(20 + i * (larg + 4), 30, larg, 30, i === 2 ? 'dg-forte' : 'dg-fosco', 1));
-    out.push(T(500, 20, `${c.pedaco} ${L('tok/pedaço', 'tok/chunk')}`, 'dg-p', 'end'));
-    let y = 96;
-    if (c.reranker === 'sim') { out.push(P('M150,80 L370,80 L300,120 L220,120 Z'), T(260, 104, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); y = 140; }
-    else out.push(seta(260, 70, 260, 120));
-    const k = Math.min(c.k, 20), kw = Math.min(14, 300 / k - 3), yk = y + (c.reranker === 'sim' ? 0 : 34);
-    for (let i = 0; i < k; i++) out.push(R(30 + i * (kw + 3), yk, kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-fosco', 1));
-    out.push(T(30, 200, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
-    // à direita, a janela de contexto do LLM enche com k × pedaço
-    const tok = c.k * c.pedaco, cheio = Math.min(1, tok / 16000);
-    out.push(seta(30 + k * (kw + 3) + 6, yk + 12, 368, yk + 12), R(372, 84, 128, 96), R(378, 174 - 84 * cheio, 116, 84 * cheio, tok > 16000 ? 'dg-alerta dg-cheio' : 'dg-cheio', 2),
-      T(436, 78, L('contexto do LLM', 'LLM context'), 'dg-p'), T(436, 200, `${tok.toLocaleString(L('pt-BR', 'en-GB'))} tokens`, tok > 16000 ? 'dg-alerta' : 'dg-p'));
-    return out;
-  },
-  roteamento(c) {
-    const out = [...caixa(10, 84, 74, 36, L('pedido', 'request')), seta(86, 102, 112, 102)];
-    const cache = c.cache !== 'nao';
-    out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, { nao: L('desligado', 'off'), exato: L('exato', 'exact'), semantico: L('semântico', 'semantic') }[c.cache], 'dg-p'));
-    out.push(seta(208, 102, 240, 102), C(262, 102, 20, c.modelo === 'roteado' ? 'dg-forte' : ''), T(258, 72, L('roteador', 'router'), 'dg-p'));
-    const ms = [['pequeno', 40], ['medio', 102], ['grande', 164]];
-    ms.forEach(([m, y]) => {
-      const ativo = c.modelo === m || (c.modelo === 'roteado' && m !== 'medio');
-      out.push(P(`M282,102 L340,${y + 16}`, ativo ? 'dg-forte' : 'dg-fino dg-tracejado'), R(344, y, 96, 32, ativo ? 'dg-forte' : 'dg-fosco'), T(392, y + 21, { pequeno: L('pequeno', 'small'), medio: L('médio', 'medium'), grande: L('grande', 'large') }[m], ativo ? '' : 'dg-p'));
-    });
-    const sw = c.saida / 1024 * 56;
-    out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw * 2, 56, sw * 2, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida}`, 'dg-p'));
-    return out;
-  },
-};
-export function diagramaSim(modelo, cfg, dados) {
+    const sw = 308 * c.saida / 1024;
+    out.push(T(16, 226, `${L('saída', 'output')} ≤ ${c.saida} tok`, 'dg-p', 'start'), R(16, 236, 308, 12, '', 3), R(16, 236, sw, 12, 'dg-cheio', 3));
+    return { o: out, h: 256 };
+  }
+  const out = [...caixa(10, 84, 74, 36, L('pedido', 'request')), seta(86, 102, 112, 102)];
+  out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, nomeCache, 'dg-p'));
+  out.push(seta(208, 102, 240, 102), C(262, 102, 20, c.modelo === 'roteado' ? 'dg-forte' : ''), T(262, 66, L('roteador', 'router'), 'dg-p'));
+  [['pequeno', 40], ['medio', 102], ['grande', 164]].forEach(([m, y]) => {
+    out.push(P(`M282,102 L340,${y + 16}`, ativo(m) ? 'dg-forte' : 'dg-fino dg-tracejado'), R(344, y, 96, 32, ativo(m) ? 'dg-forte' : 'dg-fosco'), T(392, y + 21, nomes[m], ativo(m) ? '' : 'dg-p'));
+  });
+  const sw = c.saida / 1024 * 112;
+  out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw, 56, sw, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida} tok`, 'dg-p'));
+  return { o: out, h: 204 };
+}
+
+const SIM = { limiar: limiarDes, vazamento: vazamentoDes, sementes: sementesDes, capacidade: capacidadeDes, canary: canaryDes, drift: driftDes, rag: ragDes, roteamento: roteamentoDes };
+export function diagramaSim(modelo, cfg, dados, meta, estreito) {
   const f = SIM[modelo];
-  return svg(W, H, f ? f(cfg, dados || {}) : [], `diag-sim diag-${modelo}`);
+  const r = f ? f(cfg, dados || {}, meta || [], !!estreito) : { o: [], h: H };
+  return svg(estreito ? WC : W, r.h, r.o, `diag-sim diag-${modelo}${estreito ? ' diag-cel' : ''}`);
 }
 
 // ---------- miudezas gravadas ----------

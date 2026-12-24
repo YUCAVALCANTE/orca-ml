@@ -194,3 +194,45 @@ for _k, _d in enumerate(PROJETO["decisoes"]):
     _resto = [o for o in _ops if o is not _melhor]
     _alvo = (_k + 2) % len(_ops)
     _d["opcoes"] = _resto[:_alvo] + [_melhor] + _resto[_alvo:]
+
+# O que aparece no cartucho é a versão curta de cada opção (uma linha no computador); a frase inteira fica no
+# resultado, junto com o porquê. As curtas têm tamanhos parecidos, para a certa não se destacar pelo comprimento.
+CURTO = {
+  ("contrato", 10): L("Precisão no topo contra regra e v3, recall por sorteio, atraso e limites", "Top precision vs. rule and v3, recall from draws, delay and limits"),
+  ("contrato", 4): L("AUC acima de 0,90 na validação, para comparar qualquer modelo com o v3", "AUC above 0.90 on validation, to compare any new model with v3 later"),
+  ("contrato", 2): L("Recall máximo, alertando todo navio com escore acima de 0,2", "Maximum recall, alerting every ship scoring above 0.2"),
+  ("divisao", 10): L("Por tempo, sem a coluna 'multado', ajuste só no treino", "By time, no 'fined' column, fit on training only"),
+  ("divisao", 0): L("Sortear trilha a trilha, manter 'multado' e normalizar com tudo", "Random by track, keep 'fined' and normalize on everything"),
+  ("divisao", 6): L("Por navio, meses sorteados livremente, sem a coluna 'multado'", "By ship, months drawn freely, without the 'fined' column"),
+  ("rotulos", 2): L("Navio não inspecionado conta como regular, e toda trilha ganha rótulo", "Uninspected ships count as regular, so every track gets a label"),
+  ("rotulos", 10): L("Medir por sorteio e pesar o rótulo pela chance de inspeção", "Measure by draws and weight labels by inspection chance"),
+  ("rotulos", 4): L("Avaliar e retreinar só com as trilhas inspecionadas", "Evaluate and retrain on inspected tracks only"),
+  ("candidatos", 3): L("O B, que tem a maior precisão média na validação", "B, with the highest mean precision on validation"),
+  ("candidatos", 13): L("Nenhum: o v3 fica, porque o ganho pode sumir no teste fechado", "Neither: v3 stays, since the gain may vanish in the sealed test"),
+  ("candidatos", 10): L("O A: ganha do v3 além do desvio e o teste fechado confirma", "A: beats v3 beyond the spread, confirmed by the held-out test"),
+  ("promocao", 10): L("Sem fatia pior, assinatura, model card, aprovação e v3 pronto", "No worse slice, signature, model card, sign-off, v3 ready"),
+  ("promocao", 0): L("Nenhum portão: já tem hash e assinatura, é só mover o apelido", "No gate: it has hash and signature, just move the alias"),
+  ("promocao", 4): L("Melhor que o v3 no geral, com a aprovação de quem treinou", "Better than v3 overall, approved by whoever trained it"),
+  ("servir", 2): L("Tempo real com seis réplicas e repetir a última lista se cair", "Real time with six replicas, repeat the last list if it drops"),
+  ("servir", 10): L("Lote horário idempotente, com a regra antiga de reserva", "Idempotent hourly batch, with the old rule as fallback"),
+  ("servir", 3): L("Lote uma vez por dia, de madrugada, sem lista se cair", "Batch once a day, overnight, no list if the link drops"),
+  ("implantacao", 0): L("Troca total numa segunda-feira, apagando o v3", "Full switch on a Monday, deleting v3"),
+  ("implantacao", 4): L("Canário em 20% das zonas, volta pela precisão nas inspeções", "Canary on 20% of zones, roll back on inspection precision"),
+  ("implantacao", 10): L("Shadow nos desacordos, depois canário com volta automática", "Shadow on disagreements, then canary with auto rollback"),
+  ("monitoramento", 10): L("Investigar a causa, seguir o indicador, v3 pronto", "Investigate the cause, follow the proxy, v3 ready"),
+  ("monitoramento", 0): L("Desligar o alarme de drift até os rótulos chegarem", "Switch off the drift alarm until the labels finally arrive"),
+  ("monitoramento", 3): L("Retreinar já, porque o PSI passou de 0,25", "Retrain now, because PSI went above 0.25"),
+  ("incidente", 2): L("Retreinar sem aquele barco e não comentar nada", "Retrain without that boat's data and say nothing in public"),
+  ("incidente", 10): L("Declarar incidente, revisão humana e canal de contestação", "Declare an incident, human review and an appeal channel"),
+  ("incidente", 3): L("Ignorar os alertas daquele barco e seguir com o v4", "Ignore that boat's alerts and keep v4 as is"),
+  ("transferencia", 0): L("Nada muda: mandar os áudios para uma API externa", "Nothing changes: send the audio to an external API"),
+  ("transferencia", 3): L("Tudo igual, até a divisão por navio e o teto de 40 alertas por dia", "All the same, even the split by ship and the 40-alerts-a-day cap"),
+  ("transferencia", 10): L("Dividir por hidrofone, fatia de espécie rara, cortar a voz", "Split by hydrophone, rare-species slice, cut the voice"),
+}
+for _d in PROJETO["decisoes"]:
+    for _o in _d["opcoes"]:
+        # os dois 3 dos candidatos: o "Nenhum" usa a chave 13
+        _k = (_d["id"], 13 if _d["id"] == "candidatos" and _o["texto"]["pt"].startswith("Nenhum") else _o["pontos"])
+        _c = CURTO.get(_k)
+        assert _c and _c["pt"], _k
+        _o["curto"] = _c

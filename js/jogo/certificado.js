@@ -119,7 +119,7 @@ export function telaCertificado(C, raiz) {
     h('div', { class: 'cert-pe' },
       h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
       h('div', { class: 'cert-selo-est' }, h('img', { class: 'selo-estacao', src: 'img/selo-orca.svg', alt: '', width: 120, height: 120 })),
-      h('div', { class: 'cert-assina' }, h('img', { class: 'cert-ilha', src: 'img/bichos/cabeca-ilha.webp', alt: '', width: 120, height: 90 }), h('div', { class: 'cert-assina-tx' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('mentora de campo, Estação Pelágica', 'field mentor, Pelagic Station'))))),
+      h('div', { class: 'cert-assina' }, h('img', { class: 'cert-ilha', src: 'img/bichos/cabeca-ilha.webp', alt: '', width: 120, height: 90 }), h('div', { class: 'cert-assina-tx' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('chefe de operações', 'head of operations'))))),
     validacao,
     h('p', { class: 'cert-nota' }, L('Orca.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Orca.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
     h('span', { class: 'cert-base', 'aria-hidden': 'true' }));

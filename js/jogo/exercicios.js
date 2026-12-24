@@ -288,7 +288,9 @@ function barras(c) {
       b.style.height = `${(se.v[i] / topo * 100).toFixed(1)}%`;
       return b;
     })));
-    rotulos.push(h('span', { class: 'gr-rot' }, tx(r)));
+    // a faixa em duas partes ("10–" e "15"): no celular uma fica embaixo da outra, grande o bastante para ler
+    const pr = String(tx(r)).match(/^(.+?[–-])(.+)$/);
+    rotulos.push(h('span', { class: 'gr-rot' }, pr ? [h('span', {}, pr[1]), h('span', {}, pr[2])] : tx(r)));
   });
   const legenda = h('ul', { class: 'gr-legenda', 'aria-hidden': 'true' }, series.map((se, k) => h('li', {}, h('span', { class: `gr-amostra ${k ? 'a2' : 'a1'}` }), tx(se.nome))),
     un && !String(tx(c.legenda)).includes(un) ? h('li', { class: 'gr-un' }, L(`valores em ${un}`, `values in ${un}`)) : null);
@@ -365,14 +367,17 @@ const OP = { '>=': ['pelo menos', 'at least', '≥'], '<=': ['no máximo', 'at m
 
 // O mostrador de uma meta: o arco é o valor numa escala fixa (meta "pelo menos" em porcentagem: de 0 a 100%; nas outras,
 // a meta fica sempre em 3/4 do arco, e o que passa dela é o quanto estourou ou sobrou), com a marca da meta gravada no lugar dela. A cor diz só o estado: verde-água cumprida, âmbar não.
+// o fim da escala: um número redondo logo acima de 4/3 da meta (a meta cai perto de 3/4 do arco e a escala se lê)
+function redondo(x) { const e = 10 ** Math.floor(Math.log10(x)); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * e >= x - 1e-9) return m * e; return 10 * e; }
 function escalaMeta(tipo, g, v) {
-  if (typeof v === 'boolean' || g.op === '==') return { f: v == null ? 0 : 1, m: null };
-  const S = g.op === '>=' && tipo === 'pct' ? 1 : g.op === '>=' && tipo === 'pctInt' ? 100 : g.v > 0 ? g.v / .75 : null;
+  if (typeof v === 'boolean' || g.op === '==') return { f: v == null ? 0 : 1, m: null, S: null };
+  const fracao = (tipo === 'pct' || /^dec/.test(tipo)) && g.v > 0 && g.v <= 1; // medidas de 0 a 1 (recall, MRR, poder, qualidade)
+  const S = g.op === '>=' && fracao ? 1 : g.op === '>=' && tipo === 'pctInt' ? 100 : g.v > 0 ? redondo(g.v * 4 / 3) : null;
   const val = v == null ? 0 : Math.max(0, Math.abs(v));
-  if (S == null) return { f: val > 0 ? 1 : 0, m: 0 }; // meta "no máximo 0": vazio enquanto for zero
-  return { f: Math.min(1, val / S), m: Math.min(1, Math.abs(g.v) / S) };
+  if (S == null) return { f: val > 0 ? 1 : 0, m: 0, S: null }; // meta "no máximo 0": a marca fica no começo do arco
+  return { f: Math.min(1, val / S), m: Math.min(1, Math.abs(g.v) / S), S };
 }
-const ARCO0 = 135, ARCO = 270;
+const ARCO0 = 135, ARCO = 270, RAIO = 40, ESP = 7;
 const pArco = (f, r) => { const a = (ARCO0 + ARCO * f) * Math.PI / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
 const arco = (f, r) => { const [x0, y0] = pArco(0, r), [x1, y1] = pArco(f, r); return `M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${ARCO * f > 180 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
 // o número do mostrador cabe numa linha grande; a unidade vai embaixo, pequena
@@ -386,21 +391,36 @@ function fmtDial(tipo, v) {
   if (tipo === 'int' && Math.abs(v) >= 10000) return [dec(v / 1000, 1), L('mil', 'thousand')];
   return [fmt(tipo, v), ''];
 }
+// a escala escrita nas pontas do arco, curta (0 e o fim)
+function fmtEscala(tipo, v) {
+  if (tipo === 'pct') return `${Math.round(v * 100)}%`;
+  if (tipo === 'brl') return v >= 1000 ? `R$ ${dec(v / 1000, v % 1000 ? 1 : 0)} ${L('mil', 'k')}` : `R$ ${milhar(v)}`;
+  if (tipo === 'ms') return v >= 1000 ? `${dec(v / 1000, v % 1000 ? 1 : 0)} s` : `${milhar(v)} ms`;
+  if (tipo === 'int' && v >= 10000) return `${dec(v / 1000, 0)} ${L('mil', 'k')}`;
+  return fmt(tipo, v);
+}
+// O mostrador de uma meta: o arco é o valor na escala escrita embaixo (0 até um número redondo, com a meta perto de 3/4);
+// a marca branca é a meta. Ponta reta, para o arco nunca passar da marca quando o valor está dentro. Zero = um ponto
+// aceso no começo do arco. A cor diz só o estado: verde-água cumprida, âmbar não.
 function mostrador(tipo, g, v, est) {
-  const { f, m } = escalaMeta(tipo, g, v);
+  const { f, m, S } = escalaMeta(tipo, g, v);
   const [num, un] = v == null ? ['— —', ''] : fmtDial(tipo, v);
-  const filhos = [s('path', { d: arco(1, 40), class: 'md-trilho' })];
-  if (v != null && f > .002) filhos.push(s('path', { d: arco(f, 40), class: 'md-valor' }));
-  if (m != null) { const [x0, y0] = pArco(m, 35.5), [x1, y1] = pArco(m, 49); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
-  return h('span', { class: 'sm-dial', 'aria-hidden': 'true' },
-    s('svg', { viewBox: '0 0 100 100', class: 'md-svg', focusable: 'false' }, filhos),
-    h('span', { class: `sm-val${num.length > 4 ? ' longo' : ''}` }, num, un ? h('small', {}, un) : null));
+  const filhos = [s('path', { d: arco(1, RAIO), class: 'md-trilho' })];
+  if (v != null && f > .004) filhos.push(s('path', { d: arco(f, RAIO), class: 'md-valor' }));
+  else if (v != null) { const [x, y] = pArco(0, RAIO); filhos.push(s('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 4.5, class: 'md-zero' })); }
+  if (m != null) { const [x0, y0] = pArco(m, RAIO - ESP / 2 - 3), [x1, y1] = pArco(m, RAIO + ESP / 2 + 4); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
+  return h('span', { class: 'sm-dial-bloco', 'aria-hidden': 'true' },
+    h('span', { class: 'sm-dial' },
+      s('svg', { viewBox: '0 0 100 100', class: 'md-svg', focusable: 'false' }, filhos),
+      h('span', { class: `sm-val${num.length > 4 ? ' longo' : ''}` }, num, un ? h('small', {}, un) : null)),
+    S != null ? h('span', { class: 'sm-escala' }, h('span', {}, fmtEscala(tipo, 0)), h('span', {}, fmtEscala(tipo, S))) : null);
 }
 // quanto sobra até o teto (meta "no máximo") ou quanto falta até o piso (meta "pelo menos")
 function folga(tipo, g, v, ok) {
   if (v == null || typeof v === 'boolean' || g.op === '==' || tipo === 'simnao') return null;
   const dif = Math.abs(g.v - v);
-  if (ok && !dif) return null; // no limite exato (como "nenhum erro"), não há folga para mostrar
+  if (ok && !g.v && !v) return null; // "nenhum erro" e nenhum erro: nada a mostrar
+  if (ok && (!dif || fmt(tipo, dif) === fmt(tipo, 0))) return h('span', { class: 'sm-folga neutro' }, L('no limite', 'right at the limit'));
   if (g.op === '<=') return h('span', { class: `sm-folga${ok ? '' : ' passou'}` }, ok ? `${L('folga', 'headroom')} ${fmt(tipo, dif)}` : `${L('passou', 'over by')} ${fmt(tipo, dif)}`);
   if (!ok) return h('span', { class: 'sm-folga passou' }, `${L('faltam', 'short by')} ${fmt(tipo, dif)}`);
   return null;
@@ -417,7 +437,10 @@ function simulacao(ex) {
   let resultado = null, rodada = null, travado = false;
   const status = h('p', { class: 'sim-status visualmente-oculto', 'aria-live': 'polite' }, L('Mexa nos controles e ligue a chave Rodar simulação.', 'Change the controls and flip the Run simulation switch.'));
   const desenho = h('div', { class: 'sim-desenho' });
-  const redesenhar = () => desenho.replaceChildren(diagramaSim(m, cfg, ex.dados));
+  // no celular o desenho é outro (em pé, com rótulos legíveis); troca na hora se a tela girar
+  const estreito = matchMedia('(max-width: 760px)');
+  const redesenhar = () => desenho.replaceChildren(diagramaSim(m, cfg, ex.dados, ex.meta, estreito.matches));
+  estreito.addEventListener?.('change', () => redesenhar());
   const campos = ex.controles.map(k => {
     const d = M.controles[k];
     const rot = nomeCtrl(m, k);
@@ -477,6 +500,7 @@ function simulacao(ex) {
     const giro = () => {
       const i = Math.max(0, d.valores.indexOf(cfg[k]));
       ponteiro.style.setProperty('--giro', `${ang(i)}deg`);
+      riscos.forEach((r, j) => r.classList.toggle('ativo', j === i)); // o risco da posição escolhida acende até o nome
       nota.textContent = notaVal(cfg[k]);
       nota.hidden = !nota.textContent;
     };
@@ -488,7 +512,7 @@ function simulacao(ex) {
       r.checked = v === cfg[k];
       inps.push(r);
       const a = ang(i) * Math.PI / 180;
-      riscos.push(s('path', { d: `M${cx + 31 * Math.cos(a)},${cy + 31 * Math.sin(a)} L${cx + (R - 8) * Math.cos(a)},${cy + (R - 8) * Math.sin(a)}` }));
+      riscos.push(s('path', { d: `M${cx + 31 * Math.cos(a)},${cy + 31 * Math.sin(a)} L${cx + (R - 3) * Math.cos(a)},${cy + (R - 3) * Math.sin(a)}` }));
       const lab = h('label', { class: 'giro-pos', for: id }, r, h('span', {}, nomeVal(v)));
       lab.style.left = `${cx + R * Math.cos(a) - 4}px`;
       lab.style.top = `${cy + R * Math.sin(a) - 15}px`;
@@ -531,7 +555,8 @@ function simulacao(ex) {
       if (outro && vistos.has(outro) && resultado[outro] === v) return false;
       vistos.add(k); return true;
     }) : [];
-    limpar(outras, lista.map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', {}, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }));
+    // "conclusivo: não" é um aviso (a diferença ainda está dentro da margem): fica em âmbar
+    limpar(outras, lista.map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', { class: k === 'conclusivo' && !v ? 'alerta' : null }, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }));
     outras.hidden = !lista.length;
   }
   function mudou() {
@@ -582,3 +607,12 @@ function simulacao(ex) {
 }
 
 function limpar(el, ...k) { el.replaceChildren(...k.flat().filter(x => x != null && x !== '').map(x => (x instanceof Node ? x : document.createTextNode(String(x))))); }
+
+// a etiqueta das metas de uma simulação, gravada embaixo do título curto ("Recall@k ≥ 0,92 · Tokens ≤ 3.200 …")
+export function etiquetaMetas(ex) {
+  if (ex.tipo !== 'sim' || !ex.meta?.length) return null;
+  return h('ul', { class: 'etiqueta-metas', 'aria-label': L('Metas', 'Goals') }, ex.meta.map(g => {
+    const [pt, en, tipo] = defMet(ex.modelo, g.m);
+    return h('li', {}, h('span', { class: 'em-nome' }, L(pt, en)), ` ${OP[g.op][2]} `, h('b', {}, fmt(tipo, g.v)));
+  }));
+}

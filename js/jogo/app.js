@@ -164,17 +164,18 @@ function telaInicio() {
   const conq = calcularConquistas(C, st);
   const ganhas = conq.filter(c => c.ganha).length;
   // o painel da estação: instrumentos redondos numa régua de alumínio (o anel acende na fração)
-  const instrumento = (href, ic, rot, sub, frac, alerta) => {
-    const anel = h('span', { class: 'ins-anel', 'aria-hidden': 'true' }, icone(ic));
-    anel.style.setProperty('--p', String(Math.round(Math.max(0, Math.min(1, frac)) * 100)));
-    return h('li', {}, h('a', { class: `instrumento${alerta ? ' alerta' : ''}`, href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub)));
+  // frac = null: o instrumento não mede uma fração (sem denominador), então o aro fica só gravado, sem arco aceso
+  const instrumento = (href, ic, rot, sub, frac, curto) => {
+    const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}`, 'aria-hidden': 'true' }, icone(ic));
+    if (frac != null) anel.style.setProperty('--p', String(Math.round(Math.max(0, Math.min(1, frac)) * 100)));
+    return h('li', {}, h('a', { class: 'instrumento', href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub), curto ? h('span', { class: 'ins-curto', 'aria-hidden': 'true' }, curto) : null));
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
-    instrumento('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada'), dev ? 1 : 0, false),
-    instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C) }), totalFeitas(C) / C.ordem.length),
-    instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length),
-    instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), 0),
-    instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length)),
+    instrumento('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada'), null, dev ? L(`${dev} hoje`, `${dev} today`) : L('em dia', 'all done')),
+    instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
+    instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length, `${ganhas}/${conq.length}`),
+    instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), null, L('teste', 'test')),
+    instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`)),
     h('span', { class: 'painel-regua', 'aria-hidden': 'true' }));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, h('div', { class: 'casa-col' }, placar, painel)), descida(), rodape()));
 }
@@ -248,18 +249,24 @@ function telaMundo(n) {
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
       h('section', { class: 'conves-trilha', 'aria-labelledby': 'sum-t' },
         h('h2', { id: 'sum-t', class: 'rot-gravado' }, L('As três missões do convés', 'The three missions on this deck')),
-        h('ol', { class: 'sumario' }, m.missoes.map((id, i) => {
+        // cada missão é um nicho do convés: uma escotilha com o número (✓ feita, cadeado fechada), um LED de estado e o
+        // nome gravado embaixo. O nicho inteiro é a porta (sem botão de formulário).
+        h('ol', { class: 'sumario nichos' }, m.missoes.map((id, i) => {
           const mi = C.missoes[id], sit = sits[i];
           const d = dominio(C, id);
           const acao = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
-          return h('li', { class: `cap ${sit}${i === proxI ? ' proxima' : ''}` },
-            h('span', { class: 'cap-n', 'aria-hidden': 'true' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1)),
-            h('div', { class: 'cap-tx' },
-              h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag tag-incidente' }, t('desafioAto')) : null),
-              h('p', { class: 'cap-sit' }, sit === 'travada' ? L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`) : ESTADO[sit] || sit,
+          const dentro = [
+            h('span', { class: 'nicho-escotilha', 'aria-hidden': 'true' }, h('span', { class: 'nicho-vidro' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1))),
+            h('span', { class: `nicho-led ${sit}${i === proxI ? ' proxima' : ''}`, 'aria-hidden': 'true' }),
+            sit === 'travada' ? null : h('span', { class: 'visualmente-oculto' }, `${acao}: `),
+            h('span', { class: 'cap-tx' },
+              h('span', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag tag-incidente' }, t('desafioAto')) : null),
+              h('span', { class: 'cap-sit' }, sit === 'travada' ? L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`) : ESTADO[sit] || sit,
                 d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null)),
-            sit === 'travada' ? null
-              : h('a', { class: `btn ${i === proxI ? 'primario' : 'secundario'} mini`, href: `#/missao/${id}`, 'aria-label': `${acao}: ${tx(mi.titulo)}` }, acao));
+            sit === 'travada' ? null : h('span', { class: 'nicho-acao', 'aria-hidden': 'true' }, `▸ ${acao}`)];
+          return h('li', { class: `cap nicho ${sit}${i === proxI ? ' proxima' : ''}` },
+            sit === 'travada' ? h('div', { class: 'nicho-porta', 'aria-disabled': 'true' }, dentro)
+              : h('a', { class: 'nicho-porta', href: `#/missao/${id}` }, dentro));
         }))),
       h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el)),
     rodape()));
