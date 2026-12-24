@@ -3,7 +3,7 @@
 // Uma voz por vez: quem fala está no lado, com o balão apontando para ele; o retorno de certo/errado sai desse balão,
 // e a própria alternativa fica marcada (✓ verde-água / × âmbar). Quem é citado no enunciado aparece em miniatura.
 import { t, tx, L } from './i18n.js';
-import { h, rico, anunciar, limpar, retrato, nomeCurto, citados } from './ui.js';
+import { h, rico, anunciar, limpar, retrato, nomeCurto, citados, fala } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
@@ -55,7 +55,8 @@ export function telaMissao(C, raiz, id) {
   const figura = h('div', { class: 'lado-figura' });
   const base = h('div', { class: 'lado-base' }, balao, figura);
   const termos = h('div', { class: 'termos-lado' });
-  F.lado.append(base, termos);
+  const naCena = h('div', { class: 'na-cena' });
+  F.lado.append(base, naCena, termos);
   const quemFala = q => {
     falante = placas[q] ? q : 'orca';
     figura.replaceChildren(placas[falante].el);
@@ -109,6 +110,9 @@ export function telaMissao(C, raiz, id) {
     palco?.classList.add('em-abertura');
     quemFala(apresentador);
     palavras(mi.abertura, mi.ideia);
+    // quem o caso cita (além de quem apresenta) entra na cena, ao lado da placa principal
+    const outros = citados(mi.abertura, mi.ideia).filter(k => k !== apresentador);
+    limpar(naCena).append(...outros.map(k => h('figure', { class: `elenco-mini el-${k}` }, retrato(k, 'mini'), h('figcaption', {}, nomeCurto(k), h('small', {}, k === 'dani' ? L('aprendiz da estação', 'station apprentice') : L('chefe de operações', 'head of operations'))))));
     limpar(F.corpo).append(
       kicker(mi.desafio ? t('desafioAto') : ''),
       h('h1', { tabindex: '-1' }, tx(mi.titulo)),
@@ -126,6 +130,7 @@ export function telaMissao(C, raiz, id) {
 
   function exercicio(ex, transf, indice) {
     palco?.classList.remove('em-abertura');
+    limpar(naCena);
     quemFala('orca');
     reagir(null);
     palavras(ex.enunciado, ex.apoio, ex.opcoes, ex.contexto, ex.itens);
@@ -274,6 +279,10 @@ export function telaMissao(C, raiz, id) {
         h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
         h('p', { class: 'fim-dominio' }, h('span', { class: 'fim-pips', 'aria-hidden': 'true' }, [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '' }))), dom)),
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
+      // convés fechado: a equipe aparece para comemorar junto
+      fechou ? h('div', { class: 'fim-equipe' },
+        fala('ilha', 'feliz', h('p', {}, L(`Convés ${mundo.nome} conferido. Do jeito que você fez, eu assino.`, `${mundo.nome} deck checked. The way you did it, I would sign off.`))),
+        fala('dani', 'feliz', h('p', {}, mundo.numero < C.mundos.length ? L('Copiei a regra no meu caderno. Bora para o próximo convés?', 'I copied the rule into my notebook. On to the next deck?') : L('Os doze conveses acesos! Agora é o Rota v4.', 'All twelve decks lit! Now it is Rota v4.')))) : null,
       avisoNovas(novas)));
     const regraTx = String(tx(mi.regra)).replace(/\*\*|`/g, '');
     const regraCurta = regraTx;

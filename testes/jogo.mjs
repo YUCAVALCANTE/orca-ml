@@ -30,8 +30,7 @@ ok(await p.title() === 'Curso de MLOps e LLMOps grátis · Orca.ml', 'título da
 const m1 = C.missoes.m01a;
 await p.goto(`${BASE}#/missao/m01a`);
 await botao(p, 'Começar a missão').click();
-await botao(p, 'Verificar').click();
-ok(await p.locator('.retorno.aviso').count() === 1, 'verificar sem escolher avisa');
+ok(await botao(p, 'Verificar').getAttribute('aria-disabled') === 'true', 'verificar fica apagado sem escolha');
 await responder(p, m1.etapas[0], false);
 await botao(p, 'Verificar').click();
 ok(await p.locator('.retorno.nao').count() === 1, 'resposta errada mostra o retorno de erro');
@@ -47,7 +46,7 @@ const kSim = C.missoes[idSim].etapas.findIndex(e => e.tipo === 'sim');
 await p.evaluate(([id, k, ch, ant]) => { const e = JSON.parse(localStorage.getItem(ch)) || {}; e.v = 1; e.missoes = e.missoes || {}; if (ant) e.missoes[ant] = { etapas: {}, concluida: true, passo: 0, previsoes: {}, erros: [] }; e.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: k + 1, previsoes: {}, erros: [] }; localStorage.setItem(ch, JSON.stringify(e)); }, [idSim, kSim, CHAVE, C.ordem[C.ordem.indexOf(idSim) - 1]]);
 await p.goto(`${BASE}?s=1#/missao/${idSim}`); await p.reload();
 await p.locator('.sim').waitFor();
-await botao(p, 'Verificar').click();
+await botao(p, 'Verificar').click({ force: true });
 ok(/Rode a simulação/.test(await p.locator('.retorno').textContent()), 'simulação: verificar antes de rodar avisa');
 await p.locator('.sim-rodar').click();
 ok(await p.locator('.sim-meta.nao').count() >= 1, 'simulação: a configuração inicial mostra meta não cumprida (com texto)');

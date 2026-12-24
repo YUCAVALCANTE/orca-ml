@@ -59,7 +59,8 @@ export function citados(...textos) {
 // Fala de um personagem: o retrato gravado e o balão com a ponta virada para ele
 export function fala(quem, ...conteudo) {
   const q = QUEM[quem] ? quem : 'orca';
-  return h('div', { class: `fala fala-${q}` }, retrato(q, 'fala-retrato'), h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
+  const estado = typeof conteudo[0] === 'string' && ['feliz', 'pensa'].includes(conteudo[0]) ? conteudo.shift() : '';
+  return h('div', { class: `fala fala-${q}` }, retrato(q, 'fala-retrato', estado), h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
 }
 
 export const numeroBR = n => String(n).replace('.', L(',', '.'));

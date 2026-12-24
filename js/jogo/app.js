@@ -158,8 +158,8 @@ function telaInicio() {
       h('p', { class: 'meta-rot' }, t('meta')),
       h('p', { class: 'meta-leds', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, k) => h('i', { class: `${k < diasSemana ? 'on' : ''}${meta && k === meta - 1 ? ' alvo' : ''}` }))),
       h('p', { class: 'meta-tx' }, meta ? t('metaDias', { a: Math.min(diasSemana, meta), b: meta }) : L(`${diasSemana} ${diasSemana === 1 ? 'dia' : 'dias'} nesta semana, sem meta`, `${diasSemana} day${diasSemana === 1 ? '' : 's'} this week, no goal`),
-        ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': L(`Meta da semana: ${meta ? `${meta} dias` : 'nenhuma'}. Mudar para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `Weekly goal: ${meta ? `${meta} days` : 'none'}. Change to ${proxMeta ? `${proxMeta} days` : 'no goal'}`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
-          meta ? L(`meta ${meta} dias ▸`, `goal ${meta} days ▸`) : L('pôr meta ▸', 'set goal ▸')))));
+        ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': meta ? L(`meta ${meta} dias, mudar para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `goal ${meta} days, change to ${proxMeta ? `${proxMeta} days` : 'no goal'}`) : L(`pôr meta de ${proxMeta} dias`, `set goal of ${proxMeta} days`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
+          meta ? L(`meta ${meta} dias`, `goal ${meta} days`) : L('pôr meta', 'set goal'), h('span', { 'aria-hidden': 'true' }, ' ▸')))));
   const dev = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
   const ganhas = conq.filter(c => c.ganha).length;
