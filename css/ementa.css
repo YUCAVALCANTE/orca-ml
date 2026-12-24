@@ -5,7 +5,7 @@
 :root {
   --mar: #06182a; --mar-2: #0a2238; --mar-3: #0f2d48; --abismo: #030d18;
   --gelo: #dff3ff; --halo: #a9d8f0; --texto: #dff3ff; --texto-s: #b3cde0;
-  --ambar: #ffb36b; --verde: #46c89a;
+  --ambar: #ffb36b; --verde: #3fa99a;
   --alu-1: #5d6d79; --alu-2: #aebbc5; --alu-3: #dfe6eb;
   --acr: linear-gradient(180deg, rgba(169, 216, 240, .12), rgba(169, 216, 240, .045) 60%, rgba(169, 216, 240, .07));
   --acr-borda: rgba(169, 216, 240, .42);
@@ -170,20 +170,27 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 .trilha b { font: 700 1.05rem var(--titulo); color: var(--gelo); text-shadow: 0 0 10px rgba(169, 216, 240, .45); }
 .c-tx span { color: var(--texto); font-size: .95rem; }
 
-/* "Como funciona uma missão": seis comportas redondas presas na mesma tubulação; o caso corre por dentro como água acesa */
-.ciclo { gap: 0 18px; }
-.ciclo::before { content: ""; position: absolute; left: -24px; right: -24px; top: 22px; height: 16px; border-radius: 3px;
-  background: linear-gradient(180deg, #2a343d, #b9c4cd 32%, #8d9aa5 55%, #3c4852 85%, #1c252c);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .35); }
-.ciclo::after { content: ""; position: absolute; left: -24px; right: -24px; top: 29px; height: 2px; background: var(--halo); box-shadow: 0 0 8px 1px var(--halo); opacity: .8; }
-.comporta { z-index: 1; width: 60px; height: 60px; border: 0;
-  background: radial-gradient(circle, #0a2238 0 50%, #1c252c 51% 54%, #e3eaef 55%, #9aa7b1 68%, #4a5761 86%, #2a343d 100%);
-  box-shadow: 0 0 0 3px rgba(6, 24, 42, .9), 0 6px 14px rgba(0, 0, 0, .6), 0 0 18px rgba(169, 216, 240, .35); }
-.comporta::after { content: ""; position: absolute; inset: 3px; border-radius: 50%;
-  background: repeating-conic-gradient(from 11deg, #f4f8fa 0 7deg, transparent 7deg 45deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 21px, #000 21.5px 24.5px, transparent 25px); mask: radial-gradient(circle, transparent 0 21px, #000 21.5px 24.5px, transparent 25px); }
-.comporta i { position: relative; font-style: normal; color: var(--gelo); text-shadow: 0 0 8px var(--halo); }
-.ciclo li { padding-top: 0; }
+/* "Como funciona uma missão": um corte do convés com seis postos. Viga de luz no teto, um console de pé por posto
+   (tela gravada com o número, pedestal de alumínio) e o piso de chapa rebitada correndo de um posto ao outro, tudo dentro da placa */
+.trilha.ciclo { gap: 0 14px; padding-top: 30px; }
+.ciclo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 3px;
+  background: radial-gradient(circle at 50% 100%, #fff 0 2px, rgba(169, 216, 240, .6) 3px, transparent 6px) 0 0 / calc(100% / 6) 12px repeat-x,
+    linear-gradient(180deg, #e3eaef, #9aa7b1 40%, #4a5761 90%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .5); }
+.ciclo li { padding-top: 0; gap: 0; }
+.posto { display: grid; justify-items: center; width: 100%; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 0 6px; }
+.posto-tela { display: grid; place-items: center; width: 78px; height: 52px; border-radius: 6px; font: 700 1.05rem var(--mono); font-style: normal; color: var(--gelo);
+  text-shadow: 0 0 8px var(--halo); background: radial-gradient(90% 80% at 50% 40%, rgba(28, 106, 143, .55), #071b2e 80%);
+  box-shadow: inset 0 0 0 2px rgba(223, 243, 255, .55), inset 0 0 14px rgba(169, 216, 240, .3), 0 0 0 4px #2a343d, 0 0 0 5px #9aa7b1, 0 0 18px rgba(169, 216, 240, .35); }
+.posto-pe { display: block; width: 46px; height: 26px; margin-top: 5px; clip-path: polygon(38% 0, 62% 0, 62% 55%, 100% 100%, 0 100%, 38% 55%);
+  background: linear-gradient(90deg, #4a5761, #cfd8df 45%, #7f8c97 70%, #2a343d); }
+/* o piso: chapa de alumínio com rebites, de ponta a ponta do posto e emendada com o vizinho (fecha nas bordas da placa) */
+.ciclo .posto::after { content: ""; display: block; width: calc(100% + 14px); height: 10px; margin: 0 -7px; border-radius: 2px;
+  background: radial-gradient(circle, #f4f8fa 0 1.5px, transparent 2px) 6px 0 / 26px 10px repeat-x, linear-gradient(180deg, #b9c4cd, #6b7883 55%, #2a343d);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .45); }
+.ciclo li:first-child .posto::after { margin-left: 0; width: calc(100% + 7px); border-radius: 4px 2px 2px 4px; }
+.ciclo li:last-child .posto::after { margin-right: 0; width: calc(100% + 7px); border-radius: 2px 4px 4px 2px; }
+.ciclo .c-tx { padding: 10px 2px 0; text-align: center; }
 
 /* "Operar com responsabilidade": placas de regra penduradas por dois cabos numa viga de alumínio, cada uma com a lâmpada acesa */
 .trilha.princ { padding-top: 40px; gap: 0 22px; }
@@ -226,22 +233,23 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 .pg-escolha h4 { font-size: 1.1rem; }
 .pg-conta { display: block; font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); margin-bottom: 2px; }
 .pg-ops { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-.pg-op { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; width: 100%; min-height: 52px; padding: 13px 16px 13px 10px; text-align: left; border: 0; border-radius: 0 6px 6px 0; cursor: pointer;
+.pg-op { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 10px; width: 100%; min-height: 52px; padding: 13px 16px 13px 10px; text-align: left; border: 0; border-radius: 0 6px 6px 0; cursor: pointer;
   font: 500 1rem/1.4 var(--sans); color: var(--gelo);
   background: linear-gradient(90deg, rgba(169, 216, 240, .16), rgba(169, 216, 240, .05) 30%, rgba(169, 216, 240, .03));
   box-shadow: inset 2px 0 0 rgba(223, 243, 255, .85), inset 0 0 0 1px rgba(223, 243, 255, .22), 0 8px 18px rgba(0, 0, 0, .25); }
-.pg-op::before { content: attr(data-letra); grid-row: 1 / span 3; align-self: start; font: 700 1rem var(--titulo); color: var(--halo); text-shadow: 0 0 8px rgba(169, 216, 240, .6); }
+.pg-op::before { content: ""; grid-row: 1 / span 3; align-self: start; justify-self: center; width: 12px; height: 34px; border-radius: 3px;
+  background: repeating-linear-gradient(180deg, rgba(223, 243, 255, .5) 0 2px, transparent 2px 6px); }
 .pg-op::after { content: ""; position: absolute; left: -16px; top: 50%; width: 16px; height: 18px; margin-top: -9px; border-radius: 2px 0 0 2px; background: linear-gradient(#cfd8df, #7f8c97); box-shadow: inset 0 1px 0 #fff; }
 .pg-op > * { grid-column: 2; }
 .pg-op:hover { box-shadow: inset 3px 0 0 #fff, inset 0 0 0 1px rgba(223, 243, 255, .5), 0 8px 18px rgba(0, 0, 0, .25); }
 .pg-op[aria-disabled="true"] { cursor: default; opacity: .8; }
 .pg-op.errada { opacity: 1; background: linear-gradient(90deg, rgba(15, 45, 72, .95), rgba(10, 34, 56, .9)); box-shadow: inset 4px 0 0 var(--ambar), inset 0 0 0 2px var(--ambar); }
-.pg-op.errada::before { content: "×"; font-size: 1.5rem; line-height: 1; color: var(--ambar); text-shadow: none; }
-.pg-op.certa { opacity: 1; background: linear-gradient(90deg, rgba(70, 200, 154, .24), rgba(70, 200, 154, .06) 50%); box-shadow: inset 4px 0 0 var(--verde), inset 0 0 0 2px var(--verde); }
-.pg-op.certa::before { content: "✓"; font-size: 1.3rem; line-height: 1.1; color: var(--verde); text-shadow: none; }
+.pg-op.errada::before { background: repeating-linear-gradient(180deg, var(--ambar) 0 2px, transparent 2px 6px); }
+.pg-op.certa { opacity: 1; background: linear-gradient(90deg, rgba(63, 169, 154, .24), rgba(63, 169, 154, .06) 50%); box-shadow: inset 4px 0 0 var(--verde), inset 0 0 0 2px var(--verde); }
+.pg-op.certa::before { background: repeating-linear-gradient(180deg, var(--verde) 0 2px, transparent 2px 6px); filter: drop-shadow(0 0 4px var(--verde)); }
 .pg-marca { font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--verde); }
 .pg-porque { font-size: .93rem; color: var(--texto); }
-.pg-fim { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 6px; border: 1px solid var(--verde); background: rgba(70, 200, 154, .07); }
+.pg-fim { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 6px; border: 1px solid var(--verde); background: rgba(63, 169, 154, .07); }
 .pg-fim[hidden] { display: none; }
 .pg-mais { grid-column: 1 / -1; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid rgba(169, 216, 240, .25); }
 .pg-mais summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 600 1rem var(--titulo); color: var(--gelo); }
@@ -274,7 +282,7 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 .r-fundo { fill: rgba(3, 13, 24, .6); stroke: rgba(169, 216, 240, .22); stroke-width: 4; }
 .r-arco { fill: none; stroke: var(--gelo); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(169, 216, 240, .9)); }
 .r-peso { position: relative; font: 700 .95rem var(--mono); color: var(--gelo); }
-.r-peso::after { content: "%"; font-size: .7em; color: var(--halo); }
+.r-pts { font: 600 .78rem var(--mono); letter-spacing: .04em; color: var(--halo); }
 .r-tx { display: grid; gap: 2px; }
 .r-tx b { font-weight: 600; color: var(--gelo); }
 .r-ev { display: block; font-size: .94rem; color: var(--texto-s); }
@@ -295,11 +303,11 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 /* ---------- telas menores ---------- */
 @media (max-width: 1060px) {
   .topo-nav { display: none; }
-  /* a tubulação e a viga ficam de pé: comportas e placas numa coluna */
+  /* a viga fica de pé (placas numa coluna); os postos do convés ficam em 3 colunas, cada fileira com o seu piso */
   .trilha, .trilha.princ { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .ciclo::before { left: 22px; right: auto; top: -26px; bottom: -26px; width: 16px; height: auto; background: linear-gradient(90deg, #2a343d, #b9c4cd 32%, #8d9aa5 55%, #3c4852 85%, #1c252c); }
-  .ciclo::after { left: 29px; right: auto; top: -26px; bottom: -26px; width: 2px; height: auto; }
-  .ciclo li { grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .trilha.ciclo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 0; }
+  .ciclo::before { background-size: calc(100% / 3) 12px, auto; }
+  .ciclo .posto::after { width: 100%; margin: 0; border-radius: 2px; }
   .trilha.princ { padding: 0 0 0 36px; }
   .princ::before { left: 0; right: auto; top: -10px; bottom: -10px; width: 14px; height: auto; background: linear-gradient(90deg, #e3eaef, #9aa7b1 40%, #4a5761 90%); }
   .princ li::before, .princ li::after { top: auto; left: -22px; right: auto; width: 22px; height: 2px; background: linear-gradient(90deg, #5d6d79, #cfd8df); }
@@ -348,4 +356,9 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
   .placa-nav .btn { padding: 0 12px; }
   .pers li { grid-template-rows: auto 1fr; }
   .p-placa { height: auto; }
+}
+@media (max-width: 560px) {
+  /* no celular estreito, dois postos por fileira para o texto respirar */
+  .trilha.ciclo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ciclo::before { background-size: 50% 12px, auto; }
 }

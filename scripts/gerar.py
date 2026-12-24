@@ -160,15 +160,15 @@ mapa_html = f'''
       </div>'''
 
 # ---------- ciclo de uma missão e a missão de exemplo para jogar ----------
-# as seis etapas são comportas redondas numa mesma tubulação: a água (o caso) passa de uma para a outra
-ciclo_html = "".join(f'<li><span class="c-n comporta" aria-hidden="true"><i>{k:02d}</i></span><span class="c-tx">{T(c["nome"], "b")}{T(c["desc"])}</span></li>' for k, c in enumerate(S["ciclo"], 1))
+# as seis etapas são seis postos num corte do convés: um console por posto, de pé no mesmo piso, sob a mesma viga de luz
+ciclo_html = "".join(f'<li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">{k:02d}</i><i class="posto-pe"></i></span><span class="c-tx">{T(c["nome"], "b")}{T(c["desc"])}</span></li>' for k, c in enumerate(S["ciclo"], 1))
 md, PG = S["missao_demo"], S["pergunta"]
 # os gráficos das leituras são desenhos simples; aqui ganham o jeito do jogo: barras GRAVADAS no acrílico (contorno aceso e
 # hachura de laser, não cor chapada), rótulos em branco-gelo e âmbar só no que está fora do normal
 GELO, HALO, AMBAR = "#dff3ff", "#a9d8f0", "#ffb36b"
 TROCA = {"#7fb2ff": HALO, "#9cc4ff": HALO, "#e8f4ff": GELO, "#5cefc4": HALO, "IBM Plex Sans, sans-serif": "IBM Plex Mono, monospace"}
 HACHURA = "".join(f'''<pattern id="grav-{n}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="{c}" fill-opacity=".14"/><path d="M0 0V6" stroke="{c}" stroke-width="2.2" stroke-opacity=".75"/></pattern>'''
-                  for n, c in (("halo", HALO), ("ambar", AMBAR)))
+                  for n, c in (("halo", HALO), ("gelo", GELO), ("ambar", AMBAR)))
 
 
 def grafico(nome_arq):
@@ -176,7 +176,7 @@ def grafico(nome_arq):
     for de, para in TROCA.items():
         s = s.replace(de, para)
     # barras: hachura gravada + contorno aceso
-    for n, c in (("halo", HALO), ("ambar", AMBAR)):
+    for n, c in (("halo", HALO), ("gelo", GELO), ("ambar", AMBAR)):
         s = s.replace(f'fill="{c}" fill-opacity=".8"/>', f'fill="url(#grav-{n})" stroke="{c}" stroke-width="2.2"/>')
     # rótulos em branco-gelo; os números dentro das barras ganham um contorno escuro para ler sobre a hachura
     s = re.sub(r'(<text[^>]*?) fill="#[0-9a-f]{6}"', rf'\1 fill="{GELO}"', s)
@@ -246,7 +246,7 @@ pers_html = "".join(
 
 # ---------- projeto final: rubrica do jogo ----------
 rub_html = "".join(
-    f'<li class="rb-{d["id"]}"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="{d["peso"]} 100"/></svg><span class="r-peso">{d["peso"]}</span></span><span class="r-tx">{T(d["nome"], "b")} <span class="sr">({d["peso"]}%)</span>{T(r["ev"], "span", "r-ev")}</span></li>'
+    f'<li class="rb-{d["id"]}"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="{d["peso"]} 100"/></svg><span class="r-peso">{d["peso"]}</span></span><span class="r-tx">{T(d["nome"], "b")} {T(L(f"{d['peso']} de 100 pontos", f"{d['peso']} of 100 points"), "span", "r-pts")}{T(r["ev"], "span", "r-ev")}</span></li>'
     for d, r in zip(DIM, S["rubrica"]))
 nota = L(f"Aprovação a partir de {minimo} pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as {n_missoes} missões e o projeto recebe um certificado de curso livre de {HORAS} horas.",
          f"You pass from {minimo} points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the {n_missoes} missions and the project earns a {HORAS}-hour free-course certificate.")
