@@ -57,7 +57,7 @@ await p.evaluate(ch => localStorage.removeItem(ch), CHAVE);
 const tipos = new Set(), contextos = new Set();
 for (const id of C.ordem) {
   await jogarMissao(p, BASE, id, { aoExercicio: ex => { tipos.add(ex.tipo); (ex.contexto || []).forEach(c => contextos.add(c.tipo)); } });
-  ok(await p.locator('.fim h1').textContent() === 'Missão concluída', `${id} concluída`);
+  ok(await p.locator('.fim h1').textContent() === (id.endsWith('c') ? 'Convés concluído' : 'Missão concluída'), `${id} concluída`);
 }
 ok(['escolha', 'multipla', 'classificar', 'ordenar', 'sim', 'numero'].every(t => tipos.has(t)), `todos os tipos jogados (${[...tipos].join(', ')})`);
 ok(['codigo', 'barras', 'tabela'].every(t => contextos.has(t)), `contextos vistos (${[...contextos].join(', ')})`);

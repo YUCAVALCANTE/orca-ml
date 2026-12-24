@@ -61,7 +61,7 @@ M.append(missao("m01b", 1, L("Quanto custa errar", "What an error costs"), "dani
      19000, L("40 × 400 = 16.000 pelos casos perdidos, mais 200 × 15 = 3.000 pelos alarmes falsos: **R$ 19.000**. Repare como o erro raro domina a conta.", "40 × 400 = 16,000 for missed cases, plus 200 × 15 = 3,000 for false alarms: **R$ 19,000**. Notice how the rare error dominates the bill."),
      [L("Multiplique cada tipo de erro pelo seu custo e some.", "Multiply each kind of error by its cost and add up."), L("16.000 + 3.000.", "16,000 + 3,000.")], tolerancia=1, unidade=L("R$", "R$"),
      dica_erro=L("Confira: são duas parcelas, perdidos × 400 e falsos × 15.", "Check: there are two parts, missed × 400 and false × 15.")),
-   sim(L("Escolha o limiar do Rota: custo do dia até R$ 6.000 e no máximo 150 alertas, que é o que os analistas conseguem revisar. A fila é revisada na ordem de chegada.", "Choose Rota's threshold: daily cost up to R$ 6,000 and at most 150 alerts, which is what the analysts can review. The queue is reviewed in order of arrival."),
+   sim(L("Escolha o limiar do Rota: custo do dia até R$ 6.000 e no máximo 150 alertas, que é o que os analistas dão conta de olhar. A fila é atendida na ordem de chegada.", "Choose Rota's threshold: daily cost up to R$ 6,000 and at most 150 alerts, which is what the analysts can review. The queue is reviewed in order of arrival."),
      "limiar", ["limiar"], {"limiar": 0.3, "fila": "chegada"},
      {"volume": 2000, "prevalencia": 0.03, "custo_fn": 400, "custo_fp": 15, "capacidade": 150},
      [("custo", "<=", 6000), ("alertas", "<=", 150)], {"limiar": 0.55},

@@ -1260,7 +1260,7 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
 .painel-comp .instr-tit b { font-size: 1.02rem; line-height: 1.3; }
 .painel-comp .instr-leituras { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 12px 12px; align-items: start; }
 .leitura-dial { display: grid; justify-items: center; text-align: center; gap: 6px; }
-.leitura-dial dt { font: 500 .78rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--texto-s); overflow-wrap: anywhere; }
+.leitura-dial dt { font: 500 .78rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--texto-s); overflow-wrap: break-word; hyphens: manual; }
 .leitura-dial dd { margin: 0; }
 .mini-anel { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; padding: 6px;
   background: radial-gradient(circle, #071b2e 60%, transparent 62%), conic-gradient(rgba(169, 216, 240, .75) calc(var(--p, 0) * 1%), #1d3448 0); box-shadow: 0 0 0 1px rgba(169, 216, 240, .25); }
@@ -1395,3 +1395,35 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
 .caso-mais summary::before { content: "▸"; font-size: .9rem; transition: transform .2s; }
 .caso-mais[open] summary::before { transform: rotate(90deg); }
 @media (max-width: 760px) { .fim-dominio { flex-wrap: wrap; } .fim-dominio > :last-child { flex-basis: 100%; } }
+/* celular: o "você está aqui" fica na mesma linha do nome (não empurra o tema para cima da parada seguinte) */
+@media (max-width: 900px) {
+  .parada.aqui .pd-nome { display: inline; }
+  .parada.aqui .pd-aqui { margin: 0 0 0 8px; vertical-align: 2px; padding: 1px 8px 1px 2px; font-size: .62rem; }
+  .parada.aqui .pd-aqui .orca-mini { width: 28px; height: 14px; }
+}
+/* celular: o nome do jogo fica no cabeçalho das telas internas (o "Code Fauna" vira só a seta) */
+@media (max-width: 760px) {
+  .foco-topo .marca { display: inline-flex; font-size: 1rem; min-height: 44px; }
+  .foco-topo .voltar-cf .vt { display: none; }
+  .foco-topo .voltar-cf { justify-content: center; }
+}
+/* computador: a barra volta para o pé da tela e a placa fica centrada no espaço que sobra (sem vão morto embaixo nem barra solta no meio) */
+@media (min-width: 761px) {
+  .palco { flex: 1 0 auto; align-content: center; }
+  .foco { min-height: 100dvh; }
+  .piso { margin-bottom: 0; }
+}
+.sim-meta .sm-ico { width: 22px !important; height: 22px !important; font-size: .82rem !important; line-height: 1; }
+@media (max-width: 760px) {
+  /* celular: a escala do diagrama da simulação fica legível (pelo menos ~11 px na tela) */
+  .sim-desenho { padding: 8px 4px 6px; }
+  .diag-sim .dg-t { font-size: 18px; }
+  .diag-sim .dg-t.dg-p { font-size: 17px; }
+  /* metas: 2 por linha (ou 3 quando são 3), sem um mostrador órfão */
+  .sim-metas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-metas:has(> li:nth-child(3)):not(:has(> li:nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.sm-val.longo { font-size: .72rem; letter-spacing: -.02em; }
+.diag .dg-t.dg-removida { fill: #c9e4f3; }
+.diag .dg-risco { stroke: #ffffff; stroke-width: 1.6; opacity: .75; }
+@media (max-width: 760px) { .sim-metas .sm-val.longo { font-size: .62rem; } }

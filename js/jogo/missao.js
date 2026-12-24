@@ -110,6 +110,17 @@ export function telaMissao(C, raiz, id) {
     ['Fechou. Esse ponto eu levaria para a reunião.', 'Done. I would take this setting to the meeting.'],
     ['Os mostradores ficaram verdes. Agora é só confirmar.', 'The dials are green. Now just confirm.'],
     ['Boa: cabe tudo. Repare no que ficou mais apertado.', 'Nice: everything fits. Notice which goal is tightest.']];
+  // a fala de sucesso própria de cada simulador (o que ficou de troca, em vez de um "fechou" genérico)
+  const SIM_OK_MOD = {
+    limiar: ['Acendeu tudo. Repare quantos alertas sobram para os analistas: essa é a sua folga.', 'All lit. Notice how many alerts the analysts can still take: that is your slack.'],
+    vazamento: ['Validação e produção agora contam a mesma história. Era isso que estava vazando.', 'Validation and production now tell the same story. That is what was leaking.'],
+    sementes: ['Coube no orçamento de GPU. Agora leia a diferença com a margem do lado, não sozinha.', 'It fits the GPU budget. Now read the difference next to the margin, not on its own.'],
+    capacidade: ['Cabe no pico. Olhe a utilização: é ela que diz quanto aguenta uma onda a mais.', 'It fits at peak. Look at utilization: it says how much an extra wave can take.'],
+    canary: ['Poder alto, pouca gente exposta. Esse canário eu soltaria hoje.', 'High power, few people exposed. I would release this canary today.'],
+    drift: ['Poucos alarmes falsos e o aviso chega a tempo. Assim a equipe não aprende a ignorar o alarme.', 'Few false alarms and the warning arrives in time. That way the team does not learn to ignore it.'],
+    rag: ['O trecho certo chega ao contexto e a conta fecha. Agora veja o que cada trecho a mais custa.', 'The right chunk reaches the context and the bill fits. Now see what each extra chunk costs.'],
+    roteamento: ['Qualidade dentro, custo dentro e nenhum erro do cache. Essa rota vai para o ar.', 'Quality in, cost in, and no cache mistakes. This route goes live.'],
+  };
   // a cobrança da Comandante Ilha, depois que a simulação fecha (uma pergunta que ela faria na reunião)
   const COBRA = {
     limiar: ['Quantos casos reais ficaram de fora com esse limiar? É isso que eu pergunto na reunião.', 'How many real cases did this threshold leave out? That is what I ask in the meeting.'],
@@ -135,8 +146,8 @@ export function telaMissao(C, raiz, id) {
   // a simulação avisa quando roda: a Orca comemora ou pensa junto (o painel de metas já mostra os números)
   F.corpo.addEventListener('sim-rodou', e => {
     if (e.detail.ok) {
-      dizer(uma(SIM_OK, `${id}${passo}`)); reagir('feliz');
       const ex = passos[passo] === 'transf' ? mi.transf : mi.etapas[passos[passo]];
+      dizer(SIM_OK_MOD[ex?.modelo] && semente(`${id}${passo}`) % 3 ? L(...SIM_OK_MOD[ex.modelo]) : uma(SIM_OK, `${id}${passo}`)); reagir('feliz');
       const q = COBRA[ex?.modelo];
       F.corpo.querySelector('.cobra-ilha')?.remove();
       if (q) F.corpo.querySelector('.vigia.resposta')?.after(h('div', { class: 'cobra-ilha' }, fala('ilha', 'pensa', h('p', {}, L(...q)))));
@@ -169,7 +180,7 @@ export function telaMissao(C, raiz, id) {
   const palco = raiz.querySelector('.palco');
   // um texto em frases: a primeira vira o lead da placa, as outras viram linhas curtas gravadas
   const frasesDe = o => String(tx(o)).match(/[^.!?]+(?:[.!?]+["”»)]?|$)\s*/g)?.map(f => f.trim()).filter(Boolean) || [String(tx(o))];
-  const textoEmLinhas = (o, cls) => { const fr = frasesDe(o); if (fr.length > 2 && fr[0].length < 60) fr.splice(0, 2, `${fr[0]} ${fr[1]}`); return h('div', { class: cls }, rico(fr[0], 'p', { class: 'caso-lead' }), fr.length > 1 ? h('ul', { class: 'caso-linhas' }, fr.slice(1).map(f => rico(f, 'li'))) : null); };
+  const textoEmLinhas = (o, cls) => { const fr = frasesDe(o); if (fr.length > 2 && fr[0].length < 60 && fr[0].length + fr[1].length < 170) fr.splice(0, 2, `${fr[0]} ${fr[1]}`); return h('div', { class: cls }, rico(fr[0], 'p', { class: 'caso-lead' }), fr.length > 1 ? h('ul', { class: 'caso-linhas' }, fr.slice(1).map(f => rico(f, 'li'))) : null); };
   const DIZ_CITADO = { dani: [['Fui eu que preparei isso. Quero ver se aguenta.', 'I prepared this. I want to see if it holds up.'], ['Me ajuda a não pôr no ar errado?', 'Help me not ship it wrong?']],
     ilha: [['Eu assino no fim. Quero ver evidência.', 'I sign at the end. I want to see evidence.'], ['Vou cobrar o número, não a opinião.', 'I will ask for the number, not the opinion.']] };
 

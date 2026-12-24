@@ -424,7 +424,7 @@ function simulacao(ex) {
       const v = resultado ? resultado[g.m] : null;
       // o anel: quanto do caminho até a meta (no máximo, estourar enche e acende âmbar; no mínimo, atingir enche)
       const frac = v == null ? 0 : typeof v === 'boolean' ? (ok ? 1 : .5) : g.op === '==' ? (ok ? 1 : .5) : g.v ? Math.max(0, Math.min(1, Math.abs(v) / Math.abs(g.v))) : (ok ? 1 : 0);
-      const dial = h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: 'sm-val' }, v != null ? fmtCurto(tipo, v) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×'));
+      const dial = h('span', { class: 'sm-dial', 'aria-hidden': 'true' }, h('span', { class: `sm-val${v != null && fmtCurto(tipo, v).length > 7 ? ' longo' : ''}` }, v != null ? fmtCurto(tipo, v) : '— —'), h('span', { class: 'sm-ico' }, ok == null ? '' : ok ? '✓' : '×'));
       dial.style.setProperty('--p', String(Math.round(frac * 100)));
       return h('li', { class: `sim-meta ${est}` }, dial,
         h('span', { class: 'sm-nome' }, L(pt, en)),

@@ -144,7 +144,7 @@ const SIM = {
     const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
     const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
     fila.forEach((v, i) => out.push(R(40 + i * 24, 200 - v * 28, 16, v * 28, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
-    out.push(P('M34,168 v34 M134,168 v34', 'dg-forte'), T(84, 166, L('revisados', 'reviewed'), 'dg-forte'), T(300, 196, c.fila === 'escore' ? L('fila: maior escore primeiro', 'queue: highest score first') : L('fila: ordem de chegada', 'queue: arrival order'), 'dg-p', 'start'));
+    out.push(P('M34,168 v34 M134,168 v34', 'dg-forte'), T(84, 166, L('revisados', 'reviewed'), 'dg-forte'), T(512, 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
     return out;
   },
   vazamento(c) {
@@ -159,13 +159,13 @@ const SIM = {
     const largo = c.ajuste === 'antes';
     out.push(R(20, 116, largo ? 476 : 356, 28, largo ? 'dg-alerta' : 'dg-forte'), T(largo ? 258 : 198, 135, largo ? L('o pré-processamento vê a validação', 'pre-processing sees validation') : L('ajuste só no treino', 'fit on training only'), largo ? 'dg-alerta' : 'dg-forte'));
     const inc = c.coluna === 'incluir';
-    out.push(R(20, 162, 200, 30, inc ? 'dg-alerta' : 'dg-fosco'), T(120, 182, 'inspecionado_em', inc ? 'dg-alerta' : 'dg-p'));
+    out.push(R(20, 162, 200, 30, inc ? 'dg-alerta' : 'dg-fosco'), T(120, 182, 'inspecionado_em', inc ? 'dg-alerta' : 'dg-removida'));
     if (inc) out.push(seta(330, 177, 226, 177, 'dg-alerta'), T(400, 182, L('vem do futuro', 'comes from the future'), 'dg-alerta'));
-    else out.push(P('M24,177 H216', 'dg-forte'), T(330, 182, L('coluna removida', 'column removed'), 'dg-forte'));
+    else out.push(P('M24,177 H216', 'dg-risco'), T(330, 182, L('coluna removida', 'column removed'), 'dg-forte'));
     return out;
   },
   sementes(c, d) {
-    const out = [P('M40,180 H500'), P('M40,30 V180'), ...[46, 106, 166].map((y, i) => [P(`M34,${y} h6`), T(30, y + 4, ['+', '·', '−'][i], 'dg-p', 'end')]).flat(), T(46, 22, L('AUC por semente', 'AUC per seed'), 'dg-p', 'start')];
+    const out = [P('M40,180 H500'), P('M40,30 V180'), P('M34,38 L40,28 L46,38'), ...[66, 106, 146].map(y => P(`M36,${y} h4`)), T(52, 22, L('AUC por semente (↑ maior)', 'AUC per seed (↑ higher)'), 'dg-p', 'start')];
     const n = c.sementes, rA = sorte(11), rB = sorte(29);
     const ys = { A: [], B: [] };
     for (let i = 0; i < n; i++) { const e = (rA() - .5) * 120; ys.A.push(106 + e); ys.B.push(100 + (c.regra === 'pareada' ? e + (rB() - .5) * 16 : (rB() - .5) * 120)); }
@@ -235,14 +235,14 @@ const SIM = {
     const pt = (v, rr) => `${cx + rr * Math.cos(ang(v))},${cy - rr * Math.sin(ang(v))}`;
     out.push(P(`M${cx - r},${cy} A${r},${r} 0 0 1 ${cx + r},${cy}`), ...[0, .1, .2, .3].map(v => P(`M${pt(v, r)} L${pt(v, r - 8)}`)), P(`M${pt(c.limiar, r + 6)} L${pt(c.limiar, r - 16)}`, 'dg-forte dg-grosso'));
     out.push(T(cx, cy + 22, `${L('alarme', 'alarm')}: PSI ≥ ${String(c.limiar).replace('.', L(',', '.'))}`, 'dg-forte'));
-    if (c.referencia === 'sazonal') { for (let i = 0; i < 24; i++) out.push(C(cx - 46 + (i % 12) * 8.4, 34 + Math.floor(i / 12) * 10, 2.4, i % 12 === 9 ? 'dg-forte' : 'dg-ponto')); out.push(T(cx, 66, L('24 h: compara a mesma hora', '24 h: same hour compared'), 'dg-p')); }
+    if (c.referencia === 'sazonal') { for (let i = 0; i < 24; i++) out.push(C(cx - 46 + (i % 12) * 8.4, 34 + Math.floor(i / 12) * 10, 2.4, i % 12 === 9 ? 'dg-forte' : 'dg-ponto')); out.push(T(514, 66, L('mesma hora, dia a dia', 'same hour, day by day'), 'dg-p', 'end')); }
     return out;
   },
   rag(c) {
-    const out = [T(20, 20, L('manual dividido em pedaços', 'manual split into chunks'), 'dg-p', 'start')];
+    const out = [T(20, 20, L('manual em pedaços', 'manual in chunks'), 'dg-p', 'start')];
     const larg = 6 + c.pedaco / 2048 * 74, n = Math.floor(470 / (larg + 4));
     for (let i = 0; i < n; i++) out.push(R(20 + i * (larg + 4), 30, larg, 30, i === 2 ? 'dg-forte' : 'dg-fosco', 1));
-    out.push(T(500, 20, `${c.pedaco} ${L('tokens por pedaço', 'tokens per chunk')}`, 'dg-p', 'end'));
+    out.push(T(500, 20, `${c.pedaco} ${L('tok/pedaço', 'tok/chunk')}`, 'dg-p', 'end'));
     let y = 96;
     if (c.reranker === 'sim') { out.push(P('M150,80 L370,80 L300,120 L220,120 Z'), T(260, 104, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); y = 140; }
     else out.push(seta(260, 70, 260, 120));
@@ -259,14 +259,14 @@ const SIM = {
     const out = [...caixa(10, 84, 74, 36, L('pedido', 'request')), seta(86, 102, 112, 102)];
     const cache = c.cache !== 'nao';
     out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, { nao: L('desligado', 'off'), exato: L('exato', 'exact'), semantico: L('semântico', 'semantic') }[c.cache], 'dg-p'));
-    out.push(seta(208, 102, 240, 102), C(262, 102, 20, c.modelo === 'roteado' ? 'dg-forte' : ''), T(262, 140, L('roteador', 'router'), 'dg-p'));
+    out.push(seta(208, 102, 240, 102), C(262, 102, 20, c.modelo === 'roteado' ? 'dg-forte' : ''), T(258, 72, L('roteador', 'router'), 'dg-p'));
     const ms = [['pequeno', 40], ['medio', 102], ['grande', 164]];
     ms.forEach(([m, y]) => {
       const ativo = c.modelo === m || (c.modelo === 'roteado' && m !== 'medio');
       out.push(P(`M282,102 L340,${y + 16}`, ativo ? 'dg-forte' : 'dg-fino dg-tracejado'), R(344, y, 96, 32, ativo ? 'dg-forte' : 'dg-fosco'), T(392, y + 21, { pequeno: L('pequeno', 'small'), medio: L('médio', 'medium'), grande: L('grande', 'large') }[m], ativo ? '' : 'dg-p'));
     });
     const sw = c.saida / 1024 * 56;
-    out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw * 2, 56, sw * 2, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida} tok`, 'dg-p'));
+    out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw * 2, 56, sw * 2, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida}`, 'dg-p'));
     return out;
   },
 };
