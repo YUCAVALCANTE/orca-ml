@@ -106,12 +106,12 @@
         if (!fim.hidden) return;
         dizer(b.dataset.dizPt, b.dataset.dizEn);
         if (b.dataset.certa === '1') { b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false; ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); }); fim.hidden = false; }
-        else b.setAttribute('aria-disabled', 'true');
+        else { b.setAttribute('aria-disabled', 'true'); b.classList.add('errada'); }
       });
     });
     pg.querySelector('[data-denovo]').addEventListener('click', function () {
       partes.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
-      ops.forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; });
+      ops.forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa', 'errada'); b.querySelector('.pg-marca').hidden = true; });
       conta.textContent = '0'; decide.hidden = true; fim.hidden = true; dizer(comeco.pt, comeco.en);
       partes[0].focus({ preventScroll: true }); pg.scrollIntoView({ block: 'start', behavior: parado() ? 'auto' : 'smooth' });
     });
@@ -138,7 +138,7 @@
           if (b.dataset.certa === '1' && k === rodadas.length - 1) dizer(reacao.acabouPt, reacao.acabouEn, b.dataset.dizPt, b.dataset.dizEn);
           else if (b.dataset.certa === '1') dizer(reacao.certoPt, reacao.certoEn, b.dataset.dizPt, b.dataset.dizEn);
           else dizer(reacao.erradoPt, reacao.erradoEn, b.dataset.dizPt, b.dataset.dizEn);
-          if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); return; }
+          if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); b.classList.add('errada'); return; }
           r.dataset.feita = '1';
           b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false;
           ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); });
@@ -150,7 +150,7 @@
     pg.querySelector('[data-denovo]').addEventListener('click', function () {
       rodadas.forEach(function (r) {
         delete r.dataset.feita; r.querySelector('[data-segue]').hidden = true;
-        r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
+        r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa', 'errada'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
       });
       fim.hidden = true; dizer(comeco.pt, comeco.en); mostrar(0, true);
     });

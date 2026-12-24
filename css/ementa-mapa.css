@@ -15,10 +15,6 @@
 .pd-11 { left: 80.67%; top: 57.06%; }
 .pd-12 { left: 72.04%; top: 76.29%; }
 .pd-13 { left: 40.42%; top: 77.75%; }
-.rb-compreensao .r-barra i { width: 20%; }
-.rb-aplicacao .r-barra i { width: 30%; }
-.rb-transferencia .r-barra i { width: 30%; }
-.rb-justificativa .r-barra i { width: 20%; }
 .descida { aspect-ratio: 1440 / 1100; }
 @media (max-width: 760px) {
   .na-cena.pv-ilha { left: 1.63%; top: 73.23%; width: 49.30%; }

@@ -160,16 +160,28 @@ mapa_html = f'''
       </div>'''
 
 # ---------- ciclo de uma missão e a missão de exemplo para jogar ----------
-ciclo_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span><span class="c-tx">{T(c["nome"], "b")}{T(c["desc"])}</span></li>' for k, c in enumerate(S["ciclo"], 1))
+# as seis etapas são comportas redondas numa mesma tubulação: a água (o caso) passa de uma para a outra
+ciclo_html = "".join(f'<li><span class="c-n comporta" aria-hidden="true"><i>{k:02d}</i></span><span class="c-tx">{T(c["nome"], "b")}{T(c["desc"])}</span></li>' for k, c in enumerate(S["ciclo"], 1))
 md, PG = S["missao_demo"], S["pergunta"]
-# os gráficos das leituras são desenhos simples; aqui ganham as cores do jogo (gelo e halo; âmbar só no alerta)
-TROCA = {"#7fb2ff": "#a9d8f0", "#9cc4ff": "#a9d8f0", "#e8f4ff": "#dff3ff", "IBM Plex Sans, sans-serif": "IBM Plex Mono, monospace"}
+# os gráficos das leituras são desenhos simples; aqui ganham o jeito do jogo: barras GRAVADAS no acrílico (contorno aceso e
+# hachura de laser, não cor chapada), rótulos em branco-gelo e âmbar só no que está fora do normal
+GELO, HALO, AMBAR = "#dff3ff", "#a9d8f0", "#ffb36b"
+TROCA = {"#7fb2ff": HALO, "#9cc4ff": HALO, "#e8f4ff": GELO, "#5cefc4": HALO, "IBM Plex Sans, sans-serif": "IBM Plex Mono, monospace"}
+HACHURA = "".join(f'''<pattern id="grav-{n}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="{c}" fill-opacity=".14"/><path d="M0 0V6" stroke="{c}" stroke-width="2.2" stroke-opacity=".75"/></pattern>'''
+                  for n, c in (("halo", HALO), ("ambar", AMBAR)))
 
 
 def grafico(nome_arq):
     s = (RAIZ / "conteudo" / "arte" / f"{nome_arq}.svg").read_text(encoding="utf-8").strip()
     for de, para in TROCA.items():
         s = s.replace(de, para)
+    # barras: hachura gravada + contorno aceso
+    for n, c in (("halo", HALO), ("ambar", AMBAR)):
+        s = s.replace(f'fill="{c}" fill-opacity=".8"/>', f'fill="url(#grav-{n})" stroke="{c}" stroke-width="2.2"/>')
+    # rótulos em branco-gelo; os números dentro das barras ganham um contorno escuro para ler sobre a hachura
+    s = re.sub(r'(<text[^>]*?) fill="#[0-9a-f]{6}"', rf'\1 fill="{GELO}"', s)
+    s = s.replace('<text x=', '<text stroke="#06182a" stroke-width="6" paint-order="stroke" x=')
+    s = re.sub(r"(<svg [^>]*>)", r"\1<defs>" + HACHURA + "</defs>", s, count=1).replace("grav-", f"grav-{nome_arq}-")
     return s.replace("<svg ", '<svg focusable="false" ', 1)
 
 
@@ -181,7 +193,7 @@ def sem_convite(x):
 def pg_opcao(x):
     porque = x["porque"] if x["certa"] else sem_convite(x["porque"])
     return f'''
-              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" data-diz-pt="{a(porque["pt"])}" data-diz-en="{a(porque["en"])}">{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Resposta certa", "Right answer"))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(porque)}</span></button></li>'''
+              <li><button type="button" class="pg-op" data-letra="{x["letra"]}" data-certa="{1 if x["certa"] else 0}" data-diz-pt="{a(porque["pt"])}" data-diz-en="{a(porque["en"])}">{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Resposta certa", "Right answer"))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(porque)}</span></button></li>'''
 
 
 n_rod = len(PG["rodadas"])
@@ -195,7 +207,7 @@ rodadas = "".join(f'''
           </div>
           <div class="pg-escolha">
             <h4 tabindex="-1"><span class="pg-conta">{T(L(f"{PG['nome_rodada']['pt']} {k} de {n_rod}", f"{PG['nome_rodada']['en']} {k} of {n_rod}"))}</span> {T(x["pergunta"])}</h4>
-            <ul class="pg-ops">{"".join(pg_opcao(o) for o in x["opcoes"])}
+            <ul class="pg-ops">{"".join(pg_opcao(dict(o, letra="ABCDEF"[i])) for i, o in enumerate(x["opcoes"]))}
             </ul>
             <button type="button" class="btn primario" data-segue hidden>{T(L("Continuar", "Continue"))}</button>
           </div>
@@ -207,7 +219,7 @@ missao_html = f'''
           {T(md["titulo"], "h3")}
           {T(PG["convite"], "p", "pg-convite")}
         </div>
-        <div class="pg-fala"><span class="mini-placa pg-guia"><img src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180"></span><div class="pg-balao"><div role="status" data-certo-pt="{a(certo["pt"])}" data-certo-en="{a(certo["en"])}" data-errado-pt="{a(errado["pt"])}" data-errado-en="{a(errado["en"])}" data-acabou-pt="{a(acabou["pt"])}" data-acabou-en="{a(acabou["en"])}"><p data-fala>{T(PG["comeco"])}</p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>{rodadas}
+        <div class="pg-fala"><span class="mini-placa pg-guia"><img src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180"></span><div class="pg-balao"><p class="pg-quem" aria-hidden="true">Orca</p><div role="status" data-certo-pt="{a(certo["pt"])}" data-certo-en="{a(certo["en"])}" data-errado-pt="{a(errado["pt"])}" data-errado-en="{a(errado["en"])}" data-acabou-pt="{a(acabou["pt"])}" data-acabou-en="{a(acabou["en"])}"><p data-fala>{T(PG["comeco"])}</p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>{rodadas}
         <div class="pg-fim" data-fim hidden>
           <span class="mini-placa pg-amigo"><img src="../img/bichos/cabeca-{PG["amigo"]}-feliz.webp" alt="" width="240" height="180"></span>
           <div>{T(PG["fim"]["titulo"], "h4")}{T(PG["fim"]["texto"], "p")}
@@ -234,11 +246,12 @@ pers_html = "".join(
 
 # ---------- projeto final: rubrica do jogo ----------
 rub_html = "".join(
-    f'<li class="rb-{d["id"]}"><span class="r-topo">{T(d["nome"], "b")}<span class="r-peso">{d["peso"]}%</span></span><span class="r-barra" aria-hidden="true"><i></i></span>{T(r["ev"], "span", "r-ev")}</li>'
+    f'<li class="rb-{d["id"]}"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="{d["peso"]} 100"/></svg><span class="r-peso">{d["peso"]}</span></span><span class="r-tx">{T(d["nome"], "b")} <span class="sr">({d["peso"]}%)</span>{T(r["ev"], "span", "r-ev")}</span></li>'
     for d, r in zip(DIM, S["rubrica"]))
 nota = L(f"Aprovação a partir de {minimo} pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as {n_missoes} missões e o projeto recebe um certificado de curso livre de {HORAS} horas.",
          f"You pass from {minimo} points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the {n_missoes} missions and the project earns a {HORAS}-hour free-course certificate.")
-princ_html = "".join(f'<li><span class="c-n" aria-hidden="true">{k:02d}</span><span class="c-tx">{T(p["t"], "b")}{T(p["d"])}</span></li>' for k, p in enumerate(S["principios"], 1))
+# os princípios são placas de regra penduradas por dois cabos na viga da sala de operação, cada uma com a sua lâmpada
+princ_html = "".join(f'<li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>{k:02d}</span><span class="c-tx">{T(p["t"], "b")}{T(p["d"])}</span></li>' for k, p in enumerate(S["principios"], 1))
 
 # ---------- posições (CSS gerado: a página não usa estilo inline) ----------
 pct = lambda v, t: f"{v * 100 / t:.2f}%"
@@ -249,8 +262,6 @@ for q, _ in BICHOS:
     css.append(f".na-cena.pv-{q} {{ left: {pct(p['x'], D['largura'])}; top: {pct(p['y'], D['altura'])}; width: {pct(p['largura'], D['largura'])}; }}")
 for k, (x, y) in enumerate(PAR["desktop"], 1):
     css.append(f".pd-{k} {{ left: {pct(x, TAMD[0])}; top: {pct(y, TAMD[1])}; }}")
-for d in DIM:
-    css.append(f".rb-{d['id']} .r-barra i {{ width: {d['peso']}%; }}")
 cel = ["@media (max-width: 760px) {"]
 for q, _ in BICHOS:
     if q in Cc:
