@@ -2620,3 +2620,15 @@ h1, h2, .kicker { text-wrap: balance; }
 /* entrada: a régua de alumínio do painel de atalhos com a mesma sobra das outras bases (5 px de cada lado) */
 .painel .painel-regua { left: -5px; right: -5px; }
 .painel { overflow: visible !important; }
+/* tela do convés no celular: a mesma faixa de antepara das telas de missão, com a escotilha inteira (sem recorte nem fragmento solto) */
+@media (max-width: 760px) {
+  .sala-conves .conves-faixa { height: 92px; border-radius: 10px;
+    background: radial-gradient(circle at 12px 50%, #9aa8b3 0 2.5px, transparent 3px) 0 0 / 50% 100% repeat-x,
+      linear-gradient(180deg, transparent 0 41px, #55636e 41px, #a7b4be 45px, #3a4650 50px, transparent 50px),
+      linear-gradient(180deg, #13283a, #0b1d2d 60%, #081624); }
+  .sala-conves .conves-faixa::after { border-radius: 10px; box-shadow: inset 0 0 14px 2px rgba(0, 0, 0, .5); }
+  .sala-conves .conves-faixa .sala-faixa-img { position: relative; z-index: 1; width: 88px; height: 88px; margin: 2px auto 0; object-fit: contain; object-position: 50% 50%; }
+}
+/* nome da meta em duas linhas: a marca ✓/× entra na linha, colada à primeira palavra (não fica solta à esquerda do bloco) */
+.sim-meta .sm-nome { display: block; text-align: center; }
+.sim-meta .sm-marca { margin-right: 8px; vertical-align: 1px; }

@@ -113,7 +113,7 @@
     "en": "Define the model's goal and limits."
    },
    "sabe": {
-    "pt": "Escrever o contrato de um modelo: o que ele faz, contra qual baseline e com quais riscos.",
+    "pt": "Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos.",
     "en": "Write a model's contract: what it does, against which baseline and with which risks."
    }
   },
