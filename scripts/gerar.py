@@ -354,7 +354,7 @@ pagina = f'''<!doctype html>
 <main id="principal">
   <section class="abertura" id="inicio" aria-labelledby="titulo">
     <figure class="cena"><div class="cena-in">
-      <picture class="cena-quadro"><source media="(max-width: 760px)" srcset="../img/cena-fundo-cel.webp" width="860" height="860"><img class="cena-fundo" src="../img/cena-fundo.webp" width="1440" height="860" fetchpriority="high" alt="{a(alt_cena["pt"])}" data-aria-pt="{a(alt_cena["pt"])}" data-aria-en="{a(alt_cena["en"])}"></picture>
+      <picture class="cena-quadro"><source media="(max-width: 760px)" srcset="../img/cena-fundo-cel.webp" width="860" height="760"><img class="cena-fundo" src="../img/cena-fundo.webp" width="1440" height="860" fetchpriority="high" alt="{a(alt_cena["pt"])}" data-aria-pt="{a(alt_cena["pt"])}" data-aria-en="{a(alt_cena["en"])}"></picture>
       {placas_cena}
     </div></figure>
     <div class="casa-faixa">
@@ -439,7 +439,7 @@ pagina = f'''<!doctype html>
   <p><a class="marca" href="{JOGO}">{e(base)}<b>{e(suf)}</b></a></p>
   {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. Esta é a ementa do jogo: o mesmo conteúdo, para ler antes de jogar.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology. This is the game's syllabus: the same content, to read before you play."), "p")}
   <p class="links"><a href="{JOGO}">{T(L("Jogar", "Play"))}</a><a href="../aulas/">{T(L("Aulas em texto", "Lessons in text"))}</a><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a><a href="https://github.com/YUCAVALCANTE/{S["slug"]}">{T(L("Código", "Code"))}</a></p>
-  {T(L("Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.", "Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0."), "p", "licenca")}
+  {T(L("Código sob AGPL\u20113.0, conteúdo e arte sob CC\u00a0BY\u2011NC\u2011SA\u00a04.0.", "Code under AGPL\u20113.0, content and art under CC\u00a0BY\u2011NC\u2011SA\u00a04.0."), "p", "licenca")}
 </footer>
 <script src="../js/site.js?v={V}"></script>
 </body>

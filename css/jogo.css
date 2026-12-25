@@ -2522,6 +2522,7 @@ h1, h2, .kicker { text-wrap: balance; }
   .sala-conves > .parapeito { grid-row: 4; }
   .sala-conves .conves-orca { grid-row: 5; }
   .sala-conves .conves-trilha { grid-row: 6; }
+  .sala-conves .conves-pe { grid-row: 7; margin-top: 24px; }
 }
 .meta-leds { margin-bottom: 24px; }
 @media (max-width: 760px) {
@@ -2530,3 +2531,22 @@ h1, h2, .kicker { text-wrap: balance; }
   .painel .ins-rot { font-size: .7rem; }
   .painel .ins-curto { white-space: nowrap; font-size: .62rem; }
 }
+
+/* rodada 11: no celular o balão da Orca no convés fica largo (cerca de 230 px) e a miniatura menor, sem linhas picadas */
+@media (max-width: 760px) {
+  .conves-orca { grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; }
+  .conves-orca .placa-viva { width: 92px; }
+}
+/* rodada 11: opções e legendas sem palavra sozinha na última linha */
+.ficha .ft, .fichas .ft, figcaption, .cap-tit, .nota-tit, .lead { text-wrap: pretty; }
+.barras figcaption, .tabela-instr figcaption { text-wrap: balance; }
+/* rótulo da próxima parada: cada grupo inteiro numa linha, a quebra só acontece antes do "·" */
+.proxima-rot .pr-g { white-space: nowrap; }
+/* mapa no celular: a mesma coluna de texto no jogo e na ementa (as descrições quebram igual nos dois) */
+@media (max-width: 760px) { .parada .pd-nome { font-size: .92rem; } .parada .pd-tema { font-size: .78rem; max-width: 210px; } }
+/* rodada 11: a fala recolhida da Orca começa na margem, como os outros balões (sem recuo sem motivo) */
+@media (max-width: 760px) { .lado-base.no-corpo .balao.recolhido { justify-self: start; margin-left: 0; margin-right: auto; } }
+/* rodada 11: no computador o título e o mapa da descida começam na mesma linha das placas de cima */
+@media (min-width: 901px) { .mapa { padding: 0; } }
+/* rodada 11: placar no celular com "Dias de estudo" numa linha só (rótulos um pouco menores, letras mais juntas) */
+@media (max-width: 760px) { .placar dt { min-height: 0; white-space: nowrap; font-size: .68rem; letter-spacing: .02em; } }

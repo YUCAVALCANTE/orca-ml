@@ -150,7 +150,11 @@ function limiarDes(c, d, meta, e) {
   const lx = x(c.limiar);
   out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
     T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br((+c.limiar).toFixed(2))}`, 'dg-forte'));
-  out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(Math.abs(x(.72) - lx) < (e ? 50 : 56) ? Math.min(x1 - (e ? 38 : 44), lx + (e ? 50 : 56)) : x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'), // longe da linha do limiar
+  out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), (() => { // longe da linha do limiar: perto dela, o rótulo começa 12 px depois da linha (ou termina 12 px antes, se não couber)
+      const yc = y0 - (e ? 48 : 54), perto = Math.abs(x(.72) - lx) < (e ? 50 : 56), larg = e ? 84 : 92;
+      if (!perto) return T(x(.72), yc, L('casos reais', 'real cases'), 'dg-p');
+      return lx + 12 + larg <= x1 ? T(lx + 12, yc, L('casos reais', 'real cases'), 'dg-p', 'start') : T(lx - 12, yc, L('casos reais', 'real cases'), 'dg-p', 'end');
+    })(),
     lx > x1 - (e ? 90 : 130) ? T(lx - 10, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 10, 46, L('alertas →', 'alerts →'), 'dg-p', 'start'));
   // a fila de revisão: chegada (misturada) ou maior escore primeiro; a equipe revisa as quatro primeiras
   const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
@@ -164,8 +168,10 @@ function limiarDes(c, d, meta, e) {
   if (e) out.push(T(fx, base + 24, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'),
     T(fx, base + 42, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 58, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'));
   else out.push(T(fx + 10 * passo + 8, base - 28, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'),
-    T(fx + 10 * passo + 8, base - 10, L('cada barra é um alerta;', 'each bar is an alert;'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 6, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'));
-  return { o: out, h: e ? base + 64 : base + 32 };
+    // o mesmo texto do celular, em três linhas curtas (longe da borda do painel)
+    T(fx + 10 * passo + 8, base - 10, L('cada barra é um alerta', 'each bar is an alert'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 6, L('na fila; a equipe revisa', 'in the queue; the team'), 'dg-p dg-mini', 'start'),
+    T(fx + 10 * passo + 8, base + 22, L('os 4 primeiros', 'reviews the first 4'), 'dg-p dg-mini', 'start'));
+  return { o: out, h: e ? base + 64 : base + 34 };
 }
 
 function vazamentoDes(c, d, meta, e) {
@@ -270,13 +276,14 @@ function canaryDes(c, d, meta, e) {
     ...caixa(xbox, y7 - 16, wb, 32, 'v7'), ...caixa(xbox, y8 - 16, wb, 32, 'v8', 'dg-forte'),
     T((xs + xb) / 2 + 20, y7 - tp / 2 - 8, `${100 - c.fatia}%`, 'dg-p'), T((xs + xb) / 2 + 20, y8 + tc / 2 + 18, `${c.fatia}%`, 'dg-forte'),
     // de onde sai o tráfego: todo o tráfego entra pela esquerda
-    T((xa + xs) / 2, yc - T0 / 2 - 8, L('tráfego 100%', 'traffic 100%'), 'dg-p')];
+    ...(e ? [T((xa + xs) / 2, yc - T0 / 2 - 26, L('tráfego', 'traffic'), 'dg-p'), T((xa + xs) / 2, yc - T0 / 2 - 10, '100%', 'dg-p')]
+      : [T((xa + xs) / 2, yc - T0 / 2 - 8, L('tráfego 100%', 'traffic 100%'), 'dg-p')])];
   // o limite: uma linha de corte na saída da v8 (se o erro passar disso, a v8 é desligada)
   const xl = xbox + wb + (e ? 6 : 12);
   out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-forte dg-tracejado dg-grosso'),
-    e ? T(xbox + wb, y8 + 40, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
+    e ? T(xbox + wb, y8 + 44, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
   // a régua da janela: a mesma escala dos controles (as cinco posições igualmente espaçadas)
-  const V = [10, 30, 60, 120, 240], rx0 = e ? 30 : 60, rx1 = e ? 310 : 460, yr = e ? 216 : 218;
+  const V = [10, 30, 60, 120, 240], rx0 = e ? 30 : 60, rx1 = e ? 310 : 460, yr = e ? 228 : 218;
   const xm = i => rx0 + i * (rx1 - rx0) / (V.length - 1), ia = Math.max(0, V.indexOf(c.janela));
   out.push(T(e ? 16 : 20, yr - 18, L('janela (min)', 'window (min)'), 'dg-p', 'start'), P(`M${rx0},${yr} H${rx1}`),
     R(rx0, yr - 6, xm(ia) - rx0, 12, 'dg-cheio', 2), ...V.map((m, i) => [P(`M${xm(i)},${yr - 8} v16`, i === ia ? 'dg-forte' : ''), T(xm(i), yr + 26, `${m}`, i === ia ? 'dg-forte' : 'dg-p')]).flat());
@@ -322,22 +329,24 @@ function ragDes(c, d, meta, e) {
     out.push(P(`M${ta},64 L${tz},64 L${te},98 L${tb},98 Z`), T((ta + tz) / 2 + 6, 84, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p'), seta(xf, 100, xf, yk - 4));
   } else out.push(seta(xf, 62, xf, yk - 6));
   for (let i = 0; i < k; i++) out.push(R(x0 + i * (kw + 3), yk, kw, 24, 'dg-forte dg-cheio', 1));
-  out.push(T(x0, yk + 44, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
+  // (no celular em duas linhas, para não encostar na seta nem na caixa do contexto)
+  out.push(...(e ? [T(x0, yk + 44, `k = ${c.k}`, 'dg-p', 'start'), T(x0, yk + 62, L('trechos', 'chunks'), 'dg-p', 'start')] : [T(x0, yk + 44, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start')]));
   // à direita, a janela de contexto numa escala redonda (0 até um pouco acima do teto da meta): a linha gravada é o
   // limite; enche com os pedaços (k × pedaço) e, por cima, as instruções; a folga é a distância até a linha
   const prompt = d.prompt_tokens ?? 600, ped = c.k * c.pedaco, tok = ped + prompt, cap = teto(meta, 'tokens', 16000);
   const passo = cap > 8000 ? 5000 : 1000, esc = Math.max(Math.ceil(cap * 1.4 / passo) * passo, Math.ceil(tok / passo) * passo);
-  const bx = e ? 196 : 296, bw = e ? 76 : 100, by = e ? 98 : 84, bh = e ? 90 : 96, ih = bh - 8;
+  const bx = e ? 156 : 296, bw = e ? 72 : 100, by = e ? 98 : 84, bh = e ? 90 : 96, ih = bh - 8;
   const fP = Math.min(1, ped / esc), fI = Math.min(1 - fP, prompt / esc), passou = tok > cap;
   const hP = ih * fP, hI = ih * fI, yl = by + bh - 4 - ih * Math.min(1, cap / esc);
   const folga = cap - tok;
   const ys = by + bh - 16;
-  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, ys), T(bx + bw / 2, by - 8, e ? L('contexto', 'context') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
+  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, ys), T(bx + bw / 2, by - 8, L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
     R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
     hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1) : null,
     // o limite gravado e a escala escrita ao lado
     P(`M${bx - 6},${yl} H${bx + bw + 2}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
-    ...(e ? [T(bx + bw + 6, yl - 6, L('limite', 'limit'), 'dg-p dg-mini', 'start'), T(bx + bw + 6, yl + 10, mil(cap), 'dg-p', 'start')] : [T(bx + bw + 10, yl + 4, `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start')]),
+    // o limite numa linha só, ao lado da tracejada (o topo da escala fica sozinho no alto)
+    T(bx + bw + (e ? 6 : 10), yl + 4, `${L('limite', 'limit')} ${mil(cap)}`, e ? 'dg-p dg-mini' : 'dg-p', 'start'),
     T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
     T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
     // a legenda dos dois tons do enchimento, logo embaixo da caixa

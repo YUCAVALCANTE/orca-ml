@@ -430,3 +430,15 @@ body { text-wrap: pretty; }
 /* rodada 10: as três personagens em placas do MESMO tamanho (img/bichos/*-ficha.webp, já com a base de alumínio) */
 .p-placa.p-ficha { display: block; height: auto; padding: 14px 14px 8px; }
 .p-placa.p-ficha img { display: block; width: 100%; height: auto; max-width: 340px; margin: 0 auto; }
+/* mapa no celular: a mesma coluna de texto no jogo e na ementa (as descrições quebram igual nos dois) */
+@media (max-width: 760px) { .parada .pd-nome { font-size: .92rem; } .parada .pd-tema { font-size: .78rem; max-width: 210px; } }
+/* rodada 11: rótulos dos gráficos da missão de exemplo legíveis no celular (≈12 px na tela) */
+@media (max-width: 760px) { .pg-arte svg text[data-pt] { font-size: 18px; } }
+/* a nota do domínio corre como texto normal (sem quebras "equilibradas" que parecem forçadas) */
+.nota { text-wrap: wrap; }
+.licenca { overflow-wrap: normal; }
+/* rodada 11: "No jogo" ocupa a altura toda: a grade de números cresce (linhas espaçadas por igual) e o texto fecha embaixo */
+@media (min-width: 761px) {
+  .casa-faixa .placar > dl { flex: 1 1 auto; margin: 14px 0 16px; align-content: space-evenly; }
+  .casa-faixa .placar .placar-tx { margin: 0; }
+}

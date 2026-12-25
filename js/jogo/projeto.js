@@ -1,4 +1,4 @@
-// Orca.ml: projeto final. O Rota v4 no ar, do contrato ao incidente, decisão por decisão, diante da Comandante Ilha.
+// Orca.ml: projeto final. O Rota v4 no ar, do contrato ao incidente, decisão por decisão, diante da Comandante Ilha.
 // Nota de 0 a 100 dividida em dimensões (com peso); cada decisão essencial pede pelo menos metade dos pontos dela;
 // uma escolha crítica (que põe a operação em risco grave) reprova sozinha. Dá para refazer; vale a melhor nota aprovada.
 // Aprovado, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado).
@@ -76,7 +76,7 @@ export function telaProjeto(C, raiz) {
       h('section', { class: 'painel-dims', 'aria-labelledby': 'dims-t' }, h('h2', { id: 'dims-t', class: 'rot-gravado' }, L('Como eu vou avaliar', 'How I will grade it')),
         h('ul', { class: 'dials' }, (P.dimensoes || []).map(d => mostrador(tx(d.nome), null, d.peso, { peso: true })))),
       melhor ? h('p', { class: 'small' }, L(`Sua melhor nota aprovada até agora: ${melhor}.`, `Your best passing score so far: ${melhor}.`)) : null);
-    dizer(L(`Quero o seu desenho do Rota v4 inteiro antes de assinar: ${P.decisoes.length} decisões, sem dicas.`, `I want your design of the whole Rota v4 before I sign: ${P.decisoes.length} decisions, no hints.`),
+    dizer(L(`Quero o seu desenho do Rota v4 inteiro antes de assinar: ${P.decisoes.length} decisões, sem dicas.`, `I want your design of the whole Rota v4 before I sign: ${P.decisoes.length} decisions, no hints.`),
       L(`Aprovo a partir de ${P.minimo}, com metade dos pontos em cada decisão essencial. Uma escolha de risco grave reprova sozinha.`, `I approve from ${P.minimo}, with half the points on each essential decision. A seriously risky choice fails on its own.`));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn primario', onclick: () => { i = 0; decisao(); } }, L('Começar o projeto', 'Start the project')));
     focar();
@@ -170,7 +170,8 @@ export function telaProjeto(C, raiz) {
     A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('p', { class: 'assina-cargo' }, L('chefe de operações', 'head of operations'))) : null);
     // a insígnia nova fica na parede da coluna da Ilha, embaixo do console (a coluna não sobra vazia)
     const aviso = avisoNovas(novas);
-    if (aviso) { aviso.classList.add('aviso-na-parede'); F.lado.append(aviso); }
+    // (no celular a coluna da Ilha vem antes da nota: lá a insígnia desce para depois do porquê de cada escolha)
+    if (aviso) { if (matchMedia('(max-width: 900px)').matches) F.corpo.append(aviso); else { aviso.classList.add('aviso-na-parede'); F.lado.append(aviso); } }
     limpar(F.botoes).append(h('button', { type: 'button', class: `btn ${A.aprovado ? 'secundario' : 'primario'}`, onclick: () => { escolhas.length = 0; aviso?.remove(); abertura(); } }, L('Refazer o projeto', 'Redo the project')),
       E.estado().missoes[P.id]?.concluida ? h('a', { class: `btn ${A.aprovado ? 'primario' : 'secundario'}`, href: '#/certificado' }, t('certificado')) : null);
     focar();

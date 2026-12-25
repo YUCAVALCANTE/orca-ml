@@ -25,7 +25,7 @@ export const CONQUISTAS = [
     medir: (C, st) => [Math.min(5, (st.revisoes || []).length), 5] },
   { id: 'sequencia', icone: 'fogo', nome: { pt: 'Três dias de estudo', en: 'Three study days' }, desc: { pt: 'Jogar em 3 dias diferentes (não precisam ser seguidos).', en: 'Play on 3 different days (they need not be in a row).' },
     medir: (C, st) => [Math.min(3, new Set(st.dias).size), 3] },
-  { id: 'projeto', icone: 'navio', nome: { pt: 'Rota v4 no ar', en: 'Rota v4 live' }, desc: { pt: 'Ter o projeto final aprovado pela Comandante Ilha.', en: 'Get the final project approved by Commander Ilha.' },
+  { id: 'projeto', icone: 'navio', nome: { pt: 'Rota v4 no ar', en: 'Rota v4 live' }, desc: { pt: 'Ter o projeto final aprovado pela Comandante Ilha.', en: 'Get the final project approved by Commander Ilha.' },
     medir: (C, st) => [st.missoes['projeto-final']?.concluida ? 1 : 0, 1] },
 ];
 

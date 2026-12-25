@@ -206,14 +206,15 @@ LAYOUT = {
                                ("drift", (240, 180), "g_drift", 944, .86, {}),
                                ("canario", (220, 180), "g_canario", 1170, .86, {})],
                     bichos={"ilha": (24, 812, 590), "orca": (632, 812, 480), "dani": (1128, 812, 292)}),
-    "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(10, 850, 500)], mesa=834,
+    "celular": dict(W=860, H=760, janela=(24, 24, 812, 470), prat=[(10, 850, 500)], mesa=734,
                     ala=(580, 146, .7, -440), cardume=(90, 80, 14, 300, 70, 1.0),
                     # no celular o ciclo ficaria com letra miúda: entram o ALERTA ampliado e o DRIFT, com texto legível
                     # a Dani desce para a fileira das personagens (menor que a Ilha e a Orca); no lugar dela, o CANÁRIO
                     diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {}),
                                ("drift", (240, 180), "g_drift", 262, .84, {}),
                                ("canario", (220, 180), "g_canario", 492, .9, {})],
-                    bichos={"ilha": (12, 834, 316), "orca": (336, 834, 290), "dani": (640, 834, 210)}),
+                    # (rodada 11: a fileira das personagens sobe 100 px; a faixa escura entre a prateleira e os hologramas encolhe)
+                    bichos={"ilha": (12, 734, 316), "orca": (336, 734, 290), "dani": (640, 734, 210)}),
 }
 
 

@@ -1,4 +1,4 @@
-"""Projeto final (depois do mundo 12): pôr no ar o Rota v4, o detector de embarcações suspeitas da Estação Pelágica.
+"""Projeto final (depois do mundo 12): pôr no ar o Rota v4, o detector de embarcações suspeitas da Estação Pelágica.
 Segue o GDD do Orca.ml: serviço de detecção simulado com modelo registrado, pipeline, avaliação, monitoramento,
 fallback e plano de incidentes. Rubrica do GDD: compreensão 20%, aplicação 30%, transferência 30%, justificativa 20%.
 Domínio: 80 pontos ou mais, metade dos pontos em cada decisão essencial e nenhuma opção crítica marcada
@@ -16,8 +16,8 @@ def op(t, p, porque, critica=False):
 PROJETO = {
   "id": "projeto-final", "minimo": 80,
   "titulo": L("Rota\u00a0v4 no ar, do contrato ao\u00a0incidente", "Rota\u00a0v4 live, from contract to\u00a0incident"),
-  "cenario": L("A Estação Pelágica vai pôr no ar o Rota v4, que aponta embarcações suspeitas de pesca ilegal: navios que desligam o AIS perto da área marinha protegida. Cerca de 3% das trilhas do dia (umas 29 de 970) são de fato irregulares, a equipe de fiscalização consegue inspecionar no máximo 40 navios por dia e o resultado de cada inspeção (o rótulo) só chega 21 dias depois. Só há rótulo para navio inspecionado: 95% das inspeções seguem os alertas do Rota v3, e 5% (2 por dia) vão para navios sorteados, como orçamento de exploração.",
-               "Pelagic Station is about to put Rota v4 live. It flags vessels suspected of illegal fishing: ships that switch off their AIS near the marine protected area. About 3% of the day's tracks (some 29 out of 970) really are irregular, the enforcement team can inspect at most 40 ships a day, and the outcome of each inspection (the label) only arrives 21 days later. Only inspected ships get a label: 95% of inspections follow Rota v3's alerts, and 5% (2 a day) go to randomly drawn ships, as an exploration budget."),
+  "cenario": L("A Estação Pelágica vai pôr no ar o Rota v4, que aponta embarcações suspeitas de pesca ilegal: navios que desligam o AIS perto da área marinha protegida. Cerca de 3% das trilhas do dia (umas 29 de 970) são de fato irregulares, a equipe de fiscalização consegue inspecionar no máximo 40 navios por dia e o resultado de cada inspeção (o rótulo) só chega 21 dias depois. Só há rótulo para navio inspecionado: 95% das inspeções seguem os alertas do Rota v3, e 5% (2 por dia) vão para navios sorteados, como orçamento de exploração.",
+               "Pelagic Station is about to put Rota v4 live. It flags vessels suspected of illegal fishing: ships that switch off their AIS near the marine protected area. About 3% of the day's tracks (some 29 out of 970) really are irregular, the enforcement team can inspect at most 40 ships a day, and the outcome of each inspection (the label) only arrives 21 days later. Only inspected ships get a label: 95% of inspections follow Rota v3's alerts, and 5% (2 a day) go to randomly drawn ships, as an exploration budget."),
   # os números do caso, gravados como mostradores na abertura (o texto do cenário continua com todos eles)
   "numeros": [
     {"v": "3%", "r": L("das trilhas são irregulares (29 de 970 por dia)", "of tracks are irregular (29 of 970 a day)")},
@@ -36,15 +36,15 @@ PROJETO = {
   "decisoes": [
     # 1 ------------------------------------------------------------------
     {"id": "contrato", "dimensao": "compreensao", "tema": L("Contrato e linha de base", "Contract and baseline"),
-     "enunciado": L("O que entra no contrato do Rota v4 antes de qualquer treino?", "What goes into Rota v4's contract before any training?"),
+     "enunciado": L("O que entra no contrato do Rota v4 antes de qualquer treino?", "What goes into Rota v4's contract before any training?"),
      "contexto": [tabela([L("Hoje", "Today"), L("Inspeções por dia", "Inspections per day"), L("Precisão (inspeções)", "Precision (inspections)"), L("Irregulares achados/dia", "Irregular found/day"), L("Recall estimado", "Estimated recall")],
         [[L("Regra: AIS desligado > 6 h a menos de 10 km da área", "Rule: AIS off > 6 h within 10 km of the area"), "38", "31%", L("11,8", "11.8"), "41%"],
-         [L("Rota v3 (em produção)", "Rota v3 (in production)"), "38", "44%", L("16,7", "16.7"), "58%"]],
+         [L("Rota v3 (em produção)", "Rota v3 (in production)"), "38", "44%", L("16,7", "16.7"), "58%"]],
         L("Últimos 90 dias · Só 2 das 40 inspeções do dia são sorteadas; as outras seguem os alertas · Os sorteios acharam 5 irregulares: o recall pode estar entre 30% e 100%", "Last 90 days · Only 2 of the day's 40 inspections are random draws; the rest follow the alerts · The draws found 5 irregular ships: recall could be anywhere from 30% to 100%"))],
      "opcoes": [
       op(L("Precisão nos alertas contra regra e v3, recall por mais sorteios, atraso máximo, quem decide e o que o modelo não faz", "Precision on the alerts vs. rule and v3, recall from more random draws, max delay, who decides, what the model won't do"), 10,
          L("Isso: a meta respeita a capacidade de 40 inspeções, compara com as duas linhas de base e diz de onde vem o recall. Com 2 sorteios por dia o recall nem está estimado, então o contrato pede mais orçamento de exploração (ou sorteio estratificado pelo escore) para medi-lo. E deixa claro que o alerta orienta a inspeção, sem punir ninguém sozinho.", "Yes: the target respects the 40-inspection capacity, compares with both baselines and says where recall comes from. With 2 draws a day recall isn't even estimated, so the contract asks for a bigger exploration budget (or a score-stratified draw) to measure it. And it makes clear the alert guides an inspection, never punishes anyone on its own.")),
-      op(L("AUC acima de 0,90 na validação, a métrica que não depende de limiar e serve para comparar qualquer modelo novo com o Rota v3", "AUC above 0.90 on validation, the metric that doesn't depend on a threshold and works for comparing any new model with Rota v3"), 4,
+      op(L("AUC acima de 0,90 na validação, a métrica que não depende de limiar e serve para comparar qualquer modelo novo com o Rota v3", "AUC above 0.90 on validation, the metric that doesn't depend on a threshold and works for comparing any new model with Rota v3"), 4,
          L("AUC mede a ordenação inteira, mas a equipe só olha 40 navios: o que importa é a qualidade do topo da lista. E falta a linha de base da regra.", "AUC measures the whole ranking, but the team only looks at 40 ships: what matters is the quality of the top of the list. And the rule baseline is missing.")),
       op(L("Recall máximo, para não deixar escapar nenhum navio irregular, com limiar ajustado para alertar todo navio com escore acima de 0,2", "Maximum recall, so no irregular ship slips through, with the threshold set to alert on every ship scoring above 0.2"), 2,
          L("Com 3% de prevalência, isso gera centenas de alertas por dia para 40 inspeções: o que passa da capacidade vira caso perdido, e a equipe para de confiar.", "At 3% prevalence this produces hundreds of alerts a day for 40 inspections: whatever exceeds capacity becomes a missed case, and the team stops trusting it.")),
@@ -76,7 +76,7 @@ PROJETO = {
     {"id": "candidatos", "dimensao": "aplicacao", "tema": L("Escolha entre candidatos", "Choosing between candidates"),
      "enunciado": L("Qual candidato segue para o registro?", "Which candidate moves on to the registry?"),
      "contexto": [tabela([L("Modelo", "Model"), L("Precisão@40, média ± desvio entre 5 sementes", "Precision@40, mean ± spread across 5 seeds"), L("Bandeira estrangeira: falso positivo / precisão", "Foreign flag: false positive rate / precision"), L("Rodada horária", "Hourly run")],
-        [[L("Rota v3 (produção)", "Rota v3 (production)"), L("44% ± 1,1", "44% ± 1.1"), L("4,1% / 39%", "4.1% / 39%"), "4 min"],
+        [[L("Rota v3 (produção)", "Rota v3 (production)"), L("44% ± 1,1", "44% ± 1.1"), L("4,1% / 39%", "4.1% / 39%"), "4 min"],
          [L("Candidato A, árvores", "Candidate A, trees"), L("51% ± 1,3", "51% ± 1.3"), L("3,0% / 50%", "3.0% / 50%"), "5 min"],
          [L("Candidato B, rede de sequências", "Candidate B, sequence net"), L("53% ± 4,8", "53% ± 4.8"), L("6,2% / 33%", "6.2% / 33%"), "31 min"]],
         L("Validação do 1º semestre de 2026, nas trilhas com rótulo e com os pesos de inspeção. O ± é só a variação entre sementes; o estimador ponderado tem IC de 95% de cerca de ± 5 pontos por modelo, e a diferença pareada A − v3 fica entre uns 3 e 11 pontos. Falso positivo por grupo = navios regulares daquela bandeira que viram alerta.", "H1 2026 validation, on labelled tracks with inspection weights. The ± is only the spread across seeds; the weighted estimator has a 95% CI of about ± 5 points per model, and the paired difference A − v3 lies between about 3 and 11 points. False positive rate per group = compliant ships of that flag that become alerts."))],
@@ -90,7 +90,7 @@ PROJETO = {
      ]},
     # 5 ------------------------------------------------------------------
     {"id": "promocao", "dimensao": "justificativa", "tema": L("Promoção no registro", "Promotion in the registry"),
-     "enunciado": L("Que portões o Rota v4 precisa passar para ganhar o apelido 'producao' no registro?", "Which gates must Rota v4 pass to get the 'production' alias in the registry?"),
+     "enunciado": L("Que portões o Rota v4 precisa passar para ganhar o apelido 'producao' no registro?", "Which gates must Rota v4 pass to get the 'production' alias in the registry?"),
      "contexto": [codigo("""modelo: rota
 versao: 4
 artefato: rota-v4.onnx          # sha256 3f9a...c21
@@ -99,7 +99,7 @@ dados: trilhas@2026-06-30 (hash e1b0...)
 codigo: commit 8c41d2e
 apelido: candidato""", "yaml", L("Entrada no registro", "Registry entry"))],
      "opcoes": [
-      op(L("Nenhum portão extra: a versão já tem hash, assinatura e commit, então basta mover o apelido 'producao' e arquivar o Rota v3", "No extra gate: the version already has a hash, signature and commit, so just move the 'production' alias and archive Rota v3"), 0,
+      op(L("Nenhum portão extra: a versão já tem hash, assinatura e commit, então basta mover o apelido 'producao' e arquivar o Rota v3", "No extra gate: the version already has a hash, signature and commit, so just move the 'production' alias and archive Rota v3"), 0,
          L("Rastreabilidade não é evidência: promover sem comparar com a versão atual no teste e sem caminho de volta é o erro que derruba a confiança.", "Traceability isn't evidence: promoting without comparing with the current version on the test and without a way back is the mistake that destroys trust."), critica=True),
       op(L("Melhor que o v3 no geral, nenhuma fatia pior que 2 pontos (IC pareado), assinatura, model card, aprovação e v3 pronto", "Beats v3 overall, no slice worse by over 2 points (paired CI), matching signature, model card, approval, v3 ready"), 10,
          L("Ótimo: superioridade na métrica principal e não inferioridade por fatia, medida com intervalo, porque exigir vitória em toda fatia pequena barra bons modelos por puro ruído. A volta é só mover o apelido.", "Great: superiority on the main metric and non-inferiority per slice, measured with an interval, because demanding a win on every small slice blocks good models through pure noise. Going back is just moving the alias.")),
@@ -108,7 +108,7 @@ apelido: candidato""", "yaml", L("Entrada no registro", "Registry entry"))],
      ]},
     # 6 ------------------------------------------------------------------
     {"id": "servir", "dimensao": "aplicacao", "tema": L("Servir e reserva", "Serving and fallback"),
-     "enunciado": L("A fiscalização planeja as saídas dos barcos a cada hora, e o enlace de satélite cai algumas vezes por mês em tempestade. Como servir o Rota v4?", "Enforcement plans boat departures every hour, and the satellite link drops a few times a month in storms. How do you serve Rota v4?"),
+     "enunciado": L("A fiscalização planeja as saídas dos barcos a cada hora, e o enlace de satélite cai algumas vezes por mês em tempestade. Como servir o Rota v4?", "Enforcement plans boat departures every hour, and the satellite link drops a few times a month in storms. How do you serve Rota v4?"),
      "contexto": [tabela([L("Opção", "Option"), L("Atraso até o alerta", "Delay to alert"), L("Custo/dia", "Cost/day")],
         [[L("Lote de hora em hora (rodada de 5 min)", "Hourly batch (5-minute run)"), L("até 65 min", "up to 65 min"), "R$ 90"],
          [L("Tempo real, 6 réplicas", "Real time, 6 replicas"), "< 1 s", "R$ 1.300"],
@@ -124,7 +124,7 @@ apelido: candidato""", "yaml", L("Entrada no registro", "Registry entry"))],
      ]},
     # 7 ------------------------------------------------------------------
     {"id": "implantacao", "dimensao": "justificativa", "tema": L("Implantação", "Rollout"),
-     "enunciado": L("Como o Rota v4 substitui o v3, sabendo que a qualidade só se mede com rótulos que levam 21 dias e que 40 inspeções por dia dão pouca amostra?", "How does Rota v4 replace v3, given that quality can only be measured with labels that take 21 days and that 40 inspections a day give a small sample?"),
+     "enunciado": L("Como o Rota v4 substitui o v3, sabendo que a qualidade só se mede com rótulos que levam 21 dias e que 40 inspeções por dia dão pouca amostra?", "How does Rota v4 replace v3, given that quality can only be measured with labels that take 21 days and that 40 inspections a day give a small sample?"),
      "opcoes": [
       op(L("Shadow com 4 inspeções diárias nos desacordos v3 e v4, depois canário por zonas com volta automática por sinais operacionais", "Shadow with 4 daily inspections on v3/v4 disagreements, then a zone canary with auto rollback on operational signals"), 10,
          L("Ótimo: o shadow só gera rótulo se alguém inspecionar os desacordos, e eles chegam em 21 dias. O canário protege contra o que se vê na hora (rodada falhando, atraso, volume de alertas fora da faixa); a decisão de qualidade vem com os rótulos.", "Great: shadow only yields labels if someone inspects the disagreements, and they arrive in 21 days. The canary guards against what shows up immediately (failing runs, delay, alert volume out of range); the quality decision comes with the labels.")),
@@ -150,7 +150,7 @@ apelido: candidato""", "yaml", L("Entrada no registro", "Registry entry"))],
      ]},
     # 9 ------------------------------------------------------------------
     {"id": "incidente", "dimensao": "transferencia", "tema": L("Plano de incidente", "Incident plan"),
-     "enunciado": L("Um pescador artesanal foi abordado três vezes na mesma semana por alertas do Rota v4. A imprensa ligou. Qual é o plano?", "A small-scale fisher was stopped three times in the same week by Rota v4 alerts. The press called. What's the plan?"),
+     "enunciado": L("Um pescador artesanal foi abordado três vezes na mesma semana por alertas do Rota v4. A imprensa ligou. Qual é o plano?", "A small-scale fisher was stopped three times in the same week by Rota v4 alerts. The press called. What's the plan?"),
      "opcoes": [
       op(L("Retreinar o modelo sem os dados daquele barco e não comentar nada até a nova versão estar pronta, para não admitir erro em público", "Retrain the model without that boat's data and say nothing until the new version is ready, so as not to admit a mistake in public"), 2,
          L("Esconde o problema e apaga evidência: a causa (por exemplo, barcos pequenos com AIS fraco) continua lá para os outros.", "It hides the problem and erases evidence: the cause (say, small boats with weak AIS) is still there for everyone else.")),

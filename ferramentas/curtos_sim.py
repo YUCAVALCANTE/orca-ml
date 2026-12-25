@@ -10,7 +10,7 @@ CURTOS = {
     ("m03b", 2): L("Planeje a comparação dos dois modelos dentro do orçamento de GPU.", "Plan the comparison of both models within the GPU budget."),
     ("m05b", 2): L("Dimensione o Rota para 400 pedidos por segundo.", "Size Rota for 400 requests per second."),
     ("m05b", "T"): L("Pico da temporada: dimensione o Rota para 900 pedidos por segundo.", "Season peak: size Rota for 900 requests per second."),
-    ("m06b", 1): L("Desenhe o canário do Rota v8.", "Design the Rota v8 canary."),
+    ("m06b", 1): L("Desenhe o canário do Rota v8.", "Design the Rota v8 canary."),
     ("m06b", "T"): L("Desenhe o canário da Boia, que recebe 120 leituras por minuto.", "Design the canary for Boia, which gets 120 readings a minute."),
     ("m07b", 2): L("Reconfigure o alarme de drift da Boia.", "Reconfigure Boia's drift alarm."),
     ("m07b", "T"): L("Outro sensor da Boia muda devagar: ajuste o alarme para pegá-lo.", "Another Boia sensor drifts slowly: tune the alarm to catch it."),

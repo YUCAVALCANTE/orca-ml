@@ -80,7 +80,7 @@ const rodape = () => h('footer', { class: 'rodape' },
 
 // ---------- peças de arte com posições (lidas dos JSON do desenho; se faltarem, posições padrão) ----------
 let LUGARES = null, PARADAS = null;
-const TAM = { cena: [1440, 860], cenaCel: [860, 860], mapa: [1440, 1100], mapaCel: [780, 2600] };
+const TAM = { cena: [1440, 860], cenaCel: [860, 760], mapa: [1440, 1100], mapaCel: [780, 2600] };
 async function lerJson(url) { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } }
 // a etiqueta INCIDENTE já diz o que é: no título da placa o prefixo "Incidente:" sai (e a primeira letra sobe)
 const semPrefixoIncidente = tit => { const r = String(tit).replace(/^\s*(Incidente|Incident)\s*:\s*/i, ''); return r.charAt(0).toUpperCase() + r.slice(1); };
@@ -126,7 +126,7 @@ function telaInicio() {
   }) : [];
   if (placas.length) setTimeout(() => placas.find(p => p.el.classList.contains('pv-orca'))?.reagir('feliz'), 900);
   const cena = h('figure', { class: 'cena' }, h('div', { class: 'cena-in' },
-    h('picture', { class: 'cena-quadro' }, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 860, height: 860 }),
+    h('picture', { class: 'cena-quadro' }, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 860, height: 760 }),
       h('img', { class: 'cena-fundo', src: 'img/cena-fundo.webp', width: 1440, height: 860, fetchpriority: 'high', alt: L('A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote.', 'The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup.') })),
     placas.map(p => p.el),
     // o progresso acende a própria estação: uma régua de 12 luzes na janela, uma por convés concluído
@@ -140,7 +140,7 @@ function telaInicio() {
     h('p', { class: 'slogan' }, L('Colocar modelos no ar. E manter.', 'Put models into production. And keep them there.')),
     h('p', { class: 'lead' }, t('lead')),
     proxDef ? h('div', { class: 'proxima' },
-      h('p', { class: 'proxima-rot' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission'), ` · ${t('mundo', { n: proxMundo.numero })} · `, h('span', { lang: 'en' }, proxMundo.nome)),
+      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g' }, '· ', h('span', { lang: 'en' }, proxMundo.nome))),
       h('p', { class: 'proxima-tit' }, tx(proxDef.titulo)),
       h('a', { class: 'btn primario grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar')))
       : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn primario grande', href: '#/projeto' }, t('projeto'))
@@ -245,7 +245,7 @@ function telaMundo(n) {
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
   const ESTADO = { concluida: L('feita', 'done'), emAndamento: L('em andamento', 'in progress'), nova: L('nova', 'new'), pulada: t('pulada') };
   const fala = tudo ? L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
-    : L(`A próxima é a missão\u00a0${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. Eu vou junto.`, `Next up is mission ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. I'm coming with you.`);
+    : L(`A próxima é a missão\u00a0${proxI + 1}, “${tx(C.missoes[m.missoes[proxI]].titulo)}”. Eu vou junto.`, `Next up is mission ${proxI + 1}, “${tx(C.missoes[m.missoes[proxI]].titulo)}”. I'm coming with you.`);
   // o convés como lugar: a placa de identificação no alto da moldura, a parede de painéis e, na coluna da Orca, a
   // escotilha com o mar deste convés e o console com um LED por missão (o mesmo vocabulário das telas de missão)
   const nn = String(m.numero).padStart(2, '0');

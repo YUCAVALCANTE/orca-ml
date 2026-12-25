@@ -427,7 +427,7 @@ export function telaMissao(C, raiz, id) {
       // convés fechado: a equipe aparece para comemorar junto
       fechou ? h('div', { class: 'fim-equipe' },
         fala('ilha', 'feliz', h('p', {}, L(`Convés ${mundo.nome} conferido. Do jeito que você fez, eu assino.`, `${mundo.nome} deck checked. The way you did it, I would sign off.`))),
-        fala('dani', 'feliz', h('p', {}, mundo.numero < C.mundos.length ? L('Copiei a regra no meu caderno. Bora para o próximo convés?', 'I copied the rule into my notebook. On to the next deck?') : L('Os doze conveses acesos! Agora é o Rota v4.', 'All twelve decks lit! Now it is Rota v4.')))) : null,
+        fala('dani', 'feliz', h('p', {}, mundo.numero < C.mundos.length ? L('Copiei a regra no meu caderno. Bora para o próximo convés?', 'I copied the rule into my notebook. On to the next deck?') : L('Os doze conveses acesos! Agora é o Rota v4.', 'All twelve decks lit! Now it is Rota v4.')))) : null,
       avisoNovas(novas)));
     const regraTx = String(tx(mi.regra)).replace(/\*\*|`/g, '');
     const regraCurta = regraTx;

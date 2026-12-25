@@ -51,7 +51,7 @@ export const ICONES = {
   ferramenta: 'M15 3.5a4.5 4.5 0 0 0-4.3 5.9L3.8 16.3a1.8 1.8 0 0 0 2.5 2.5l6.9-6.9A4.5 4.5 0 0 0 20.5 9l-2.8 2.8-2.6-.6-.6-2.6L17.3 5.8A4.5 4.5 0 0 0 15 3.5z',
   medidor: 'M3.5 17a8.5 8.5 0 1 1 17 0M12 17l4.2-5.2M6 12.5l1.3.8M12 8.5V10M18 12.5l-1.3.8M2.5 20h19M12 17m-1.2 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 0 0-2.4 0',
   nivel: 'M2.5 9h19v6h-19zM9.5 9v6M14.5 9v6M12 12m-1.3 0a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 0 0-2.6 0M5 18.5h14',
-  // o Rota v4 no ar: o navio na água, com o radar varrendo e o sinal subindo
+  // o Rota v4 no ar: o navio na água, com o radar varrendo e o sinal subindo
   navio: 'M3 15h18l-2.5 4h-13zM7.5 15v-3h7v3M11 12V7.5M8 6.5a4.2 4.2 0 0 1 6 0M5.8 4.4a7.4 7.4 0 0 1 10.4 0M2 21.5c1.7-.8 3.3-.8 5 0s3.3.8 5 0 3.3-.8 5 0 3.3.8 5 0',
 };
 // Ícones dos doze mundos, copiados das gravações de img/icones/*.svg (mesmo traço; aqui herdam a cor do texto)

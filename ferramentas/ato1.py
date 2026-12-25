@@ -282,7 +282,7 @@ M.append(missao("m02c", 2, L("Incidente: a boia que esquentou", "Incident: the b
      [L("64 graus Celsius é possível na água do mar?", "Is 64 degrees Celsius possible in sea water?"), L("Converta 64 °F para Celsius.", "Convert 64 °F to Celsius.")],
      contexto=barras(["10–15", "15–20", "20–25", "50–59", "59–68", "68–77"],
        [(L("Sensor 7 até 03:00", "Sensor 7 until 03:00"), [22, 61, 17, 0, 0, 0]), (L("Sensor 7 depois de 03:00", "Sensor 7 after 03:00"), [0, 0, 0, 22, 61, 17])],
-       L("Temperatura da Boia 7, % das leituras por faixa", "Boia 7 temperature, % of readings per band"), L("%", "%"))),
+       L("Temperatura da Boia 7 (% por faixa)", "Boia 7 temperature (% per band)"), L("%", "%"))),
    numero(L("Converta para Celsius a leitura de 64,4 °F.", "Convert the 64.4 °F reading to Celsius."),
      18, L("(64,4 − 32) × 5/9 = 32,4 × 5/9 = **18 °C**, bem no meio da faixa que o modelo conhece.", "(64.4 − 32) × 5/9 = 32.4 × 5/9 = **18 °C**, right in the middle of the range the model knows."),
      [L("Tire 32 e multiplique por 5/9.", "Subtract 32 and multiply by 5/9.")

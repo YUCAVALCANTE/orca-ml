@@ -1,6 +1,6 @@
 """Orca.ml · gera as peças que o jogo usa, com os nomes exatos, em img/ (ou na pasta dada).
 Uso: python3 pecas_jogo.py [pasta-img]
-  cena-fundo.webp (1440×860) e cena-fundo-cel.webp (860×860): a sala sem os bichos; cena-lugares.json diz onde pô-los
+  cena-fundo.webp (1440×860) e cena-fundo-cel.webp (860×760): a sala sem os bichos; cena-lugares.json diz onde pô-los
   bichos/{orca,dani,ilha}-{normal,feliz,pensa}.webp: fundo transparente, mesma linha de base; orca 640 px, outros 420 px
   bichos/{...}-fundo.webp: as mesmas com o fundo da placa (para fundos claros ou e-mail)
   bichos/retrato-{orca,dani,ilha}.webp: 160×160 com o fundo da placa
