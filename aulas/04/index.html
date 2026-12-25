@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Artefatos, registro e promoção: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Convés 04 do Orca.ml: Registrar modelos e promover uma versão com critérios claros. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/04/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Artefatos, registro e promoção: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Convés 04 do Orca.ml: Registrar modelos e promover uma versão com critérios claros. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/04/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Artefatos, registro e promoção",
+  "description": "Convés 04 do Orca.ml: Registrar modelos e promover uma versão com critérios claros. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/04/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Assinatura",
+   "Digest",
+   "SBOM / AIBOM",
+   "Alias",
+   "Não inferioridade",
+   "Teste de comportamento",
+   "Conter",
+   "Manifesto de implantação",
+   "Faixa plausível"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Artefatos, registro e promoção",
+    "item": "https://yucavalcante.com/orca-ml/aulas/04/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Convés 04</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Convés 04 · <span lang="en">Registry</span></p>
+    <h1>Artefatos, registro e promoção</h1>
+    <p class="sub">Escolher a versão com evidências. Ao final, você vai saber: registrar modelos e promover uma versão com critérios claros.</p>
+    <p><a class="btn primario" href="../../#/mundo/4">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 4.1</p>
+      <h2 id="c0">O que exatamente vai para produção</h2>
+      <p class="caso">A Dani treinou uma versão nova do <strong>Escuta</strong>, a rede convolucional pequena que classifica cantos de baleia em espectrogramas de clipes de 10 s, e mandou para a operação um arquivo chamado <code>escuta_final_v2_AGORA.pt</code>, salvo com <code>torch.save</code>. Ninguém sabe com quais dados ele foi treinado, qual extrator de espectrograma espera nem com qual versão do PyTorch abre. Antes de registrar qualquer coisa, vamos decidir o que um <strong>artefato</strong> de modelo precisa carregar e como provar de onde ele veio.</p>
+      <h3>A ideia</h3>
+      <p>Em produção, o modelo não é só um arquivo de pesos. O <strong>artefato</strong> completo junta os pesos, o <strong>pré-processamento</strong> ajustado no treino (aqui, o extrator de espectrograma com taxa de amostragem, janela e bandas mel), a <strong>assinatura</strong> (nomes, tipos e formas da entrada e da saída), as <strong>versões</strong> das bibliotecas e a <strong>linhagem</strong>: commit, versão dos dados e execução que o gerou. <code>torch.save</code> usa <strong>pickle</strong>, e abrir um pickle <strong>executa código</strong>; por isso pesos de rede viajam em <strong>safetensors</strong> (só tensores) e, para rodar fora do Python, em <strong>ONNX</strong> (grafo portátil), conferido contra <strong>exemplos de referência</strong> dentro de uma tolerância. O ambiente vai numa <strong>imagem de contêiner</strong> fixada pelo <strong>digest</strong> (o hash do conteúdo), não por uma tag como <code>:latest</code>, que muda. E existe a <strong>cadeia de suprimento</strong>: o artefato é <strong>assinado</strong> por quem o construiu, acompanha um <strong>SBOM/AIBOM</strong> (bibliotecas, modelo base e dados de origem) e registra a <strong>procedência</strong> (quem, onde e a partir de quê). Modelo baixado de hub público é código de terceiros: fixe a revisão e varra antes de abrir.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Assinatura</dt><dd>O contrato de entrada e saída do modelo: nomes, tipos e formas.</dd></div>
+          <div><dt>Digest</dt><dd>O hash do conteúdo de uma imagem ou arquivo; ao contrário de uma tag, não muda.</dd></div>
+          <div><dt>SBOM / AIBOM</dt><dd>Lista do que entrou no artefato: bibliotecas e versões, modelo base, dados de origem.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Um artefato de produção é <strong>pesos + pré-processamento + assinatura + ambiente por digest + linhagem</strong>, assinado e com SBOM; nunca abra pickle de origem não confiável.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What exactly goes to production. A production artefact is <strong>weights + preprocessing + signature + environment by digest + lineage</strong>, signed and with an SBOM; never open a pickle from an untrusted source.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 4.2</p>
+      <h2 id="c1">Promover com portões, não com entusiasmo</h2>
+      <p class="caso">A Comandante Ilha recebeu um pedido: “a versão 7 do Rota está melhor, promove para produção”. O <strong>Rota</strong> aponta embarcações suspeitas a partir dos sinais AIS, e o contrato dele é de <strong>capacidade</strong>: a fiscalização inspeciona no máximo <strong>40 navios por dia</strong>, então o que importa é quantos casos verdadeiros caem entre os 40 primeiros. “Melhor em quê, medido onde, contra quem, e com quantos casos?”, ela pergunta. Hoje vamos montar os <strong>portões de promoção</strong> do registro.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>registro de modelos</strong> guarda versões <strong>imutáveis</strong> e usa <strong>aliases</strong> (<code>candidato</code>, <code>producao</code>) que apontam para uma versão. Promover exige <strong>portões</strong> automáticos, em camadas: o <strong>contrato da assinatura</strong> bate com o que o serviço manda; <strong>testes de comportamento</strong> passam (invariância: trocar o nome do navio não muda o escore; direção: mais horas de AIS desligado perto da área protegida nunca diminuem o escore); a <strong>conversão</strong> é equivalente aos exemplos de referência; a <strong>qualidade</strong> vence a linha de base e a versão atual <strong>no mesmo conjunto</strong>. Nas <strong>fatias críticas</strong>, o padrão não é exigir melhora em todas (isso bloqueia bons modelos por ruído), e sim <strong>não inferioridade</strong>: a fatia não pode piorar mais que uma margem combinada, julgada pelo <strong>intervalo de confiança</strong> da diferença (bootstrap pareado), com número mínimo de casos. Depois vêm latência, tamanho, <strong>model card</strong> e aprovação registrada. Para LLMs ajustados, a versão é o <strong>par modelo base + adaptador</strong> (como um LoRA): trocar a base exige reavaliar o adaptador.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Alias</dt><dd>Nome móvel, como <code>producao</code>, que aponta para uma versão imutável.</dd></div>
+          <div><dt>Não inferioridade</dt><dd>Provar que a versão nova não piora mais que uma margem combinada, olhando o intervalo, não só a média.</dd></div>
+          <div><dt>Teste de comportamento</dt><dd>Caso montado para checar uma propriedade: invariância (não deve mudar) ou direção (deve subir ou descer).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Promover = <strong>contrato, comportamento, equivalência e qualidade</strong> no mesmo conjunto, com <strong>não inferioridade por fatia</strong> julgada por intervalo e n mínimo; versões imutáveis, aliases móveis, e a predição registra a versão.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Promote through gates, not enthusiasm. Promoting = <strong>contract, behaviour, equivalence and quality</strong> on the same set, with <strong>per-slice non-inferiority</strong> judged by interval and minimum n; immutable versions, movable aliases, and each prediction records its version.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 4.3</p>
+      <h2 id="c2">Incidente: a versão que não entendia a própria entrada</h2>
+      <p class="caso">03h12. O <strong>Maré</strong>, que prevê a demanda de energia da estação, passou a prever 40 MW para uma estação que nunca usou mais de 6 MW. O alias <code>producao</code> foi movido ontem para a v12 e o serviço foi reiniciado. A Dani jura que a v12 tinha o melhor erro do registro. Os geradores estão sendo ligados à toa. Você está de plantão.</p>
+      <h3>A ideia</h3>
+      <p>Num incidente, a ordem é: <strong>conter</strong> o dano, <strong>preservar evidências</strong> e só depois <strong>achar a causa</strong>. Conter exige saber <strong>como a versão chega ao serviço</strong>: aqui as réplicas leem o alias <strong>só ao iniciar</strong>, então mover o alias não muda nada até reiniciar, e o pré-processamento vem de outro lugar. A contenção confiável é o <strong>fallback</strong> (uma previsão simples e segura) ou <strong>reverter a implantação inteira</strong>: o manifesto anterior, com imagem por digest e modelo e pré-processamento fixados <strong>pela versão</strong>. O defeito clássico por trás é o <strong>pré-processamento descasado</strong>: o modelo foi treinado com um scaler, mas o serviço carrega o scaler “mais recente” de outra versão. A prevenção é empacotar o pré-processamento <strong>dentro</strong> do artefato, implantar por versão e não por <code>latest</code>, e validar a <strong>assinatura</strong> e uma <strong>faixa plausível</strong> antes de responder.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Conter</dt><dd>Parar o dano primeiro, mesmo antes de entender a causa.</dd></div>
+          <div><dt>Manifesto de implantação</dt><dd>O arquivo que diz exatamente o que roda: imagem por digest, versões do modelo e do pré-processamento, configuração.</dd></div>
+          <div><dt>Faixa plausível</dt><dd>Limites físicos ou de negócio que a saída nunca deveria ultrapassar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Incidente: <strong>conter</strong> com fallback ou revertendo a <strong>implantação inteira</strong>, <strong>preservar</strong> e só então investigar; modelo e pré-processamento são <strong>um artefato só</strong>, implantado <strong>por versão</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the version that didn&#x27;t understand its own input. Incident: <strong>contain</strong> with a fallback or by reverting the <strong>whole deployment</strong>, <strong>preserve</strong> and only then investigate; model and preprocessing are <strong>one single artefact</strong>, deployed <strong>by version</strong>.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../03/">‹ Convés 03</a> <a href="../05/">Convés 05 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

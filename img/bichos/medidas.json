@@ -1,0 +1,17 @@
+{
+ "orca": {
+  "largura": 640,
+  "altura": 385,
+  "base": 374.8
+ },
+ "dani": {
+  "largura": 420,
+  "altura": 272,
+  "base": 260.6
+ },
+ "ilha": {
+  "largura": 420,
+  "altura": 208,
+  "base": 202.3
+ }
+}

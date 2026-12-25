@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Problema, linha de base, contratos e riscos: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Convés 01 do Orca.ml: Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/01/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Problema, linha de base, contratos e riscos: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Convés 01 do Orca.ml: Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/01/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Problema, linha de base, contratos e riscos",
+  "description": "Convés 01 do Orca.ml: Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/01/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Contrato do modelo",
+   "Linha de base",
+   "Métrica de negócio",
+   "Limiar",
+   "Recall efetivo",
+   "Capacidade",
+   "Ponto de operação",
+   "Fadiga de alertas",
+   "Model card",
+   "Rótulo seletivo"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Problema, linha de base, contratos e riscos",
+    "item": "https://yucavalcante.com/orca-ml/aulas/01/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Convés 01</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Convés 01 · <span lang="en">Lifecycle</span></p>
+    <h1>Problema, linha de base, contratos e riscos</h1>
+    <p class="sub">Definir o objetivo e os limites do modelo. Ao final, você vai saber: escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos.</p>
+    <p><a class="btn primario" href="../../#/mundo/1">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 1.1</p>
+      <h2 id="c0">O contrato antes do modelo</h2>
+      <p class="caso">Boas-vindas à Estação Pelágica. A turbina de maré que alimenta a estação precisa parar quando um grupo de jubartes passa perto, e a Dani já treinou o <strong>Escuta</strong>, uma rede convolucional pequena que ouve o hidrofone em clipes de 10 s (transformados em espectrogramas) e reconhece cantos de baleia. Antes de pôr qualquer coisa em produção, a Orca faz uma pergunta simples: o que exatamente esse modelo vai decidir, e para quem?</p>
+      <h3>A ideia</h3>
+      <p>Todo modelo em produção começa por um <strong>contrato</strong>: a decisão que ele apoia, quem usa a saída, a <strong>métrica de negócio</strong> (o que a estação ganha ou perde) e a <strong>métrica técnica</strong> que a representa. O contrato também traz as <strong>restrições</strong> (tempo de resposta, quantas ações por dia a operação aguenta) e a <strong>linha de base</strong>: o que já se faz hoje sem o modelo. Sem contrato, um número como “95% de acurácia” não diz se o modelo serve para alguma coisa.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Contrato do modelo</dt><dd>Documento curto com decisão apoiada, usuários, métricas, restrições, linha de base e limites.</dd></div>
+          <div><dt>Linha de base</dt><dd>O resultado de quem já resolve o problema hoje, como uma regra simples ou o modelo atual.</dd></div>
+          <div><dt>Métrica de negócio</dt><dd>O efeito que importa para a operação, como paradas evitadas ou colisões com baleias.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes do modelo, escreva o <strong>contrato</strong>: decisão, quem age, custo dos erros, restrições e a linha de base a vencer.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The contract before the model. Before the model, write the <strong>contract</strong>: decision, who acts, cost of errors, constraints and the baseline to beat.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 1.2</p>
+      <h2 id="c1">Quanto custa errar</h2>
+      <p class="caso">O <strong>Rota</strong> dá um escore de 0 a 1 para cada embarcação que passa perto da reserva marinha. Dois analistas revisam os alertas e conseguem olhar no máximo 150 por dia. A Dani pôs o limiar em 0,30 “para não perder nada”, e a fila amanheceu com mais de mil alertas.</p>
+      <h3>A ideia</h3>
+      <p>O modelo dá um <strong>escore</strong>; quem transforma escore em ação é o <strong>limiar</strong>. Abaixar o limiar aumenta o <strong>recall</strong> (pega mais casos) e derruba a <strong>precisão</strong> (mais alarmes falsos). A escolha certa vem dos <strong>custos</strong>: custo = falsos negativos × custo de deixar passar + falsos positivos × custo de revisar à toa. E vem da <strong>capacidade</strong>: alerta que ninguém revisa vira, na prática, um caso perdido. Quando a capacidade é fixa, um limiar fixo é frágil: se o volume dobra na temporada, a fila transborda. Aí o ponto de operação certo é <strong>revisar o top-K por escore</strong> (os 150 maiores do dia), que se ajusta sozinho ao volume.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Limiar</dt><dd>O escore a partir do qual o modelo dispara a ação.</dd></div>
+          <div><dt>Recall efetivo</dt><dd>Fração dos casos reais que a equipe de fato revisou, depois da capacidade; é o recall que protege alguém.</dd></div>
+          <div><dt>Capacidade</dt><dd>Quantas ações a operação consegue executar por dia.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> O limiar sai do <strong>custo de cada erro</strong> e da <strong>capacidade</strong> de agir: alerta que ninguém revisa não protege ninguém.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What an error costs. The threshold comes from <strong>the cost of each error</strong> and the <strong>capacity</strong> to act: an alert nobody reviews protects no one.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 1.3</p>
+      <h2 id="c2">Incidente: o modelo que ninguém ouve</h2>
+      <p class="caso">Três meses depois de entrar no ar, a Comandante Ilha descobre que os analistas deixaram de abrir os alertas do Rota. O relatório de validação mostra AUC de 0,94, e mesmo assim nenhuma embarcação foi abordada por causa do modelo. “Um modelo excelente que ninguém usa é um modelo ruim”, ela diz. “Descubra o que deu errado.”</p>
+      <h3>A ideia</h3>
+      <p>A <strong>AUC</strong> mede como o modelo ordena os casos em todos os limiares ao mesmo tempo; ela não diz nada sobre o <strong>ponto de operação</strong> escolhido. Um modelo com AUC alta pode operar num limiar que gera alertas demais, com precisão baixíssima, e a equipe aprende a ignorá-lo: é a <strong>fadiga de alertas</strong>. O conserto começa pelo contrato e termina num <strong>model card</strong>, a ficha do modelo: o documento interno, para quem usa e decide, que diz para que o modelo serve, onde foi avaliado, onde falha e quem responde por ele. E tem uma armadilha escondida: o Rota só ganha <strong>rótulo</strong> quando uma embarcação é inspecionada, e só é inspecionado o que ele mesmo alertou. Sem uma parte das inspeções <strong>sorteada</strong>, o modelo nunca descobre o que deixa passar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Ponto de operação</dt><dd>O limiar realmente usado em produção, com o recall e a precisão que ele dá.</dd></div>
+          <div><dt>Fadiga de alertas</dt><dd>Quando há tantos alarmes falsos que as pessoas param de olhar.</dd></div>
+          <div><dt>Model card</dt><dd>Ficha interna do modelo, para quem usa e decide: uso previsto, usos fora de escopo, avaliação por fatias, limites e responsável.</dd></div>
+          <div><dt>Rótulo seletivo</dt><dd>Quando só ganha rótulo o que o próprio modelo (ou a regra) mandou verificar; o resto fica sem resposta.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> AUC alta não salva um <strong>ponto de operação</strong> ruim: o modelo existe para a equipe agir, dentro da capacidade dela.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the model nobody listens to. A high AUC doesn&#x27;t save a bad <strong>operating point</strong>: the model exists so the team can act, within its capacity.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><span></span> <a href="../02/">Convés 02 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

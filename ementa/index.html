@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!-- Gerado por scripts/gerar.py a partir de conteudo/jogo.json e conteudo/site.json. Não edite à mão. -->
+<title>Curso de MLOps e LLMOps grátis · Orca.ml</title>
+<meta name="description" content="Curso grátis de MLOps e LLMOps, jogando: 12 conveses e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.">
+<meta name="theme-color" content="#06182a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/ementa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/orca-ml/ementa/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/orca-ml/ementa/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Curso de MLOps e LLMOps grátis · Orca.ml">
+<meta property="og:description" content="Curso grátis de MLOps e LLMOps, jogando: 12 conveses e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/ementa/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fontes/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fontes.css?v=12">
+<link rel="stylesheet" href="../css/ementa.css?v=12">
+<link rel="stylesheet" href="../css/ementa-mapa.css?v=12">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de MLOps e LLMOps grátis · Orca.ml",
+ "description": "Curso grátis de MLOps e LLMOps, jogando: 12 conveses e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
+ "url": "https://yucavalcante.com/orca-ml/ementa/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Avançado",
+ "teaches": [
+  "MLOps",
+  "LLMOps",
+  "deploy de modelos",
+  "monitoramento de drift",
+  "registro de modelos",
+  "RAG",
+  "agentes de IA",
+  "avaliação de LLMs"
+ ],
+ "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "online",
+  "courseWorkload": "PT15H"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Convés 01 · Lifecycle",
+   "description": "Problema, linha de base, contratos e riscos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 02 · Data",
+   "description": "Versionamento, qualidade, vazamento e divisões"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 03 · Experiments",
+   "description": "Rastreio, métricas e parâmetros"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 04 · Registry",
+   "description": "Artefatos, registro e promoção"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 05 · Serving",
+   "description": "Lote, tempo real, latência e vazão"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 06 · Deploy",
+   "description": "Shadow, canário e rollback"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 07 · Monitor",
+   "description": "Drift, qualidade e atraso de rótulos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 08 · Features",
+   "description": "Consistência treino/produção e feature store"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 09 · Retrieval",
+   "description": "Embeddings, índice e avaliação de RAG"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 10 · Agents",
+   "description": "Ferramentas, permissões e controle humano"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 11 · Evaluate",
+   "description": "Avaliação de LLM, segurança e custo"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Convés 12 · Operate",
+   "description": "Governança, incidentes e reprodutibilidade"
+  }
+ ]
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body data-titulo-pt="Curso de MLOps e LLMOps grátis · Orca.ml" data-titulo-en="Free MLOps and LLMOps course · Orca.ml">
+<a class="pular" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="#inicio">Orca<b>.ml</b></a>
+    <nav class="topo-nav" aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto final" data-en="Final project">Projeto final</span></a></nav>
+    <div class="topo-acoes">
+      <button type="button" class="botao-icone idioma" data-alternar-lang aria-label="EN · mudar para inglês">EN</button>
+      <button type="button" class="botao-icone" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animação" title="Pausar animação" data-aria-pt="Pausar animação" data-aria-en="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="bi-rot" aria-hidden="true" data-pt="Pausar" data-en="Pause">Pausar</span></button>
+      <a class="btn primario mini" href="/orca-ml/"><span data-pt="Jogar" data-en="Play">Jogar</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="abertura" id="inicio" aria-labelledby="titulo">
+    <figure class="cena"><div class="cena-in">
+      <picture class="cena-quadro"><source media="(max-width: 760px)" srcset="../img/cena-fundo-cel.webp" width="860" height="760"><img class="cena-fundo" src="../img/cena-fundo.webp" width="1440" height="860" fetchpriority="high" alt="A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote." data-aria-pt="A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote." data-aria-en="The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup."></picture>
+      <div class="placa-viva na-cena pv-ilha" aria-hidden="true"><div class="pv-flutua"><img src="../img/bichos/ilha-normal.webp" alt="" width="420" height="208" decoding="async"></div><span class="pv-led"></span></div><div class="placa-viva na-cena pv-orca" aria-hidden="true"><div class="pv-flutua"><img src="../img/bichos/orca-normal.webp" alt="" width="640" height="385" decoding="async"></div><span class="pv-led"></span></div><div class="placa-viva na-cena pv-dani" aria-hidden="true"><div class="pv-flutua"><img src="../img/bichos/dani-normal.webp" alt="" width="420" height="272" decoding="async"></div><span class="pv-led"></span></div>
+    </div></figure>
+    <div class="casa-faixa">
+      <div class="entrada placa-acr">
+        <p class="kicker" data-pt="MLOps e LLMOps, do contrato ao incidente" data-en="MLOps and LLMOps, from contract to incident">MLOps e LLMOps, do contrato ao incidente</p>
+        <h1 id="titulo">Orca<span>.ml</span></h1>
+        <p class="slogan" data-pt="Colocar modelos no ar. E manter." data-en="Put models into production. And keep them there.">Colocar modelos no ar. E manter.</p>
+        <p class="lead" data-pt="Na Estação Pelágica, modelos de IA cuidam de baleias, navios, sensores e da enfermaria. Com a Orca, você coloca esses modelos no ar e os mantém de pé: contratos, dados, experimentos, registro, implantação gradual, monitoramento, RAG, agentes, avaliação de LLMs e incidentes, com simulações de verdade." data-en="At Pelagic Station, AI models look after whales, ships, sensors and the infirmary. With Orca, you put those models into production and keep them standing: contracts, data, experiments, registry, gradual rollout, monitoring, RAG, agents, LLM evaluation and incidents, with real simulations.">Na Estação Pelágica, modelos de IA cuidam de baleias, navios, sensores e da enfermaria. Com a Orca, você coloca esses modelos no ar e os mantém de pé: contratos, dados, experimentos, registro, implantação gradual, monitoramento, RAG, agentes, avaliação de LLMs e incidentes, com simulações de verdade.</p>
+        <div class="acoes">
+          <a class="btn primario grande" href="/orca-ml/"><span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a>
+          <a class="btn grande" href="#jornada"><span data-pt="Ver os conveses" data-en="See the decks">Ver os conveses</span></a>
+        </div>
+        <p class="small" data-pt="Gratuito, sem instalar nada e sem conta. Em português e inglês." data-en="Free, nothing to install and no account. In Portuguese and English.">Gratuito, sem instalar nada e sem conta. Em português e inglês.</p>
+      </div>
+      <div class="placar placa-acr">
+        <p class="kicker" data-pt="No jogo" data-en="In the game">No jogo</p>
+        <dl><div><dt><span data-pt="conveses" data-en="decks">conveses</span></dt><dd>12</dd></div><div><dt><span data-pt="missões" data-en="missions">missões</span></dt><dd>36</dd></div><div><dt><span data-pt="simulações em 8 instrumentos" data-en="simulations on 8 instruments">simulações em 8 instrumentos</span></dt><dd>15</dd></div><div><dt><span data-pt="carga horária" data-en="study time">carga horária</span></dt><dd>15 h</dd></div></dl>
+        <p class="placar-tx" data-pt="4 atos: Reconhecer, Construir, Diagnosticar e Defender. No fim, um projeto final com 10 decisões e certificado." data-en="4 acts: Recognise, Build, Diagnose and Defend. At the end, a final project with 10 decisions and a certificate.">4 atos: Reconhecer, Construir, Diagnosticar e Defender. No fim, um projeto final com 10 decisões e certificado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="faixa" aria-labelledby="sobre-t">
+    <div class="sobre placa-acr">
+      <div><h2 id="sobre-t" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</h2><p class="sobre-txt" data-pt="Sepia.lab e Raccoon.ml ensinam a construir modelos; Axolotl.dl, as redes por dentro. Orca.ml cuida do que vem depois: colocar o modelo em produção, avaliar sempre, operar com responsabilidade e saber a hora de voltar atrás." data-en="Sepia.lab and Raccoon.ml teach you to build models; Axolotl.dl, how networks work inside. Orca.ml handles what comes next: putting the model in production, evaluating continuously, operating responsibly and knowing when to step back.">Sepia.lab e Raccoon.ml ensinam a construir modelos; Axolotl.dl, as redes por dentro. Orca.ml cuida do que vem depois: colocar o modelo em produção, avaliar sempre, operar com responsabilidade e saber a hora de voltar atrás.</p></div>
+      <dl>
+        <div><dt><span data-pt="Para quem é" data-en="Who it is for">Para quem é</span></dt><dd data-pt="Quem já tem base de ML e dados, como a do Sepia.lab. O laboratório começa conceitual, antes de qualquer código." data-en="People with an ML and data foundation, like Sepia.lab&#x27;s. The lab starts conceptual, before any code.">Quem já tem base de ML e dados, como a do Sepia.lab. O laboratório começa conceitual, antes de qualquer código.</dd></div>
+        <div><dt><span data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</span></dt><dd data-pt="Trilha de Inteligência artificial, depois do Axolotl.dl e antes do Meerkat.bot." data-en="Artificial intelligence track, after Axolotl.dl and before Meerkat.bot.">Trilha de Inteligência artificial, depois do Axolotl.dl e antes do Meerkat.bot.</dd></div>
+        <div><dt><span data-pt="Nível e carga" data-en="Level and workload">Nível e carga</span></dt><dd data-pt="Avançado. Cerca de 15 horas, no seu ritmo." data-en="Advanced. About 15 hours, at your own pace.">Avançado. Cerca de 15 horas, no seu ritmo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="jornada" class="faixa" aria-labelledby="jornada-t">
+    <p class="kicker"><span data-pt="A jornada · ementa" data-en="The journey · syllabus">A jornada · ementa</span></p>
+    <h2 id="jornada-t" data-pt="Quatro atos, do contrato do modelo ao incidente da madrugada" data-en="Four acts, from the model&#x27;s contract to the night-time incident">Quatro atos, do contrato do modelo ao incidente da madrugada</h2>
+    <p class="sub" data-pt="A dificuldade cresce pela complexidade do problema, nunca pela pressa. A estação fica cada vez mais funda, e cada convés termina com um incidente em que você defende as suas decisões." data-en="Difficulty grows with the complexity of the problem, never with speed. The station goes deeper and deeper, and each deck ends with an incident where you defend your decisions.">A dificuldade cresce pela complexidade do problema, nunca pela pressa. A estação fica cada vez mais funda, e cada convés termina com um incidente em que você defende as suas decisões.</p>
+    <p class="sub" data-pt="São 12 conveses em 4 atos, 36 missões ao todo. Toque numa parada da descida para ver a missão, o que você sabe ao fim do convés e as missões do convés." data-en="12 decks in 4 acts, 36 missions in all. Tap a stop on the way down to see the mission, what you can do by the end of the deck and the deck&#x27;s missions.">São 12 conveses em 4 atos, 36 missões ao todo. Toque numa parada da descida para ver a missão, o que você sabe ao fim do convés e as missões do convés.</p>
+
+      <ol class="atos sr"><li><b><span data-pt="Ato 1" data-en="Act 1">Ato 1</span></b> <span data-pt="Reconhecer" data-en="Recognise">Reconhecer</span> <span class="atos-n"><span data-pt="conveses 1–3" data-en="decks 1–3">conveses 1–3</span></span></li><li><b><span data-pt="Ato 2" data-en="Act 2">Ato 2</span></b> <span data-pt="Construir" data-en="Build">Construir</span> <span class="atos-n"><span data-pt="conveses 4–6" data-en="decks 4–6">conveses 4–6</span></span></li><li><b><span data-pt="Ato 3" data-en="Act 3">Ato 3</span></b> <span data-pt="Diagnosticar" data-en="Diagnose">Diagnosticar</span> <span class="atos-n"><span data-pt="conveses 7–9" data-en="decks 7–9">conveses 7–9</span></span></li><li><b><span data-pt="Ato 4" data-en="Act 4">Ato 4</span></b> <span data-pt="Defender" data-en="Defend">Defender</span> <span class="atos-n"><span data-pt="conveses 10–12" data-en="decks 10–12">conveses 10–12</span></span></li></ol>
+      <div class="mapa mapa-celular" data-mapa>
+        <div class="descida">
+          <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-jogo-cel.webp" width="780" height="2490"><img src="../img/mapa-jogo.webp" alt="" width="1440" height="1100" loading="lazy"></picture>
+          <ol class="paradas" aria-label="Conveses" data-aria-pt="Conveses" data-aria-en="Decks">
+            <li class="parada pd-1">
+              <button type="button" class="no" data-mundo="1" aria-controls="placa" aria-pressed="true">
+                <span class="pd-no" aria-hidden="true"><b>01</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 01: " data-en="Deck 01: ">Convés 01: </span></span><span class="pd-nome" lang="en">Lifecycle</span><span class="pd-tema" data-pt="Problema, linha de base, contratos e riscos" data-en="Problem, baseline, contracts and risks">Problema, linha de base, contratos e riscos</span></span>
+              </button>
+            </li>
+            <li class="parada pd-2">
+              <button type="button" class="no" data-mundo="2" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>02</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 02: " data-en="Deck 02: ">Convés 02: </span></span><span class="pd-nome" lang="en">Data</span><span class="pd-tema" data-pt="Versionamento, qualidade, vazamento e divisões" data-en="Versioning, quality, leakage and splits">Versionamento, qualidade, vazamento e divisões</span></span>
+              </button>
+            </li>
+            <li class="parada pd-3">
+              <button type="button" class="no" data-mundo="3" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>03</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 03: " data-en="Deck 03: ">Convés 03: </span></span><span class="pd-nome" lang="en">Experiments</span><span class="pd-tema" data-pt="Rastreio, métricas e parâmetros" data-en="Tracking, metrics and parameters">Rastreio, métricas e parâmetros</span></span>
+              </button>
+            </li>
+            <li class="parada pd-4">
+              <button type="button" class="no" data-mundo="4" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>04</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 04: " data-en="Deck 04: ">Convés 04: </span></span><span class="pd-nome" lang="en">Registry</span><span class="pd-tema" data-pt="Artefatos, registro e promoção" data-en="Artefacts, registry and promotion">Artefatos, registro e promoção</span></span>
+              </button>
+            </li>
+            <li class="parada pd-5">
+              <button type="button" class="no" data-mundo="5" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>05</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 05: " data-en="Deck 05: ">Convés 05: </span></span><span class="pd-nome" lang="en">Serving</span><span class="pd-tema" data-pt="Lote, tempo real, latência e vazão" data-en="Batch, online, latency and throughput">Lote, tempo real, latência e vazão</span></span>
+              </button>
+            </li>
+            <li class="parada pd-6">
+              <button type="button" class="no" data-mundo="6" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>06</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 06: " data-en="Deck 06: ">Convés 06: </span></span><span class="pd-nome" lang="en">Deploy</span><span class="pd-tema" data-pt="Shadow, canário e rollback" data-en="Shadow, canary and rollback">Shadow, canário e rollback</span></span>
+              </button>
+            </li>
+            <li class="parada pd-7">
+              <button type="button" class="no" data-mundo="7" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>07</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 07: " data-en="Deck 07: ">Convés 07: </span></span><span class="pd-nome" lang="en">Monitor</span><span class="pd-tema" data-pt="Drift, qualidade e atraso de rótulos" data-en="Drift, quality and label delay">Drift, qualidade e atraso de rótulos</span></span>
+              </button>
+            </li>
+            <li class="parada pd-8">
+              <button type="button" class="no" data-mundo="8" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>08</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 08: " data-en="Deck 08: ">Convés 08: </span></span><span class="pd-nome" lang="en">Features</span><span class="pd-tema" data-pt="Consistência treino/produção e feature store" data-en="Training/serving consistency and feature stores">Consistência treino/produção e feature store</span></span>
+              </button>
+            </li>
+            <li class="parada pd-9">
+              <button type="button" class="no" data-mundo="9" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>09</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 09: " data-en="Deck 09: ">Convés 09: </span></span><span class="pd-nome" lang="en">Retrieval</span><span class="pd-tema" data-pt="Embeddings, índice e avaliação de RAG" data-en="Embeddings, index and RAG evaluation">Embeddings, índice e avaliação de RAG</span></span>
+              </button>
+            </li>
+            <li class="parada pd-10">
+              <button type="button" class="no" data-mundo="10" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>10</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 10: " data-en="Deck 10: ">Convés 10: </span></span><span class="pd-nome" lang="en">Agents</span><span class="pd-tema" data-pt="Ferramentas, permissões e controle humano" data-en="Tools, permissions and human control">Ferramentas, permissões e controle humano</span></span>
+              </button>
+            </li>
+            <li class="parada pd-11">
+              <button type="button" class="no" data-mundo="11" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>11</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 11: " data-en="Deck 11: ">Convés 11: </span></span><span class="pd-nome" lang="en">Evaluate</span><span class="pd-tema" data-pt="Avaliação de LLM, segurança e custo" data-en="LLM evaluation, safety and cost">Avaliação de LLM, segurança e custo</span></span>
+              </button>
+            </li>
+            <li class="parada pd-12">
+              <button type="button" class="no" data-mundo="12" aria-controls="placa" aria-pressed="false">
+                <span class="pd-no" aria-hidden="true"><b>12</b></span>
+                <span class="pd-tx"><span class="sr"><span data-pt="Convés 12: " data-en="Deck 12: ">Convés 12: </span></span><span class="pd-nome" lang="en">Operate</span><span class="pd-tema" data-pt="Governança, incidentes e reprodutibilidade" data-en="Governance, incidents and reproducibility">Governança, incidentes e reprodutibilidade</span></span>
+              </button>
+            </li>
+            <li class="parada pd-13 projeto">
+              <a href="#projeto"><span class="pd-no" aria-hidden="true"><svg class="ico" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></span><span class="pd-tx"><span class="pd-nome" data-pt="Projeto final" data-en="Final project">Projeto final</span><span class="pd-tema" data-pt="Rota v4 no ar, do contrato ao incidente" data-en="Rota v4 live, from contract to incident">Rota v4 no ar, do contrato ao incidente</span></span></a>
+            </li>
+          </ol>
+        </div>
+        <div class="placa placa-acr" id="placa" aria-live="polite">
+          <img class="placa-retrato" src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180" loading="lazy">
+          
+          <article class="m-det" id="mundo-01" data-mundo="1" aria-labelledby="mt-1">
+            <p class="m-ato"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></p>
+            <h3 id="mt-1"><span class="m-num"><span data-pt="Convés 01" data-en="Deck 01">Convés 01</span></span> <span lang="en">Lifecycle</span></h3>
+            <p class="m-tema" data-pt="Problema, linha de base, contratos e riscos" data-en="Problem, baseline, contracts and risks">Problema, linha de base, contratos e riscos</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Definir o objetivo e os limites do modelo." data-en="Define the model&#x27;s goal and limits.">Definir o objetivo e os limites do modelo.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos." data-en="Write a model&#x27;s contract: what it does, against which baseline and with which risks.">Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">01A</span><span data-pt="O contrato antes do modelo" data-en="The contract before the model">O contrato antes do modelo</span></li><li><span class="m-id" aria-hidden="true">01B</span><span data-pt="Quanto custa errar" data-en="What an error costs">Quanto custa errar</span></li><li><span class="m-id" aria-hidden="true">01C</span><span data-pt="Incidente: o modelo que ninguém ouve" data-en="Incident: the model nobody listens to">Incidente: o modelo que ninguém ouve</span></li></ol>
+            <p class="m-aula"><a href="../aulas/01/"><span data-pt="Ler a aula do convés 01" data-en="Read the deck 01 lesson">Ler a aula do convés 01</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-02" data-mundo="2" aria-labelledby="mt-2">
+            <p class="m-ato"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></p>
+            <h3 id="mt-2"><span class="m-num"><span data-pt="Convés 02" data-en="Deck 02">Convés 02</span></span> <span lang="en">Data</span></h3>
+            <p class="m-tema" data-pt="Versionamento, qualidade, vazamento e divisões" data-en="Versioning, quality, leakage and splits">Versionamento, qualidade, vazamento e divisões</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar dados reproduzíveis." data-en="Build reproducible data.">Montar dados reproduzíveis.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento." data-en="Version data and build splits anyone can reproduce without leakage.">Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">02A</span><span data-pt="Os dados também têm versão" data-en="Data has versions too">Os dados também têm versão</span></li><li><span class="m-id" aria-hidden="true">02B</span><span data-pt="A validação que mentia" data-en="The validation that lied">A validação que mentia</span></li><li><span class="m-id" aria-hidden="true">02C</span><span data-pt="Incidente: a boia que esquentou" data-en="Incident: the buoy that heated up">Incidente: a boia que esquentou</span></li></ol>
+            <p class="m-aula"><a href="../aulas/02/"><span data-pt="Ler a aula do convés 02" data-en="Read the deck 02 lesson">Ler a aula do convés 02</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-03" data-mundo="3" aria-labelledby="mt-3">
+            <p class="m-ato"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></p>
+            <h3 id="mt-3"><span class="m-num"><span data-pt="Convés 03" data-en="Deck 03">Convés 03</span></span> <span lang="en">Experiments</span></h3>
+            <p class="m-tema" data-pt="Rastreio, métricas e parâmetros" data-en="Tracking, metrics and parameters">Rastreio, métricas e parâmetros</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar experimentos." data-en="Compare experiments.">Comparar experimentos.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Rastrear experimentos e comparar resultados sem escolher só o que agrada." data-en="Track experiments and compare results without cherry-picking.">Rastrear experimentos e comparar resultados sem escolher só o que agrada.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">03A</span><span data-pt="O diário de bordo dos experimentos" data-en="The experiments logbook">O diário de bordo dos experimentos</span></li><li><span class="m-id" aria-hidden="true">03B</span><span data-pt="Sorte ou melhoria?" data-en="Luck or improvement?">Sorte ou melhoria?</span></li><li><span class="m-id" aria-hidden="true">03C</span><span data-pt="Incidente: o resultado que ninguém reproduz" data-en="Incident: the result nobody can reproduce">Incidente: o resultado que ninguém reproduz</span></li></ol>
+            <p class="m-aula"><a href="../aulas/03/"><span data-pt="Ler a aula do convés 03" data-en="Read the deck 03 lesson">Ler a aula do convés 03</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-04" data-mundo="4" aria-labelledby="mt-4">
+            <p class="m-ato"><span data-pt="Ato 2 · Construir" data-en="Act 2 · Build">Ato 2 · Construir</span></p>
+            <h3 id="mt-4"><span class="m-num"><span data-pt="Convés 04" data-en="Deck 04">Convés 04</span></span> <span lang="en">Registry</span></h3>
+            <p class="m-tema" data-pt="Artefatos, registro e promoção" data-en="Artefacts, registry and promotion">Artefatos, registro e promoção</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escolher a versão com evidências." data-en="Choose the version with evidence.">Escolher a versão com evidências.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Registrar modelos e promover uma versão com critérios claros." data-en="Register models and promote a version with clear criteria.">Registrar modelos e promover uma versão com critérios claros.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">04A</span><span data-pt="O que exatamente vai para produção" data-en="What exactly goes to production">O que exatamente vai para produção</span></li><li><span class="m-id" aria-hidden="true">04B</span><span data-pt="Promover com portões, não com entusiasmo" data-en="Promote through gates, not enthusiasm">Promover com portões, não com entusiasmo</span></li><li><span class="m-id" aria-hidden="true">04C</span><span data-pt="Incidente: a versão que não entendia a própria entrada" data-en="Incident: the version that didn&#x27;t understand its own input">Incidente: a versão que não entendia a própria entrada</span></li></ol>
+            <p class="m-aula"><a href="../aulas/04/"><span data-pt="Ler a aula do convés 04" data-en="Read the deck 04 lesson">Ler a aula do convés 04</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-05" data-mundo="5" aria-labelledby="mt-5">
+            <p class="m-ato"><span data-pt="Ato 2 · Construir" data-en="Act 2 · Build">Ato 2 · Construir</span></p>
+            <h3 id="mt-5"><span class="m-num"><span data-pt="Convés 05" data-en="Deck 05">Convés 05</span></span> <span lang="en">Serving</span></h3>
+            <p class="m-tema" data-pt="Lote, tempo real, latência e vazão" data-en="Batch, online, latency and throughput">Lote, tempo real, latência e vazão</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Selecionar a forma de inferência." data-en="Select the inference mode.">Selecionar a forma de inferência.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Escolher entre lote e tempo real pela latência e pelo volume." data-en="Choose between batch and real time by latency and volume.">Escolher entre lote e tempo real pela latência e pelo volume.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">05A</span><span data-pt="Na hora, de hora em hora, no fluxo ou na própria estação" data-en="Right now, every hour, in the stream or on the station itself">Na hora, de hora em hora, no fluxo ou na própria estação</span></li><li><span class="m-id" aria-hidden="true">05B</span><span data-pt="A média mente, a cauda decide" data-en="The average lies, the tail decides">A média mente, a cauda decide</span></li><li><span class="m-id" aria-hidden="true">05C</span><span data-pt="Incidente: a manhã em que tudo ficou lento" data-en="Incident: the morning everything got slow">Incidente: a manhã em que tudo ficou lento</span></li></ol>
+            <p class="m-aula"><a href="../aulas/05/"><span data-pt="Ler a aula do convés 05" data-en="Read the deck 05 lesson">Ler a aula do convés 05</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-06" data-mundo="6" aria-labelledby="mt-6">
+            <p class="m-ato"><span data-pt="Ato 2 · Construir" data-en="Act 2 · Build">Ato 2 · Construir</span></p>
+            <h3 id="mt-6"><span class="m-num"><span data-pt="Convés 06" data-en="Deck 06">Convés 06</span></span> <span lang="en">Deploy</span></h3>
+            <p class="m-tema" data-pt="Shadow, canário e rollback" data-en="Shadow, canary and rollback">Shadow, canário e rollback</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Planejar uma implantação gradual." data-en="Plan a gradual rollout.">Planejar uma implantação gradual.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Implantar aos poucos com shadow e canary, e voltar atrás com segurança." data-en="Roll out gradually with shadow and canary, and roll back safely.">Implantar aos poucos com shadow e canary, e voltar atrás com segurança.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">06A</span><span data-pt="Sombra, canário, azul-verde, A/B e chave" data-en="Shadow, canary, blue-green, A/B and flag">Sombra, canário, azul-verde, A/B e chave</span></li><li><span class="m-id" aria-hidden="true">06B</span><span data-pt="Quanto tempo deixar o canário cantando" data-en="How long to let the canary sing">Quanto tempo deixar o canário cantando</span></li><li><span class="m-id" aria-hidden="true">06C</span><span data-pt="Incidente: a coluna que mudou de unidade" data-en="Incident: the column that changed units">Incidente: a coluna que mudou de unidade</span></li></ol>
+            <p class="m-aula"><a href="../aulas/06/"><span data-pt="Ler a aula do convés 06" data-en="Read the deck 06 lesson">Ler a aula do convés 06</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-07" data-mundo="7" aria-labelledby="mt-7">
+            <p class="m-ato"><span data-pt="Ato 3 · Diagnosticar" data-en="Act 3 · Diagnose">Ato 3 · Diagnosticar</span></p>
+            <h3 id="mt-7"><span class="m-num"><span data-pt="Convés 07" data-en="Deck 07">Convés 07</span></span> <span lang="en">Monitor</span></h3>
+            <p class="m-tema" data-pt="Drift, qualidade e atraso de rótulos" data-en="Drift, quality and label delay">Drift, qualidade e atraso de rótulos</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Interpretar alertas sem concluir causalidade." data-en="Interpret alerts without concluding causality.">Interpretar alertas sem concluir causalidade.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova." data-en="Monitor drift and quality knowing what an alert proves and what it doesn&#x27;t.">Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">07A</span><span data-pt="Cinco andares de sinais" data-en="Five floors of signals">Cinco andares de sinais</span></li><li><span class="m-id" aria-hidden="true">07B</span><span data-pt="PSI, ruído e o alarme que ninguém atende" data-en="PSI, noise and the alarm nobody answers">PSI, ruído e o alarme que ninguém atende</span></li><li><span class="m-id" aria-hidden="true">07C</span><span data-pt="O modelo silencioso" data-en="The silent model">O modelo silencioso</span></li></ol>
+            <p class="m-aula"><a href="../aulas/07/"><span data-pt="Ler a aula do convés 07" data-en="Read the deck 07 lesson">Ler a aula do convés 07</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-08" data-mundo="8" aria-labelledby="mt-8">
+            <p class="m-ato"><span data-pt="Ato 3 · Diagnosticar" data-en="Act 3 · Diagnose">Ato 3 · Diagnosticar</span></p>
+            <h3 id="mt-8"><span class="m-num"><span data-pt="Convés 08" data-en="Deck 08">Convés 08</span></span> <span lang="en">Features</span></h3>
+            <p class="m-tema" data-pt="Consistência treino/produção e feature store" data-en="Training/serving consistency and feature stores">Consistência treino/produção e feature store</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Detectar divergência de atributos." data-en="Detect feature divergence.">Detectar divergência de atributos.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Garantir que o modelo recebe em produção o mesmo que viu no treino." data-en="Make sure the model gets in production what it saw in training.">Garantir que o modelo recebe em produção o mesmo que viu no treino.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">08A</span><span data-pt="A mesma conta escrita duas vezes" data-en="The same sum written twice">A mesma conta escrita duas vezes</span></li><li><span class="m-id" aria-hidden="true">08B</span><span data-pt="O que se sabia naquele instante" data-en="What was known at that moment">O que se sabia naquele instante</span></li><li><span class="m-id" aria-hidden="true">08C</span><span data-pt="O atributo que chegava atrasado" data-en="The feature that arrived late">O atributo que chegava atrasado</span></li></ol>
+            <p class="m-aula"><a href="../aulas/08/"><span data-pt="Ler a aula do convés 08" data-en="Read the deck 08 lesson">Ler a aula do convés 08</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-09" data-mundo="9" aria-labelledby="mt-9">
+            <p class="m-ato"><span data-pt="Ato 3 · Diagnosticar" data-en="Act 3 · Diagnose">Ato 3 · Diagnosticar</span></p>
+            <h3 id="mt-9"><span class="m-num"><span data-pt="Convés 09" data-en="Deck 09">Convés 09</span></span> <span lang="en">Retrieval</span></h3>
+            <p class="m-tema" data-pt="Embeddings, índice e avaliação de RAG" data-en="Embeddings, index and RAG evaluation">Embeddings, índice e avaliação de RAG</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Avaliar a evidência recuperada." data-en="Assess the retrieved evidence.">Avaliar a evidência recuperada.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Montar um RAG e conferir se os trechos recuperados sustentam a resposta." data-en="Build a RAG and check whether the retrieved passages support the answer.">Montar um RAG e conferir se os trechos recuperados sustentam a resposta.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">09A</span><span data-pt="Achar a página certa do manual" data-en="Finding the right manual page">Achar a página certa do manual</span></li><li><span class="m-id" aria-hidden="true">09B</span><span data-pt="Conjunto de ouro, recall@k e o preço do contexto" data-en="Golden set, recall@k and the price of context">Conjunto de ouro, recall@k e o preço do contexto</span></li><li><span class="m-id" aria-hidden="true">09C</span><span data-pt="O índice com dois idiomas de vetor" data-en="The index with two vector languages">O índice com dois idiomas de vetor</span></li></ol>
+            <p class="m-aula"><a href="../aulas/09/"><span data-pt="Ler a aula do convés 09" data-en="Read the deck 09 lesson">Ler a aula do convés 09</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-10" data-mundo="10" aria-labelledby="mt-10">
+            <p class="m-ato"><span data-pt="Ato 4 · Defender" data-en="Act 4 · Defend">Ato 4 · Defender</span></p>
+            <h3 id="mt-10"><span class="m-num"><span data-pt="Convés 10" data-en="Deck 10">Convés 10</span></span> <span lang="en">Agents</span></h3>
+            <p class="m-tema" data-pt="Ferramentas, permissões e controle humano" data-en="Tools, permissions and human control">Ferramentas, permissões e controle humano</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Desenhar um fluxo limitado e auditável." data-en="Design a constrained, auditable flow.">Desenhar um fluxo limitado e auditável.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle." data-en="Give an agent tools with minimal permissions and a person in control.">Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">10A</span><span data-pt="O que o Grumete pode tocar" data-en="What Grumete is allowed to touch">O que o Grumete pode tocar</span></li><li><span class="m-id" aria-hidden="true">10B</span><span data-pt="O texto que dava ordens" data-en="The text that gave orders">O texto que dava ordens</span></li><li><span class="m-id" aria-hidden="true">10C</span><span data-pt="Incidente: quarenta bombas" data-en="Incident: forty pumps">Incidente: quarenta bombas</span></li></ol>
+            <p class="m-aula"><a href="../aulas/10/"><span data-pt="Ler a aula do convés 10" data-en="Read the deck 10 lesson">Ler a aula do convés 10</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-11" data-mundo="11" aria-labelledby="mt-11">
+            <p class="m-ato"><span data-pt="Ato 4 · Defender" data-en="Act 4 · Defend">Ato 4 · Defender</span></p>
+            <h3 id="mt-11"><span class="m-num"><span data-pt="Convés 11" data-en="Deck 11">Convés 11</span></span> <span lang="en">Evaluate</span></h3>
+            <p class="m-tema" data-pt="Avaliação de LLM, segurança e custo" data-en="LLM evaluation, safety and cost">Avaliação de LLM, segurança e custo</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar respostas e falhas." data-en="Compare answers and failures.">Comparar respostas e falhas.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Avaliar sistemas com LLM separando qualidade, segurança e custo." data-en="Evaluate LLM systems separating quality, safety and cost.">Avaliar sistemas com LLM separando qualidade, segurança e custo.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">11A</span><span data-pt="Um conjunto de avaliação que merece confiança" data-en="An evaluation set worth trusting">Um conjunto de avaliação que merece confiança</span></li><li><span class="m-id" aria-hidden="true">11B</span><span data-pt="O juiz, a régua e a conta" data-en="The judge, the ruler and the bill">O juiz, a régua e a conta</span></li><li><span class="m-id" aria-hidden="true">11C</span><span data-pt="Incidente: a média subiu, a enfermaria caiu" data-en="Incident: the average rose, the infirmary fell">Incidente: a média subiu, a enfermaria caiu</span></li></ol>
+            <p class="m-aula"><a href="../aulas/11/"><span data-pt="Ler a aula do convés 11" data-en="Read the deck 11 lesson">Ler a aula do convés 11</span></a></p>
+          </article>
+          <article class="m-det" id="mundo-12" data-mundo="12" aria-labelledby="mt-12">
+            <p class="m-ato"><span data-pt="Ato 4 · Defender" data-en="Act 4 · Defend">Ato 4 · Defender</span></p>
+            <h3 id="mt-12"><span class="m-num"><span data-pt="Convés 12" data-en="Deck 12">Convés 12</span></span> <span lang="en">Operate</span></h3>
+            <p class="m-tema" data-pt="Governança, incidentes e reprodutibilidade" data-en="Governance, incidents and reproducibility">Governança, incidentes e reprodutibilidade</p>
+            <div class="m-col">
+              <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Operar um serviço de IA responsável." data-en="Run a responsible AI service.">Operar um serviço de IA responsável.</span></p>
+              <p class="m-bloco"><b><span data-pt="Ao fim deste convés você sabe" data-en="By the end of this deck you can">Ao fim deste convés você sabe</span></b><span data-pt="Conduzir um incidente de IA e deixar tudo reproduzível e auditável." data-en="Handle an AI incident and leave everything reproducible and auditable.">Conduzir um incidente de IA e deixar tudo reproduzível e auditável.</span></p>
+            </div>
+            <p class="m-rot"><span data-pt="As três missões do convés no jogo" data-en="The deck&#x27;s three missions in the game">As três missões do convés no jogo</span></p>
+            <ol class="m-missoes"><li><span class="m-id" aria-hidden="true">12A</span><span data-pt="O orçamento de erro da estação" data-en="The station&#x27;s error budget">O orçamento de erro da estação</span></li><li><span class="m-id" aria-hidden="true">12B</span><span data-pt="Reproduzir, documentar, desligar" data-en="Reproduce, document, switch off">Reproduzir, documentar, desligar</span></li><li><span class="m-id" aria-hidden="true">12C</span><span data-pt="Incidente: a noite em que tudo apitou" data-en="Incident: the night everything beeped">Incidente: a noite em que tudo apitou</span></li></ol>
+            <p class="m-aula"><a href="../aulas/12/"><span data-pt="Ler a aula do convés 12" data-en="Read the deck 12 lesson">Ler a aula do convés 12</span></a></p>
+          </article>
+          <div class="placa-nav">
+            <button type="button" class="btn" data-passo="-1" disabled><span data-pt="← Anterior" data-en="← Previous">← Anterior</span></button>
+            <span class="placa-conta" aria-hidden="true"><b data-balao>01</b> / 12</span>
+            <button type="button" class="btn primario" data-passo="1"><span data-pt="Próximo →" data-en="Next →">Próximo →</span></button>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section id="missao" class="faixa" aria-labelledby="missao-t">
+    <p class="kicker"><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></p>
+    <h2 id="missao-t" data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</h2>
+    <p class="sub" data-pt="Estas são as fases de toda missão. No jogo, elas viram de 3 a 6 etapas, conforme o caso, e cada missão fecha com um caso novo, sem ajuda." data-en="These are the phases of every mission. In the game they become 3 to 6 steps, depending on the case, and every mission closes with a new case, with no help.">Estas são as fases de toda missão. No jogo, elas viram de 3 a 6 etapas, conforme o caso, e cada missão fecha com um caso novo, sem ajuda.</p>
+    <div class="placa-acr trilha-placa"><ol class="trilha ciclo"><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">01</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Receber o alerta e achar o problema." data-en="Get the alert and spot the problem.">Receber o alerta e achar o problema.</span></span></li><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">02</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Registrar a hipótese ou o resultado esperado." data-en="Write down the hypothesis or expected result.">Registrar a hipótese ou o resultado esperado.</span></span></li><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">03</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Mexer no pipeline, nas versões ou nos alertas." data-en="Change the pipeline, versions or alerts.">Mexer no pipeline, nas versões ou nos alertas.</span></span></li><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">04</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Comparar o que aconteceu com os critérios." data-en="Compare what happened with the criteria.">Comparar o que aconteceu com os critérios.</span></span></li><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">05</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></span></li><li><span class="c-n posto" aria-hidden="true"><i class="posto-tela">06</i><i class="posto-pe"></i></span><span class="c-tx"><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></span></li></ol></div>
+
+      <div class="pg placa-acr" id="jogar" data-pergunta="rodadas">
+        <div class="pg-topo">
+          <p class="kicker" data-pt="Experimente uma missão" data-en="Try a mission">Experimente uma missão</p>
+          <h3 data-pt="O modelo silencioso" data-en="The silent model">O modelo silencioso</h3>
+          <p class="pg-convite" data-pt="A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz." data-en="Dani the seal wants to act on every alert. Look at the three sonar readings and choose what the station does.">A foca Dani quer agir a cada alerta. Olhe as três leituras do sonar e escolha o que a estação faz.</p>
+        </div>
+        <div class="pg-fala"><span class="mini-placa pg-guia"><img src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180"></span><div class="pg-balao"><p class="pg-quem" aria-hidden="true">Orca</p><div role="status" data-certo-pt="É essa. Leia o porquê na resposta." data-certo-en="That is the one. Read why on the answer." data-errado-pt="Ainda não. Leia o motivo na resposta e tente outra." data-errado-en="Not yet. Read why on the answer and try another." data-acabou-pt="Missão cumprida!" data-acabou-en="Mission done!"><p data-fala><span data-pt="Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?" data-en="Listen to the signal before touching the model. What does it prove, and what does it not prove yet?">Escute o sinal antes de mexer no modelo. O que ele prova, e o que ele ainda não prova?</span></p><p class="sr" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>
+        <div class="pg-rodada" data-rodada="1">
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Dados simulados" data-en="Simulated data">Dados simulados</span></p>
+            <div class="pg-arte" aria-hidden="true"><svg focusable="false" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" ><defs><pattern id="grav-leitura-1-halo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#a9d8f0" fill-opacity=".14"/><path d="M0 0V6" stroke="#a9d8f0" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-1-gelo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#dff3ff" fill-opacity=".14"/><path d="M0 0V6" stroke="#dff3ff" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-1-ambar" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffb36b" fill-opacity=".14"/><path d="M0 0V6" stroke="#ffb36b" stroke-width="2.2" stroke-opacity=".75"/></pattern></defs><rect width="440" height="210" rx="14" fill="#06182a"/><path d="M30 36 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 90 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 130 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 170 H420" stroke="#a9d8f0" stroke-opacity=".7" stroke-width="2"/><rect x="48" y="108" width="24" height="62" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="78" y="72" width="24" height="98" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="108" y="112" width="24" height="58" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="138" y="144" width="24" height="26" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="168" y="162" width="24" height="8" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="250" y="164" width="24" height="6" rx="3" fill="url(#grav-leitura-1-gelo)" stroke="#dff3ff" stroke-width="2.2"/><rect x="280" y="154" width="24" height="16" rx="3" fill="url(#grav-leitura-1-gelo)" stroke="#dff3ff" stroke-width="2.2"/><rect x="310" y="130" width="24" height="40" rx="3" fill="url(#grav-leitura-1-gelo)" stroke="#dff3ff" stroke-width="2.2"/><rect x="340" y="92" width="24" height="78" rx="3" fill="url(#grav-leitura-1-gelo)" stroke="#dff3ff" stroke-width="2.2"/><rect x="370" y="72" width="24" height="98" rx="3" fill="url(#grav-leitura-1-gelo)" stroke="#dff3ff" stroke-width="2.2"/><text data-pt="treino: baixos" data-en="training: low" x="122" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">treino: baixos</text><text data-pt="hoje: altos" data-en="today: high" x="324" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">hoje: altos</text><path d="M206 96 H238 M228 86 L238 96 L228 106" fill="none" stroke="#dff3ff" stroke-width="10.2" stroke-opacity=".16" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 96 H238 M228 86 L238 96 L228 106" fill="#dff3ff" fill-opacity="0" stroke="#dff3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 22 L426 52 H390 Z" fill="#06182a" stroke="#ffb36b" stroke-width="3" stroke-linejoin="round"/><path d="M408 32 V42 M408 47 V47.5" stroke="#ffb36b" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+            <p class="pg-situacao" data-pt="Os valores que chegam hoje são mais altos que os do treino. Os rótulos, que dizem se o modelo acertou, só chegam em duas semanas." data-en="The values coming in today are higher than in training. The labels, which tell whether the model got it right, only arrive in two weeks.">Os valores que chegam hoje são mais altos que os do treino. Os rótulos, que dizem se o modelo acertou, só chegam em duas semanas.</p>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Leitura 1 de 3" data-en="Reading 1 of 3">Leitura 1 de 3</span></span> <span data-pt="O que fazer agora?" data-en="What now?">O que fazer agora?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-letra="A" data-certa="0" data-diz-pt="Ainda não. A entrada mudou, mas ninguém provou que o modelo piorou." data-diz-en="Not yet. The input changed, but nobody has shown the model got worse."><span data-pt="Voltar já para a versão anterior" data-en="Roll back right away">Voltar já para a versão anterior</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Ainda não. A entrada mudou, mas ninguém provou que o modelo piorou." data-en="Not yet. The input changed, but nobody has shown the model got worse.">Ainda não. A entrada mudou, mas ninguém provou que o modelo piorou.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="B" data-certa="1" data-diz-pt="Isso. Mudança na entrada é sinal, não prova de piora. Primeiro se descobre a causa." data-diz-en="That&#x27;s it. A shift in the input is a signal, not proof of a drop. First find the cause."><span data-pt="Investigar de onde vem a mudança" data-en="Investigate where the change comes from">Investigar de onde vem a mudança</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. Mudança na entrada é sinal, não prova de piora. Primeiro se descobre a causa." data-en="That&#x27;s it. A shift in the input is a signal, not proof of a drop. First find the cause.">Isso. Mudança na entrada é sinal, não prova de piora. Primeiro se descobre a causa.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="C" data-certa="0" data-diz-pt="Arriscado. São duas semanas sem saber o que mudou." data-diz-en="Risky. That is two weeks without knowing what changed."><span data-pt="Ignorar até os rótulos chegarem" data-en="Ignore it until the labels arrive">Ignorar até os rótulos chegarem</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Arriscado. São duas semanas sem saber o que mudou." data-en="Risky. That is two weeks without knowing what changed.">Arriscado. São duas semanas sem saber o que mudou.</span></span></button></li>
+            </ul>
+            <div class="certeza" role="radiogroup" aria-labelledby="cz-rot-1"><p class="cz-rot" id="cz-rot-1"><span data-pt="Minha certeza" data-en="How sure I am">Minha certeza</span></p><div class="cz-chave"><label class="cz" for="cz-1-1"><input type="radio" class="sr" name="certeza-1" id="cz-1-1" value="1"><span data-pt="Chute" data-en="Guess">Chute</span></label><label class="cz" for="cz-1-2"><input type="radio" class="sr" name="certeza-1" id="cz-1-2" value="2"><span data-pt="Acho que sim" data-en="I think so">Acho que sim</span></label><label class="cz" for="cz-1-3"><input type="radio" class="sr" name="certeza-1" id="cz-1-3" value="3"><span data-pt="Tenho certeza" data-en="I&#x27;m sure">Tenho certeza</span></label></div></div>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-rodada" data-rodada="2" hidden>
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Dados simulados" data-en="Simulated data">Dados simulados</span></p>
+            <div class="pg-arte" aria-hidden="true"><svg focusable="false" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" ><defs><pattern id="grav-leitura-2-halo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#a9d8f0" fill-opacity=".14"/><path d="M0 0V6" stroke="#a9d8f0" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-2-gelo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#dff3ff" fill-opacity=".14"/><path d="M0 0V6" stroke="#dff3ff" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-2-ambar" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffb36b" fill-opacity=".14"/><path d="M0 0V6" stroke="#ffb36b" stroke-width="2.2" stroke-opacity=".75"/></pattern></defs><rect width="440" height="210" rx="14" fill="#06182a"/><path d="M30 36 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 90 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 130 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 170 H420" stroke="#a9d8f0" stroke-opacity=".7" stroke-width="2"/><path d="M34 122 L70 116 L104 124 L140 114 L176 120 L210 118" fill="none" stroke="#a9d8f0" stroke-width="10.2" stroke-opacity=".16" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 122 L70 116 L104 124 L140 114 L176 120 L210 118" fill="#a9d8f0" fill-opacity="0" stroke="#a9d8f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 118 L216 40" fill="none" stroke="#ffb36b" stroke-width="10.2" stroke-opacity=".16" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 118 L216 40" fill="#ffb36b" fill-opacity="0" stroke="#ffb36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 40 L250 44 L286 36 L322 42 L360 38 L410 42" fill="none" stroke="#ffb36b" stroke-width="10.2" stroke-opacity=".16" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 40 L250 44 L286 36 L322 42 L360 38 L410 42" fill="#ffb36b" fill-opacity="0" stroke="#ffb36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M213 26 V170" stroke="#dff3ff" stroke-dasharray="4 6" stroke-width="2"/><text data-pt="metros" data-en="metres" x="120" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">metros</text><text data-pt="pés" data-en="feet" x="318" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">pés</text></svg></div>
+            <p class="pg-situacao" data-pt="A investigação achou a causa: desde ontem, um sensor manda a profundidade em pés, e o modelo espera metros." data-en="The investigation found the cause: since yesterday, one sensor sends depth in feet, and the model expects metres.">A investigação achou a causa: desde ontem, um sensor manda a profundidade em pés, e o modelo espera metros.</p>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Leitura 2 de 3" data-en="Reading 2 of 3">Leitura 2 de 3</span></span> <span data-pt="Qual é o conserto?" data-en="What&#x27;s the fix?">Qual é o conserto?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-letra="A" data-certa="0" data-diz-pt="Assim o modelo aprende o erro do sensor." data-diz-en="Then the model learns the sensor&#x27;s mistake."><span data-pt="Retreinar o modelo com os dados novos" data-en="Retrain the model on the new data">Retreinar o modelo com os dados novos</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Assim o modelo aprende o erro do sensor." data-en="Then the model learns the sensor&#x27;s mistake.">Assim o modelo aprende o erro do sensor.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="B" data-certa="0" data-diz-pt="O alerta acertou. Sem ele, o próximo problema passa calado." data-diz-en="The alert was right. Without it, the next problem goes unnoticed."><span data-pt="Desligar o alerta, que incomoda" data-en="Turn off the alert, it is annoying">Desligar o alerta, que incomoda</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="O alerta acertou. Sem ele, o próximo problema passa calado." data-en="The alert was right. Without it, the next problem goes unnoticed.">O alerta acertou. Sem ele, o próximo problema passa calado.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="C" data-certa="1" data-diz-pt="Isso. O defeito está no dado, então o conserto é no dado, com uma checagem para não repetir." data-diz-en="That&#x27;s it. The fault is in the data, so fix the data, and add a check so it doesn&#x27;t happen again."><span data-pt="Converter a unidade e conferir a entrada" data-en="Convert the unit and validate the input">Converter a unidade e conferir a entrada</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. O defeito está no dado, então o conserto é no dado, com uma checagem para não repetir." data-en="That&#x27;s it. The fault is in the data, so fix the data, and add a check so it doesn&#x27;t happen again.">Isso. O defeito está no dado, então o conserto é no dado, com uma checagem para não repetir.</span></span></button></li>
+            </ul>
+            <div class="certeza" role="radiogroup" aria-labelledby="cz-rot-2"><p class="cz-rot" id="cz-rot-2"><span data-pt="Minha certeza" data-en="How sure I am">Minha certeza</span></p><div class="cz-chave"><label class="cz" for="cz-2-1"><input type="radio" class="sr" name="certeza-2" id="cz-2-1" value="1"><span data-pt="Chute" data-en="Guess">Chute</span></label><label class="cz" for="cz-2-2"><input type="radio" class="sr" name="certeza-2" id="cz-2-2" value="2"><span data-pt="Acho que sim" data-en="I think so">Acho que sim</span></label><label class="cz" for="cz-2-3"><input type="radio" class="sr" name="certeza-2" id="cz-2-3" value="3"><span data-pt="Tenho certeza" data-en="I&#x27;m sure">Tenho certeza</span></label></div></div>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-rodada" data-rodada="3" hidden>
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Dados simulados" data-en="Simulated data">Dados simulados</span></p>
+            <div class="pg-arte" aria-hidden="true"><svg focusable="false" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" ><defs><pattern id="grav-leitura-3-halo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#a9d8f0" fill-opacity=".14"/><path d="M0 0V6" stroke="#a9d8f0" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-3-gelo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#dff3ff" fill-opacity=".14"/><path d="M0 0V6" stroke="#dff3ff" stroke-width="2.2" stroke-opacity=".75"/></pattern><pattern id="grav-leitura-3-ambar" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffb36b" fill-opacity=".14"/><path d="M0 0V6" stroke="#ffb36b" stroke-width="2.2" stroke-opacity=".75"/></pattern></defs><rect width="440" height="210" rx="14" fill="#06182a"/><path d="M30 36 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 90 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 130 H420" stroke="#a9d8f0" stroke-opacity=".16"/><path d="M30 170 H420" stroke="#a9d8f0" stroke-opacity=".7" stroke-width="2"/><rect x="96" y="62" width="70" height="108" rx="3" fill="#a9d8f0" fill-opacity=".42" stroke="#a9d8f0" stroke-width="2.2"/><rect x="262" y="85" width="70" height="85" rx="3" fill="url(#grav-leitura-3-ambar)" stroke="#ffb36b" stroke-width="2.2"/><path d="M30 68 H420" stroke="#dff3ff" stroke-width="2.4" stroke-dasharray="7 6"/><text data-pt="mínimo 85%" data-en="minimum 85%" x="416" y="60" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="end">mínimo 85%</text><text data-pt="validação" data-en="validation" x="131" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">validação</text><text data-pt="operação" data-en="live" x="297" y="194" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">operação</text><text stroke="#06182a" stroke-width="6" paint-order="stroke" x="131" y="120" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" text-anchor="middle">90%</text><text stroke="#06182a" stroke-width="6" paint-order="stroke" x="297" y="140" fill="#dff3ff" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" text-anchor="middle">71%</text></svg></div>
+            <p class="pg-situacao" data-pt="Um mês depois, com o sensor certo, os rótulos chegaram. De cada 100 casos importantes, o modelo achava 90. Agora acha 71. O mínimo combinado é 85." data-en="A month later, with the sensor fixed, the labels arrived. Out of every 100 important cases, the model used to find 90. Now it finds 71. The agreed minimum is 85.">Um mês depois, com o sensor certo, os rótulos chegaram. De cada 100 casos importantes, o modelo achava 90. Agora acha 71. O mínimo combinado é 85.</p>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Leitura 3 de 3" data-en="Reading 3 of 3">Leitura 3 de 3</span></span> <span data-pt="E agora?" data-en="And now?">E agora?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-letra="A" data-certa="1" data-diz-pt="Isso. Agora há prova da queda e um limite combinado antes. Reverter é a decisão defensável." data-diz-en="That&#x27;s it. Now there is proof of the drop and a limit agreed beforehand. Rolling back is the defensible call."><span data-pt="Voltar à versão anterior, que cumpre o mínimo, e reavaliar" data-en="Roll back to the previous version, which meets the minimum, and re-evaluate">Voltar à versão anterior, que cumpre o mínimo, e reavaliar</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. Agora há prova da queda e um limite combinado antes. Reverter é a decisão defensável." data-en="That&#x27;s it. Now there is proof of the drop and a limit agreed beforehand. Rolling back is the defensible call.">Isso. Agora há prova da queda e um limite combinado antes. Reverter é a decisão defensável.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="B" data-certa="0" data-diz-pt="O limite existe para proteger quem usa. Mudar a régua não melhora o modelo." data-diz-en="The limit protects the people who use it. Moving the bar does not improve the model."><span data-pt="Baixar o mínimo para 70" data-en="Lower the minimum to 70">Baixar o mínimo para 70</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="O limite existe para proteger quem usa. Mudar a régua não melhora o modelo." data-en="The limit protects the people who use it. Moving the bar does not improve the model.">O limite existe para proteger quem usa. Mudar a régua não melhora o modelo.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-letra="C" data-certa="0" data-diz-pt="A queda já está confirmada. Esperar custa casos perdidos todo dia." data-diz-en="The drop is confirmed. Waiting costs missed cases every day."><span data-pt="Esperar mais um mês" data-en="Wait one more month">Esperar mais um mês</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="A queda já está confirmada. Esperar custa casos perdidos todo dia." data-en="The drop is confirmed. Waiting costs missed cases every day.">A queda já está confirmada. Esperar custa casos perdidos todo dia.</span></span></button></li>
+            </ul>
+            <div class="certeza" role="radiogroup" aria-labelledby="cz-rot-3"><p class="cz-rot" id="cz-rot-3"><span data-pt="Minha certeza" data-en="How sure I am">Minha certeza</span></p><div class="cz-chave"><label class="cz" for="cz-3-1"><input type="radio" class="sr" name="certeza-3" id="cz-3-1" value="1"><span data-pt="Chute" data-en="Guess">Chute</span></label><label class="cz" for="cz-3-2"><input type="radio" class="sr" name="certeza-3" id="cz-3-2" value="2"><span data-pt="Acho que sim" data-en="I think so">Acho que sim</span></label><label class="cz" for="cz-3-3"><input type="radio" class="sr" name="certeza-3" id="cz-3-3" value="3"><span data-pt="Tenho certeza" data-en="I&#x27;m sure">Tenho certeza</span></label></div></div>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-fim" data-fim hidden>
+          <span class="mini-placa pg-amigo"><img src="../img/bichos/cabeca-dani-feliz.webp" alt="" width="240" height="180"></span>
+          <div><h4 data-pt="A estação segue confiável" data-en="The station stays trustworthy">A estação segue confiável</h4><p data-pt="O mesmo alerta pediu três respostas diferentes: investigar, corrigir o dado e reverter. A Dani anotou a regra: primeiro a evidência, depois o botão." data-en="The same alert called for three different answers: investigate, fix the data and roll back. Dani wrote down the rule: evidence first, button later.">O mesmo alerta pediu três respostas diferentes: investigar, corrigir o dado e reverter. A Dani anotou a regra: primeiro a evidência, depois o botão.</p>
+          <button type="button" class="btn" data-denovo><span data-pt="Jogar de novo" data-en="Play again">Jogar de novo</span></button></div>
+        </div>
+        <noscript><p>Para jogar aqui, ligue o JavaScript do navegador. / Turn on JavaScript to play here.</p></noscript>
+        <details class="pg-mais"><summary><span data-pt="Como essa missão funciona no jogo" data-en="How this mission works in the game">Como essa missão funciona no jogo</span></summary>
+        <ol class="demo-linha">
+          <li><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso." data-en="A classifier had 90% recall on validation. In operation, one variable&#x27;s distribution shifts and labels arrive late.">Um classificador teve recall de 90% na validação. Em operação, a distribuição de uma variável muda e os rótulos chegam com atraso.</p></li>
+          <li><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação." data-en="You compare histograms, volume, latency and the available metrics and choose an alert and an investigation plan.">Você compara histogramas, volume, latência e as métricas disponíveis e escolhe um alerta e um plano de investigação.</p></li>
+          <li class="ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter." data-en="Input drift is a signal, not proof of degradation. Without representative labels you can&#x27;t confirm current recall: investigate before retraining or rolling back.">Drift de entrada é um sinal, não prova de piora. Sem rótulos representativos não dá para confirmar o recall atual: investigue antes de retreinar ou reverter.</p></li>
+          <li><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?" data-en="The labels arrived and the drop is confirmed. Which rollback and re-evaluation criteria do you propose?">Os rótulos chegaram e a queda se confirmou. Quais critérios de rollback e de reavaliação você propõe?</p></li>
+        </ol>
+        </details>
+      </div>
+  </section>
+
+  <section id="personagens" class="faixa" aria-labelledby="pers-t">
+    <p class="kicker"><span data-pt="Personagens" data-en="Characters">Personagens</span></p>
+    <h2 id="pers-t" data-pt="Quem está com você na Estação Pelágica" data-en="Who is with you at Pelagic Station">Quem está com você na Estação Pelágica</h2>
+    <ul class="pers">
+        <li class="pers-orca">
+          <div class="p-placa p-ficha"><img src="../img/bichos/orca-ficha.webp" alt="" width="480" height="281" decoding="async"></div>
+          <div class="p-tx"><h3>Orca</h3><p class="p-papel" data-pt="Guia da estação · orca" data-en="Station guide · orca">Guia da estação · orca</p><p class="p-desc" data-pt="Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua." data-en="Listens to the ocean of data like sonar. She shows the signals and asks what they prove, but the call to roll back is yours.">Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua.</p></div>
+        </li>
+        <li class="pers-dani">
+          <div class="p-placa p-ficha"><img src="../img/bichos/dani-ficha.webp" alt="" width="480" height="281" decoding="async"></div>
+          <div class="p-tx"><h3>Dani</h3><p class="p-papel" data-pt="Aprendiz · filhote de foca-comum" data-en="Apprentice · harbour seal pup">Aprendiz · filhote de foca-comum</p><p class="p-desc" data-pt="Engenheira júnior da estação. Quer retreinar a cada alerta, e as reações apressadas dela são o ponto de partida dos incidentes." data-en="The station&#x27;s junior engineer. She wants to retrain at every alert, and her hasty reactions are where incidents start.">Engenheira júnior da estação. Quer retreinar a cada alerta, e as reações apressadas dela são o ponto de partida dos incidentes.</p></div>
+        </li>
+        <li class="pers-ilha">
+          <div class="p-placa p-ficha"><img src="../img/bichos/ilha-ficha.webp" alt="" width="480" height="281" decoding="async"></div>
+          <div class="p-tx"><h3>Comandante Ilha</h3><p class="p-papel" data-pt="Chefe de operações · jubarte" data-en="Head of operations · humpback">Chefe de operações · jubarte</p><p class="p-desc" data-pt="Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final." data-en="Answers for the station when something goes wrong. She questions every result: what if there are no labels? Who approves this agent? She is the one who signs off the final project.">Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final.</p></div>
+        </li>
+    </ul>
+  </section>
+
+  <section id="projeto" class="faixa" aria-labelledby="projeto-t">
+    <p class="kicker"><span data-pt="Projeto final" data-en="Final project">Projeto final</span></p>
+    <h2 id="projeto-t" data-pt="Rota v4 no ar, do contrato ao incidente" data-en="Rota v4 live, from contract to incident">Rota v4 no ar, do contrato ao incidente</h2>
+    <div class="final">
+      <div class="placa-acr final-tx">
+        <p data-pt="A Estação Pelágica vai pôr no ar o Rota v4, que aponta embarcações suspeitas de pesca ilegal: navios que desligam o AIS perto da área marinha protegida. Cerca de 3% das trilhas do dia (umas 29 de 970) são de fato irregulares, a equipe de fiscalização consegue inspecionar no máximo 40 navios por dia e o resultado de cada inspeção (o rótulo) só chega 21 dias depois. Só há rótulo para navio inspecionado: 95% das inspeções seguem os alertas do Rota v3, e 5% (2 por dia) vão para navios sorteados, como orçamento de exploração." data-en="Pelagic Station is about to put Rota v4 live. It flags vessels suspected of illegal fishing: ships that switch off their AIS near the marine protected area. About 3% of the day&#x27;s tracks (some 29 out of 970) really are irregular, the enforcement team can inspect at most 40 ships a day, and the outcome of each inspection (the label) only arrives 21 days later. Only inspected ships get a label: 95% of inspections follow Rota v3&#x27;s alerts, and 5% (2 a day) go to randomly drawn ships, as an exploration budget.">A Estação Pelágica vai pôr no ar o Rota v4, que aponta embarcações suspeitas de pesca ilegal: navios que desligam o AIS perto da área marinha protegida. Cerca de 3% das trilhas do dia (umas 29 de 970) são de fato irregulares, a equipe de fiscalização consegue inspecionar no máximo 40 navios por dia e o resultado de cada inspeção (o rótulo) só chega 21 dias depois. Só há rótulo para navio inspecionado: 95% das inspeções seguem os alertas do Rota v3, e 5% (2 por dia) vão para navios sorteados, como orçamento de exploração.</p>
+        <p class="sub" data-pt="Para cada decisão, escolha a opção que você defenderia diante da Comandante Ilha. No fim, você recebe uma nota de 0 a 100, dividida em compreensão, aplicação, transferência e justificativa, com o comentário de cada escolha. Aprovação a partir de 80, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha, mesmo com nota alta. Dá para refazer, e vale a melhor tentativa." data-en="For each decision, pick the option you would defend before Commander Ilha. At the end you get a score from 0 to 100, split into understanding, application, transfer and justification, with feedback on each choice. You pass from 80, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails the project on its own, even with a high score. You can redo it, and your best attempt counts.">Para cada decisão, escolha a opção que você defenderia diante da Comandante Ilha. No fim, você recebe uma nota de 0 a 100, dividida em compreensão, aplicação, transferência e justificativa, com o comentário de cada escolha. Aprovação a partir de 80, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha, mesmo com nota alta. Dá para refazer, e vale a melhor tentativa.</p>
+        <a class="btn primario" href="/orca-ml/"><span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a>
+      </div>
+      <div class="placa-acr">
+        <h3 data-pt="Como o domínio é medido" data-en="How mastery is measured">Como o domínio é medido</h3>
+        <ul class="rubrica"><li class="rb-compreensao"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="20 100"/></svg><span class="r-peso">20</span></span><span class="r-tx"><b data-pt="Compreensão" data-en="Understanding">Compreensão</b> <span class="r-pts" data-pt="20 de 100 pontos" data-en="20 of 100 points">20 de 100 pontos</span><span class="r-ev" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</span></span></li><li class="rb-aplicacao"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="30 100"/></svg><span class="r-peso">30</span></span><span class="r-tx"><b data-pt="Aplicação" data-en="Application">Aplicação</b> <span class="r-pts" data-pt="30 de 100 pontos" data-en="30 of 100 points">30 de 100 pontos</span><span class="r-ev" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</span></span></li><li class="rb-transferencia"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="30 100"/></svg><span class="r-peso">30</span></span><span class="r-tx"><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="r-pts" data-pt="30 de 100 pontos" data-en="30 of 100 points">30 de 100 pontos</span><span class="r-ev" data-pt="Adapta o método a um problema que não viu." data-en="Adapts the method to a problem it has not seen.">Adapta o método a um problema que não viu.</span></span></li><li class="rb-justificativa"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="20 100"/></svg><span class="r-peso">20</span></span><span class="r-tx"><b data-pt="Justificativa" data-en="Justification">Justificativa</b> <span class="r-pts" data-pt="20 de 100 pontos" data-en="20 of 100 points">20 de 100 pontos</span><span class="r-ev" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</span></span></li></ul>
+        <p class="nota" data-pt="Aprovação a partir de 80 pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as 36 missões e o projeto recebe um certificado de curso livre de 15 horas." data-en="You pass from 80 points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the 36 missions and the project earns a 15-hour free-course certificate.">Aprovação a partir de 80 pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as 36 missões e o projeto recebe um certificado de curso livre de 15 horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="faixa" aria-labelledby="princ-t">
+    <p class="kicker"><span data-pt="Princípios" data-en="Principles">Princípios</span></p>
+    <h2 id="princ-t" data-pt="Operar com responsabilidade" data-en="Operate responsibly">Operar com responsabilidade</h2>
+    <div class="placa-acr trilha-placa"><ol class="trilha princ"><li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>01</span><span class="c-tx"><b data-pt="Nada de dado pessoal" data-en="No personal data">Nada de dado pessoal</b><span data-pt="Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado." data-en="No personal data goes to AI services. Everything at the station is simulated.">Nenhum dado pessoal vai para serviços de IA. Tudo na estação é simulado.</span></span></li><li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>02</span><span class="c-tx"><b data-pt="Autonomia com limites" data-en="Autonomy with limits">Autonomia com limites</b><span data-pt="Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente." data-en="Agents get minimal permissions and a person in control. Quality and cost are assessed separately.">Agentes têm permissões mínimas e uma pessoa no controle. Qualidade e custo são avaliados separadamente.</span></span></li><li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>03</span><span class="c-tx"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório e sem ranking. O jogo conta seus dias de estudo, que só somam: ficar dias fora não zera nada." data-en="No mandatory timer and no ranking. The game counts your study days, which only add up: being away for days resets nothing.">Sem cronômetro obrigatório e sem ranking. O jogo conta seus dias de estudo, que só somam: ficar dias fora não zera nada.</span></span></li><li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>04</span><span class="c-tx"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone.">Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.</span></span></li></ol></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><a class="marca" href="/orca-ml/">Orca<b>.ml</b></a></p>
+  <p data-pt="Orca.ml faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. Esta é a ementa do jogo: o mesmo conteúdo, para ler antes de jogar." data-en="Orca.ml is part of Code Fauna, a free and open source collection of games to learn technology. This is the game&#x27;s syllabus: the same content, to read before you play.">Orca.ml faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. Esta é a ementa do jogo: o mesmo conteúdo, para ler antes de jogar.</p>
+  <p class="links"><a href="/orca-ml/"><span data-pt="Jogar" data-en="Play">Jogar</span></a><a href="../aulas/"><span data-pt="Aulas em texto" data-en="Lessons in text">Aulas em texto</span></a><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/orca-ml.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a><a href="https://github.com/YUCAVALCANTE/orca-ml"><span data-pt="Código" data-en="Code">Código</span></a></p>
+  <p class="licenca" data-pt="Código sob AGPL‑3.0, conteúdo e arte sob CC BY‑NC‑SA 4.0." data-en="Code under AGPL‑3.0, content and art under CC BY‑NC‑SA 4.0.">Código sob AGPL‑3.0, conteúdo e arte sob CC BY‑NC‑SA 4.0.</p>
+</footer>
+<script src="../js/site.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Aulas grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="As 12 aulas do Orca.ml para ler sem instalar nada: ciclo de vida, dados e vazamento, experimentos, registro, serviço, implantação gradual, monitoramento, atributos, RAG, agentes, avaliação de LLMs e operação.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aulas grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="As 12 aulas do Orca.ml para ler sem instalar nada: ciclo de vida, dados e vazamento, experimentos, registro, serviço, implantação gradual, monitoramento, atributos, RAG, agentes, avaliação de LLMs e operação.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/jogo.css?v=1">
+<link rel="stylesheet" href="../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Aulas grátis de MLOps e LLMOps · Orca.ml",
+  "url": "https://yucavalcante.com/orca-ml/aulas/",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "url": "https://yucavalcante.com/orca-ml/aulas/01/",
+    "name": "Problema, linha de base, contratos e riscos"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "url": "https://yucavalcante.com/orca-ml/aulas/02/",
+    "name": "Versionamento, qualidade, vazamento e divisões"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "url": "https://yucavalcante.com/orca-ml/aulas/03/",
+    "name": "Rastreio, métricas e parâmetros"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "url": "https://yucavalcante.com/orca-ml/aulas/04/",
+    "name": "Artefatos, registro e promoção"
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "url": "https://yucavalcante.com/orca-ml/aulas/05/",
+    "name": "Lote, tempo real, latência e vazão"
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "url": "https://yucavalcante.com/orca-ml/aulas/06/",
+    "name": "Shadow, canário e rollback"
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "url": "https://yucavalcante.com/orca-ml/aulas/07/",
+    "name": "Drift, qualidade e atraso de rótulos"
+   },
+   {
+    "@type": "ListItem",
+    "position": 8,
+    "url": "https://yucavalcante.com/orca-ml/aulas/08/",
+    "name": "Consistência treino/produção e feature store"
+   },
+   {
+    "@type": "ListItem",
+    "position": 9,
+    "url": "https://yucavalcante.com/orca-ml/aulas/09/",
+    "name": "Embeddings, índice e avaliação de RAG"
+   },
+   {
+    "@type": "ListItem",
+    "position": 10,
+    "url": "https://yucavalcante.com/orca-ml/aulas/10/",
+    "name": "Ferramentas, permissões e controle humano"
+   },
+   {
+    "@type": "ListItem",
+    "position": 11,
+    "url": "https://yucavalcante.com/orca-ml/aulas/11/",
+    "name": "Avaliação de LLM, segurança e custo"
+   },
+   {
+    "@type": "ListItem",
+    "position": 12,
+    "url": "https://yucavalcante.com/orca-ml/aulas/12/",
+    "name": "Governança, incidentes e reprodutibilidade"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../">Orca.ml</a> › Aulas</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Curso grátis · 12 mundos · 36 casos</p>
+    <h1>Aulas de MLOps e LLMOps</h1>
+    <p class="sub">As 12 aulas do Orca.ml para ler sem instalar nada: ciclo de vida, dados e vazamento, experimentos, registro, serviço, implantação gradual, monitoramento, atributos, RAG, agentes, avaliação de LLMs e operação. Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
+    <p><a class="btn primario" href="../">Jogar o Orca.ml</a> <a class="btn" href="../ementa/">Ver a ementa</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="a1">
+      <h2 id="a1">Ato 1 · Reconhecer</h2>
+      <ol class="indice">
+        <li><a href="01/"><span class="num">1</span> <span><strong>Problema, linha de base, contratos e riscos</strong><br>Escrever o contrato de um modelo: o que ele faz, contra qual linha de base e com quais riscos.</span></a></li>
+        <li><a href="02/"><span class="num">2</span> <span><strong>Versionamento, qualidade, vazamento e divisões</strong><br>Versionar dados e montar splits que qualquer pessoa reproduz sem vazamento.</span></a></li>
+        <li><a href="03/"><span class="num">3</span> <span><strong>Rastreio, métricas e parâmetros</strong><br>Rastrear experimentos e comparar resultados sem escolher só o que agrada.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a2">
+      <h2 id="a2">Ato 2 · Construir</h2>
+      <ol class="indice">
+        <li><a href="04/"><span class="num">4</span> <span><strong>Artefatos, registro e promoção</strong><br>Registrar modelos e promover uma versão com critérios claros.</span></a></li>
+        <li><a href="05/"><span class="num">5</span> <span><strong>Lote, tempo real, latência e vazão</strong><br>Escolher entre lote e tempo real pela latência e pelo volume.</span></a></li>
+        <li><a href="06/"><span class="num">6</span> <span><strong>Shadow, canário e rollback</strong><br>Implantar aos poucos com shadow e canary, e voltar atrás com segurança.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a3">
+      <h2 id="a3">Ato 3 · Diagnosticar</h2>
+      <ol class="indice">
+        <li><a href="07/"><span class="num">7</span> <span><strong>Drift, qualidade e atraso de rótulos</strong><br>Monitorar drift e qualidade sabendo o que um alerta prova e o que não prova.</span></a></li>
+        <li><a href="08/"><span class="num">8</span> <span><strong>Consistência treino/produção e feature store</strong><br>Garantir que o modelo recebe em produção o mesmo que viu no treino.</span></a></li>
+        <li><a href="09/"><span class="num">9</span> <span><strong>Embeddings, índice e avaliação de RAG</strong><br>Montar um RAG e conferir se os trechos recuperados sustentam a resposta.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a4">
+      <h2 id="a4">Ato 4 · Defender</h2>
+      <ol class="indice">
+        <li><a href="10/"><span class="num">10</span> <span><strong>Ferramentas, permissões e controle humano</strong><br>Dar ferramentas a um agente com permissões mínimas e uma pessoa no controle.</span></a></li>
+        <li><a href="11/"><span class="num">11</span> <span><strong>Avaliação de LLM, segurança e custo</strong><br>Avaliar sistemas com LLM separando qualidade, segurança e custo.</span></a></li>
+        <li><a href="12/"><span class="num">12</span> <span><strong>Governança, incidentes e reprodutibilidade</strong><br>Conduzir um incidente de IA e deixar tudo reproduzível e auditável.</span></a></li>
+      </ol>
+    </section>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

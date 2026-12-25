@@ -1,0 +1,450 @@
+/* Orca.ml · ementa. A mesma identidade do jogo (css/jogo.css): sala de controle sob o mar, placas de acrílico gravadas
+   e acesas pela borda, teclas de alumínio, gelo e halo; âmbar só em alerta, verde só em "certo". Fontes locais em
+   css/fontes.css; posições das placas e das paradas em css/ementa-mapa.css (gerado por scripts/gerar.py).
+   Todo conteúdo aparece já visível: nenhuma animação começa transparente; o movimento é só o brilho das placas. */
+:root {
+  --mar: #06182a; --mar-2: #0a2238; --mar-3: #0f2d48; --abismo: #030d18;
+  --gelo: #dff3ff; --halo: #a9d8f0; --texto: #dff3ff; --texto-s: #b3cde0;
+  --ambar: #ffb36b; --verde: #2f8a7c; --verde-tx: #5fb5a9;
+  --alu-1: #5d6d79; --alu-2: #aebbc5; --alu-3: #dfe6eb;
+  --acr: linear-gradient(180deg, rgba(169, 216, 240, .12), rgba(169, 216, 240, .045) 60%, rgba(169, 216, 240, .07));
+  --acr-borda: rgba(169, 216, 240, .42);
+  --titulo: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --largura: 1180px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--abismo); scroll-padding-top: 16px; }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--sans); color: var(--texto); overflow-x: hidden;
+  background: radial-gradient(110% 40% at 50% -6%, rgba(28, 106, 143, .45), transparent 60%), linear-gradient(180deg, var(--mar-2), var(--mar) 30%, var(--abismo)); }
+img { max-width: 100%; height: auto; }
+a { color: var(--halo); text-underline-offset: 3px; }
+a:hover { color: var(--gelo); }
+h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 700; line-height: 1.15; margin: 0 0 .5em; color: var(--gelo); letter-spacing: .005em; overflow-wrap: anywhere; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); max-width: 30ch; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1rem; font-weight: 600; }
+p { margin: 0 0 .8em; }
+:focus-visible { outline: 3px solid var(--gelo); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(169, 216, 240, .35); }
+h4[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; margin: -1px; }
+.pular { position: absolute; left: -999px; top: 16px; z-index: 50; background: var(--gelo); color: var(--mar); padding: 10px 16px; border-radius: 4px; font-weight: 600; }
+.pular:focus { left: 24px; }
+.kicker { font: 600 .8rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--halo); margin: 0 0 8px; }
+.sub { color: var(--texto-s); max-width: 68ch; }
+.small { font-size: .92rem; color: var(--texto-s); margin: 10px 0 0; }
+.ico { width: 24px; height: 24px; }
+
+/* ---------- placa de acrílico: borda acesa, reflexo de cima e base de alumínio ---------- */
+.placa-acr { position: relative; background: var(--acr); border: 1px solid var(--acr-borda); border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(223, 243, 255, .55), inset 0 0 22px rgba(169, 216, 240, .07), 0 0 18px rgba(169, 216, 240, .08), 0 14px 30px rgba(0, 0, 0, .35);
+  padding: 22px 24px 26px; margin-bottom: 14px; }
+.placa-acr::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: -10px; height: 9px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--alu-3), var(--alu-2) 35%, var(--alu-1)); box-shadow: 0 3px 8px rgba(0, 0, 0, .5); }
+
+/* ---------- botões: teclas de alumínio; a principal acende em gelo ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 4px; cursor: pointer;
+  font: 600 1rem/1.2 var(--sans); text-decoration: none; text-align: center; color: var(--gelo);
+  background: linear-gradient(180deg, #24394b, #162a3b); border: 1px solid #6f8596; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 0 #041018; }
+.btn:hover { color: #fff; border-color: var(--halo); background: linear-gradient(180deg, #2b4558, #1b3245); }
+.btn:active { transform: translateY(1px); }
+.btn.primario { color: var(--mar); background: linear-gradient(180deg, #ecf8ff, #bfe3f6); border-color: #ecf8ff; box-shadow: 0 0 18px rgba(169, 216, 240, .45), 0 2px 0 #4f7891; }
+.btn.primario:hover { color: var(--mar); background: #fff; }
+.btn.grande { min-height: 54px; padding: 0 28px; font-size: 1.06rem; }
+.btn.mini { min-height: 40px; padding: 0 14px; font-size: .92rem; }
+.botao-icone { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--gelo); cursor: pointer; font: 600 .9rem var(--mono); }
+.botao-icone:hover { border-color: var(--acr-borda); background: rgba(169, 216, 240, .08); }
+.botao-icone svg { width: 20px; height: 20px; fill: currentColor; }
+.botao-icone[aria-pressed="true"] { border-color: var(--halo); background: rgba(169, 216, 240, .16); }
+
+/* ---------- topo: o mesmo do jogo ---------- */
+.topo { position: relative; z-index: 5; border-bottom: 1px solid rgba(169, 216, 240, .18); background: rgba(3, 13, 24, .7); }
+.topo-in { max-width: var(--largura); margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 14px; }
+.voltar-cf { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; flex: none; padding: 0 6px; color: var(--texto-s); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.voltar-cf:hover { color: var(--gelo); }
+.voltar-cf span:first-child { font-size: 1.3rem; margin-right: 2px; }
+.marca { display: inline-flex; align-items: center; min-height: 44px; font: 700 1.25rem var(--titulo); color: var(--gelo); text-decoration: none; letter-spacing: .02em; text-shadow: 0 0 12px rgba(169, 216, 240, .5); }
+.marca b { color: var(--halo); font-weight: 600; }
+.topo-nav { display: flex; gap: 2px; margin-left: 10px; }
+.topo-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 4px; color: var(--texto-s); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.topo-nav a:hover { color: var(--gelo); background: rgba(169, 216, 240, .08); }
+.topo-acoes { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.topo-acoes .btn { margin-left: 6px; }
+
+/* ---------- miolo ---------- */
+main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 24px 0; }
+.faixa { margin: 0 0 64px; scroll-margin-top: 12px; }
+.faixa > h2 { margin-bottom: 10px; }
+
+/* ---------- abertura: a sala de controle, a placa de entrada e o placar ---------- */
+.cena { margin: 0 0 22px; }
+.cena-in { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(169, 216, 240, .25); box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+.cena-fundo { display: block; width: 100%; height: auto; }
+.placa-viva { position: absolute; }
+.pv-flutua { display: grid; animation: respira 5.5s ease-in-out infinite; }
+.pv-flutua img { display: block; width: 100%; height: auto; }
+.pv-led { position: absolute; left: 50%; bottom: 3.5%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--halo); box-shadow: 0 0 6px var(--halo); animation: pisca 6s steps(1) infinite; }
+.pv-orca .pv-flutua { animation-delay: -1.8s; }
+.pv-dani .pv-flutua { animation-delay: -3.6s; }
+@keyframes respira { 0%, 100% { filter: brightness(1) drop-shadow(0 0 6px rgba(169, 216, 240, .25)); } 50% { filter: brightness(1.1) drop-shadow(0 0 12px rgba(169, 216, 240, .45)); } }
+@keyframes pisca { 0%, 92% { background: var(--halo); } 93%, 96% { background: #3f6f8a; } 97%, 100% { background: var(--halo); } }
+
+.casa-faixa { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-bottom: 56px; }
+.entrada h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0 0 4px; text-shadow: 0 0 22px rgba(169, 216, 240, .45); }
+.entrada h1 span { color: var(--halo); }
+.slogan { font: 600 1.18rem var(--titulo); color: var(--halo); margin: 0 0 12px; letter-spacing: .02em; }
+.lead { font-size: 1.06rem; max-width: 62ch; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
+.placar dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; margin: 4px 0 16px; }
+.placar dl div { border-left: 2px solid var(--acr-borda); padding-left: 12px; }
+.placar dt { font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--texto-s); order: 2; }
+.placar dd { margin: 0; font: 700 2rem/1.1 var(--titulo); color: var(--gelo); text-shadow: 0 0 14px rgba(169, 216, 240, .35); }
+.placar dl div { display: flex; flex-direction: column-reverse; }
+.placar-tx { color: var(--texto-s); margin: 0; }
+
+/* ---------- sobre ---------- */
+.sobre { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+.sobre h2 { font-size: 1.3rem; }
+.sobre-txt { font-size: 1.08rem; }
+.sobre dl { margin: 0; display: grid; gap: 14px; }
+.sobre dt { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); }
+.sobre dd { margin: 2px 0 0; color: var(--texto); }
+
+/* ---------- a jornada: a descida gravada com as paradas ---------- */
+.atos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 16px 0 16px; padding: 0; }
+.atos li { font-size: .95rem; }
+.atos b { font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--halo); margin-right: 4px; }
+.atos-n { color: var(--texto-s); font-size: .86rem; margin-left: 4px; }
+.descida { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(169, 216, 240, .28);
+  box-shadow: inset 0 1px 0 rgba(223, 243, 255, .35), 0 20px 50px rgba(0, 0, 0, .4); background: var(--mar-2); }
+.descida-fundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.paradas { list-style: none; margin: 0; padding: 0; }
+.parada { position: absolute; width: 190px; transform: translate(-50%, -22px); }
+.parada .no, .parada a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+  text-align: center; text-decoration: none; color: var(--texto); font: inherit; }
+.pd-no { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mar); border: 2px solid var(--halo); flex: none;
+  box-shadow: 0 0 0 4px rgba(6, 24, 42, .75), 0 0 16px rgba(169, 216, 240, .55); color: var(--gelo); font: 700 .95rem var(--mono); }
+.pd-no .ico { width: 24px; height: 24px; }
+.pd-tx { display: grid; gap: 1px; padding: 2px 4px; line-height: 1.25; text-shadow: 0 0 4px #06182a, 0 0 8px #06182a, 0 0 2px #000, 0 1px 3px #000; }
+.pd-nome { font: 700 .98rem var(--titulo); color: var(--gelo); letter-spacing: .02em; text-shadow: 0 0 10px rgba(169, 216, 240, .55), 0 0 4px #06182a, 0 1px 3px #000; }
+.pd-tema { font-size: .8rem; color: #c7dbea; }
+.parada .no:hover .pd-nome, .parada a:hover .pd-nome { text-decoration: underline; text-underline-offset: 3px; }
+.parada .no:hover .pd-no { background: var(--mar-3); }
+.parada .no[aria-pressed="true"] .pd-no { background: var(--gelo); color: var(--mar); box-shadow: 0 0 0 4px rgba(6, 24, 42, .75), 0 0 24px rgba(223, 243, 255, .8); }
+.parada .no[aria-pressed="true"] .pd-nome { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.parada.projeto { width: 200px; }
+.parada.projeto .pd-no { width: 52px; height: 52px; color: var(--halo); }
+
+/* a placa do mundo aberto, embaixo do mapa */
+.placa { display: grid; grid-template-columns: 136px minmax(0, 1fr); column-gap: 24px; margin-top: 24px; }
+.placa-retrato { grid-row: 1 / span 20; width: 136px; border-radius: 4px; border: 1px solid var(--acr-borda); background: rgba(3, 13, 24, .6); box-shadow: inset 0 1px 0 rgba(223, 243, 255, .5), 0 0 14px rgba(169, 216, 240, .15); }
+.m-det { grid-column: 2; }
+.m-det[hidden] { display: none; }
+.m-ato { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); margin: 0 0 6px; }
+.m-det h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.m-num { color: var(--halo); font-weight: 600; margin-right: 6px; }
+.m-tema { color: var(--texto-s); font-size: 1.04rem; }
+.m-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+.m-bloco { margin: 0; }
+.m-bloco b, .m-rot { display: block; font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); margin: 0 0 4px; }
+.m-missoes { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.m-missoes li { display: flex; gap: 10px; align-items: baseline; }
+.m-id { font: 600 .82rem var(--mono); color: var(--halo); border: 1px solid var(--acr-borda); border-radius: 3px; padding: 0 6px; flex: none; }
+.m-aula { margin: 0; }
+.m-aula a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
+.placa-nav { grid-column: 2; display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.placa-conta { font: 600 .9rem var(--mono); color: var(--texto-s); }
+.placa-conta b { color: var(--gelo); }
+
+/* ---------- missão: ciclo e a missão de exemplo ---------- */
+.trilha-placa { margin: 18px 0 28px; padding: 26px 24px 24px; }
+.trilha { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 18px; position: relative; }
+.princ { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trilha li { position: relative; display: grid; align-content: start; gap: 10px; }
+.c-n { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mar); border: 2px solid var(--halo);
+  box-shadow: 0 0 0 4px rgba(6, 24, 42, .75), 0 0 16px rgba(169, 216, 240, .5); font: 700 .9rem var(--mono); color: var(--gelo); }
+.c-tx { display: grid; gap: 4px; }
+.trilha b { font: 700 1.05rem var(--titulo); color: var(--gelo); text-shadow: 0 0 10px rgba(169, 216, 240, .45); }
+.c-tx span { color: var(--texto); font-size: .95rem; }
+
+/* "Como funciona uma missão": um corte do convés com seis postos. Sem viga no teto: um console de pé por posto
+   (tela gravada com o número, pedestal de alumínio) e o piso de chapa rebitada correndo de um posto ao outro, tudo dentro da placa */
+.trilha.ciclo { gap: 0 14px; padding-top: 6px; }
+.ciclo li { padding-top: 0; gap: 0; }
+.posto { display: grid; justify-items: center; width: 100%; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 0 6px; }
+.posto-tela { display: grid; place-items: center; width: 78px; height: 52px; border-radius: 6px; font: 700 1.05rem var(--mono); font-style: normal; color: var(--gelo);
+  text-shadow: 0 0 8px var(--halo); background: radial-gradient(90% 80% at 50% 40%, rgba(28, 106, 143, .55), #071b2e 80%);
+  box-shadow: inset 0 0 0 2px rgba(223, 243, 255, .55), inset 0 0 14px rgba(169, 216, 240, .3), 0 0 0 4px #2a343d, 0 0 0 5px #9aa7b1, 0 0 18px rgba(169, 216, 240, .35); }
+.posto-pe { display: block; width: 46px; height: 26px; margin-top: 5px; clip-path: polygon(38% 0, 62% 0, 62% 55%, 100% 100%, 0 100%, 38% 55%);
+  background: linear-gradient(90deg, #4a5761, #cfd8df 45%, #7f8c97 70%, #2a343d); }
+/* o piso: chapa de alumínio com rebites, de ponta a ponta do posto e emendada com o vizinho (fecha nas bordas da placa) */
+.ciclo .posto::after { content: ""; display: block; width: calc(100% + 14px); height: 10px; margin: 0 -7px; border-radius: 2px;
+  background: radial-gradient(circle, #f4f8fa 0 1.5px, transparent 2px) 6px 0 / 26px 10px repeat-x, linear-gradient(180deg, #b9c4cd, #6b7883 55%, #2a343d);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .45); }
+.ciclo li:first-child .posto::after { margin-left: 0; width: calc(100% + 7px); border-radius: 4px 2px 2px 4px; }
+.ciclo li:last-child .posto::after { margin-right: 0; width: calc(100% + 7px); border-radius: 2px 4px 4px 2px; }
+.ciclo .c-tx { padding: 10px 2px 0; text-align: center; }
+
+/* "Operar com responsabilidade": placas de regra penduradas por dois cabos numa viga de alumínio, cada uma com a lâmpada acesa */
+.trilha.princ { padding-top: 24px; gap: 0 22px; }
+.princ::before { content: ""; position: absolute; left: -10px; right: -10px; top: 0; height: 14px; border-radius: 3px;
+  background: radial-gradient(circle at 12px 7px, #f4f8fa 0 2px, transparent 2.5px) 0 0 / 60px 14px repeat-x, linear-gradient(180deg, #e3eaef, #9aa7b1 40%, #4a5761 90%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .55); }
+.princ li { padding: 16px 18px 18px 34px; border-radius: 4px;
+  background: repeating-linear-gradient(180deg, rgba(223, 243, 255, .6) 0 2px, transparent 2px 6px) 12px 16px / 8px calc(100% - 32px) no-repeat,
+    linear-gradient(180deg, rgba(169, 216, 240, .15), rgba(169, 216, 240, .05));
+  box-shadow: inset 0 2px 0 rgba(223, 243, 255, .75), inset 0 0 0 1px rgba(169, 216, 240, .35), 0 12px 22px rgba(0, 0, 0, .35); }
+/* as abas de encaixe: alumínio com ranhuras, entram na fenda do trilho */
+.princ li::before, .princ li::after { content: ""; position: absolute; top: -16px; width: 24px; height: 18px; border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(90deg, rgba(42, 52, 61, .85) 0 2px, transparent 2px 5px) 4px 3px / 16px 11px no-repeat, linear-gradient(180deg, #e3eaef, #9aa7b1 50%, #5d6d79);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .5); }
+.princ li::before { left: 22%; }
+.princ li::after { right: 22%; }
+.princ .regra-n { display: flex; align-items: center; gap: 8px; width: auto; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font: 700 .9rem var(--mono); letter-spacing: .08em; color: var(--halo); }
+.regra-led { width: 10px; height: 10px; border-radius: 50%; background: var(--gelo); box-shadow: 0 0 8px 2px var(--halo); }
+
+/* "Experimente uma missão": as respostas são lâminas encaixadas num trilho de alumínio, como no jogo */
+.pg-ops { position: relative; padding-left: 26px; gap: 12px; }
+.pg-ops::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 12px; border-radius: 3px; background: linear-gradient(90deg, #2a343d, #7f8c97 30%, #b9c4cd 50%, #55626d 80%, #2a343d); box-shadow: 0 4px 10px rgba(0, 0, 0, .5); }
+.pg-quem { margin: 0 0 2px; font: 600 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--halo); }
+
+.pg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
+.pg-topo, .pg-fala, .pg-fim { grid-column: 1 / -1; }
+.pg-topo h3 { font-size: 1.45rem; }
+.pg-convite { color: var(--texto); max-width: 70ch; margin: 0; }
+.pg-fala { display: flex; align-items: center; gap: 14px; }
+.mini-placa { display: block; flex: none; width: 104px; padding: 4px 4px 0; border-radius: 4px; border: 1px solid var(--acr-borda); background: rgba(3, 13, 24, .6);
+  box-shadow: inset 0 1px 0 rgba(223, 243, 255, .5), 0 0 14px rgba(169, 216, 240, .15); border-bottom: 5px solid var(--alu-2); }
+.mini-placa img { display: block; width: 100%; height: auto; }
+.pg-balao { position: relative; flex: 1; padding: 12px 16px; border-radius: 6px; background: rgba(6, 24, 42, .9); border: 1px solid var(--acr-borda); box-shadow: 0 0 14px rgba(169, 216, 240, .12); }
+/* a ponta do balão, virada para a Orca */
+.pg-balao::before { content: ""; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: rgba(6, 24, 42, .98);
+  border-left: 1px solid var(--acr-borda); border-bottom: 1px solid var(--acr-borda); transform: rotate(45deg); }
+.pg-balao p { margin: 0; }
+.pg-rodada { display: contents; }
+.pg-rodada[hidden] { display: none; }
+.pg-tela { padding: 14px; border-radius: 6px; background: rgba(3, 13, 24, .75); border: 1px solid rgba(169, 216, 240, .3); }
+.pg-aviso { font: 600 .74rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--gelo); margin: 0 0 8px; }
+.pg-arte svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+.pg-situacao { margin: 12px 0 0; }
+.pg-escolha h4 { font-size: 1.1rem; }
+.pg-conta { display: block; font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); margin-bottom: 2px; }
+.pg-ops { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.pg-op { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 10px; width: 100%; min-height: 52px; padding: 13px 16px 13px 10px; text-align: left; border: 0; border-radius: 0 6px 6px 0; cursor: pointer;
+  font: 500 1rem/1.4 var(--sans); color: var(--gelo);
+  background: linear-gradient(90deg, rgba(169, 216, 240, .16), rgba(169, 216, 240, .05) 30%, rgba(169, 216, 240, .03));
+  box-shadow: inset 2px 0 0 rgba(223, 243, 255, .85), inset 0 0 0 1px rgba(223, 243, 255, .22), 0 8px 18px rgba(0, 0, 0, .25); }
+.pg-op::before { content: ""; grid-row: 1 / span 3; align-self: start; justify-self: center; width: 12px; height: 34px; border-radius: 3px;
+  background: repeating-linear-gradient(180deg, rgba(223, 243, 255, .5) 0 2px, transparent 2px 6px); }
+.pg-op::after { content: ""; position: absolute; left: -16px; top: 50%; width: 16px; height: 18px; margin-top: -9px; border-radius: 2px 0 0 2px; background: linear-gradient(#cfd8df, #7f8c97); box-shadow: inset 0 1px 0 #fff; }
+.pg-op > * { grid-column: 2; }
+.pg-op:hover { box-shadow: inset 3px 0 0 #fff, inset 0 0 0 1px rgba(223, 243, 255, .5), 0 8px 18px rgba(0, 0, 0, .25); }
+.pg-op[aria-disabled="true"] { cursor: default; opacity: .8; }
+.pg-op.errada { opacity: 1; background: linear-gradient(90deg, rgba(15, 45, 72, .95), rgba(10, 34, 56, .9)); box-shadow: inset 4px 0 0 var(--ambar), inset 0 0 0 2px var(--ambar); }
+.pg-op.errada::before { background: repeating-linear-gradient(180deg, var(--ambar) 0 2px, transparent 2px 6px); }
+.pg-op.certa { opacity: 1; background: linear-gradient(90deg, rgba(47, 138, 124, .24), rgba(47, 138, 124, .06) 50%); box-shadow: inset 4px 0 0 var(--verde), inset 0 0 0 2px var(--verde); }
+.pg-op.certa::before { background: repeating-linear-gradient(180deg, var(--verde) 0 2px, transparent 2px 6px); filter: drop-shadow(0 0 4px var(--verde)); }
+.pg-marca { font: 600 .76rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--verde-tx); }
+.pg-porque { font-size: .93rem; color: var(--texto); }
+.pg-fim { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 6px; border: 1px solid var(--verde); background: rgba(47, 138, 124, .07); }
+.pg-fim[hidden] { display: none; }
+.pg-mais { grid-column: 1 / -1; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid rgba(169, 216, 240, .25); }
+.pg-mais summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 600 1rem var(--titulo); color: var(--gelo); }
+.pg-mais summary::-webkit-details-marker { display: none; }
+.pg-mais summary::after { content: "+"; margin-left: auto; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--acr-borda); border-radius: 50%; font: 600 1rem var(--mono); color: var(--halo); }
+.pg-mais[open] summary::after { content: "−"; }
+.demo-linha { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.demo-linha h4 { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--halo); }
+.demo-linha .ok h4 { color: var(--verde-tx); }
+.demo-linha p { margin: 0; font-size: .96rem; }
+
+/* ---------- personagens: as placas do jogo ---------- */
+.pers { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.pers li { display: grid; grid-template-rows: 230px 1fr; border-radius: 6px; overflow: hidden; background: var(--acr); border: 1px solid var(--acr-borda); box-shadow: inset 0 1px 0 rgba(223, 243, 255, .55), 0 0 18px rgba(169, 216, 240, .08), 0 14px 30px rgba(0, 0, 0, .35); }
+.p-placa { display: flex; align-items: flex-start; justify-content: center; height: 230px; padding: 14px 14px 0; background: radial-gradient(80% 70% at 50% 100%, rgba(28, 106, 143, .45), transparent 70%); }
+.p-placa img { width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: top; filter: drop-shadow(0 0 10px rgba(169, 216, 240, .3)); }
+.p-tx { padding: 16px 20px 20px; border-top: 1px solid rgba(169, 216, 240, .25); }
+.p-tx h3 { margin-bottom: 2px; font-size: 1.3rem; }
+.p-papel { font: 600 .82rem/1.45 var(--mono); color: var(--halo); letter-spacing: .03em; margin-bottom: 10px; }
+.p-desc { margin: 0; }
+
+/* ---------- projeto final ---------- */
+.final { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: stretch; margin-top: 16px; }
+.final-tx .btn { margin-top: 6px; }
+.rubrica { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 14px; }
+/* o peso de cada dimensão num mostrador redondo: o arco aceso é o próprio peso (20% = um quinto da volta) */
+.rubrica li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; }
+.r-medidor { position: relative; display: grid; place-items: center; width: 56px; height: 56px; }
+.r-anel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.r-fundo { fill: rgba(3, 13, 24, .6); stroke: rgba(169, 216, 240, .22); stroke-width: 4; }
+.r-arco { fill: none; stroke: var(--gelo); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(169, 216, 240, .9)); }
+.r-peso { position: relative; font: 700 .95rem var(--mono); color: var(--gelo); }
+.r-pts { font: 600 .78rem var(--mono); letter-spacing: .04em; color: var(--halo); }
+.r-tx { display: grid; gap: 2px; }
+.r-tx b { font-weight: 600; color: var(--gelo); }
+.r-ev { display: block; font-size: .94rem; color: var(--texto-s); }
+.nota { margin: 0; padding-top: 12px; border-top: 1px solid rgba(169, 216, 240, .25); font-size: .95rem; }
+
+/* ---------- rodapé ---------- */
+.rodape { max-width: var(--largura); margin: 0 auto; padding: 18px 24px 30px; border-top: 1px solid rgba(169, 216, 240, .18); color: var(--texto-s); font-size: .92rem; }
+.rodape p { margin: 0 0 6px; }
+.rodape .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.rodape .links a { display: inline-flex; align-items: center; min-height: 32px; }
+.licenca { font-size: .86rem; }
+
+/* ---------- pausa ---------- */
+[data-movimento="parado"] *, [data-movimento="parado"] *::before, [data-movimento="parado"] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1060px) {
+  .topo-nav { display: none; }
+  /* a viga fica de pé (placas numa coluna); os postos do convés ficam em 3 colunas, cada fileira com o seu piso */
+  .trilha, .trilha.princ { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .trilha.ciclo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 0; }
+  .ciclo .posto::after { width: 100%; margin: 0; border-radius: 2px; }
+  .trilha.princ { padding: 0 0 0 36px; }
+  .princ::before { left: 0; right: auto; top: -10px; bottom: -10px; width: 14px; height: auto; background: linear-gradient(90deg, #e3eaef, #9aa7b1 40%, #4a5761 90%); }
+  .princ li::before, .princ li::after { top: auto; left: -24px; right: auto; width: 26px; height: 20px; border-radius: 2px 0 0 2px;
+    background: repeating-linear-gradient(180deg, rgba(42, 52, 61, .85) 0 2px, transparent 2px 5px) 4px 4px / 14px 12px no-repeat, linear-gradient(90deg, #e3eaef, #9aa7b1 50%, #5d6d79); }
+  .princ li::before { top: 18px; }
+  .princ li::after { bottom: 18px; }
+  .parada { width: 150px; }
+  .pd-tema { display: none; }
+}
+@media (max-width: 900px) {
+  .casa-faixa, .sobre, .final { grid-template-columns: minmax(0, 1fr); }
+  .descida { max-width: 560px; margin: 0 auto; }
+  .parada, .parada.projeto { max-width: none; transform: translate(-22px, -22px); }
+  .parada .no, .parada a { flex-direction: row; align-items: flex-start; text-align: left; gap: 12px; }
+  .pd-tx { flex: 1 1 0; min-width: 0; padding-top: 0; }
+  .parada.projeto { transform: translate(-26px, -26px); }
+  .pd-tema { display: block; }
+  .pers { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .pg { grid-template-columns: minmax(0, 1fr); }
+  .demo-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  main { padding: 0 16px; }
+  .topo-in { padding: 6px 12px; gap: 8px; }
+  .cena { margin: 0 -16px 16px; }
+  .cena-in { border-radius: 0; border-left: 0; border-right: 0; }
+  .na-cena.so-desktop { display: none; }
+  .placa-acr { padding: 18px 18px 22px; }
+  .faixa { margin-bottom: 52px; }
+  .placa { grid-template-columns: minmax(0, 1fr); }
+  .placa-retrato { display: none; }
+  .m-det, .placa-nav { grid-column: 1; }
+  .m-col { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .placa-nav { justify-content: space-between; }
+}
+@media (max-width: 480px) {
+  .vt { display: none; }
+  .topo-in { padding: 6px 8px; gap: 4px; }
+  .topo-acoes { gap: 0; }
+  .topo-acoes .botao-icone { min-width: 40px; padding: 0 4px; }
+  .acoes .btn { width: 100%; }
+  .demo-linha { grid-template-columns: minmax(0, 1fr); }
+  .mini-placa { width: 76px; }
+  .placar dd { font-size: 1.7rem; }
+  .pd-nome { font-size: .92rem; }
+  .pd-tema { font-size: .78rem; }
+  .placa-nav .btn { padding: 0 12px; }
+  .pers li { grid-template-rows: auto 1fr; }
+  .p-placa { height: auto; }
+}
+@media (max-width: 560px) {
+  /* no celular estreito, dois postos por fileira para o texto respirar */
+  .trilha.ciclo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* a certeza: a mesma corrediça de três posições do jogo (pílula com traços), não abas */
+.certeza { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 14px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px dashed rgba(169, 216, 240, .35); }
+.cz-rot { margin: 0; font: 600 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--halo); }
+.cz-chave { position: relative; display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 22px; min-width: 396px;
+  background: linear-gradient(180deg, #071726, #0d2536); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(223, 243, 255, .22), 0 1px 0 rgba(255, 255, 255, .08); }
+.cz-chave::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 18px; opacity: 0; transition: transform .22s ease, opacity .2s;
+  background: linear-gradient(180deg, #eef3f6, #aebbc5 45%, #6c7a85); box-shadow: 0 2px 6px rgba(0, 0, 0, .6), inset 0 1px 0 #fff; }
+.cz-chave:has(.cz:nth-child(1) input:checked)::before { opacity: 1; transform: translateX(0); }
+.cz-chave:has(.cz:nth-child(2) input:checked)::before { opacity: 1; transform: translateX(100%); }
+.cz-chave:has(.cz:nth-child(3) input:checked)::before { opacity: 1; transform: translateX(200%); }
+.certeza .cz { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 6px; border-radius: 18px; cursor: pointer;
+  white-space: nowrap; text-align: center; font-size: .92rem; font-weight: 500; color: var(--texto-s); }
+.certeza .cz:has(input:checked) { color: var(--mar); font-weight: 700; }
+.certeza .cz::after { content: ""; position: absolute; top: -9px; left: 50%; width: 1px; height: 5px; background: rgba(223, 243, 255, .45); }
+.certeza .cz:has(input:focus-visible) { outline: 3px solid var(--gelo); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cz-chave::before { transition: none; } }
+@media (max-width: 460px) { .cz-chave { min-width: 0; width: 100%; } .certeza .cz { font-size: .84rem; padding: 0 2px; } }
+
+/* botão de pausar: ícone + rótulo curto visível (rodada 7) */
+.botao-icone { grid-auto-flow: column; gap: 6px; }
+.bi-rot { font: 600 .78rem var(--mono); letter-spacing: .04em; }
+@media (max-width: 400px) { .bi-rot { display: none; } }
+/* cargos dos personagens com altura de duas linhas: os três textos começam na mesma altura */
+.p-papel { min-height: calc(2 * 1.45em); }
+/* rodada 8: as três placas no mesmo suporte, com a base de alumínio na mesma linha (a da Ilha é mais baixa, mas pousa no mesmo lugar) */
+.p-placa { align-items: flex-end; padding: 14px 14px 12px; }
+.p-placa img { object-position: bottom; }
+/* cargos curtos, numa linha só nos três cartões */
+.p-papel { min-height: 0; }
+/* o painel "No jogo" acompanha a altura do cartão da entrada */
+@media (min-width: 761px) {
+  .casa-faixa { align-items: stretch; }
+  .casa-faixa .placar { display: flex; flex-direction: column; }
+  .casa-faixa .placar .placar-tx { margin-top: auto; }
+}
+/* título do convés: o nome como título e "Convés 01 · mundo 1" como sobretítulo pequeno, como no jogo */
+.m-num { display: block; margin: 0 0 2px; font: 600 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+/* rodada 9: as três placas com o mesmo topo, a mesma altura e a mesma base de alumínio (a base de cada imagem fica escondida) */
+.pers { --p-alt: 150px; }
+.p-placa { align-items: flex-end; padding: 18px 14px 14px; }
+.p-suporte { display: inline-grid; justify-items: stretch; max-width: 100%; }
+.p-moldura { display: block; height: var(--p-alt); overflow: hidden; }
+.p-moldura img { display: block; width: auto; max-width: none; object-fit: fill; }
+.p-base { display: block; height: 9px; margin: 0 -4px; border-radius: 2px; background: linear-gradient(180deg, #dfe6eb, #a9b6c0 35%, #55626d 80%, #2a333b); box-shadow: 0 0 10px rgba(169, 216, 240, .25), 0 4px 8px rgba(0, 0, 0, .55); }
+@media (max-width: 760px) { .pers { --p-alt: 130px; } }
+@media (max-width: 400px) { .pers { --p-alt: 112px; } }
+/* painel "No jogo": o parágrafo logo abaixo da grade de números; o bloco todo centrado na altura do cartão ao lado (sem buraco no meio) */
+@media (min-width: 761px) {
+  .casa-faixa .placar { justify-content: center; }
+  .casa-faixa .placar .placar-tx { margin-top: 14px; }
+}
+/* "Minha certeza": sem os tracinhos soltos acima da chave, igual ao jogo */
+.certeza .cz::after { content: none; display: none; }
+/* textos sem palavra órfã na última linha (títulos das missões, legendas do mapa) */
+body { text-wrap: pretty; }
+@media (max-width: 900px) { .parada.projeto .pd-tx { margin-left: -4px; } }
+/* a mesma letra das descrições do mapa do jogo, para cada parada quebrar a linha no mesmo lugar */
+@media (min-width: 761px) { .descida .pd-tema { font-size: .84rem; } }
+/* rodada 10: "No jogo" com o rótulo no topo (alinhado ao do cartão ao lado) e o conteúdo centrado no espaço que sobra */
+@media (min-width: 761px) {
+  .casa-faixa .placar { justify-content: flex-start; }
+  .casa-faixa .placar > dl { margin-top: auto; }
+  .casa-faixa .placar .placar-tx { margin-bottom: auto; }
+}
+/* rodada 10: as três personagens em placas do MESMO tamanho (img/bichos/*-ficha.webp, já com a base de alumínio) */
+.p-placa.p-ficha { display: block; height: auto; padding: 14px 14px 8px; }
+.p-placa.p-ficha img { display: block; width: 100%; height: auto; max-width: 340px; margin: 0 auto; }
+/* mapa no celular: a mesma coluna de texto no jogo e na ementa (as descrições quebram igual nos dois) */
+@media (max-width: 760px) { .parada .pd-nome { font-size: .92rem; } .parada .pd-tema { font-size: .78rem; max-width: 210px; } }
+/* rodada 11: rótulos dos gráficos da missão de exemplo legíveis no celular (≈12 px na tela) */
+@media (max-width: 760px) { .pg-arte svg text[data-pt] { font-size: 18px; } }
+/* a nota do domínio corre como texto normal (sem quebras "equilibradas" que parecem forçadas) */
+.nota { text-wrap: wrap; }
+.licenca { overflow-wrap: normal; }
+/* rodada 11: "No jogo" ocupa a altura toda: a grade de números cresce (linhas espaçadas por igual) e o texto fecha embaixo */
+@media (min-width: 761px) {
+  .casa-faixa .placar > dl { flex: 1 1 auto; margin: 14px 0 16px; align-content: space-evenly; }
+  .casa-faixa .placar .placar-tx { margin: 0; }
+}
+/* "Minha certeza" igual ao jogo: antes da escolha, "· escolha uma" junto do nome */
+.certeza:not(:has(input:checked)) .cz-rot::after { content: " · escolha uma"; color: var(--texto-s, #a9c3d4); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " · pick one"; }
+/* rodada 13: no celular o "Para quem é" vem logo abaixo do texto; botões de passo desligados nas pontas */
+@media (max-width: 880px) { .sobre { gap: 14px; } .sobre-txt { margin-bottom: 0; } }
+.btn[disabled], .btn:disabled { opacity: .4; cursor: default; pointer-events: none; }

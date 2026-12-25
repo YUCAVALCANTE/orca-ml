@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Avaliação de LLM, segurança e custo: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Convés 11 do Orca.ml: Avaliar sistemas com LLM separando qualidade, segurança e custo. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/11/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Avaliação de LLM, segurança e custo: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Convés 11 do Orca.ml: Avaliar sistemas com LLM separando qualidade, segurança e custo. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/11/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Avaliação de LLM, segurança e custo",
+  "description": "Convés 11 do Orca.ml: Avaliar sistemas com LLM separando qualidade, segurança e custo. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/11/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Conjunto de ouro",
+   "Fidelidade",
+   "Regressão",
+   "LLM como juiz",
+   "Viés de posição",
+   "Roteamento",
+   "Fatia",
+   "Portão de qualidade"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Avaliação de LLM, segurança e custo",
+    "item": "https://yucavalcante.com/orca-ml/aulas/11/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Convés 11</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Convés 11 · <span lang="en">Evaluate</span></p>
+    <h1>Avaliação de LLM, segurança e custo</h1>
+    <p class="sub">Comparar respostas e falhas. Ao final, você vai saber: avaliar sistemas com LLM separando qualidade, segurança e custo.</p>
+    <p><a class="btn primario" href="../../#/mundo/11">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 11.1</p>
+      <h2 id="c0">Um conjunto de avaliação que merece confiança</h2>
+      <p class="caso">A Dani trocou o prompt do Farol e mandou dez perguntas no chat. “Ficou bem melhor!”, ela comemora. A Orca abre o painel: o Farol responde 3.000 perguntas por dia, de mergulhadores, técnicos e da enfermaria. Dez perguntas da Dani dizem pouco sobre isso.</p>
+      <h3>A ideia</h3>
+      <p>Avaliar um sistema com LLM começa por um <strong>conjunto de avaliação versionado</strong>, como código: perguntas <strong>reais</strong> amostradas da produção (sem dados pessoais), casos <strong>difíceis</strong>, casos <strong>adversariais</strong> e uma pasta de <strong>regressões</strong>, onde entra cada erro que já virou incidente. Cada caso tem o que se espera: uma resposta de referência, os trechos de manual que precisam sustentá-la, ou a <strong>recusa</strong> correta quando a resposta não está nos manuais. A métrica depende da tarefa: <strong>exatidão</strong> contra a referência, <strong>fidelidade</strong> ao contexto recuperado, <strong>recusa correta</strong>. O próprio conjunto precisa de cuidado: rótulos conferidos por duas pessoas com a <strong>concordância</strong> medida, renovação periódica para não virar decoreba de prompt (casos que vazam para exemplos do prompt deixam de medir), e <strong>um mínimo de casos por fatia</strong>, senão a fatia não diz nada.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Conjunto de ouro</dt><dd>Casos com a resposta esperada conferida por gente, usados para comparar versões.</dd></div>
+          <div><dt>Fidelidade</dt><dd>A resposta afirma só o que os trechos recuperados sustentam.</dd></div>
+          <div><dt>Regressão</dt><dd>Algo que funcionava e voltou a falhar depois de uma mudança.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Avaliar é ter um <strong>conjunto versionado</strong> (real, difícil, adversarial, regressões), com a métrica certa para cada tarefa, incluindo a <strong>recusa correta</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> An evaluation set worth trusting. Evaluating means having a <strong>versioned set</strong> (real, hard, adversarial, regressions), with the right metric for each task, including <strong>correct refusal</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 11.2</p>
+      <h2 id="c1">O juiz, a régua e a conta</h2>
+      <p class="caso">Corrigir 3.000 respostas por dia à mão é impossível, então a equipe usa outro modelo como <strong>juiz</strong>. A Comandante Ilha desconfia: “Quem fiscaliza o fiscal? E quanto custa essa brincadeira por mês?”</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>LLM como juiz</strong> é um instrumento de medida e precisa de <strong>calibração</strong>: compare as notas dele com rótulos de pessoas num conjunto pequeno e meça a concordância antes de confiar. Juízes têm vieses conhecidos: preferem a resposta <strong>mais longa</strong> e tendem a favorecer <strong>uma das posições</strong> (frequentemente a primeira, mas a direção varia de modelo para modelo); por isso se alterna a ordem e se pede critério explícito. Concordância se mede descontando o acaso (<strong>kappa de Cohen</strong>), e diferença entre versões se testa: 4 pontos em 200 casos podem ser ruído. Trocar o modelo ou o prompt do juiz <strong>muda a régua</strong>: o juiz também é versionado. E qualidade não vem sozinha: <strong>custo</strong> e <strong>latência</strong> por resposta entram na mesma decisão.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>LLM como juiz</dt><dd>Um modelo de linguagem que dá nota a respostas de outro, seguindo um critério escrito.</dd></div>
+          <div><dt>Viés de posição</dt><dd>O juiz tende a preferir uma posição (muitas vezes a primeira), seja qual for a resposta que está nela.</dd></div>
+          <div><dt>Roteamento</dt><dd>Mandar cada pergunta para o modelo mais barato que dá conta dela.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> O juiz é um instrumento: <strong>calibre por fatia</strong>, alterne a ordem, versione-o, e decida qualidade junto com <strong>custo e latência</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The judge, the ruler and the bill. The judge is an instrument: <strong>calibrate per slice</strong>, alternate the order, version it, and decide quality together with <strong>cost and latency</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 11.3</p>
+      <h2 id="c2">Incidente: a média subiu, a enfermaria caiu</h2>
+      <p class="caso">A Dani publicou o Farol 4.2 com festa: <strong>+3 pontos</strong> no conjunto de ouro. Dois dias depois, a enfermaria reclama que o Farol passou a responder dosagens com unidade errada. O painel de avaliação está todo verde.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>média melhor pode esconder uma fatia pior</strong>: se a fatia é pequena, a queda dela some no total. Por isso, toda avaliação de versão mostra os resultados <strong>por fatia</strong>, e fatias críticas (saúde, segurança, dinheiro) têm <strong>portão próprio</strong>. Com poucos casos, esse portão não pode ser “não caiu nada” (40 casos oscilam vários pontos por acaso): usa-se <strong>não inferioridade</strong> (não piorar mais que uma margem, com um número mínimo de casos) e, para o que não admite erro, <strong>asserções determinísticas</strong> de tolerância zero, como dose e unidade. Além disso, mudanças de fornecedor ou de versão do modelo mudam formatos de resposta: o modelo fica <strong>fixado num snapshot</strong> com data, nunca num apelido como “latest”, e toda troca passa pela avaliação inteira.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Fatia</dt><dd>Um subconjunto dos casos com algo em comum, como as perguntas da enfermaria.</dd></div>
+          <div><dt>Portão de qualidade</dt><dd>Uma condição que bloqueia a publicação se não for cumprida.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Média melhor pode esconder fatia pior: avalie <strong>por fatia</strong>, dê <strong>portão próprio</strong> às críticas e compare valores com unidade por <strong>estrutura</strong>, não por similaridade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the average rose, the infirmary fell. A better average can hide a worse slice: evaluate <strong>per slice</strong>, give critical ones <strong>their own gate</strong> and compare values with units by <strong>structure</strong>, not similarity.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Convés 10</a> <a href="../12/">Convés 12 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

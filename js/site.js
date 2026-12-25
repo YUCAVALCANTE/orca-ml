@@ -1,5 +1,5 @@
-// Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos, painel animado e revelação ao rolar.
-// Mesmo código em todos os sites de ementa da Code Fauna; a identidade de cada jogo fica em css/tema.css.
+// Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos e a missão de exemplo.
+// O conteúdo já vem visível no HTML; este código só troca o idioma, abre um mundo por vez e roda a missão.
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -16,13 +16,21 @@
     idioma = l === 'en' ? 'en' : 'pt';
     raiz.lang = idioma === 'en' ? 'en' : 'pt-BR';
     document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + idioma); });
-    document.querySelectorAll('[data-aria-pt]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + idioma)); });
+    document.querySelectorAll('[data-aria-pt]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + idioma)); if (el.hasAttribute('title')) el.setAttribute('title', el.getAttribute('data-aria-' + idioma)); });
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === idioma)); });
+    // botão único, como no jogo: mostra a outra língua
+    document.querySelectorAll('[data-alternar-lang]').forEach(function (b) {
+      b.textContent = idioma === 'pt' ? 'EN' : 'PT';
+      b.setAttribute('aria-label', idioma === 'pt' ? 'EN · mudar para inglês' : 'PT · switch to Portuguese');
+    });
     var t = document.body.getAttribute('data-titulo-' + idioma); if (t) document.title = t;
     gravar(CHAVE_IDIOMA, idioma);
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { definirIdioma(b.dataset.setLang); });
+  });
+  document.querySelectorAll('[data-alternar-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { definirIdioma(idioma === 'pt' ? 'en' : 'pt'); });
   });
 
   /* ---------- Pausar animações ---------- */
@@ -55,6 +63,7 @@
       if (ativo && !parado()) { d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); }
     });
     if (balao) balao.textContent = (n < 10 ? '0' : '') + n;
+    document.querySelectorAll('[data-passo]').forEach(function (b) { var lim = +b.dataset.passo < 0 ? n <= 1 : n >= dets.length; b.disabled = lim; });
     if (placa && !parado()) { placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca'); }
     posicionar();
     if (foco && estreito.matches && placa) placa.scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' });
@@ -98,12 +107,12 @@
         if (!fim.hidden) return;
         dizer(b.dataset.dizPt, b.dataset.dizEn);
         if (b.dataset.certa === '1') { b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false; ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); }); fim.hidden = false; }
-        else b.setAttribute('aria-disabled', 'true');
+        else { b.setAttribute('aria-disabled', 'true'); b.classList.add('errada'); }
       });
     });
     pg.querySelector('[data-denovo]').addEventListener('click', function () {
       partes.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
-      ops.forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; });
+      ops.forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa', 'errada'); b.querySelector('.pg-marca').hidden = true; });
       conta.textContent = '0'; decide.hidden = true; fim.hidden = true; dizer(comeco.pt, comeco.en);
       partes[0].focus({ preventScroll: true }); pg.scrollIntoView({ block: 'start', behavior: parado() ? 'auto' : 'smooth' });
     });
@@ -127,10 +136,14 @@
         b.addEventListener('click', function () {
           if (r.dataset.feita) return;
           b.querySelector('.pg-porque').hidden = false;
-          if (b.dataset.certa === '1' && k === rodadas.length - 1) dizer(reacao.acabouPt, reacao.acabouEn, b.dataset.dizPt, b.dataset.dizEn);
-          else if (b.dataset.certa === '1') dizer(reacao.certoPt, reacao.certoEn, b.dataset.dizPt, b.dataset.dizEn);
-          else dizer(reacao.erradoPt, reacao.erradoEn, b.dataset.dizPt, b.dataset.dizEn);
-          if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); return; }
+          // a certeza marcada na chave entra na fala: acerto no chute e erro com certeza merecem um aviso
+          var cz = r.querySelector('.certeza input:checked'), nivel = cz ? +cz.value : 0, ok = b.dataset.certa === '1';
+          var extra = ok && nivel === 1 ? [' Acertou no chute: vale ler o porquê.', ' A lucky guess: read why.']
+            : !ok && nivel === 3 ? [' Errou com certeza: é aqui que mora o perigo.', ' Wrong and sure: that is where the danger lives.'] : ['', ''];
+          if (ok && k === rodadas.length - 1) dizer(reacao.acabouPt + extra[0], reacao.acabouEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
+          else if (ok) dizer(reacao.certoPt + extra[0], reacao.certoEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
+          else dizer(reacao.erradoPt + extra[0], reacao.erradoEn + extra[1], b.dataset.dizPt, b.dataset.dizEn);
+          if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); b.classList.add('errada'); return; }
           r.dataset.feita = '1';
           b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false;
           ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); });
@@ -142,7 +155,8 @@
     pg.querySelector('[data-denovo]').addEventListener('click', function () {
       rodadas.forEach(function (r) {
         delete r.dataset.feita; r.querySelector('[data-segue]').hidden = true;
-        r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
+        r.querySelectorAll('.certeza input').forEach(function (i) { i.checked = false; });
+        r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa', 'errada'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
       });
       fim.hidden = true; dizer(comeco.pt, comeco.en); mostrar(0, true);
     });
@@ -168,16 +182,6 @@
     })();
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else painel(); });
-
-  /* ---------- Revelar ao rolar ---------- */
-  var alvos = document.querySelectorAll('.revela');
-  if ('IntersectionObserver' in window && !parado()) {
-    raiz.classList.add('com-revela');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visivel'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    alvos.forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 90 + 'ms'); io.observe(el); });
-  }
 
   /* ---------- Início ---------- */
   var pedido = new URLSearchParams(location.search).get('lang');

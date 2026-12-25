@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Rastreio, métricas e parâmetros: aula grátis de MLOps e LLMOps · Orca.ml</title>
+<meta name="description" content="Convés 03 do Orca.ml: Rastrear experimentos e comparar resultados sem escolher só o que agrada. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/orca-ml/aulas/03/">
+<meta name="theme-color" content="#06182a">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rastreio, métricas e parâmetros: aula grátis de MLOps e LLMOps · Orca.ml">
+<meta property="og:description" content="Convés 03 do Orca.ml: Rastrear experimentos e comparar resultados sem escolher só o que agrada. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/orca-ml/aulas/03/">
+<meta property="og:image" content="https://yucavalcante.com/orca-ml/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Rastreio, métricas e parâmetros",
+  "description": "Convés 03 do Orca.ml: Rastrear experimentos e comparar resultados sem escolher só o que agrada. Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/orca-ml/aulas/03/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Intermediário",
+  "teaches": [
+   "Rastreio de experimentos",
+   "PR-AUC",
+   "Kappa de Cohen",
+   "Semente",
+   "Erro-padrão da diferença",
+   "Margem",
+   "Comparação pareada",
+   "Arquivo de lock",
+   "Não determinismo"
+  ],
+  "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
+   "url": "https://yucavalcante.com/orca-ml/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Orca.ml",
+    "item": "https://yucavalcante.com/orca-ml/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/orca-ml/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Rastreio, métricas e parâmetros",
+    "item": "https://yucavalcante.com/orca-ml/aulas/03/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Orca<b>.ml</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn primario mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Convés 03</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Convés 03 · <span lang="en">Experiments</span></p>
+    <h1>Rastreio, métricas e parâmetros</h1>
+    <p class="sub">Comparar experimentos. Ao final, você vai saber: rastrear experimentos e comparar resultados sem escolher só o que agrada.</p>
+    <p><a class="btn primario" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 3.1</p>
+      <h2 id="c0">O diário de bordo dos experimentos</h2>
+      <p class="caso">A Dani treinou 23 versões do Escuta em duas semanas. Agora a Comandante quer saber por que a versão 17 era melhor que a 12, e a Dani só tem um nome de arquivo, <code>escuta_final_v2_ok.pt</code>, e uma planilha com números sem data.</p>
+      <h3>A ideia</h3>
+      <p><strong>Rastrear um experimento</strong> é guardar tudo o que é preciso para entender e repetir o resultado: o <strong>commit</strong> do código, o <strong>hash dos dados</strong>, os <strong>parâmetros</strong>, o <strong>ambiente</strong> (versões exatas das bibliotecas), a <strong>semente</strong>, as <strong>métricas</strong>, inclusive por fatia, e os <strong>artefatos</strong> (o modelo, os gráficos). Duas rodadas só são comparáveis se usaram o <strong>mesmo conjunto de avaliação</strong>. E a métrica precisa servir ao problema: com classe rara, acurácia engana e a <strong>PR-AUC</strong> mostra melhor o que acontece com os positivos, mas ela depende da <strong>prevalência</strong> do conjunto (um modelo aleatório tem PR-AUC igual à fração de positivos), então só se compara no mesmo conjunto. Por fim, a métrica só vale o que valem os <strong>rótulos</strong>: se dois anotadores discordam muito, nenhum modelo vai parecer melhor que essa discordância.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Rastreio de experimentos</dt><dd>Registro automático de código, dados, parâmetros, ambiente, métricas e artefatos de cada rodada.</dd></div>
+          <div><dt>PR-AUC</dt><dd>Área sob a curva de precisão e recall; foca nos positivos, por isso serve para classe rara. Sobe e desce com a prevalência.</dd></div>
+          <div><dt>Kappa de Cohen</dt><dd>Concordância entre dois anotadores descontado o acaso: (observada − acaso) ÷ (1 − acaso).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Uma rodada só vale se for <strong>repetível</strong>: código, dados, ambiente, semente e parâmetros registrados, e comparada no mesmo conjunto de avaliação.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The experiments logbook. A run only counts if it&#x27;s <strong>repeatable</strong>: code, data, environment, seed and parameters recorded, and compared on the same evaluation set.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 3.2</p>
+      <h2 id="c1">Sorte ou melhoria?</h2>
+      <p class="caso">A Dani testou uma ideia nova no Escuta: aumento de dados com ruído de navio. Uma rodada deu PR-AUC de 0,824 contra 0,809 da versão atual. “Ganhamos 1,5 ponto!”, ela comemora. A Orca pergunta quantas sementes ela rodou. A resposta é uma.</p>
+      <h3>A ideia</h3>
+      <p>Treinar o mesmo modelo com <strong>sementes</strong> diferentes dá resultados diferentes: a inicialização, a ordem dos lotes e o sorteio de dados mudam. Essa <strong>variância</strong> pode ser maior que a melhoria que você está medindo. Para comparar com honestidade, rode várias sementes de cada lado, compare <strong>médias</strong> e olhe a <strong>margem</strong> (cerca de 2 erros-padrão da diferença): se a diferença cabe na margem, é empate. Quando os dois lados usam as <strong>mesmas sementes e os mesmos clipes</strong>, a comparação <strong>pareada</strong> (diferença semente a semente) cancela a parte da sorte que é comum aos dois e precisa de bem menos rodadas. Antes de rodar, vale perguntar <strong>quantas sementes</strong> seriam precisas para enxergar a diferença que importa: às vezes a resposta é “centenas”, e aí a decisão é por custo. E o próprio conjunto de avaliação tem incerteza, que se mede com <strong>bootstrap</strong> sobre os clipes. Outro jeito de se enganar é escolher entre dezenas de configurações olhando o <strong>conjunto de teste</strong>: ele vira validação e deixa de medir o futuro.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Semente</dt><dd>Número que fixa os sorteios do treino; trocar a semente muda o resultado um pouco.</dd></div>
+          <div><dt>Erro-padrão da diferença</dt><dd>Quanto a diferença entre duas médias varia só por acaso: desvio × √(2/n).</dd></div>
+          <div><dt>Margem</dt><dd>Cerca de 1,96 erros-padrão: diferenças menores que isso podem ser sorte.</dd></div>
+          <div><dt>Comparação pareada</dt><dd>Os dois modelos rodam com as mesmas sementes e clipes, e se compara a diferença de cada par.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Compare <strong>médias de várias sementes</strong> com a margem; o que cabe na margem é empate, e o teste só se abre uma vez.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Luck or improvement?. Compare <strong>means over several seeds</strong> against the margin; what fits in the margin is a tie, and the test is opened only once.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 3.3</p>
+      <h2 id="c2">Incidente: o resultado que ninguém reproduz</h2>
+      <p class="caso">A auditoria anual chegou. O model card do Escuta v7 promete PR-AUC de 0,83. A Comandante Ilha pede para a equipe refazer o treino a partir do registro, e o resultado é 0,78. “Ou o card está errado, ou não sabemos o que pusemos no ar. As duas coisas são graves.”</p>
+      <h3>A ideia</h3>
+      <p>Quando um resultado não se repete, compare as duas rodadas <strong>item por item</strong> do que determina o resultado: dados, código, ambiente, parâmetros e semente. Algumas fontes causam só <strong>variação pequena</strong> (semente, operações não determinísticas da GPU); outras <strong>mudam o resultado de verdade</strong> (dados trocados sob o mesmo nome, uma biblioteca que mudou o padrão de um parâmetro). Uma diferença maior que a variação entre sementes aponta para as fontes grandes. A prevenção é um <strong>ambiente travado</strong> (arquivo de lock com versões e hashes, mais uma imagem de contêiner fixada pelo digest, com as bibliotecas de sistema e o CUDA dentro) e um <strong>snapshot de dados</strong> registrado em cada rodada. E, ao comparar números, confira se vieram do <strong>mesmo conjunto de avaliação</strong>: PR-AUC de conjuntos com prevalências diferentes não se compara.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Arquivo de lock</dt><dd>Lista com a versão exata (e o hash) de cada biblioteca instalada.</dd></div>
+          <div><dt>Não determinismo</dt><dd>Quando a mesma conta dá resultados levemente diferentes a cada execução.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Resultado que não se repete: compare <strong>dados, código, ambiente, parâmetros e semente</strong>, comece pela fonte grande o bastante para explicar a diferença.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Incident: the result nobody can reproduce. A result that won&#x27;t repeat: compare <strong>data, code, environment, parameters and seed</strong>, starting with the source big enough to explain the difference.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Convés 02</a> <a href="../04/">Convés 04 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Orca.ml faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Estação Pelágica e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
