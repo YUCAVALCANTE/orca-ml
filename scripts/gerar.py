@@ -99,7 +99,7 @@ placas_cena = "".join(
     for q, _ in BICHOS)
 alt_cena = L("A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote.",
              "The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup.")
-numeros = [(n_mundos, L("conveses (mundos)", "decks (worlds)")), (n_missoes, L("missões", "missions")), (n_sims, L(f"simulações em {n_modelos} instrumentos", f"simulations on {n_modelos} instruments")), (f"{HORAS} h", L("de curso", "of study"))]
+numeros = [(n_mundos, L("conveses (mundos)", "decks (worlds)")), (n_missoes, L("missões", "missions")), (n_sims, L(f"simulações em {n_modelos} instrumentos", f"simulations on {n_modelos} instruments")), (f"{HORAS} h", L("carga horária", "study time"))]
 numeros_html = "".join(f'<div><dt>{T(t)}</dt><dd>{v}</dd></div>' for v, t in numeros)
 
 # ---------- a descida: 12 paradas, uma por mundo, e o projeto final no fundo ----------
@@ -130,7 +130,7 @@ def det(m):
             {T(m["tema"], "p", "m-tema")}
             <div class="m-col">
               <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(s["missao"])}</p>
-              <p class="m-bloco"><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(s["sabe"])}</p>
+              <p class="m-bloco"><b>{T(L("Ao fim deste convés você sabe", "By the end of this deck you can"))}</b>{T(s["sabe"])}</p>
             </div>
             <p class="m-rot">{T(L("As três missões do convés no jogo", "The deck's three missions in the game"))}</p>
             <ol class="m-missoes">{miss}</ol>
@@ -392,7 +392,7 @@ pagina = f'''<!doctype html>
     <p class="kicker">{T(L("A jornada · ementa", "The journey · syllabus"))}</p>
     {T(S["jornada"]["titulo"], "h2", "", ' id="jornada-t"')}
     {T(S["jornada"]["texto"], "p", "sub")}
-    {T(L(f"São {n_mundos} conveses (mundos) em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sai sabendo e as missões do convés.", f"{n_mundos} decks (worlds) in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you leave able to do and the deck's missions."), "p", "sub")}
+    {T(L(f"São {n_mundos} conveses (mundos) em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sabe ao fim do convés e as missões do convés.", f"{n_mundos} decks (worlds) in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you can do by the end of the deck and the deck's missions."), "p", "sub")}
 {mapa_html}
   </section>
 

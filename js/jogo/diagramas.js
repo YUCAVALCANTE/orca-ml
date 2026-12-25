@@ -151,7 +151,7 @@ function limiarDes(c, d, meta, e) {
   out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
     T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br((+c.limiar).toFixed(2))}`, 'dg-forte'));
   out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), (() => { // longe da linha do limiar: perto dela, o rótulo começa 12 px depois da linha (ou termina 12 px antes, se não couber)
-      const yc = y0 - (e ? 48 : 54), perto = Math.abs(x(.72) - lx) < (e ? 50 : 56), larg = e ? 84 : 92;
+      const yc = y0 - (e ? 48 : 54), larg = 98, perto = Math.abs(x(.72) - lx) < larg / 2 + 14;
       if (!perto) return T(x(.72), yc, L('casos reais', 'real cases'), 'dg-p');
       return lx + 12 + larg <= x1 ? T(lx + 12, yc, L('casos reais', 'real cases'), 'dg-p', 'start') : T(lx - 12, yc, L('casos reais', 'real cases'), 'dg-p', 'end');
     })(),

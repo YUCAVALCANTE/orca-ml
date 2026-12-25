@@ -442,3 +442,6 @@ body { text-wrap: pretty; }
   .casa-faixa .placar > dl { flex: 1 1 auto; margin: 14px 0 16px; align-content: space-evenly; }
   .casa-faixa .placar .placar-tx { margin: 0; }
 }
+/* "Minha certeza" igual ao jogo: antes da escolha, "· escolha uma" junto do nome */
+.certeza:not(:has(input:checked)) .cz-rot::after { content: " · escolha uma"; color: var(--texto-s, #a9c3d4); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " · pick one"; }

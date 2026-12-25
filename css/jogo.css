@@ -2542,6 +2542,7 @@ h1, h2, .kicker { text-wrap: balance; }
 .barras figcaption, .tabela-instr figcaption { text-wrap: balance; }
 /* rótulo da próxima parada: cada grupo inteiro numa linha, a quebra só acontece antes do "·" */
 .proxima-rot .pr-g { white-space: nowrap; }
+@media (max-width: 480px) { .proxima-rot .pr-nome { display: block; } .proxima-rot .pr-sep { display: none; } }
 /* mapa no celular: a mesma coluna de texto no jogo e na ementa (as descrições quebram igual nos dois) */
 @media (max-width: 760px) { .parada .pd-nome { font-size: .92rem; } .parada .pd-tema { font-size: .78rem; max-width: 210px; } }
 /* rodada 11: a fala recolhida da Orca começa na margem, como os outros balões (sem recuo sem motivo) */
@@ -2550,3 +2551,30 @@ h1, h2, .kicker { text-wrap: balance; }
 @media (min-width: 901px) { .mapa { padding: 0; } }
 /* rodada 11: placar no celular com "Dias de estudo" numa linha só (rótulos um pouco menores, letras mais juntas) */
 @media (max-width: 760px) { .placar dt { min-height: 0; white-space: nowrap; font-size: .68rem; letter-spacing: .02em; } }
+/* rodada 12: a fala recolhida encosta no retrato de quem fala (ponta apontando para ele) e fica centrada na altura do retrato */
+@media (max-width: 760px) {
+  .lado-base.no-corpo:has(.balao.recolhido) { align-items: center; column-gap: 10px; }
+  .lado-base.no-corpo .balao.recolhido { justify-self: end; margin-left: auto; margin-right: 0; }
+}
+/* rodada 12: respiro entre o rótulo "meta" e o "0 de 3 dias" */
+.meta-leds { margin-bottom: 12px !important; }
+.meta-leds:has(.meta-tique) { margin-bottom: 34px !important; }
+/* rodada 12, resultado do projeto no celular: título e texto do porquê juntos; a insígnia nova com a largura dos outros cartões; nome da decisão em 12 px e o placar logo embaixo */
+@media (max-width: 760px) {
+  .parapeito + h2 { margin-bottom: 6px; }
+  .parapeito + h2 + .sub { margin-top: 0; }
+  .lamina-insignia { max-width: none; margin-left: 0; margin-right: 0; }
+  .lamina-insignia::after { left: 0; right: 0; }
+  .lamp-tema { font-family: var(--sans) !important; font-size: .8rem !important; min-height: 0 !important; color: #d3e6f2; }
+  .lampada, .lampada:hover { align-content: center; }
+  .lamp-pts { margin-top: 1px !important; }
+}
+/* rodada 12: no celular, "Rota v4 no ar" entra na mesma fileira das outras conquistas (três por linha) */
+@media (max-width: 760px) {
+  .cert-grupo .cert-selos:has(.cert-selo-projeto) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; max-width: 320px; }
+  .cert-grupo .cert-selos:has(.cert-selo-projeto) li, .cert-grupo .cert-selos li.cert-selo-projeto { width: 92px; grid-template-rows: 64px auto; }
+}
+/* rodada 12: a base acesa do cartão de entrada na mesma altura da base do painel ao lado */
+@media (min-width: 901px) { .casa-faixa > .entrada { margin-bottom: 10px; } }
+/* rodada 12: a marca ✓/× da ficha com 24 px de respiro até o texto */
+.ficha.certa, .ficha.errada { column-gap: 24px; }

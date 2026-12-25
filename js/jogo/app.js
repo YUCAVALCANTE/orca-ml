@@ -10,6 +10,7 @@ import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos, itensDisponiveis } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaProjeto } from './projeto.js';
+const colaInicio = (s) => s.replace(' ', '\u00a0');
 import { telaCertificado } from './certificado.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
@@ -140,7 +141,7 @@ function telaInicio() {
     h('p', { class: 'slogan' }, L('Colocar modelos no ar. E manter.', 'Put models into production. And keep them there.')),
     h('p', { class: 'lead' }, t('lead')),
     proxDef ? h('div', { class: 'proxima' },
-      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g' }, '· ', h('span', { lang: 'en' }, proxMundo.nome))),
+      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g pr-nome' }, h('span', { class: 'pr-sep' }, '· '), h('span', { lang: 'en' }, proxMundo.nome))),
       h('p', { class: 'proxima-tit' }, tx(proxDef.titulo)),
       h('a', { class: 'btn primario grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar')))
       : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn primario grande', href: '#/projeto' }, t('projeto'))
@@ -245,7 +246,7 @@ function telaMundo(n) {
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
   const ESTADO = { concluida: L('feita', 'done'), emAndamento: L('em andamento', 'in progress'), nova: L('nova', 'new'), pulada: t('pulada') };
   const fala = tudo ? L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
-    : L(`A próxima é a missão\u00a0${proxI + 1}, “${tx(C.missoes[m.missoes[proxI]].titulo)}”. Eu vou junto.`, `Next up is mission ${proxI + 1}, “${tx(C.missoes[m.missoes[proxI]].titulo)}”. I'm coming with you.`);
+    : L(`A próxima é a missão\u00a0${proxI + 1}, “${colaInicio(tx(C.missoes[m.missoes[proxI]].titulo))}”. Eu vou junto.`, `Next up is mission ${proxI + 1}, “${colaInicio(tx(C.missoes[m.missoes[proxI]].titulo))}”. I'm coming with you.`);
   // o convés como lugar: a placa de identificação no alto da moldura, a parede de painéis e, na coluna da Orca, a
   // escotilha com o mar deste convés e o console com um LED por missão (o mesmo vocabulário das telas de missão)
   const nn = String(m.numero).padStart(2, '0');

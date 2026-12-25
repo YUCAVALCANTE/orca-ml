@@ -1,8 +1,13 @@
 """Orca.ml: peças para escrever o conteúdo das missões em Python (PT e EN lado a lado).
 Os arquivos ato1.py … ato4.py usam estas funções; gerar_conteudo.py junta tudo em conteudo/jogo.json."""
 
+import re as _re
+_UNID = _re.compile(r"(\d) (km|h|min)\b")
+def _cola(t):
+    # número e unidade não se separam na quebra de linha (10 km, 6 h, 30 min)
+    return _UNID.sub("\\1\u00a0\\2", t) if isinstance(t, str) else t
 def L(pt, en):
-    return {"pt": pt, "en": en}
+    return {"pt": _cola(pt), "en": _cola(en)}
 
 # ---------- contextos ----------
 def recibos(*itens):
@@ -115,8 +120,8 @@ MUNDOS = [
     (6, "Deploy", "foguete", L("Shadow, canário e rollback", "Shadow, canary and rollback")),
     (7, "Monitor", "pulso", L("Drift, qualidade e atraso de rótulos", "Drift, quality and label delay")),
     (8, "Features", "engrenagens", L("Consistência treino/produção e feature store", "Training/serving consistency and feature stores")),
-    (9, "Retrieval", "lupa", L("Embeddings, índice e avaliação de RAG", "Embeddings, index and RAG evaluation")),
+    (9, "Retrieval", "lupa", L("Embeddings, índice e\u00a0avaliação\u00a0de\u00a0RAG", "Embeddings, index and RAG evaluation")),
     (10, "Agents", "chave", L("Ferramentas, permissões e controle humano", "Tools, permissions and human control")),
-    (11, "Evaluate", "balanca", L("Avaliação de LLM, segurança e custo", "LLM evaluation, safety and cost")),
+    (11, "Evaluate", "balanca", L("Avaliação de LLM, segurança\u00a0e\u00a0custo", "LLM evaluation, safety and cost")),
     (12, "Operate", "farol", L("Governança, incidentes e reprodutibilidade", "Governance, incidents and reproducibility")),
 ]
