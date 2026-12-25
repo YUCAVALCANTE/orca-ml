@@ -136,7 +136,7 @@ def medalhao(n, cena, escala=1.0):
     rebites = "".join(f'<circle cx="{32 + 30.4 * c:.2f}" cy="{32 + 30.4 * s:.2f}" r="1.25" fill="#dff3ff" stroke="none"/>'
                       for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1)))
     cena_g = _engrossa(cena()).replace('stroke-width="0.8"', 'stroke-width="1.15"')
-    return ('<circle cx="32" cy="32" r="30.4" stroke-width="1.6"/><circle cx="32" cy="32" r="28.2" stroke-width=".6" opacity=".45"/>'
+    return ('<circle cx="32" cy="32" r="30.4" stroke-width="1.6"/>'
             + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="27.6"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena_g}</g></g>'
             )
 

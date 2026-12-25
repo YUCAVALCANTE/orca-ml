@@ -158,14 +158,14 @@ function telaInicio() {
     h('dl', {},
       h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
-      h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.diasEstudo())))),
+      h('div', {}, h('dt', {}, h('span', { class: 'rot-longo' }, t('sequencia')), h('span', { class: 'rot-curto', 'aria-hidden': 'true' }, L('Dias', 'Days'))), h('dd', {}, String(E.diasEstudo())))),
     h('div', { class: 'trilho', 'aria-hidden': 'true' }, nivelLuz),
     h('div', { class: 'meta' },
       h('p', { class: 'meta-rot' }, t('meta')),
       h('p', { class: 'meta-leds', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, k) => h('i', { class: `${k < diasSemana ? 'on' : ''}${meta && k === meta - 1 ? ' alvo' : ''}` }, meta && k === meta - 1 ? h('b', { class: 'meta-tique' }) : null))),
       h('p', { class: 'meta-tx' }, meta ? t('metaDias', { a: Math.min(diasSemana, meta), b: meta }) : L(`${diasSemana} ${diasSemana === 1 ? 'dia' : 'dias'} nesta semana, sem meta`, `${diasSemana} day${diasSemana === 1 ? '' : 's'} this week, no goal`),
-        ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': meta ? L(`meta ${meta} dias, mudar para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `goal ${meta} days, change to ${proxMeta ? `${proxMeta} days` : 'no goal'}`) : L(`pôr meta de ${proxMeta} dias`, `set goal of ${proxMeta} days`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
-          meta ? L(`meta ${meta} dias`, `goal ${meta} days`) : L('pôr meta', 'set goal'), h('span', { 'aria-hidden': 'true' }, ' ▸')))));
+        ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': meta ? L(`mudar meta: hoje ${meta} dias, vai para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `change goal: now ${meta} days, goes to ${proxMeta ? `${proxMeta} days` : 'no goal'}`) : L(`pôr meta de ${proxMeta} dias`, `set goal of ${proxMeta} days`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
+          meta ? L('mudar meta', 'change goal') : L('pôr meta', 'set goal'), h('span', { 'aria-hidden': 'true' }, ' ▸')))));
   const dev = itensDevidos(C).length, nCartoes = itensDisponiveis(C).length;
   const conq = calcularConquistas(C, st);
   const ganhas = conq.filter(c => c.ganha).length;

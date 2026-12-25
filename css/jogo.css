@@ -2439,3 +2439,32 @@ html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " ·
   .elenco-lado .cobra-ilha .fala .balao-ponta::before { left: 50%; top: -8px; margin: 0 0 0 -7px; border-width: 0 7px 9px; border-color: transparent transparent #0b2a3f; }
 }
 .cert-grupo .cert-selos small { white-space: normal; text-align: center; line-height: 1.2; }
+
+/* ---------- rodada 9: acabamentos ---------- */
+/* tela do mundo: a escotilha travada não fica translúcida (o cano parava por dentro do vidro); só o vidro e a placa esmaecem */
+.nicho.travada .nicho-porta { opacity: 1; }
+.nicho.travada .nicho-vidro, .nicho.travada .nicho-placa { opacity: .72; }
+/* placar no celular: "Dias" curto numa linha (o rótulo longo segue para o leitor de tela), então os três números ficam na mesma linha */
+@media (max-width: 760px) {
+  .placar .rot-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .placar .rot-curto { display: inline; }
+}
+/* "Minha certeza": sem os tracinhos soltos acima da chave (pareciam sujeira); a posição escolhida já acende o cursor */
+.certeza .cz::after { content: none; display: none; }
+/* fala recolhida no celular: "ouvir a dica" em 14 px e o balão do tamanho do conteúdo */
+@media (max-width: 760px) {
+  .lado-base.no-corpo .balao.recolhido { width: fit-content; max-width: 100%; }
+  .lado-base.no-corpo .balao.recolhido .balao-quem::after { font-size: .875rem; font-weight: 600; }
+}
+/* código no celular: 16 px de margem à direita (a linha que chegava colada na borda passa a quebrar como as outras) */
+@media (max-width: 760px) { .codigo .cl { padding-right: 16px; } }
+/* mapa: descrições sem palavra órfã (a última linha nunca fica com uma palavra só) */
+.pd-tx { text-wrap: pretty; }
+/* celular: o nó do projeto é 8 px maior, então o texto dele começava 4 px à direita dos outros; volta para a mesma coluna */
+@media (max-width: 900px) { .parada.projeto .pd-tx { margin-left: -4px; } }
+/* painel de atalhos no computador: os mesmos rótulos curtos do celular ("Diário", "Já sei"), sem quebra (o longo segue para o leitor de tela) */
+@media (min-width: 761px) {
+  .painel .rot-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .painel .rot-curto { display: inline; }
+  .painel .ins-rot { white-space: nowrap; }
+}

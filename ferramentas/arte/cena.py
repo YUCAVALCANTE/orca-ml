@@ -80,7 +80,7 @@ def g_canario(w=220, h=180, texto=True):
 
 
 def g_alerta(w=170, h=150, texto=True):
-    """Placa acesa em âmbar (contorno inteiro): alerta."""
+    """Placa do alerta: gravada em gelo como as outras (nada está alertando agora); só o LED pequeno fica âmbar."""
     cx = w / 2
     g = [f'<path d="M{cx},20 L{cx + 40},88 H{cx - 40} Z" stroke-width="2.6" stroke-linejoin="round" fill="currentColor" fill-opacity=".16"/>',
          f'<path d="M{cx},42 V68" stroke-width="4" stroke-linecap="round"/><circle cx="{cx}" cy="78" r="2.8" fill="currentColor" stroke="none"/>',
@@ -202,14 +202,14 @@ LAYOUT = {
     "desktop": dict(W=1440, H=860, janela=(40, 30, 1360, 392), prat=[(40, 640, 450), (930, 1400, 450)], mesa=812,
                     ala=(690, 196, 1.0, -196, 92), cardume=(110, 56, 16, 330, 70, 1.15),
                     diagramas=[("ciclo", (420, 270), "g_ciclo", 72, .8, {}),
-                               ("alerta", (170, 150), "g_alerta", 450, .86, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
+                               ("alerta", (170, 150), "g_alerta", 450, .86, {"leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 944, .86, {}),
                                ("canario", (220, 180), "g_canario", 1170, .86, {})],
                     bichos={"ilha": (24, 812, 590), "orca": (632, 812, 480), "dani": (1128, 812, 292)}),
     "celular": dict(W=860, H=860, janela=(24, 24, 812, 470), prat=[(10, 850, 500)], mesa=834,
                     ala=(580, 146, .7, -440), cardume=(90, 80, 14, 300, 70, 1.0),
                     # no celular o ciclo ficaria com letra miúda: entram o ALERTA ampliado e o DRIFT, com texto legível
-                    diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
+                    diagramas=[("alerta", (170, 150), "g_alerta", 30, 1.2, {"leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 262, .84, {})],
                     bichos={"dani": (470, 500, 330), "ilha": (14, 834, 424), "orca": (458, 834, 384)}),
 }

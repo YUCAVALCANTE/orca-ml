@@ -78,7 +78,7 @@ def gravura(layout, w, h, semente=21):
     # divisórias de ato: régua tracejada e o nome do ato gravado na própria linha
     TXT = 'font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none"'
     fs = 15 if layout == "desktop" else 26
-    tx0 = 62 if layout == "desktop" else 150   # longe das viradas da trilha (que passam pelas pontas)
+    tx0 = 76 if layout == "desktop" else 150   # longe das viradas da trilha (que passam pelas pontas): 14 px de folga da curva
     for k, y in enumerate((d1, d2, d3)):
         rot = f"ATO {k + 2}"
         larg = len(rot) * fs * .62 + 14

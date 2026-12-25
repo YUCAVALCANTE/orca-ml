@@ -400,3 +400,22 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 }
 /* título do convés: o nome como título e "Convés 01 · mundo 1" como sobretítulo pequeno, como no jogo */
 .m-num { display: block; margin: 0 0 2px; font: 600 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+/* rodada 9: as três placas com o mesmo topo, a mesma altura e a mesma base de alumínio (a base de cada imagem fica escondida) */
+.pers { --p-alt: 150px; }
+.p-placa { align-items: flex-end; padding: 18px 14px 14px; }
+.p-suporte { display: inline-grid; justify-items: stretch; max-width: 100%; }
+.p-moldura { display: block; height: var(--p-alt); overflow: hidden; }
+.p-moldura img { display: block; width: auto; max-width: none; object-fit: fill; }
+.p-base { display: block; height: 9px; margin: 0 -4px; border-radius: 2px; background: linear-gradient(180deg, #dfe6eb, #a9b6c0 35%, #55626d 80%, #2a333b); box-shadow: 0 0 10px rgba(169, 216, 240, .25), 0 4px 8px rgba(0, 0, 0, .55); }
+@media (max-width: 760px) { .pers { --p-alt: 130px; } }
+@media (max-width: 400px) { .pers { --p-alt: 112px; } }
+/* painel "No jogo": o parágrafo logo abaixo da grade de números; o bloco todo centrado na altura do cartão ao lado (sem buraco no meio) */
+@media (min-width: 761px) {
+  .casa-faixa .placar { justify-content: center; }
+  .casa-faixa .placar .placar-tx { margin-top: 14px; }
+}
+/* "Minha certeza": sem os tracinhos soltos acima da chave, igual ao jogo */
+.certeza .cz::after { content: none; display: none; }
+/* textos sem palavra órfã na última linha (títulos das missões, legendas do mapa) */
+body { text-wrap: pretty; }
+@media (max-width: 900px) { .parada.projeto .pd-tx { margin-left: -4px; } }

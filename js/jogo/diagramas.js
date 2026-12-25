@@ -226,8 +226,10 @@ function capacidadeDes(c, d, meta, e) {
   for (let i = 0; i < 9; i++) out.push(C(22 + (i % 3) * 14, 40 + Math.floor(i / 3) * 14 + (i % 2) * 4, 3.4, 'dg-ponto'));
   out.push(seta(66, 58, 90, 58));
   const a = c.espera / 50 * Math.PI * 2 * .999, cx = 114, cy = 58;
-  out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`),
-    T(cx, cy + 42, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p'));
+  out.push(C(cx, cy, 20), c.espera ? P(`M${cx},${cy - 20} A20,20 0 ${a > Math.PI ? 1 : 0} 1 ${cx + 20 * Math.sin(a)},${cy - 20 * Math.cos(a)}`, 'dg-forte dg-grosso') : null, P(`M${cx},${cy} V${cy - 13}`));
+  // no celular a espera vai em duas linhas embaixo do relógio, longe da carga e do lote das réplicas
+  if (e) out.push(T(cx - 6, cy + 40, L('espera', 'wait'), 'dg-p'), T(cx - 6, cy + 58, `${c.espera} ms`, 'dg-p'));
+  else out.push(T(cx, cy + 42, `${L('espera', 'wait')} ${c.espera} ms`, 'dg-p'));
   out.push(seta(136, 58, e ? 156 : 166, 58));
   const n = c.replicas, porLinha = e ? 4 : 6, col = Math.min(n, porLinha), lin = Math.ceil(n / porLinha);
   const xr = e ? 162 : 172, area = e ? 164 : 250, larg = Math.min(e ? 38 : 46, area / col - 6), alt = e ? 46 : lin > 1 ? 52 : 70, gy = 8;
@@ -287,7 +289,10 @@ function driftDes(c, d, meta, e) {
   out.push(P(`M${b0 - 6},${yb} H${b0 + 6 * pas + 40}`));
   ref.forEach((v, i) => out.push(R(b0 + i * pas, yb - v, 34, v, 'dg-tracejado', 0)));
   hoje.forEach((v, i) => out.push(R(b0 + 8 + i * pas, yb - v, 18, v, 'dg-fosco', 0)));
-  out.push(T(b0, 18, c.referencia === 'sazonal' ? L('referência: a mesma hora em outros dias', 'reference: same hour other days') : L('referência: fixa, todas as horas', 'reference: fixed, all hours'), 'dg-p', 'start'));
+  const refTxt = c.referencia === 'sazonal' ? [L('referência:', 'reference:'), L('a mesma hora em outros dias', 'same hour on other days')] : [L('referência:', 'reference:'), L('fixa, todas as horas', 'fixed, all hours')];
+  // no celular a legenda quebra em duas linhas para não passar da borda da placa
+  if (e) out.push(T(b0, 14, refTxt[0], 'dg-p', 'start'), T(b0, 32, refTxt[1], 'dg-p', 'start'));
+  else out.push(T(b0, 18, `${refTxt[0]} ${refTxt[1]}`, 'dg-p', 'start'));
   // janela: colchete proporcional (escala log)
   const jw = 40 + Math.log(c.janela) / Math.log(72) * (e ? 250 : 260);
   out.push(P(`M${b0},${yb + 22} v8 H${b0 + jw} v-8`, 'dg-forte'), T(b0 + jw / 2, yb + 48, `${L('janela', 'window')} ${c.janela} h`, 'dg-p'));

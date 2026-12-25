@@ -16,6 +16,9 @@
 .pd-12 { left: 42.33%; top: 76.29%; }
 .pd-13 { left: 17.42%; top: 77.75%; }
 .descida { aspect-ratio: 1440 / 1100; }
+.pers-orca .p-moldura img { height: calc(var(--p-alt) * 1.0272); }
+.pers-dani .p-moldura img { height: calc(var(--p-alt) * 1.0437); }
+.pers-ilha .p-moldura img { height: calc(var(--p-alt) * 1.0282); }
 @media (max-width: 760px) {
   .na-cena.pv-ilha { left: 1.63%; top: 73.23%; width: 49.30%; }
   .na-cena.pv-orca { left: 53.26%; top: 70.83%; width: 44.65%; }

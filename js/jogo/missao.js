@@ -153,6 +153,8 @@ export function telaMissao(C, raiz, id) {
     if (alvo) { limpar(naCena); const base = [...F.corpo.querySelectorAll('.parapeito')].find(x => alvo.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); (base || alvo).after(el); } else limpar(naCena).append(el);
   };
 
+  // a pergunta da Ilha antes de a simulação fechar (no computador ela ocupa a coluna da direita desde o começo)
+  const ilhaAntes = () => h('div', { class: 'cobra-ilha' }, fala('ilha', 'pensa', h('p', {}, L('Antes de rodar, me diga: qual meta você acha que vai apertar primeiro? Depois a gente confere.', 'Before you run it, tell me: which goal do you think will get tight first? Then we check.'))));
   // a simulação avisa quando roda: a Orca comemora ou pensa junto (o painel de metas já mostra os números)
   F.corpo.addEventListener('sim-rodou', e => {
     if (e.detail.ok) {
@@ -168,7 +170,7 @@ export function telaMissao(C, raiz, id) {
         if (matchMedia('(min-width: 761px)').matches) limpar(naCena).append(el);
         else if (alvo) { const base = [...F.corpo.querySelectorAll('.parapeito')].find(x => alvo.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); (base || alvo).after(el); }
       }
-    } else { F.corpo.querySelector('.cobra-ilha')?.remove(); dizer(L(`${e.detail.faltam} ${e.detail.faltam === 1 ? 'meta ficou âmbar' : 'metas ficaram âmbar'}. Que controle mexe nela, e o que ele piora do outro lado?`, `${e.detail.faltam} goal${e.detail.faltam === 1 ? ' is' : 's are'} amber. Which control moves it, and what does it make worse on the other side?`)); reagir('pensa'); }
+    } else { F.corpo.querySelector('.cobra-ilha')?.remove(); if (matchMedia('(min-width: 761px)').matches) limpar(naCena).append(ilhaAntes()); dizer(L(`${e.detail.faltam} ${e.detail.faltam === 1 ? 'meta ficou âmbar' : 'metas ficaram âmbar'}. Que controle mexe nela, e o que ele piora do outro lado?`, `${e.detail.faltam} goal${e.detail.faltam === 1 ? ' is' : 's are'} amber. Which control moves it, and what does it make worse on the other side?`)); reagir('pensa'); }
   });
   ev('licao_inicio', { licao: id });
 
@@ -273,6 +275,10 @@ export function telaMissao(C, raiz, id) {
       : uma(FALA[tipoFala] || FALA.escolha, chaveEx)));
     // no celular a fala de abertura da etapa fica numa linha só (as alternativas sobem para antes da dobra); toque abre
     if (!ex.fala) balao.classList.add('recolhido');
+    // simulação no computador: antes de rodar, a Ilha já está na coluna da direita com a pergunta de antes da reunião
+    // (depois que roda, a cobrança dela troca esta fala)
+    if (ex.tipo === 'sim' && matchMedia('(min-width: 761px)').matches)
+      naCena.append(ilhaAntes());
     encaixar();
 
     const rotDica = () => pista === 0 ? t('pedirDica') : pista < npistas ? L('Mais uma dica', 'Another hint') : t('exemplo');

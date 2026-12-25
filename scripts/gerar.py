@@ -246,7 +246,7 @@ missao_html = f'''
 pers_html = "".join(
     f'''
         <li class="pers-{p["arte"]}">
-          <div class="p-placa"><img src="../img/bichos/{p["arte"]}-normal-fundo.webp" alt="" width="{MED[p["arte"]]["largura"]}" height="{MED[p["arte"]]["altura"]}" decoding="async"></div>
+          <div class="p-placa"><span class="p-suporte"><span class="p-moldura"><img src="../img/bichos/{p["arte"]}-normal-fundo.webp" alt="" width="{MED[p["arte"]]["largura"]}" height="{MED[p["arte"]]["altura"]}" decoding="async"></span><span class="p-base" aria-hidden="true"></span></span></div>
           <div class="p-tx"><h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p", "p-desc")}</div>
         </li>''' for p in S["personagens"])
 
@@ -280,6 +280,8 @@ for k, (x, y) in enumerate(PAR["celular"], 1):
 cel.append(f"  .descida {{ aspect-ratio: {TAMC[0]} / {TAMC[1]}; }}")
 cel.append("}")
 css.append(f".descida {{ aspect-ratio: {TAMD[0]} / {TAMD[1]}; }}")
+# placas das personagens: todas na mesma altura, com a base gravada da imagem escondida (a base de alumínio é uma só, no CSS)
+css += [f".pers-{q} .p-moldura img {{ height: calc(var(--p-alt) * {MED[q]['altura'] / MED[q]['base']:.4f}); }}" for q in MED]
 css_mapa = "\n".join(css + cel) + "\n"
 
 # ---------- SEO ----------
