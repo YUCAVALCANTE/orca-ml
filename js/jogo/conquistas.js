@@ -35,8 +35,12 @@ export function calcularConquistas(C, st) {
 export const idsGanhas = (C, st) => new Set(calcularConquistas(C, st).filter(c => c.ganha).map(c => c.id));
 export const novasDesde = (C, st, antes) => calcularConquistas(C, st).filter(c => c.ganha && !antes.has(c.id));
 
+// a insígnia é um brasão gravado próprio (img/insignias/<id>.svg); se a imagem faltar, volta o ícone de traço
 export function selo(c, ganha = true) {
-  return h('span', { class: `selo${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, icone(c.icone));
+  const ico = icone(c.icone);
+  const img = h('img', { class: 'selo-img', src: `img/insignias/${c.id}.svg`, alt: '', width: 64, height: 64, decoding: 'async' });
+  img.addEventListener('error', () => img.replaceWith(ico));
+  return h('span', { class: `selo selo-brasao${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, img);
 }
 export function avisoNovas(novas) {
   if (!novas.length) return null;

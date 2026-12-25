@@ -20,6 +20,15 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à estação', 'Close and go back to the station') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     h('div', { class: 'palco' }, corpo, lado),
     h('div', { class: 'piso' }, piso)));
+  // "continua": quando a tela tem mais conteúdo embaixo da barra fixa, um aviso gravado logo acima dela (some no fim)
+  const continua = h('p', { class: 'continua', 'aria-hidden': 'true', hidden: true }, h('span', {}, '▾'), ' ', L('continua: role para ler', 'more below: scroll to read'));
+  piso.prepend(continua);
+  const conferir = () => {
+    if (!continua.isConnected) { removeEventListener('scroll', conferir); removeEventListener('resize', conferir); return; }
+    continua.hidden = document.documentElement.scrollHeight - (scrollY + innerHeight) < 48;
+  };
+  addEventListener('scroll', conferir, { passive: true }); addEventListener('resize', conferir);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(conferir).observe(corpo);
   return {
     corpo, lado, botoes, piso,
     contar(a, b) { contador.textContent = b ? `${a} / ${b}` : ''; },

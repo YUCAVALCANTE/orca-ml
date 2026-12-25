@@ -126,7 +126,7 @@ export function diagramaMundo(n) {
 // O projeto final: a trilha de um navio que some do AIS perto da área protegida
 export function diagramaProjeto() {
   const out = [P('M300,30 h150 v140 h-150 z', 'dg-tracejado'), T(375, 190, L('área protegida', 'protected area'), 'dg-p'),
-    P('M20,160 C80,150 120,120 180,110', 'dg-forte'), P('M180,110 C220,104 250,96 280,90', 'dg-tracejado dg-alerta'), T(196, 72, L('AIS desligado', 'AIS off'), 'dg-alerta'),
+    P('M20,160 C80,150 120,120 180,110', 'dg-forte'), P('M180,110 C220,104 250,96 280,90', 'dg-tracejado'), T(196, 72, L('AIS desligado', 'AIS off'), 'dg-p'),
     P('M280,90 C320,84 360,100 390,120', 'dg-forte'), P('M384,112 l10,8 -12,4', 'dg-forte'), ...[0, 1, 2, 3].map(i => C(40 + i * 40, 158 - i * 14, 3, 'dg-ponto'))];
   return svg(480, 200, out, 'diag-mundo');
 }
@@ -238,14 +238,15 @@ function capacidadeDes(c, d, meta, e) {
   const p95 = `p95 ${r.p95_ms >= 99999 ? '∞' : mil(r.p95_ms)} ms`;
   if (e) {
     const xm = xr + (col * (larg + 6) - 6) / 2;
-    out.push(T(16, 150, `${L('carga', 'load')} ${Math.round(Math.min(9.99, r.utilizacao) * 100)}%`, estourou ? 'dg-alerta' : 'dg-forte', 'start'), T(16, 170, `${L('lote', 'batch')} ${br(r.lote_efetivo)} ${L('de', 'of')} ${c.lote}`, 'dg-p', 'start'),
-      seta(xm, baseR + 6, xm, baseR + 30), T(xm, baseR + 50, L('respostas', 'responses'), 'dg-p'), T(xm, baseR + 70, p95, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte'));
-    return { o: out.filter(Boolean), h: Math.max(184, baseR + 80) };
+    // a carga e o lote logo embaixo dos racks (presos a eles), depois a saída
+    out.push(T(xm, baseR + 20, `${L('carga', 'load')} ${Math.round(Math.min(9.99, r.utilizacao) * 100)}%`, estourou ? 'dg-alerta' : 'dg-forte'), T(xm, baseR + 38, `${L('lote', 'batch')} ${br(r.lote_efetivo)} ${L('de', 'of')} ${c.lote}`, 'dg-p'),
+      seta(xm, baseR + 46, xm, baseR + 66), T(xm, baseR + 84, L('respostas', 'responses'), 'dg-p'), T(xm, baseR + 104, p95, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte'));
+    return { o: out.filter(Boolean), h: Math.max(184, baseR + 112) };
   }
   const xf = xr + col * (larg + 6);
   out.push(seta(xf, 58, xf + 30, 58), T(xf + 36, 54, L('respostas', 'responses'), 'dg-p', 'start'), T(xf + 36, 76, p95, r.p95_ms >= 99999 ? 'dg-alerta' : 'dg-forte', 'start'),
     T(xr, baseR + 22, rotCarga, estourou ? 'dg-alerta' : 'dg-p', 'start'));
-  return { o: out.filter(Boolean), h: Math.max(H, baseR + 32) };
+  return { o: out.filter(Boolean), h: Math.max(126, baseR + 34) };
 }
 
 function canaryDes(c, d, meta, e) {
@@ -261,7 +262,7 @@ function canaryDes(c, d, meta, e) {
   // o limite: uma linha de corte na saída da v8 (se o erro passar disso, a v8 é desligada)
   const xl = xbox + wb + (e ? 6 : 12);
   out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-alerta dg-tracejado dg-grosso'),
-    e ? T(xbox + wb, y8 + 40, `${L('corta com erro', 'cut at error')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
+    e ? T(xbox + wb, y8 + 40, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
   // a régua da janela: a mesma escala dos controles (as cinco posições igualmente espaçadas)
   const V = [10, 30, 60, 120, 240], rx0 = e ? 30 : 60, rx1 = e ? 310 : 460, yr = e ? 216 : 218;
   const xm = i => rx0 + i * (rx1 - rx0) / (V.length - 1), ia = Math.max(0, V.indexOf(c.janela));
@@ -302,20 +303,28 @@ function ragDes(c, d, meta, e) {
   let yk;
   if (c.reranker === 'sim') { out.push(P(`M${w * .25},64 L${w * .7},64 L${w * .58},98 L${w * .37},98 Z`), T(w * .475, 86, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); yk = 116; }
   else { out.push(seta(w * .3, 62, w * .3, 104)); yk = 116; }
-  const kw = Math.min(14, (e ? 160 : 260) / k - 3);
+  const kw = Math.min(14, (e ? 150 : 260) / k - 3);
   for (let i = 0; i < k; i++) out.push(R(x0 + i * (kw + 3), yk, kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-cheio dg-meio', 1));
   out.push(T(x0, yk + 44, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
-  // à direita, a janela de contexto: a caixa é o teto da meta; enche com os pedaços (k × pedaço) e as instruções
+  // à direita, a janela de contexto numa escala redonda (0 até um pouco acima do teto da meta): a linha gravada é o
+  // limite; enche com os pedaços (k × pedaço) e, por cima, as instruções; a folga é a distância até a linha
   const prompt = d.prompt_tokens ?? 600, ped = c.k * c.pedaco, tok = ped + prompt, cap = teto(meta, 'tokens', 16000);
-  const bx = e ? 214 : 360, bw = e ? 110 : 140, by = e ? 98 : 84, bh = e ? 90 : 96;
-  const fP = Math.min(1, ped / cap), fI = Math.min(1 - fP, prompt / cap), passou = tok > cap;
-  const hP = (bh - 8) * fP, hI = (bh - 8) * fI;
-  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, yk + 12), T(bx + bw / 2, by - 8, L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
+  const passo = cap > 8000 ? 5000 : 1000, esc = Math.max(Math.ceil(cap * 1.4 / passo) * passo, Math.ceil(tok / passo) * passo);
+  const bx = e ? 200 : 318, bw = e ? 76 : 100, by = e ? 98 : 84, bh = e ? 90 : 96, ih = bh - 8;
+  const fP = Math.min(1, ped / esc), fI = Math.min(1 - fP, prompt / esc), passou = tok > cap;
+  const hP = ih * fP, hI = ih * fI, yl = by + bh - 4 - ih * Math.min(1, cap / esc);
+  const folga = cap - tok;
+  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, yk + 12), T(bx + bw / 2, by - 8, e ? L('contexto (– – limite)', 'context (– – limit)') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
     R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
     hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-meio', 1) : null,
-    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'), T(bx + bw / 2, by + bh + 40, `(${mil(ped)} + ${mil(prompt)})`, 'dg-p'));
+    // o limite gravado e a escala escrita ao lado
+    P(`M${bx - 6},${yl} H${bx + bw + 6}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
+    T(bx + bw + 8, yl + 4, e ? mil(cap) : `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start'),
+    T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
+    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'), T(bx + bw / 2, by + bh + 40, `(${mil(ped)} + ${mil(prompt)})`, 'dg-p'),
+    T(bx + bw / 2, by + bh + 60, passou ? `${L('passou', 'over by')} ${mil(-folga)}` : `${L('folga', 'headroom')} ${mil(folga)}`, passou ? 'dg-alerta' : 'dg-p'));
   if (passou) out.push(T(bx + bw / 2, by + 18, L('não cabe', 'overflows'), 'dg-alerta'));
-  return { o: out.filter(Boolean), h: by + bh + 48 };
+  return { o: out.filter(Boolean), h: by + bh + 68 };
 }
 
 function roteamentoDes(c, d, meta, e) {
@@ -329,8 +338,9 @@ function roteamentoDes(c, d, meta, e) {
       out.push(P(`M187,134 L${x + 44},162`, ativo(m) ? 'dg-forte' : 'dg-fino dg-tracejado'), R(x, 164, 88, 32, ativo(m) ? 'dg-forte' : 'dg-fosco'), T(x + 44, 185, nomes[m], ativo(m) ? '' : 'dg-p'));
     });
     const sw = 308 * c.saida / 1024;
-    out.push(T(16, 226, `${L('saída', 'output')} ≤ ${c.saida} tok`, 'dg-p', 'start'), R(16, 236, 308, 12, '', 3), R(16, 236, sw, 12, 'dg-cheio', 3));
-    return { o: out, h: 256 };
+    out.push(T(16, 226, `${L('saída', 'output')} ≤ ${c.saida} tok`, 'dg-p', 'start'), R(16, 236, 308, 12, '', 3), R(16, 236, sw, 12, 'dg-cheio', 3),
+      ...[[0, 'start'], [512, 'middle'], [1024, 'end']].map(([v, a]) => T(16 + v / 1024 * 308, 268, String(v), 'dg-p', a)), ...[0, 512, 1024].map(v => P(`M${16 + v / 1024 * 308},248 v6`)));
+    return { o: out, h: 274 };
   }
   const out = [...caixa(10, 84, 74, 36, L('pedido', 'request')), seta(86, 102, 112, 102)];
   out.push(R(116, 70, 90, 64, cache ? 'dg-forte' : 'dg-tracejado'), T(161, 96, 'cache'), T(161, 116, nomeCache, 'dg-p'));
@@ -338,8 +348,11 @@ function roteamentoDes(c, d, meta, e) {
   [['pequeno', 40], ['medio', 102], ['grande', 164]].forEach(([m, y]) => {
     out.push(P(`M282,102 L340,${y + 16}`, ativo(m) ? 'dg-forte' : 'dg-fino dg-tracejado'), R(344, y, 96, 32, ativo(m) ? 'dg-forte' : 'dg-fosco'), T(392, y + 21, nomes[m], ativo(m) ? '' : 'dg-p'));
   });
+  // a saída numa régua de 0 a 1024 tokens, com a escala gravada à esquerda da barra
   const sw = c.saida / 1024 * 112;
-  out.push(seta(442, 116, 456, 116), R(458, 60, 56, 112, '', 3), R(458, 172 - sw, 56, sw, 'dg-cheio', 3), T(486, 50, L('saída', 'output'), 'dg-p'), T(486, 192, `≤ ${c.saida} tok`, 'dg-p'));
+  out.push(seta(442, 116, 450, 116), R(454, 60, 28, 112, '', 3), R(454, 172 - sw, 28, sw, 'dg-cheio', 3), T(468, 50, L('saída', 'output'), 'dg-p'),
+    ...[[0, '0'], [512, '512'], [1024, '1024']].map(([v, r]) => T(490, 172 - v / 1024 * 112 + 4, r, 'dg-p dg-mini', 'start')),
+    ...[0, 512, 1024].map(v => P(`M482,${172 - v / 1024 * 112} h5`)), T(466, 194, `≤ ${c.saida} tok`, 'dg-p'));
   return { o: out, h: 204 };
 }
 

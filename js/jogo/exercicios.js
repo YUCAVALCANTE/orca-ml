@@ -62,7 +62,9 @@ function tabela(colunas, linhas, legenda) {
   placas.querySelectorAll('.instr-leituras').forEach(dl => dl.style.setProperty('--n', String(Math.min(4, dl.childElementCount))));
   // a legenda com " · " vira um quadro de dados: cada dado numa plaquinha, com o número em destaque
   const leg = legenda ? tx(legenda) : '';
-  const quadro = leg.includes(' · ') ? h('ul', { class: 'dados-caso', 'aria-hidden': 'true' }, leg.split(' · ').map(p => {
+  // (um primeiro pedaço curto, como "Últimos 90 dias", é o cabeçalho do quadro, não uma célula a mais)
+  const partes = leg.split(' · '), cab = partes.length > 2 && partes[0].length <= 24 ? partes.shift() : null;
+  const quadro = leg.includes(' · ') ? h('ul', { class: `dados-caso${cab ? ' com-cab' : ''}`, 'aria-hidden': 'true' }, cab ? h('li', { class: 'dc-cab' }, cab) : null, partes.map(p => {
     const m = p.match(/^(.*?)(\d[\d.,]*(?:%|\s?(?:h|d|dias|days)\b)?)(.*)$/);
     return h('li', {}, m ? [m[1], h('b', {}, m[2]), m[3]] : p);
   })) : null;
@@ -393,6 +395,7 @@ function fmtDial(tipo, v) {
 }
 // a escala escrita nas pontas do arco, curta (0 e o fim)
 function fmtEscala(tipo, v) {
+  if (v === 0 && tipo !== 'pct') return '0';
   if (tipo === 'pct') return `${Math.round(v * 100)}%`;
   if (tipo === 'brl') return v >= 1000 ? `R$ ${dec(v / 1000, v % 1000 ? 1 : 0)} ${L('mil', 'k')}` : `R$ ${milhar(v)}`;
   if (tipo === 'ms') return v >= 1000 ? `${dec(v / 1000, v % 1000 ? 1 : 0)} s` : `${milhar(v)} ms`;
@@ -430,6 +433,15 @@ function folga(tipo, g, v, ok) {
 // instrumentos gravados no acrílico: régua com marcas (faixa), régua de posições (números) ou chave giratória (palavras),
 // e a chave de rodar embutida no console. Ao lado ficam os mostradores das metas: apagados até a primeira rodada, depois
 // o anel enche na proporção do valor em relação à meta e acende verde-água (cumprida) ou âmbar (estourada).
+// a escala gravada sob a régua de uma faixa: as pontas e três valores redondos no meio, cada um no seu lugar
+function escalaFaixa(d, casas) {
+  const span = d.max - d.min, grao = d.passo * 5 <= span / 4 ? d.passo * 5 : d.passo;
+  const vals = [d.min, ...[.25, .5, .75].map(f => +(Math.round((d.min + f * span) / grao) * grao).toFixed(casas)), d.max];
+  const el = h('div', { class: 'sim-lim sim-lim-escala', 'aria-hidden': 'true' });
+  [...new Set(vals)].forEach(v => { const e = h('span', {}, numeroBR(v)); e.style.left = `calc(13px + (100% - 26px) * ${(v - d.min) / span})`; el.append(e); });
+  return el;
+}
+
 function simulacao(ex) {
   const M = MODELOS[ex.modelo];
   const m = ex.modelo;
@@ -457,7 +469,7 @@ function simulacao(ex) {
       inp.addEventListener('input', ler);
       return { k, inps: [inp], el: h('div', { class: 'sim-campo sim-regua' }, h('div', { class: 'sim-rot' }, h('label', { for: id }, rot), h('span', { class: 'sim-visor' }, saida)),
         h('div', { class: 'sim-trilho' }, marcas, inp),
-        h('div', { class: 'sim-lim', 'aria-hidden': 'true' }, h('span', {}, numeroBR(d.min)), h('span', {}, numeroBR(d.max)))) };
+        escalaFaixa(d, casas)) };
     }
     const rotId = novoId('simrot');
     const numerico = d.valores.every(v => typeof v === 'number');

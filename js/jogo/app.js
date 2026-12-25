@@ -7,7 +7,7 @@ import { orcaViva, placaViva } from './mascote.js';
 import { icone } from './icones.js';
 import { diagramaMundo, orcaMini } from './diagramas.js';
 import { telaMissao } from './missao.js';
-import { telaRevisao, itensDevidos } from './revisao.js';
+import { telaRevisao, itensDevidos, itensDisponiveis } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaProjeto } from './projeto.js';
 import { telaCertificado } from './certificado.js';
@@ -160,18 +160,18 @@ function telaInicio() {
       h('p', { class: 'meta-tx' }, meta ? t('metaDias', { a: Math.min(diasSemana, meta), b: meta }) : L(`${diasSemana} ${diasSemana === 1 ? 'dia' : 'dias'} nesta semana, sem meta`, `${diasSemana} day${diasSemana === 1 ? '' : 's'} this week, no goal`),
         ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': meta ? L(`meta ${meta} dias, mudar para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `goal ${meta} days, change to ${proxMeta ? `${proxMeta} days` : 'no goal'}`) : L(`pôr meta de ${proxMeta} dias`, `set goal of ${proxMeta} days`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
           meta ? L(`meta ${meta} dias`, `goal ${meta} days`) : L('pôr meta', 'set goal'), h('span', { 'aria-hidden': 'true' }, ' ▸')))));
-  const dev = itensDevidos(C).length;
+  const dev = itensDevidos(C).length, nCartoes = itensDisponiveis(C).length;
   const conq = calcularConquistas(C, st);
   const ganhas = conq.filter(c => c.ganha).length;
   // o painel da estação: instrumentos redondos numa régua de alumínio (o anel acende na fração)
   // frac = null: o instrumento não mede uma fração (sem denominador), então o aro fica só gravado, sem arco aceso
-  const instrumento = (href, ic, rot, sub, frac, curto) => {
-    const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}`, 'aria-hidden': 'true' }, icone(ic));
+  const instrumento = (href, ic, rot, sub, frac, curto, emDia) => {
+    const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}${emDia ? ' em-dia' : ''}`, 'aria-hidden': 'true' }, icone(ic), emDia ? h('i', { class: 'ins-led' }) : null);
     if (frac != null) anel.style.setProperty('--p', String(Math.round(Math.max(0, Math.min(1, frac)) * 100)));
     return h('li', {}, h('a', { class: 'instrumento', href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub), curto ? h('span', { class: 'ins-curto', 'aria-hidden': 'true' }, curto) : null));
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
-    instrumento('#/revisao', 'relogio', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada'), null, dev ? L(`${dev} hoje`, `${dev} today`) : L('em dia', 'all done')),
+    instrumento('#/revisao', 'relogio', t('revisao'), dev ? L(`${dev} de ${nCartoes} cartões para hoje`, `${dev} of ${nCartoes} cards for today`) : t('revisaoNada'), dev ? dev / Math.max(1, nCartoes) : 0, dev ? `${dev}/${nCartoes}` : L('em dia', 'all done'), !dev),
     instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
     instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length, `${ganhas}/${conq.length}`),
     instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), null, L('teste', 'test')),
@@ -219,7 +219,9 @@ function parada(m, d, c, aqui) {
       h('span', { class: 'pd-tema' }, tx(m.tema)),
       h('span', { class: 'pd-leds', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'on' : '' })))),
     h('span', { class: 'visualmente-oculto' }, `. ${t('mundo', { n: m.numero })}. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: m.numero - 1 })}`)];
-  const li = h('li', { class: `parada ${est}${aqui ? ' aqui' : ''}${d[0] > 60 ? ' rot-esq' : ''}`, 'data-mundo': m.numero },
+  // perto do prumo (a linha da âncora no meio do mapa), o selo "você está aqui" sai para o lado de fora da linha
+  const prumo = aqui && Math.abs(d[0] - 50) < 18 ? (d[0] >= 50 ? ' prumo-dir' : ' prumo-esq') : '';
+  const li = h('li', { class: `parada ${est}${aqui ? ' aqui' : ''}${d[0] > 60 ? ' rot-esq' : ''}${prumo}`, 'data-mundo': m.numero },
     lib ? h('a', { href: `#/mundo/${m.numero}` }, conteudo) : h('span', { class: 'pd-in', 'aria-disabled': 'true' }, conteudo));
   return css(li, { '--x': d[0], '--y': d[1], '--xc': c[0], '--yc': c[1] });
 }
@@ -237,9 +239,19 @@ function telaMundo(n) {
   const ESTADO = { concluida: L('feita', 'done'), emAndamento: L('em andamento', 'in progress'), nova: L('nova', 'new'), pulada: t('pulada') };
   const fala = tudo ? L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
     : L(`A próxima é a missão ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. Eu vou junto.`, `Next up is mission ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. I'm coming with you.`);
+  // o convés como lugar: a placa de identificação no alto da moldura, a parede de painéis e, na coluna da Orca, a
+  // escotilha com o mar deste convés e o console com um LED por missão (o mesmo vocabulário das telas de missão)
+  const nn = String(m.numero).padStart(2, '0');
+  const janela = h('img', { class: 'escotilha-img', src: `img/janelas/mundo-${nn}.webp`, alt: '', width: 640, height: 640, decoding: 'async' });
+  const consoleMundo = h('div', { class: 'console-missao' }, h('span', { class: 'cm-rot' }, L('missões', 'missions')),
+    h('span', { class: 'cm-leds' }, sits.map((sit, i) => h('span', { class: 'cm-casa' }, h('i', { class: `led${sit === 'concluida' ? ' feito' : ''}${i === proxI ? ' agora' : ''}` }), h('b', {}, String(i + 1))))),
+    h('span', { class: 'cm-grade' }, Array.from({ length: 8 }, () => h('i'))));
+  const parede = h('div', { class: 'parede parede-mundo', 'aria-hidden': 'true' }, h('div', { class: 'escotilha' }, janela), consoleMundo);
+  janela.addEventListener('error', () => parede.classList.add('sem-arte'));
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
-    h('div', { class: 'conves' },
+    h('div', { class: 'conves sala-conves' },
+      h('p', { class: 'placa-conves conves-placa-id', 'aria-hidden': 'true' }, h('i', { class: 'pc-rebite' }), h('span', {}, `${L('Convés', 'Deck')} ${nn} · ${m.nome}`), h('i', { class: 'pc-rebite' })),
       h('section', { class: 'vigia conves-placa' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: m.numero })}`),
         h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
@@ -268,7 +280,7 @@ function telaMundo(n) {
             sit === 'travada' ? h('div', { class: 'nicho-porta', 'aria-disabled': 'true' }, dentro)
               : h('a', { class: 'nicho-porta', href: `#/missao/${id}` }, dentro));
         }))),
-      h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el)),
+      h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el, parede)),
     rodape()));
   raiz.querySelector('h1').focus();
 }

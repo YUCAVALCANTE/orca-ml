@@ -134,7 +134,7 @@ apelido: candidato""", "yaml", L("Entrada no registro", "Registry entry"))],
          L("O critério não pode ser medido a tempo: 20% são umas 8 inspeções por dia, os rótulos chegam em 21 dias, e separar 44% de 51% exigiria centenas de inspeções por braço. As zonas ainda têm dificuldades diferentes.", "The criterion can't be measured in time: 20% is about 8 inspections a day, labels arrive in 21 days, and telling 44% from 51% would take hundreds of inspections per arm. Zones also differ in difficulty.")),
      ]},
     # 8 ------------------------------------------------------------------
-    {"id": "monitoramento", "dimensao": "compreensao", "tema": L("Monitoramento com rótulo atrasado", "Monitoring with delayed labels"),
+    {"id": "monitoramento", "dimensao": "compreensao", "tema": L("Monitor com rótulo atrasado", "Monitor, delayed labels"),
      "enunciado": L("Na terceira semana, a velocidade dos navios mudou de faixa e os rótulos ainda não chegaram. O que fazer?", "In week three, ship speeds have shifted range and the labels haven't arrived yet. What do you do?"),
      "contexto": [barras(["0-4", "4-8", "8-12", "12-16", "16+"],
         [(L("treino", "training"), [12, 31, 34, 17, 6]), (L("esta semana", "this week"), [6, 18, 30, 29, 17])],

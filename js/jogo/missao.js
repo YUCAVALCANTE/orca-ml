@@ -59,7 +59,7 @@ export function telaMissao(C, raiz, id) {
   F.lado.append(base, naCena);
   // o lugar: a placa do convés, a escotilha com o mar deste mundo e o console com um LED por etapa
   const nEtapas = mi.etapas.length + 1;
-  const sala = montarSala(raiz, F, { numero: mundo.numero, nome: mundo.nome, passos: nEtapas });
+  const sala = montarSala(raiz, F, { numero: mundo.numero, nome: mundo.nome, passos: nEtapas, extra: L('caso novo', 'new case') });
   // no celular o balão vem para cima da resposta (nunca fica atrás da barra de botões fixa)
   const celular = matchMedia('(max-width: 760px)');
   const encaixar = () => {
@@ -218,8 +218,10 @@ export function telaMissao(C, raiz, id) {
       h('section', { class: 'vigia caso' },
         h('div', { class: 'vigia-diagrama' }, diagramaMundo(mundo.numero)),
         ...placaCurta()),
-      outros.length ? h('div', { class: 'caso-elenco' }, outros.map(k => fala(k, h('p', {}, uma(DIZ_CITADO[k], id))))) : null,
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
+    // quem o caso cita fala ao lado, embaixo da Orca (no computador nunca cai atrás da barra de botões; no celular vem logo
+    // abaixo do balão dela, antes da placa)
+    if (outros.length) naCena.append(h('div', { class: 'caso-elenco' }, outros.map(k => fala(k, h('p', {}, uma(DIZ_CITADO[k], id))))));
     const frases = DIZ_ABERTURA[apresentador];
     dizer(retomou && passo === 0 ? L('Você parou aqui da última vez. Eu guardei o lugar.', 'You stopped here last time. I kept your place.') : L(...frases[(posNoMundo - 1) % frases.length]));
     reagir(null);

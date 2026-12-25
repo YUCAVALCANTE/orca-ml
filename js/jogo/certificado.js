@@ -23,6 +23,13 @@ const MOTIVOS = {
   rede: () => L('Não deu para emitir agora. Tente de novo em instantes.', 'Could not issue it right now. Try again in a moment.'),
 };
 
+// o brasão gravado de cada convés (img/insignias/mundo-NN.svg); sem a imagem, o ícone de traço
+const brasao = m => {
+  const ico = icone(m.icone), img = h('img', { src: `img/insignias/mundo-${String(m.numero).padStart(2, '0')}.svg`, alt: '', width: 40, height: 40, decoding: 'async' });
+  img.addEventListener('error', () => img.replaceWith(ico));
+  return img;
+};
+
 export function telaCertificado(C, raiz) {
   const st = E.estado();
   const total = C.ordem.length;
@@ -113,13 +120,13 @@ export function telaCertificado(C, raiz) {
         `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps${notaProjeto != null ? `, with the final project passed at ${notaProjeto} out of 100` : ''}.`)),
     // os 12 conveses como marcas gravadas (o tema de cada um fica para o leitor de tela e para quem passa o mouse)
     h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze mundos', 'The twelve worlds') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
-      h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, icone(m.icone)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
+      h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, brasao(m)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
       h('span', { class: 'visualmente-oculto' }, `: ${tx(m.tema)}`)))),
     conquistas.length ? h('ul', { class: 'cert-selos', 'aria-label': L('Insígnias', 'Insignia') }, [...conquistas.filter(c => c.id !== 'projeto'), ...conquistas.filter(c => c.id === 'projeto')].map(c => h('li', { class: c.id === 'projeto' ? 'cert-selo-projeto' : null }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('div', { class: 'cert-pe' },
       h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
       h('div', { class: 'cert-selo-est' }, h('img', { class: 'selo-estacao', src: 'img/selo-orca.svg', alt: '', width: 120, height: 120 })),
-      h('div', { class: 'cert-assina' }, h('img', { class: 'cert-ilha', src: 'img/bichos/cabeca-ilha.webp', alt: '', width: 120, height: 90 }), h('div', { class: 'cert-assina-tx' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('chefe de operações', 'head of operations'))))),
+      h('div', { class: 'cert-assina' }, h('img', { class: 'cert-ilha cert-ilha-gravada', src: 'img/bichos/ilha-gravada.webp', alt: '', width: 360, height: 141 }), h('div', { class: 'cert-assina-tx' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('small', {}, L('chefe de operações', 'head of operations'))))),
     validacao,
     h('p', { class: 'cert-nota' }, L('Orca.ml é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Orca.ml is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
     h('span', { class: 'cert-base', 'aria-hidden': 'true' }));

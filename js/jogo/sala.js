@@ -7,7 +7,7 @@ import { h } from './ui.js';
 
 const nn = n => String(n).padStart(2, '0');
 
-export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo }) {
+export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo, extra = null }) {
   const palco = raiz.querySelector('.palco');
   if (!palco) return { atualizar() {} };
   const src = janela || `img/janelas/mundo-${nn(numero)}.webp`;
@@ -23,9 +23,13 @@ export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo }
     h('p', { class: 'placa-conves' }, h('i', { class: 'pc-rebite' }), h('span', {}, texto), h('i', { class: 'pc-rebite' })));
   palco.prepend(topo);
   // a parede da coluna de quem fala: a escotilha e o console da missão
+  // cada LED tem o número gravado embaixo; com `extra`, o último é o caso novo (marcado "C" e explicado na legenda)
+  const nNum = extra ? passos - 1 : passos;
   const leds = Array.from({ length: passos }, () => h('i', { class: 'led' }));
-  const consoleEl = h('div', { class: 'console-missao' },
-    h('span', { class: 'cm-rot' }, L('etapas', 'steps')), h('span', { class: 'cm-leds' }, leds),
+  const casas = leds.map((l, i) => h('span', { class: 'cm-casa' }, l, h('b', {}, i < nNum ? String(i + 1) : 'C')));
+  const consoleEl = h('div', { class: `console-missao${passos > 8 ? ' cm-longo' : ''}` },
+    h('span', { class: 'cm-rot' }, L('etapas', 'steps')), h('span', { class: 'cm-leds' }, casas),
+    extra ? h('span', { class: 'cm-legenda' }, `C = ${extra}`) : null,
     h('span', { class: 'cm-grade' }, Array.from({ length: 8 }, () => h('i'))));
   const parede = h('div', { class: 'parede', 'aria-hidden': 'true' }, h('div', { class: 'escotilha' }, img('escotilha-img')), passos ? consoleEl : null);
   F.lado.append(parede);
