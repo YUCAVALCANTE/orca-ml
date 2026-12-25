@@ -2384,3 +2384,58 @@ html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " ·
 @media (min-width: 761px) { .cert-pe .cert-data-bloco { margin-bottom: 60px; } }
 /* item 26: fim do convés centrado na altura do palco, sem vão embaixo */
 @media (min-width: 901px) { .palco:has(.fim) { align-content: center; } }
+
+/* ---------- rodada 8: acabamentos ---------- */
+/* atalhos do painel: no celular os rótulos longos viram curtos (o longo continua para leitor de tela) e cabem numa linha só */
+.rot-curto { display: none; }
+@media (max-width: 760px) {
+  .painel .ins-rot { min-height: 0; align-items: center; white-space: nowrap; }
+  .painel .rot-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .painel .rot-curto { display: inline; }
+}
+/* tranca do incidente: um ferrolho curto em diagonal sobre o aro de baixo à direita, sem passar pelo número */
+.nicho-tranca { left: auto; right: -9px; top: auto; bottom: 4px; width: 30px; height: 8px; margin: 0; transform: rotate(-45deg); }
+.nicho-tranca i { right: auto; left: -3px; top: -4px; width: 9px; height: 16px; }
+.nicho-tranca.aberta { transform: rotate(-45deg) translate(14px, 0); opacity: .45; }
+/* fala recolhida no celular: em vez de uma frase cortada com reticências, um rótulo claro "ouvir" (o texto segue para leitor de tela) */
+@media (max-width: 760px) {
+  .lado-base.no-corpo .balao.recolhido .balao-corpo p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; display: block; }
+  .lado-base.no-corpo .balao.recolhido .balao-corpo p::before { content: none; }
+  .lado-base.no-corpo .balao.recolhido .balao-quem::after { content: " · ▸ ouvir a dica"; color: var(--halo); text-transform: none; letter-spacing: 0; font-family: var(--sans); }
+  html[lang="en"] .lado-base.no-corpo .balao.recolhido .balao-quem::after { content: " · ▸ hear the tip"; }
+}
+/* barras: "salto" acima do eixo, junto do ≈, também no computador (igual ao celular) */
+.gr-salto { place-items: end center; align-content: end; grid-template-rows: auto auto; row-gap: 2px; }
+.gr-salto::before { content: attr(data-rot); font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--halo); }
+.gr-salto-rot { visibility: hidden; }
+/* diagramas dos simuladores no celular: rótulos com 12–13 px na tela */
+.diag.diag-cel .dg-t.dg-t { font-size: 14px; }
+.diag.diag-cel .dg-t.dg-t.dg-p { font-size: 14px; }
+.diag.diag-cel .dg-t.dg-t.dg-mini { font-size: 13px; }
+/* assinatura do resultado: o nome numa linha e o cargo na outra (como no certificado), sem palavra órfã */
+.assina p { white-space: nowrap; }
+.assina .assina-cargo { font: 500 .78rem var(--sans); letter-spacing: 0; text-transform: none; }
+/* certificado: as legendas das insígnias na mesma linha (a do projeto é maior, mas a caixa do desenho tem a mesma altura) */
+.cert-grupo .cert-selos li { display: grid; grid-template-rows: 64px auto; justify-items: center; align-items: end; row-gap: 6px; }
+.cert-grupo .cert-selos li > small { align-self: start; }
+.cert-marca span { white-space: nowrap; }
+@media (max-width: 760px) {
+  /* os quatro atos numa fileira só, sem "Defender" sozinho embaixo */
+  .cert-grupo .cert-selos { gap: 10px 8px; }
+  .cert-grupo .cert-selos li { width: 68px; grid-template-rows: 52px auto; }
+  .cert-grupo .cert-selos li > .selo, .cert-grupo .cert-selos li > img, .cert-grupo .cert-selos .selo { width: 46px; height: 46px; }
+  .cert-grupo .cert-selos small { font-size: .68rem; }
+}
+@media (max-width: 760px) { .cert-grupo .cert-selos li.cert-selo-projeto { width: 100%; grid-template-rows: 64px auto; } }
+/* console com 10 etapas (projeto): sem a grade de ventilação, a placa fica do tamanho das duas fileiras de LEDs */
+.cm-longo .cm-grade { display: none; }
+.cm-longo { padding-bottom: 10px; }
+/* a cobrança da Ilha na coluna da direita (computador): a placa dela em cima, com tamanho de ler a jubarte, e o balão embaixo apontando para ela */
+@media (min-width: 761px) {
+  .elenco-lado .cobra-ilha .fala { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; margin-top: 8px; }
+  .elenco-lado .cobra-ilha .fala-retrato { width: 160px; height: 120px; }
+  .elenco-lado .cobra-ilha .fala-lamina { width: 100%; }
+  .elenco-lado .cobra-ilha .fala .balao-ponta::after { left: 50%; top: -11px; margin: 0 0 0 -9px; border-width: 0 9px 11px; border-color: transparent transparent var(--halo); }
+  .elenco-lado .cobra-ilha .fala .balao-ponta::before { left: 50%; top: -8px; margin: 0 0 0 -7px; border-width: 0 7px 9px; border-color: transparent transparent #0b2a3f; }
+}
+.cert-grupo .cert-selos small { white-space: normal; text-align: center; line-height: 1.2; }

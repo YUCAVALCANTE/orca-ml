@@ -404,7 +404,7 @@ function fmtDial(tipo, v) {
   if (typeof v === 'boolean' || tipo === 'simnao') return [v ? L('sim', 'yes') : L('não', 'no'), ''];
   if (tipo === 'brl') return Math.abs(v) >= 1e6 ? [`R$ ${dec(v / 1e6, 1)}`, L('milhões', 'million')] : Math.abs(v) >= 1000 ? [`R$ ${dec(v / 1000, 1)}`, L('mil', 'thousand')] : [`R$ ${milhar(v)}`, ''];
   if (tipo === 'brl2') return [`R$ ${dec(v, 2)}`, ''];
-  if (tipo === 'ms') return v >= 99999 ? ['∞', 'ms'] : v >= 1000 ? [dec(v / 1000, 1), 's'] : [milhar(v), 'ms'];
+  if (tipo === 'ms') return v >= 99999 ? ['∞', 'ms'] : v >= 1000 ? [dec(v / 1000, v < 10000 ? 2 : 1), 's'] : [milhar(v), 'ms'];
   if (tipo === 'h') return [milhar(v), 'h'];
   if (tipo === 'min') return [milhar(v), 'min'];
   if (tipo === 'int' && Math.abs(v) >= 10000) return [dec(v / 1000, 1), L('mil', 'thousand')];

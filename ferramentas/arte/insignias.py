@@ -132,11 +132,12 @@ def _engrossa(svg_txt, k=1.6, minimo=1.15, op_min=.6):
 
 
 def medalhao(n, cena, escala=1.0):
-    rebites = "".join(f'<circle cx="{32 + 28.2 * c:.2f}" cy="{32 + 28.2 * s:.2f}" r="1" fill="#dff3ff" stroke="none"/>'
+    # aro único e fino (o aro duplo comia o espaço da cena a 44 px); os rebites ficam sobre o próprio aro
+    rebites = "".join(f'<circle cx="{32 + 30.4 * c:.2f}" cy="{32 + 30.4 * s:.2f}" r="1.25" fill="#dff3ff" stroke="none"/>'
                       for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1)))
     cena_g = _engrossa(cena()).replace('stroke-width="0.8"', 'stroke-width="1.15"')
-    return ('<circle cx="32" cy="32" r="30.6" stroke-width="1.9"/><circle cx="32" cy="32" r="26" stroke-width="1.2"/>'
-            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="25.2"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena_g}</g></g>'
+    return ('<circle cx="32" cy="32" r="30.4" stroke-width="1.6"/><circle cx="32" cy="32" r="28.2" stroke-width=".6" opacity=".45"/>'
+            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="27.6"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena_g}</g></g>'
             )
 
 
@@ -242,7 +243,7 @@ if __name__ == "__main__":
     pasta = IMG / "insignias"
     pasta.mkdir(parents=True, exist_ok=True)
     for i, fn in enumerate(MUNDOS, 1):
-        (pasta / f"mundo-{i:02d}.svg").write_text(svg(medalhao(i, fn, 1.12), f"Brasão do convés {i:02d}"), encoding="utf-8")
+        (pasta / f"mundo-{i:02d}.svg").write_text(svg(medalhao(i, fn, 1.26), f"Brasão do convés {i:02d}"), encoding="utf-8")
     for nome, fn in CONQ.items():
-        (pasta / f"{nome}.svg").write_text(svg(medalhao(f"c-{nome}", fn, 1.0), f"Insígnia {nome}"), encoding="utf-8")
+        (pasta / f"{nome}.svg").write_text(svg(medalhao(f"c-{nome}", fn, 1.12), f"Insígnia {nome}"), encoding="utf-8")
     print("insígnias em", pasta)

@@ -148,7 +148,7 @@ function limiarDes(c, d, meta, e) {
   const w = e ? WC : W, x0 = e ? 16 : 30, x1 = w - (e ? 16 : 30), x = v => x0 + v * (x1 - x0), y0 = e ? 128 : 150;
   const out = [P(`M${x0},${y0} H${x1}`), P(sino(x0, x1, x(.25), (x1 - x0) * .12, e ? 86 : 100, y0), 'dg-fosco-l'), P(sino(x0, x1, x(.72), (x1 - x0) * .1, e ? 40 : 46, y0), 'dg-forte')];
   const lx = x(c.limiar);
-  out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${x1},22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
+  out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
     T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br((+c.limiar).toFixed(2))}`, 'dg-forte'));
   out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'),
     lx > x1 - (e ? 90 : 130) ? T(lx - 10, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 10, 46, L('alertas →', 'alerts →'), 'dg-p', 'start'));
@@ -159,7 +159,7 @@ function limiarDes(c, d, meta, e) {
   fila.forEach((v, i) => out.push(R(fx + i * passo, base - v * ah, larg, v * ah, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
   const topo = base - ah - 6;
   out.push(P(`M${fx - 5},${topo} v${ah + 8} M${fx + 4 * passo - 3},${topo} v${ah + 8}`, 'dg-forte'), T(fx + 2 * passo - 4, topo - 8, L('revisados', 'reviewed'), 'dg-forte'));
-  // o eixo do escore (a linha tracejada da direita é o escore máximo, 1) e o que são as barras da fila
+  // o eixo do escore (de 0 a 1, escrito nas pontas) e o que são as barras da fila
   out.push(T(x0, y0 + 16, '0', 'dg-p dg-mini', 'start'), T(x1, y0 + 16, L('escore 1', 'score 1'), 'dg-p dg-mini', 'end'));
   if (e) out.push(T(fx, base + 22, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 38, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
     T(fx, base + 56, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'));
@@ -322,23 +322,23 @@ function ragDes(c, d, meta, e) {
   // limite; enche com os pedaços (k × pedaço) e, por cima, as instruções; a folga é a distância até a linha
   const prompt = d.prompt_tokens ?? 600, ped = c.k * c.pedaco, tok = ped + prompt, cap = teto(meta, 'tokens', 16000);
   const passo = cap > 8000 ? 5000 : 1000, esc = Math.max(Math.ceil(cap * 1.4 / passo) * passo, Math.ceil(tok / passo) * passo);
-  const bx = e ? 200 : 318, bw = e ? 76 : 100, by = e ? 98 : 84, bh = e ? 90 : 96, ih = bh - 8;
+  const bx = e ? 196 : 296, bw = e ? 76 : 100, by = e ? 98 : 84, bh = e ? 90 : 96, ih = bh - 8;
   const fP = Math.min(1, ped / esc), fI = Math.min(1 - fP, prompt / esc), passou = tok > cap;
   const hP = ih * fP, hI = ih * fI, yl = by + bh - 4 - ih * Math.min(1, cap / esc);
   const folga = cap - tok;
   const ys = by + bh - 16;
-  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, ys), T(bx + bw / 2, by - 8, e ? L('contexto (– – limite)', 'context (– – limit)') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
+  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, ys), T(bx + bw / 2, by - 8, e ? L('contexto', 'context') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
     R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
     hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1) : null,
     // o limite gravado e a escala escrita ao lado
     P(`M${bx - 6},${yl} H${bx + bw + 2}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
-    T(bx + bw + 10, yl + 4, e ? mil(cap) : `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start'),
+    ...(e ? [T(bx + bw + 6, yl - 6, L('limite', 'limit'), 'dg-p dg-mini', 'start'), T(bx + bw + 6, yl + 10, mil(cap), 'dg-p', 'start')] : [T(bx + bw + 10, yl + 4, `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start')]),
     T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
     T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
     // a legenda dos dois tons do enchimento, logo embaixo da caixa
     R(bx - 2, by + bh + 31, 12, 12, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1), T(bx + 16, by + bh + 42, `${mil(ped)} ${L('trechos', 'chunks')}`, 'dg-p dg-mini', 'start'),
     R(bx - 2, by + bh + 51, 12, 12, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1), T(bx + 16, by + bh + 62, `${mil(prompt)} ${L('instruções', 'prompt')}`, 'dg-p dg-mini', 'start'),
-    T(bx + bw / 2, by + bh + 84, passou ? `${L('passou', 'over by')} ${mil(-folga)}` : `${L('folga', 'headroom')} ${mil(folga)}`, passou ? 'dg-alerta' : 'dg-p'));
+    T(bx - 2, by + bh + 84, passou ? `${L('passou', 'over by')} ${mil(-folga)}` : `${L('folga', 'headroom')} ${mil(folga)}`, passou ? 'dg-alerta' : 'dg-p', 'start'));
   if (passou) out.push(T(bx + bw / 2, by + 18, L('não cabe', 'overflows'), 'dg-alerta'));
   return { o: out.filter(Boolean), h: by + bh + 92 };
 }

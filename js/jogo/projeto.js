@@ -167,7 +167,7 @@ export function telaProjeto(C, raiz) {
     // a Ilha fala e assina
     dizer(...(A.aprovado ? [L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. Pode pôr no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. You can ship it.')]
       : [h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Ainda não assino, por isto:', 'I won\'t sign yet, because:')), h('ul', {}, motivos.map(m => h('li', {}, m)))), L('Leia o porquê de cada escolha e refaça. Vale a melhor tentativa.', 'Read the reason behind each choice and redo it. Your best attempt counts.')]),
-    A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha, chefe de operações', 'Commander Ilha, head of operations'))) : null);
+    A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha', 'Commander Ilha')), h('p', { class: 'assina-cargo' }, L('chefe de operações', 'head of operations'))) : null);
     // a insígnia nova fica na parede da coluna da Ilha, embaixo do console (a coluna não sobra vazia)
     const aviso = avisoNovas(novas);
     if (aviso) { aviso.classList.add('aviso-na-parede'); F.lado.append(aviso); }

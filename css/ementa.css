@@ -387,3 +387,16 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 @media (max-width: 400px) { .bi-rot { display: none; } }
 /* cargos dos personagens com altura de duas linhas: os três textos começam na mesma altura */
 .p-papel { min-height: calc(2 * 1.45em); }
+/* rodada 8: as três placas no mesmo suporte, com a base de alumínio na mesma linha (a da Ilha é mais baixa, mas pousa no mesmo lugar) */
+.p-placa { align-items: flex-end; padding: 14px 14px 12px; }
+.p-placa img { object-position: bottom; }
+/* cargos curtos, numa linha só nos três cartões */
+.p-papel { min-height: 0; }
+/* o painel "No jogo" acompanha a altura do cartão da entrada */
+@media (min-width: 761px) {
+  .casa-faixa { align-items: stretch; }
+  .casa-faixa .placar { display: flex; flex-direction: column; }
+  .casa-faixa .placar .placar-tx { margin-top: auto; }
+}
+/* título do convés: o nome como título e "Convés 01 · mundo 1" como sobretítulo pequeno, como no jogo */
+.m-num { display: block; margin: 0 0 2px; font: 600 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }

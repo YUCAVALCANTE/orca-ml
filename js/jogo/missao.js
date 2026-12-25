@@ -160,7 +160,14 @@ export function telaMissao(C, raiz, id) {
       dizer(SIM_OK_MOD[ex?.modelo] ? L(...SIM_OK_MOD[ex.modelo]) : uma(SIM_OK, `${id}${passo}`)); reagir('feliz');
       const q = COBRA[ex?.modelo];
       F.corpo.querySelector('.cobra-ilha')?.remove();
-      if (q) F.corpo.querySelector('.vigia.resposta')?.after(h('div', { class: 'cobra-ilha' }, fala('ilha', 'pensa', h('p', {}, L(...q)))));
+      if (q) {
+        // no computador a Ilha cobra na coluna da direita, embaixo das etapas (a coluna ficava vazia); no celular,
+        // depois da base acesa da placa da simulação (a régua fica logo abaixo do painel, e a Ilha numa fileira própria)
+        const el = h('div', { class: 'cobra-ilha' }, fala('ilha', 'pensa', h('p', {}, L(...q))));
+        const alvo = F.corpo.querySelector('.vigia.resposta');
+        if (matchMedia('(min-width: 761px)').matches) limpar(naCena).append(el);
+        else if (alvo) { const base = [...F.corpo.querySelectorAll('.parapeito')].find(x => alvo.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); (base || alvo).after(el); }
+      }
     } else { F.corpo.querySelector('.cobra-ilha')?.remove(); dizer(L(`${e.detail.faltam} ${e.detail.faltam === 1 ? 'meta ficou âmbar' : 'metas ficaram âmbar'}. Que controle mexe nela, e o que ele piora do outro lado?`, `${e.detail.faltam} goal${e.detail.faltam === 1 ? ' is' : 's are'} amber. Which control moves it, and what does it make worse on the other side?`)); reagir('pensa'); }
   });
   ev('licao_inicio', { licao: id });

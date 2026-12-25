@@ -22,8 +22,16 @@ def paradas(layout, w, h):
                 pts.append((fx * w, fy * h + (8 if k % 2 else -8)))
         return pts
     # celular: uma espinha reta à esquerda, do raso ao fundo; os nomes ficam todos à direita (nada cruza as etiquetas)
-    ys = [.07 + i * (.875 - .07) / 12 for i in range(13)]
-    return [(.13 * w, y * h) for y in ys]
+    return [(.13 * w, y * h) for y in _ys_cel()]
+
+
+# celular: cada parada que abre um ato desce um pouco mais (E), para a divisória do ato nunca encostar no título dela
+E_ATO = .012
+
+
+def _ys_cel():
+    passo = (.895 - .07 - 3 * E_ATO) / 12
+    return [.07 + i * passo + E_ATO * (i // 3 if i < 12 else 3) for i in range(13)]
 
 
 def faixas(layout):
@@ -32,7 +40,7 @@ def faixas(layout):
     # para nunca cortar texto; no computador, no meio do vão entre duas filas
     if layout == "desktop":
         return [.06, .28, .50, .72, .935]   # logo depois dos pontos de progresso da fila de cima
-    ys = [.07 + i * (.875 - .07) / 12 for i in range(13)]
+    ys = _ys_cel()
     return [.035, ys[2] + .047, ys[5] + .047, ys[8] + .047, .925]
 
 

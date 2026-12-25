@@ -7,7 +7,7 @@
   "pt": "Colocar modelos no ar. E manter.",
   "en": "Put models into production. And keep them there."
  },
- "versao_css": 10,
+ "versao_css": 11,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
@@ -343,8 +343,8 @@
    "nome": "Orca",
    "arte": "orca",
    "papel": {
-    "pt": "Guia · orca, operadora da estação",
-    "en": "Guide · orca, station operator"
+    "pt": "Guia da estação · orca",
+    "en": "Station guide · orca"
    },
    "desc": {
     "pt": "Ouve o oceano de dados como quem ouve sonar. Mostra os sinais e pergunta o que eles provam, mas a decisão de reverter é sua.",
@@ -367,8 +367,8 @@
    "nome": "Comandante Ilha",
    "arte": "ilha",
    "papel": {
-    "pt": "Comandante · jubarte, chefe de operações",
-    "en": "Commander · humpback, head of operations"
+    "pt": "Chefe de operações · jubarte",
+    "en": "Head of operations · humpback"
    },
    "desc": {
     "pt": "Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final.",

@@ -23,17 +23,17 @@
 }
 @media (max-width: 900px) {
   .parada.pd-1 { left: 14.51%; top: 7.46%; width: calc(85.49% - 8px); }
-  .parada.pd-2 { left: 14.51%; top: 14.02%; width: calc(85.49% - 8px); }
-  .parada.pd-3 { left: 14.51%; top: 20.58%; width: calc(85.49% - 8px); }
-  .parada.pd-4 { left: 14.51%; top: 27.13%; width: calc(85.49% - 8px); }
-  .parada.pd-5 { left: 14.51%; top: 33.69%; width: calc(85.49% - 8px); }
-  .parada.pd-6 { left: 14.51%; top: 40.25%; width: calc(85.49% - 8px); }
-  .parada.pd-7 { left: 14.51%; top: 46.81%; width: calc(85.49% - 8px); }
-  .parada.pd-8 { left: 14.51%; top: 53.37%; width: calc(85.49% - 8px); }
-  .parada.pd-9 { left: 14.51%; top: 59.93%; width: calc(85.49% - 8px); }
-  .parada.pd-10 { left: 14.51%; top: 66.49%; width: calc(85.49% - 8px); }
-  .parada.pd-11 { left: 14.51%; top: 73.05%; width: calc(85.49% - 8px); }
-  .parada.pd-12 { left: 14.51%; top: 79.60%; width: calc(85.49% - 8px); }
-  .parada.pd-13 { left: 14.51%; top: 86.16%; width: calc(85.49% - 8px); }
+  .parada.pd-2 { left: 14.51%; top: 13.89%; width: calc(85.49% - 8px); }
+  .parada.pd-3 { left: 14.51%; top: 20.32%; width: calc(85.49% - 8px); }
+  .parada.pd-4 { left: 14.51%; top: 27.92%; width: calc(85.49% - 8px); }
+  .parada.pd-5 { left: 14.51%; top: 34.35%; width: calc(85.49% - 8px); }
+  .parada.pd-6 { left: 14.51%; top: 40.77%; width: calc(85.49% - 8px); }
+  .parada.pd-7 { left: 14.51%; top: 48.38%; width: calc(85.49% - 8px); }
+  .parada.pd-8 { left: 14.51%; top: 54.80%; width: calc(85.49% - 8px); }
+  .parada.pd-9 { left: 14.51%; top: 61.23%; width: calc(85.49% - 8px); }
+  .parada.pd-10 { left: 14.51%; top: 68.83%; width: calc(85.49% - 8px); }
+  .parada.pd-11 { left: 14.51%; top: 75.26%; width: calc(85.49% - 8px); }
+  .parada.pd-12 { left: 14.51%; top: 81.69%; width: calc(85.49% - 8px); }
+  .parada.pd-13 { left: 14.51%; top: 88.12%; width: calc(85.49% - 8px); }
   .descida { aspect-ratio: 780 / 2600; }
 }

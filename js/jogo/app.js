@@ -82,6 +82,9 @@ const rodape = () => h('footer', { class: 'rodape' },
 let LUGARES = null, PARADAS = null;
 const TAM = { cena: [1440, 860], cenaCel: [860, 860], mapa: [1440, 1100], mapaCel: [780, 2600] };
 async function lerJson(url) { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } }
+// a etiqueta INCIDENTE já diz o que é: no título da placa o prefixo "Incidente:" sai (e a primeira letra sobe)
+const semPrefixoIncidente = tit => { const r = String(tit).replace(/^\s*(Incidente|Incident)\s*:\s*/i, ''); return r.charAt(0).toUpperCase() + r.slice(1); };
+
 // Aceita {desktop:[[x,y]...], celular:[[x,y]...]} em pixels da imagem, ou o formato antigo {paradas:[{desktop:{x,y}, celular:{x,y}}]} em %
 export function paradasDe(j) {
   const pct = (p, [w, ht]) => Array.isArray(p) ? [p[0] / w * 100, p[1] / ht * 100] : [p.x, p.y];
@@ -172,13 +175,13 @@ function telaInicio() {
   const instrumento = (href, ic, rot, sub, frac, curto, emDia, num) => {
     const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}${emDia ? ' em-dia' : ''}${num ? ' com-num' : ''}`, 'aria-hidden': 'true' }, num ? h('b', { class: 'ins-num' }, String(num)) : icone(ic));
     if (frac != null) anel.style.setProperty('--p', String(Math.round(Math.max(0, Math.min(1, frac)) * 100)));
-    return h('li', {}, h('a', { class: 'instrumento', href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub), curto ? h('span', { class: 'ins-curto', 'aria-hidden': 'true' }, curto) : null));
+    return h('li', {}, h('a', { class: 'instrumento', href }, anel, h('span', { class: 'ins-rot' }, Array.isArray(rot) ? [h('span', { class: 'rot-longo' }, rot[0]), h('span', { class: 'rot-curto', 'aria-hidden': 'true' }, rot[1])] : rot), h('span', { class: 'ins-sub' }, sub), curto ? h('span', { class: 'ins-curto', 'aria-hidden': 'true' }, curto) : null));
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
     instrumento('#/revisao', 'relogio', t('revisao'), dev ? L(`${dev} ${dev === 1 ? 'cartão' : 'cartões'} para hoje`, `${dev} card${dev === 1 ? '' : 's'} for today`) : t('revisaoNada'), dev ? null : 1, dev ? L(`${dev} hoje`, `${dev} today`) : L('nada hoje', 'none today'), !dev, dev),
-    instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
+    instrumento('#/diario', 'folha', [t('diario'), L('Diário', 'Log')], t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
     instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length, `${ganhas}/${conq.length}`),
-    instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), null, L('teste rápido', 'quick test')),
+    instrumento('#/diagnostico', 'sonar', [t('jaSei'), L('Já sei', 'I know')], t('jaSeiTx'), null, L('teste rápido', 'quick test')),
     instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`)),
     h('span', { class: 'painel-regua', 'aria-hidden': 'true' }));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, h('div', { class: 'casa-col' }, placar, painel)), descida(), rodape()));
@@ -258,13 +261,14 @@ function telaMundo(n) {
   // no computador a escotilha e o diário ficam na coluna da Orca; no celular descem para depois das missões
   const pe = h('div', { class: 'conves-pe' });
   const mq = matchMedia('(max-width: 900px)');
-  const arrumar = () => { if (!pe.isConnected && !colOrca.isConnected) return; (mq.matches ? pe : colOrca).append(parede, diario); };
+  // (no celular a escotilha decorativa sai: entre as missões e o diário ela começava do nada)
+  const arrumar = () => { if (!pe.isConnected && !colOrca.isConnected) return; if (mq.matches) { parede.remove(); pe.append(diario); } else colOrca.append(parede, diario); };
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'conves sala-conves' },
       h('p', { class: 'placa-conves conves-placa-id', 'aria-hidden': 'true' }, h('i', { class: 'pc-rebite' }), h('span', {}, `${L('Convés', 'Deck')} ${nn} · ${m.nome}`), h('i', { class: 'pc-rebite' })),
       h('section', { class: 'vigia conves-placa' },
-        h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${L('mundo', 'world')} ${m.numero}`),
+        h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)}`, h('span', { class: 'visualmente-oculto' }, ` · ${L('convés', 'deck')} ${nn}, ${L('mundo', 'world')} ${m.numero}`)),
         h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
         h('div', { class: 'vigia-diagrama' }, diagramaMundo(m.numero)),
         rico(m.missao, 'p', { class: 'lead' }),
@@ -287,7 +291,7 @@ function telaMundo(n) {
             sit === 'travada' ? null : h('span', { class: 'visualmente-oculto' }, `${acao}: `),
             h('span', { class: 'cap-tx nicho-placa' },
               mi.desafio ? h('span', { class: 'tag tag-incidente nicho-tag' }, t('desafioAto')) : null,
-              h('span', { class: 'cap-tit' }, tx(mi.titulo)),
+              h('span', { class: 'cap-tit' }, mi.desafio ? semPrefixoIncidente(tx(mi.titulo)) : tx(mi.titulo)),
               h('span', { class: 'cap-sit' }, sit === 'travada' ? [h('span', { class: 'nicho-cadeado', 'aria-hidden': 'true' }, icone('cadeado')), L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`)] : ESTADO[sit] || sit,
                 d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null),
               // a ação é um botão gravado na própria placa
