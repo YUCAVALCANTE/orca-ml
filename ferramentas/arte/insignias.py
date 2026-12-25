@@ -10,10 +10,11 @@ GELO = "#dff3ff"
 
 
 def hach(cid, forma, ang=-35, passo=2.2, op=.55):
-    """Hachura reta presa a uma forma (clipPath)."""
+    """Hachura reta presa a uma forma (clipPath). Aberta (passo ≥ 3,4) para não virar borrão a 52 px."""
+    passo = max(passo * 1.5, 3.4)
     linhas = "".join(f'<path d="M{-20 + i * passo:.1f},-10 l0,90" />' for i in range(int(110 / passo)))
     return (f'<clipPath id="{cid}">{forma}</clipPath>'
-            f'<g clip-path="url(#{cid})"><g transform="rotate({ang} 32 32)" stroke-width=".5" opacity="{op}">{linhas}</g></g>')
+            f'<g clip-path="url(#{cid})"><g transform="rotate({ang} 32 32)" stroke-width=".8" opacity="{min(op, .45)}">{linhas}</g></g>')
 
 
 def ondas(y, x0=12, x1=52, n=1, op=.6):
@@ -35,28 +36,27 @@ def m01():  # Lifecycle: boia com hidrofone, jubarte passando embaixo
 
 
 def m02():  # Data: cabo de hidrofones e espectrograma
-    barras = "".join(f'<path d="M{17 + i * 3},{40 - h} V40" stroke-width="1.6" opacity="{.4 + (i % 3) * .2:.1f}"/>'
-                     for i, h in enumerate((4, 9, 14, 7, 18, 11, 6, 13, 16, 8, 5)))
+    barras = "".join(f'<path d="M{18.5 + i * 4.5},{40 - h} V40" stroke-width="2.2"/>'
+                     for i, h in enumerate((5, 11, 17, 8, 14, 6, 10)))
     return ('<rect x="14" y="17" width="36" height="25" rx="2"/>' + barras
             + '<path d="M12,47 C22,44 42,50 52,46"/>' + "".join(f'<circle cx="{16 + i * 8}" cy="{46.6 - (i % 2) * 1.6:.1f}" r="1.6"/>' for i in range(5)))
 
 
-def m03():  # Experiments: três varreduras de sonar
+def m03():  # Experiments: dois mostradores lado a lado (rodada A contra rodada B), cada um com a sua agulha
     s = ""
-    for i, (cx, a) in enumerate(((20, 0), (32, 1), (44, 2))):
-        s += f'<circle cx="{cx}" cy="30" r="7.5"/><circle cx="{cx}" cy="30" r="4" opacity=".5"/>'
-        s += f'<path d="M{cx},30 l{[5, -2, 6][i]},{[-5, -7, 3][i]}" stroke-width="1.1"/>'
-        s += f'<circle cx="{cx + [3, -3, 2][i]}" cy="{30 + [2, 3, -3][i]}" r="1" fill="{GELO}"/>'
-    return s + '<path d="M14,44 H50 M20,44 V41 M32,44 V39 M44,44 V42" stroke-width=".8"/>'
+    for cx, ang in ((22, -50), (42, 25)):
+        import math
+        a = math.radians(ang - 90)
+        s += (f'<path d="M{cx - 8.5},34 a8.5,8.5 0 0 1 17,0"/><path d="M{cx - 8.5},34 H{cx + 8.5}" opacity=".7"/>'
+              f'<path d="M{cx},34 L{cx + 7 * math.cos(a):.1f},{34 + 7 * math.sin(a):.1f}" stroke-width="1.4"/><circle cx="{cx}" cy="34" r="1.3" fill="#dff3ff"/>')
+    return (s + '<text x="32" y="22" font-size="6.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" fill="#dff3ff" stroke="none">A·B</text>'
+            + '<path d="M14,42 H50" opacity=".7"/>')
 
 
 def m04():  # Registry: contêineres etiquetados no fundo
     caixas = '<rect x="15" y="31" width="16" height="11"/><rect x="33" y="31" width="16" height="11"/><rect x="24" y="19" width="16" height="11"/>'
     return (caixas + hach("h4", caixas, 90, 2.4, .35)
             + '<path d="M18,35 h6 M36,35 h6 M27,23 h6" stroke-width="1.2"/>'
-            + '<text x="19" y="40.5" font-size="3.6" font-family="IBM Plex Mono,monospace" fill="#dff3ff" stroke="none">v1</text>'
-            + '<text x="37" y="40.5" font-size="3.6" font-family="IBM Plex Mono,monospace" fill="#dff3ff" stroke="none">v2</text>'
-            + '<text x="28" y="28.5" font-size="3.6" font-family="IBM Plex Mono,monospace" fill="#dff3ff" stroke="none">v3</text>'
             + '<path d="M12,44 C22,45 42,43 52,45" opacity=".6"/>')
 
 
@@ -74,11 +74,13 @@ def m06():  # Deploy: módulo novo descendo ao lado do antigo
             '<circle cx="18" cy="39" r="1.2" fill="#dff3ff"/><circle cx="39" cy="27" r="1.2"/>')
 
 
-def m07():  # Monitor: turbina de maré com a corrente virando
-    pas = "".join(f'<path d="M32,28 l{dx},{dy}" stroke-width="2.2"/>' for dx, dy in ((0, -10), (8.7, 5), (-8.7, 5)))
-    return (pas + '<circle cx="32" cy="28" r="2.4"/><path d="M32,30 V47 M27,47 H37"/>'
-            + '<path d="M13,22 C18,20 22,24 26,22 M13,36 C18,34 22,38 26,36" stroke-width=".8"/>'
-            + '<path d="M51,22 C46,24 42,20 38,22 M51,36 C46,38 42,34 38,36" stroke-width=".8" stroke-dasharray="2 1.2"/>')
+def m07():  # Monitor: turbina de maré (pás largas, de frente) presa no fundo, com a corrente que virou
+    pa = '<path d="M32,27 C29.5,22 30,15 32,12 C34,15 34.5,22 32,27 Z"/>'
+    pas = "".join(f'<g transform="rotate({a} 32 27)">{pa}</g>' for a in (0, 120, 240))
+    return (pas + '<circle cx="32" cy="27" r="3" fill="#06182a"/><circle cx="32" cy="27" r="1.2" fill="#dff3ff"/>'
+            + '<path d="M30.6,30 L29.4,46 H34.6 L33.4,30"/><path d="M14,46.5 C22,45 42,48 50,46" opacity=".7"/>'
+            + '<path d="M11,21 h7 m-2.4,-2.4 l2.4,2.4 -2.4,2.4"/>'
+            + '<path d="M53,36 h-7 m2.4,-2.4 l-2.4,2.4 2.4,2.4" stroke-dasharray="2.4 1.6"/>')
 
 
 def m08():  # Features: a Boia com a corrente de sensores
@@ -122,11 +124,19 @@ def m12():  # Operate: módulo do fundo, ancorado, com fontes
 MUNDOS = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12]
 
 
+def _engrossa(svg_txt, k=1.6, minimo=1.15, op_min=.6):
+    """Traços e opacidades pensados para 64 px viram fio a 52 px: engrossa e acende por igual."""
+    import re
+    svg_txt = re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{max(float(m.group(1)) * k, minimo):.2f}"', svg_txt)
+    return re.sub(r'opacity="([\d.]+)"', lambda m: f'opacity="{max(float(m.group(1)), op_min):.2f}"', svg_txt)
+
+
 def medalhao(n, cena, escala=1.0):
-    rebites = "".join(f'<circle cx="{32 + 26.5 * c:.2f}" cy="{32 + 26.5 * s:.2f}" r="1.1"/>'
-                      for c, s in ((1, 0), (.7071, .7071), (0, 1), (-.7071, .7071), (-1, 0), (-.7071, -.7071), (0, -1), (.7071, -.7071)))
-    return ('<circle cx="32" cy="32" r="29.5" stroke-width="1.4"/><circle cx="32" cy="32" r="23.4" stroke-width=".9"/>'
-            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="22.6"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena()}</g></g>'
+    rebites = "".join(f'<circle cx="{32 + 28.2 * c:.2f}" cy="{32 + 28.2 * s:.2f}" r="1" fill="#dff3ff" stroke="none"/>'
+                      for c, s in ((1, 0), (0, 1), (-1, 0), (0, -1)))
+    cena_g = _engrossa(cena()).replace('stroke-width="0.8"', 'stroke-width="1.15"')
+    return ('<circle cx="32" cy="32" r="30.6" stroke-width="1.9"/><circle cx="32" cy="32" r="26" stroke-width="1.2"/>'
+            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="25.2"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena_g}</g></g>'
             )
 
 
@@ -155,16 +165,14 @@ def c_ato2():  # Construir: módulo novo descendo pelo guincho e encaixando na e
 
 
 def c_ato3():  # Diagnosticar: espectrograma com a faixa que fugiu do padrão marcada
-    cel = ""
-    for r in range(6):
-        for c in range(9):
-            inten = .25 + .5 * (((r * 7 + c * 3) % 5) / 4)
-            if c in (5, 6) and r in (1, 2, 3):
-                inten = 1
-            cel += f'<path d="M{15.5 + c * 3.8:.1f},{20 + r * 4} h2.6" stroke-width="2.2" opacity="{inten:.2f}"/>'
-    return ('<rect x="13" y="17" width="38" height="26" rx="1.5" stroke-width=".9"/>' + cel
-            + '<rect x="33" y="21" width="9" height="13" rx="1.2" stroke-width="1.2" stroke-dasharray="1.6 1"/>'
-            + '<path d="M13,47 H51" stroke-width=".7"/>' + "".join(f'<path d="M{15 + i * 6},47 v1.8" stroke-width=".6"/>' for i in range(7)))
+    # poucas faixas largas: a 52 px a grade fina virava borrão; a faixa anômala é a única cheia
+    linhas = ""
+    for i, (y, amp) in enumerate(((22, 2), (28, 2.5), (34, 2), (40, 1.5))):
+        pts = " ".join(f"{x},{y + (amp if (x // 4) % 2 else -amp * .3):.1f}" for x in range(15, 50, 4))
+        linhas += f'<polyline points="{pts}" stroke-width="1.3" opacity=".6"/>'
+    return ('<rect x="13" y="17" width="38" height="27" rx="2" stroke-width="1.2"/>' + linhas
+            + '<rect x="33" y="19.5" width="8" height="22" rx="1.5" fill="#dff3ff" fill-opacity=".35" stroke-width="1.6"/>'
+            + '<path d="M37,46 v3 m-2.2,-1.4 l2.2,1.8 2.2,-1.8" stroke-width="1.2"/>')
 
 
 def c_ato4():  # Defender: porta estanque da antepara, travada pelo volante
@@ -226,7 +234,7 @@ def placa(cid, cena):
 def svg(corpo, rotulo):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="{rotulo}">'
             '<!-- Gerado por ferramentas/arte/insignias.py: gravado como as placas, só traço. -->'
-            f'<g fill="none" stroke="{GELO}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">{corpo}</g></svg>\n')
+            f'<g fill="none" stroke="{GELO}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{corpo}</g></svg>\n')
 
 
 if __name__ == "__main__":
@@ -234,7 +242,7 @@ if __name__ == "__main__":
     pasta = IMG / "insignias"
     pasta.mkdir(parents=True, exist_ok=True)
     for i, fn in enumerate(MUNDOS, 1):
-        (pasta / f"mundo-{i:02d}.svg").write_text(svg(medalhao(i, fn), f"Brasão do convés {i:02d}"), encoding="utf-8")
+        (pasta / f"mundo-{i:02d}.svg").write_text(svg(medalhao(i, fn, 1.12), f"Brasão do convés {i:02d}"), encoding="utf-8")
     for nome, fn in CONQ.items():
-        (pasta / f"{nome}.svg").write_text(svg(medalhao(f"c-{nome}", fn, .86), f"Insígnia {nome}"), encoding="utf-8")
+        (pasta / f"{nome}.svg").write_text(svg(medalhao(f"c-{nome}", fn, 1.0), f"Insígnia {nome}"), encoding="utf-8")
     print("insígnias em", pasta)

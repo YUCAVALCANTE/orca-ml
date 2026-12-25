@@ -13,7 +13,9 @@ from acrilico import f, suave
 # 8–11 na zona escura, 12 e o projeto final no fundo, junto do módulo mais fundo da estação
 def paradas(layout, w, h):
     if layout == "desktop":
-        filas = [(.15, [.16, .42, .70]), (.365, [.83, .61, .38, .17]), (.58, [.18, .41, .63, .82]), (.80, [.73, .40])]
+        # uma fila por ato (3 mundos cada); a 4ª fila leva também o projeto final. As colunas deixam livre o x=.35,
+        # por onde desce o cabo da âncora sem cruzar nenhum nome
+        filas = [(.14, [.2, .5, .8]), (.36, [.8, .5, .2]), (.58, [.2, .5, .8]), (.80, [.86, .64, .42, .16])]
         pts = []
         for fy, xs in filas:
             for k, fx in enumerate(xs):
@@ -25,19 +27,20 @@ def paradas(layout, w, h):
 
 
 def faixas(layout):
-    """y (fração) das linhas de profundidade: superfície, 200 m, 1000 m, 3000 m (fundo)."""
-    # no celular as linhas de profundidade (depois do mundo 4 e do 8) caem na faixa livre entre o fim da descrição de
-    # uma parada e o anel da seguinte, para nunca cortar texto
+    """y (fração): superfície, as 3 divisórias de ato (depois dos mundos 3, 6 e 9) e o fundo."""
+    # no celular as divisórias caem na faixa livre entre o fim da descrição de uma parada e o anel da seguinte,
+    # para nunca cortar texto; no computador, no meio do vão entre duas filas
     if layout == "desktop":
-        return [.06, .285, .5, .935]
+        return [.06, .28, .50, .72, .935]   # logo depois dos pontos de progresso da fila de cima
     ys = [.07 + i * (.875 - .07) / 12 for i in range(13)]
-    return [.035, ys[3] + .034, ys[7] + .042, .925]
+    return [.035, ys[2] + .047, ys[5] + .047, ys[8] + .047, .925]
 
 
 def gravura(layout, w, h, semente=21):
     rnd = random.Random(semente)
     g = []
-    sup, l200, l1000, l3000 = [y * h for y in faixas(layout)]
+    sup, d1, d2, d3, l3000 = [y * h for y in faixas(layout)]
+    l200, l1000 = d1, d2
     # superfície: ondas e o sol filtrado
     for k in range(3):
         y = sup - 10 + k * 7
@@ -48,14 +51,14 @@ def gravura(layout, w, h, semente=21):
         g.append(f'<path d="M{f(x)},{f(sup + 6)} L{f(x + 40 + k * 4)},{f(l200 - 20)}" stroke-width=".8" opacity=".35" stroke-dasharray="1 6"/>')
     # boia de superfície e o cabo do elevador que desce até o fundo (a espinha da estação)
     # no celular a boia fica sobre a espinha das paradas (o cabo central cruzaria os nomes)
-    bx = w * .5 if layout == "desktop" else w * .13
+    bx = w * .35 if layout == "desktop" else w * .13
     g.append(f'<path d="M{f(bx - 26)},{f(sup - 4)} h52 l-8,14 h-36 Z" stroke-width="1.6"/><path d="M{f(bx)},{f(sup - 4)} v-30 m-10,6 h20" stroke-width="1.4"/>'
              f'<circle cx="{f(bx)}" cy="{f(sup - 38)}" r="3" fill="currentColor"/>')
     # o cabo da âncora: no computador desce pelo meio só até acima da última fila (não corta "Projeto final");
     # no celular a própria trilha das paradas faz esse papel
     if layout == "desktop":
         # o cabo termina numa ÂNCORA gravada (argola, cepo, haste e braços com unhas), acima da trilha da 3ª fila
-        ay = .524 * h
+        ay = .615 * h   # entre os nomes da 3ª fila, acima da divisória do ATO 4
         g.append(f'<path d="M{f(bx)},{f(sup + 10)} V{f(ay - 5)}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>'
                  f'<g stroke-width="1.6" opacity=".85" stroke-linecap="round" stroke-linejoin="round">'
                  f'<circle cx="{f(bx)}" cy="{f(ay)}" r="4.5"/>'
@@ -64,11 +67,27 @@ def gravura(layout, w, h, semente=21):
                  f'<path d="M{f(bx - 17)},{f(ay + 24)} Q{f(bx - 15)},{f(ay + 36)} {f(bx)},{f(ay + 37)} Q{f(bx + 15)},{f(ay + 36)} {f(bx + 17)},{f(ay + 24)}"/>'
                  f'<path d="M{f(bx - 21)},{f(ay + 27)} L{f(bx - 17)},{f(ay + 22)} L{f(bx - 13)},{f(ay + 27)} M{f(bx + 13)},{f(ay + 27)} L{f(bx + 17)},{f(ay + 22)} L{f(bx + 21)},{f(ay + 27)}"/>'
                  f'</g>')
-    # linhas de profundidade: régua tracejada com marcas (1, 2 e 3 traços = 200 m, 1000 m, 3000 m), sem texto
-    for k, y in enumerate((l200, l1000, l3000)):
-        g.append(f'<path d="M16,{f(y)} H{f(w - 16)}" stroke-width="1" stroke-dasharray="10 6" opacity=".55"/>')
-        for j in range(k + 1):
-            g.append(f'<path d="M{16 + j * 7},{f(y - 9)} v18 M{f(w - 16 - j * 7)},{f(y - 9)} v18" stroke-width="2"/>')
+    # divisórias de ato: régua tracejada e o nome do ato gravado na própria linha
+    TXT = 'font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none"'
+    fs = 15 if layout == "desktop" else 26
+    tx0 = 62 if layout == "desktop" else 150   # longe das viradas da trilha (que passam pelas pontas)
+    for k, y in enumerate((d1, d2, d3)):
+        rot = f"ATO {k + 2}"
+        larg = len(rot) * fs * .62 + 14
+        if layout == "desktop":
+            g.append(f'<path d="M{f(tx0 + larg)},{f(y)} H{f(w - 16)}" stroke-width="1" stroke-dasharray="10 6" opacity=".55"/>'
+                     f'<text x="{f(tx0 + 4)}" y="{f(y + fs * .36)}" font-size="{fs}" letter-spacing="1.5" opacity=".9" {TXT}>{rot}</text>')
+        else:   # no celular o nome vai à direita (à esquerda ficam os pontos de progresso da parada de cima)
+            g.append(f'<path d="M16,{f(y)} H{f(w - 24 - larg)}" stroke-width="1" stroke-dasharray="10 6" opacity=".55"/>'
+                     f'<text x="{f(w - 24)}" y="{f(y + fs * .36)}" font-size="{fs}" letter-spacing="1.5" opacity=".9" text-anchor="end" {TXT}>{rot}</text>')
+    # o ATO 1 começa na superfície: o nome gravado logo abaixo das ondas, à esquerda
+    # (no celular fica à direita, logo abaixo das ondas: à esquerda o nome da parada 01 começa colado)
+    if layout == "desktop":
+        g.append(f'<text x="{f(tx0 + 4)}" y="{f(sup + 32 + fs * .36)}" font-size="{fs}" letter-spacing="1.5" opacity=".9" {TXT}>ATO 1</text>')
+    else:
+        g.append(f'<text x="{f(w - 24)}" y="{f(sup + 30 + fs * .36)}" font-size="{fs}" letter-spacing="1.5" opacity=".9" text-anchor="end" {TXT}>ATO 1</text>')
+    # o fundo: só a régua com 1 traço (a linha do relevo vem logo abaixo)
+    g.append(f'<path d="M16,{f(l3000)} H{f(w - 16)}" stroke-width="1" stroke-dasharray="10 6" opacity=".35"/>')
     # módulos da estação presos no cabo, um em cada faixa
     for y, r in ():  # (os módulos no cabo cobriam as etiquetas: saíram)
         g.append(f'<rect x="{f(bx - r * 1.8)}" y="{f(y - r * .6)}" width="{f(r * 3.6)}" height="{f(r * 1.2)}" rx="{f(r * .6)}" stroke-width="1.6" fill="currentColor" fill-opacity=".08"/>'
@@ -78,9 +97,14 @@ def gravura(layout, w, h, semente=21):
         sx = -s if vira else s
         return f'<path transform="translate({f(x)},{f(y)}) scale({f(sx)},{f(s)})" d="M0,0 q12,-7 26,0 l9,-7 v14 l-9,-7 q-14,7 -26,0 Z M6,-1 h.1" stroke-width="1.2"/>'
     teto = (.10 if layout == "desktop" else .045) * h   # acima das etiquetas da primeira fila
-    for _ in range(14 if layout == "desktop" else 7):
-        x = rnd.uniform(.05, .95) * w if layout == "desktop" else rnd.uniform(.4, .95) * w
-        g.append(peixe(x, rnd.uniform(sup + 22, max(sup + 30, teto)), rnd.uniform(.6, 1), rnd.random() < .5))
+    if layout == "desktop":
+        # o cardume fica nos vãos entre as paradas da 1ª fila: o marcador "você está aqui" (acima do anel) nunca cai em cima
+        vagas = [.30, .335, .375, .60, .64, .68, .905, .945]
+        for k, fx in enumerate(vagas):
+            g.append(peixe(fx * w, sup + 20 + (k % 3) * 8, .6 + (k % 2) * .25, k % 2 == 0))
+    else:
+        for _ in range(7):
+            g.append(peixe(rnd.uniform(.32, .72) * w, rnd.uniform(sup + 22, max(sup + 30, teto)), rnd.uniform(.6, 1), rnd.random() < .5))
     # água-viva na penumbra
     for x, y in ((.035, .02), (.965, .02)) if layout == "desktop" else ():
         x, y = x * w, l200 + (l1000 - l200) * y + 40
@@ -97,7 +121,7 @@ def gravura(layout, w, h, semente=21):
         x = 6 + k * 9
         y = l3000 + 26 + 14 * math.sin(x / 90) + 8 * math.sin(x / 31)
         g.append(f'<path d="M{f(x)},{f(y + 6)} l-6,{f(h - y)}" stroke-width=".6" opacity=".45"/>')
-    for vx in ((.2, .82) if layout == "desktop" else (.5, .84)):
+    for vx in ((.29, .762) if layout == "desktop" else (.82, .94)):   # fontes nos vãos entre os nomes da última fila
         x = vx * w; y = l3000 + 26 + 14 * math.sin(x / 90) + 8 * math.sin(x / 31)
         g.append(f'<path d="M{f(x - 12)},{f(y)} l6,-34 h12 l6,34" stroke-width="1.4"/>'
                  + "".join(f'<circle cx="{f(x + rnd.uniform(-8, 8))}" cy="{f(y - 40 - i * 12)}" r="{f(3 + i * 1.4)}" stroke-width=".8" opacity="{f(.8 - i * .14)}"/>' for i in range(5)))
@@ -130,7 +154,7 @@ def mapa(layout):
     pts = paradas(layout, w, h)
     caminho = pts
     if layout == "desktop":  # as viradas entre as filas passam por fora, longe das etiquetas
-        caminho = pts[:3] + [(.985 * w, (pts[2][1] + pts[3][1]) / 2)] + pts[3:7] + [(.015 * w, (pts[6][1] + pts[7][1]) / 2)] + pts[7:11] + [(.985 * w, (pts[10][1] + pts[11][1]) / 2)] + pts[11:]
+        caminho = pts[:3] + [(.985 * w, (pts[2][1] + pts[3][1]) / 2)] + pts[3:6] + [(.004 * w, (pts[5][1] + pts[6][1]) / 2)] + pts[6:9] + [(.985 * w, (pts[8][1] + pts[9][1]) / 2)] + pts[9:]
     g += trilha(pts, caminho, sem_raio=2 if layout == "desktop" else 0)
     dd, gg = A.placa(f"mapa-{layout}", mx, my, w, h, "".join(g), semente=9, base_h=base_h, lascas=2, brilho=1.0, reflexo=False)
     # (sem a faixa diagonal de reflexo: na placa alta do celular ela virava uma faixa clara de borda dura)
@@ -150,7 +174,11 @@ if __name__ == "__main__":
     for lay, nome in (("desktop", "mapa-jogo"), ("celular", "mapa-jogo-cel")):
         W, H, D, G, pos = mapa(lay)
         png(svg_doc(W, H, G, D), W, H, f"/tmp/{nome}.png")
-        Image.open(f"/tmp/{nome}.png").save(IMG / f"{nome}.webp", "WEBP", quality=88, method=6)
+        # um ruído leve (±1,5 nível) desfaz as faixas do degradê da placa, que viravam bordas duras no celular
+        import numpy as np
+        im = np.asarray(Image.open(f"/tmp/{nome}.png").convert("RGB")).astype(np.int16)
+        im += np.random.default_rng(3).integers(-2, 3, im.shape[:2], dtype=np.int16)[..., None]
+        Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(IMG / f"{nome}.webp", "WEBP", quality=90, method=6)
         out[lay] = pos
     (IMG / "mapa-jogo-paradas.json").write_text(json.dumps(out), encoding="utf-8")
     print("ok")
