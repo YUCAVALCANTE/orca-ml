@@ -62,29 +62,29 @@
  "celular": {
   "largura": 860,
   "altura": 860,
-  "dani": {
-   "x": 470,
-   "base": 500,
-   "largura": 330,
-   "y": 295.2,
-   "altura": 213.6,
-   "baseNaImagem": 0.9586
-  },
   "ilha": {
-   "x": 14,
+   "x": 12,
    "base": 834,
-   "largura": 424,
-   "y": 629.8,
-   "altura": 210.0,
+   "largura": 316,
+   "y": 681.8,
+   "altura": 156.5,
    "baseNaImagem": 0.9721
   },
   "orca": {
-   "x": 458,
+   "x": 336,
    "base": 834,
-   "largura": 384,
-   "y": 609.1,
-   "altura": 231.0,
+   "largura": 290,
+   "y": 664.2,
+   "altura": 174.5,
    "baseNaImagem": 0.9733
+  },
+  "dani": {
+   "x": 640,
+   "base": 834,
+   "largura": 210,
+   "y": 703.7,
+   "altura": 135.9,
+   "baseNaImagem": 0.9586
   },
   "luzes": [
    [

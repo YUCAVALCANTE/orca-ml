@@ -154,7 +154,7 @@ export function telaProjeto(C, raiz) {
     A.essFalhas.forEach(d => motivos.push(L(`“${tx(d.tema)}” é essencial e ficou com menos da metade dos pontos.`, `“${tx(d.tema)}” is essential and got less than half its points.`)));
     const perdeu = P.decisoes.filter((d, k) => d.opcoes[escolhas[k]].pontos < maxDe(d)).length;
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')),
-      h('h1', { tabindex: '-1' }, A.aprovado ? L('A Comandante Ilha aprovou o Rota v4', 'Commander Ilha approved Rota v4') : L('A Comandante Ilha pediu ajustes', 'Commander Ilha asked for changes')),
+      h('h1', { tabindex: '-1' }, A.aprovado ? L('A Comandante Ilha aprovou o Rota\u00a0v4', 'Commander Ilha approved Rota\u00a0v4') : L('A Comandante Ilha pediu ajustes', 'Commander Ilha asked for changes')),
       h('section', { class: `vigia nota-placa ${A.aprovado ? 'ok' : 'nao'}` },
         h('div', { class: 'nota-cab' },
           h('p', { class: 'nota-num' }, h('b', {}, String(A.nota)), h('span', {}, L(` de 100 · aprovação a partir de ${P.minimo}`, ` out of 100 · pass from ${P.minimo}`))),

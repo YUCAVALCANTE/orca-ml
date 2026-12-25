@@ -419,3 +419,14 @@ main { display: block; max-width: var(--largura); margin: 0 auto; padding: 22px 
 /* textos sem palavra órfã na última linha (títulos das missões, legendas do mapa) */
 body { text-wrap: pretty; }
 @media (max-width: 900px) { .parada.projeto .pd-tx { margin-left: -4px; } }
+/* a mesma letra das descrições do mapa do jogo, para cada parada quebrar a linha no mesmo lugar */
+@media (min-width: 761px) { .descida .pd-tema { font-size: .84rem; } }
+/* rodada 10: "No jogo" com o rótulo no topo (alinhado ao do cartão ao lado) e o conteúdo centrado no espaço que sobra */
+@media (min-width: 761px) {
+  .casa-faixa .placar { justify-content: flex-start; }
+  .casa-faixa .placar > dl { margin-top: auto; }
+  .casa-faixa .placar .placar-tx { margin-bottom: auto; }
+}
+/* rodada 10: as três personagens em placas do MESMO tamanho (img/bichos/*-ficha.webp, já com a base de alumínio) */
+.p-placa.p-ficha { display: block; height: auto; padding: 14px 14px 8px; }
+.p-placa.p-ficha img { display: block; width: 100%; height: auto; max-width: 340px; margin: 0 auto; }

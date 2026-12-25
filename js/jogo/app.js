@@ -158,7 +158,7 @@ function telaInicio() {
     h('dl', {},
       h('div', {}, h('dt', {}, t('xp')), h('dd', {}, String(st.xp || 0))),
       h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n}`, h('small', {}, t(`nivelNome${nv.n}`)))),
-      h('div', {}, h('dt', {}, h('span', { class: 'rot-longo' }, t('sequencia')), h('span', { class: 'rot-curto', 'aria-hidden': 'true' }, L('Dias', 'Days'))), h('dd', {}, String(E.diasEstudo())))),
+      h('div', {}, h('dt', {}, h('span', { class: 'rot-longo' }, t('sequencia')), h('span', { class: 'rot-curto', 'aria-hidden': 'true' }, L('Dias de estudo', 'Study days'))), h('dd', {}, String(E.diasEstudo())))),
     h('div', { class: 'trilho', 'aria-hidden': 'true' }, nivelLuz),
     h('div', { class: 'meta' },
       h('p', { class: 'meta-rot' }, t('meta')),
@@ -204,7 +204,7 @@ function descida() {
   }
   const mAqui = mundoAqui ? C.mundos[mundoAqui - 1] : null;
   const faltam = mAqui ? mAqui.missoes.length - feitasNoMundo(mAqui) : 0;
-  const falaMapa = mAqui ? L(`Estou esperando você no convés ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'Ainda está apagado.' : `Faltam ${faltam} ${faltam === 1 ? 'missão' : 'missões'} para a parada acender.`}`, `I'm waiting for you on deck ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'It is still dark.' : `${faltam} more mission${faltam === 1 ? '' : 's'} to light the stop.`}`)
+  const falaMapa = mAqui ? L(`Estou esperando você no convés ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'Ainda está\u00a0apagado.' : `Faltam ${faltam} ${faltam === 1 ? 'missão' : 'missões'} para a parada acender.`}`, `I'm waiting for you on deck ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'It is still dark.' : `${faltam} more mission${faltam === 1 ? '' : 's'} to light the stop.`}`)
     : L('Todas as paradas acesas. Lá no fundo, o projeto final espera por você.', 'Every stop is lit. Down at the bottom, the final project awaits.');
   return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' },
     h('h2', { id: 'mapa-t' }, t('estante')), h('p', { class: 'sub' }, t('estanteTx')),
@@ -245,7 +245,7 @@ function telaMundo(n) {
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
   const ESTADO = { concluida: L('feita', 'done'), emAndamento: L('em andamento', 'in progress'), nova: L('nova', 'new'), pulada: t('pulada') };
   const fala = tudo ? L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
-    : L(`A próxima é a missão ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. Eu vou junto.`, `Next up is mission ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. I'm coming with you.`);
+    : L(`A próxima é a missão\u00a0${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. Eu vou junto.`, `Next up is mission ${proxI + 1}: ${tx(C.missoes[m.missoes[proxI]].titulo)}. I'm coming with you.`);
   // o convés como lugar: a placa de identificação no alto da moldura, a parede de painéis e, na coluna da Orca, a
   // escotilha com o mar deste convés e o console com um LED por missão (o mesmo vocabulário das telas de missão)
   const nn = String(m.numero).padStart(2, '0');
@@ -266,6 +266,8 @@ function telaMundo(n) {
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'conves sala-conves' },
+      // no celular: a faixa da escotilha deste convés acima da placa, como nas telas de missão
+      h('div', { class: 'sala-faixa conves-faixa', 'aria-hidden': 'true' }, h('img', { class: 'sala-faixa-img', src: `img/janelas/mundo-${nn}.webp`, alt: '', width: 640, height: 640, decoding: 'async' })),
       h('p', { class: 'placa-conves conves-placa-id', 'aria-hidden': 'true' }, h('i', { class: 'pc-rebite' }), h('span', {}, `${L('Convés', 'Deck')} ${nn} · ${m.nome}`), h('i', { class: 'pc-rebite' })),
       h('section', { class: 'vigia conves-placa' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)}`, h('span', { class: 'visualmente-oculto' }, ` · ${L('convés', 'deck')} ${nn}, ${L('mundo', 'world')} ${m.numero}`)),
@@ -292,7 +294,7 @@ function telaMundo(n) {
             h('span', { class: 'cap-tx nicho-placa' },
               mi.desafio ? h('span', { class: 'tag tag-incidente nicho-tag' }, t('desafioAto')) : null,
               h('span', { class: 'cap-tit' }, mi.desafio ? semPrefixoIncidente(tx(mi.titulo)) : tx(mi.titulo)),
-              h('span', { class: 'cap-sit' }, sit === 'travada' ? [h('span', { class: 'nicho-cadeado', 'aria-hidden': 'true' }, icone('cadeado')), L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`)] : ESTADO[sit] || sit,
+              h('span', { class: 'cap-sit' }, sit === 'travada' ? [h('span', { class: 'nicho-cadeado', 'aria-hidden': 'true' }, icone('cadeado')), L(`Abre quando a missão\u00a0${i} estiver feita`, `Opens once mission ${i} is done`)] : ESTADO[sit] || sit,
                 d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null),
               // a ação é um botão gravado na própria placa
               sit === 'travada' ? null : h('span', { class: 'nicho-acao', 'aria-hidden': 'true' }, `▸ ${acao}`))];

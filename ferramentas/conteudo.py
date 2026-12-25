@@ -109,8 +109,8 @@ ATOS = [
 MUNDOS = [
     (1, "Lifecycle", "alvo", L("Problema, linha de base, contratos e riscos", "Problem, baseline, contracts and risks")),
     (2, "Data", "banco", L("Versionamento, qualidade, vazamento e divisões", "Versioning, quality, leakage and splits")),
-    (3, "Experiments", "tabela", L("Rastreio, métricas e parâmetros", "Tracking, metrics and parameters")),
-    (4, "Registry", "pacote", L("Artefatos, registro e promoção", "Artefacts, registry and promotion")),
+    (3, "Experiments", "tabela", L("Rastreio, métricas e\u00a0parâmetros", "Tracking, metrics and\u00a0parameters")),
+    (4, "Registry", "pacote", L("Artefatos, registro e\u00a0promoção", "Artefacts, registry and\u00a0promotion")),
     (5, "Serving", "raio", L("Lote, tempo real, latência e vazão", "Batch, online, latency and throughput")),
     (6, "Deploy", "foguete", L("Shadow, canário e rollback", "Shadow, canary and rollback")),
     (7, "Monitor", "pulso", L("Drift, qualidade e atraso de rótulos", "Drift, quality and label delay")),

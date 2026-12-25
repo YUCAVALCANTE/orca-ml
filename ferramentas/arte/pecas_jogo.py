@@ -68,6 +68,27 @@ def retratos():
         webp(arq, IMG / "bichos" / f"retrato-{nome}.webp", 160, 160)
 
 
+# fichas da ementa: as três placas no MESMO tamanho (a gravura de cada bicho cabe dentro, centrada e pousada na base)
+FICHA_W, FICHA_H, FICHA_PX = 600, 330, 480
+
+
+def fichas():
+    (IMG / "bichos").mkdir(parents=True, exist_ok=True)
+    for nome in ("orca", "dani", "ilha"):
+        d, g, w, h = P.FN[nome]("normal", pid=f"ficha-{nome}")
+        esc = min((FICHA_W - 56) / w, (FICHA_H - 34) / h)
+        if nome == "dani":
+            esc *= .82   # filhote: menor que a jubarte e a orca, como na cena
+        tx, ty = (FICHA_W - w * esc) / 2, FICHA_H - h * esc - 10
+        grav = f'<g transform="translate({tx:.1f},{ty:.1f}) scale({esc:.4f})">{g}</g>'
+        dd, gg = A.placa(f"ficha-{nome}", P.MARGEM_X, P.MARGEM_Y, FICHA_W, FICHA_H, grav, semente=3, extra_defs=d, base_h=P.BASE_H, leds=("gelo", None, None))
+        W = FICHA_W + 2 * P.MARGEM_X
+        H = P.MARGEM_Y + FICHA_H - 6 + P.BASE_H + 12
+        arq = TMP / f"ficha-{nome}.png"
+        png(svg_doc(W, H, gg, A.defs() + dd), W, H, arq, escala=2, transparente=True)
+        webp(arq, IMG / "bichos" / f"{nome}-ficha.webp", FICHA_PX, round(H * FICHA_PX / W))
+
+
 if __name__ == "__main__":
     (IMG / "bichos").mkdir(parents=True, exist_ok=True)
     quais = sys.argv[2:] or ["cenas", "bichos", "retratos"]

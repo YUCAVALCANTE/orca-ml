@@ -246,7 +246,7 @@ missao_html = f'''
 pers_html = "".join(
     f'''
         <li class="pers-{p["arte"]}">
-          <div class="p-placa"><span class="p-suporte"><span class="p-moldura"><img src="../img/bichos/{p["arte"]}-normal-fundo.webp" alt="" width="{MED[p["arte"]]["largura"]}" height="{MED[p["arte"]]["altura"]}" decoding="async"></span><span class="p-base" aria-hidden="true"></span></span></div>
+          <div class="p-placa p-ficha"><img src="../img/bichos/{p["arte"]}-ficha.webp" alt="" width="480" height="281" decoding="async"></div>
           <div class="p-tx"><h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p", "p-desc")}</div>
         </li>''' for p in S["personagens"])
 
@@ -254,8 +254,8 @@ pers_html = "".join(
 rub_html = "".join(
     f'<li class="rb-{d["id"]}"><span class="r-medidor" aria-hidden="true"><svg class="r-anel" viewBox="0 0 44 44" focusable="false"><circle class="r-fundo" cx="22" cy="22" r="18"/><circle class="r-arco" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="{d["peso"]} 100"/></svg><span class="r-peso">{d["peso"]}</span></span><span class="r-tx">{T(d["nome"], "b")} {T(L(f"{d['peso']} de 100 pontos", f"{d['peso']} of 100 points"), "span", "r-pts")}{T(r["ev"], "span", "r-ev")}</span></li>'
     for d, r in zip(DIM, S["rubrica"]))
-nota = L(f"Aprovação a partir de {minimo} pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as {n_missoes} missões e o projeto recebe um certificado de curso livre de {HORAS} horas.",
-         f"You pass from {minimo} points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the {n_missoes} missions and the project earns a {HORAS}-hour free-course certificate.")
+nota = L(f"Aprovação a partir de {minimo} pontos de 100, com pelo menos metade dos pontos em cada decisão essencial. Uma escolha que põe a operação em risco grave reprova sozinha. Quem conclui as {n_missoes} missões e o projeto recebe um certificado de curso livre de\u00a0{HORAS}\u00a0horas.",
+         f"You pass from {minimo} points out of 100, with at least half the points on every essential decision. A choice that puts the operation at serious risk fails on its own. Finishing the {n_missoes} missions and the project earns a {HORAS}-hour free-course\u00a0certificate.")
 # os princípios são placas de regra penduradas por dois cabos na viga da sala de operação, cada uma com a sua lâmpada
 princ_html = "".join(f'<li><span class="c-n regra-n" aria-hidden="true"><i class="regra-led"></i>{k:02d}</span><span class="c-tx">{T(p["t"], "b")}{T(p["d"])}</span></li>' for k, p in enumerate(S["principios"], 1))
 

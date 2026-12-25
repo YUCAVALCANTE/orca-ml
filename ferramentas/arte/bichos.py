@@ -49,7 +49,7 @@ def _caminho_fechado(top_pts, bot_pts, meio):
     return d + " Z"
 
 
-def _caudal(x0, ym, L, S, pid_, T, perto=None, longe=None, ped=12):
+def _caudal(x0, ym, L, S, pid_, T, perto=None, longe=None, ped=12, angs=(8, 18), op_ca=.6, passo=2.6, pontos=0):
     """Nadadeira caudal HORIZONTAL de cetáceo, com o bicho de perfil e visto um pouco de cima.
     O plano da caudal fica deitado: a envergadura aponta para quem olha e quase some na perspectiva; o que se vê é a
     CORDA, comprida, ao longo do corpo. Por isso a caudal é larga para trás e baixa na altura (nada de forquilha alta
@@ -77,11 +77,12 @@ def _caudal(x0, ym, L, S, pid_, T, perto=None, longe=None, ped=12):
                 (x0 + L * .72, ym + perto * 1.02), (x0 + L * .48, ym + perto * .88), (x0 + L * .24, ym + perto * .62),
                 (x0 + L * .08, ym + perto * .3), (x0 - L * .02, ym + ped * .9)]
     out = []
-    for fecho, borda, ang, op_h, op_c, nome in ((la_fecho, la_borda, 8, .34, .6, "la"), (ca_raiz, ca_borda, 18, .6, 1, "ca")):
+    for fecho, borda, ang, op_h, op_c, nome in ((la_fecho, la_borda, angs[0], .34, .6, "la"), (ca_raiz, ca_borda, angs[1], op_ca, 1, "ca")):
         cheio = amostrar(T(fecho + borda[1:] if nome == "ca" else la_fecho + la_borda + la_fecho), 6)
         so_borda = amostrar(T(borda), 6)
         out.append(f'<path d="{polilinha(cheio)} Z" fill="{ESCURO}" stroke="none"/>'
-                   + _hachura_reta(cheio, f(ang), 2.6, lambda t: op_h, f"{pid_}{nome}", .7)
+                   + _hachura_reta(cheio, f(ang), passo, lambda t: op_h, f"{pid_}{nome}", .7)
+                   + (pontilhar(random.Random(5), cheio, pontos, borda=6, base=.3) if pontos and nome == "ca" else "")
                    + f'<path d="{polilinha(so_borda)}" stroke-width="1.5" opacity="{op_c}" stroke-linejoin="round"/>')
     return out[0], out[1]
 
@@ -316,7 +317,7 @@ def jubarte(estado="normal", pid="jub", semente=31):
     bot_c = T(corpo_bot + [(676, 10), (694, 8), (708, 7)])
     d_corpo = _caminho_fechado(top_c, bot_c, T([(714, -2)]))
     top, bot = amostrar(top_c, 6), amostrar(bot_c, 6)
-    lobo_la, lobo_ca = _caudal(696, -2, 128, 92, f"{pid}-cau", T)
+    lobo_la, lobo_ca = _caudal(696, -2, 128, 92, f"{pid}-cau", T, angs=(2, 4), op_ca=.38, passo=2.4, pontos=170)  # hachura na direção do corpo: sem emenda no pedúnculo
     d = [f'<clipPath id="{pid}-c"><path d="{d_corpo}"/></clipPath>']
     g = [lobo_la, f'<path d="{d_corpo}" fill="{ESCURO}" stroke="none"/>']
     op = lambda v: .9 if v < .1 else .62 if v < .25 else .42 if v < .5 else .26

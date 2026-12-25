@@ -20,9 +20,9 @@
 .pers-dani .p-moldura img { height: calc(var(--p-alt) * 1.0437); }
 .pers-ilha .p-moldura img { height: calc(var(--p-alt) * 1.0282); }
 @media (max-width: 760px) {
-  .na-cena.pv-ilha { left: 1.63%; top: 73.23%; width: 49.30%; }
-  .na-cena.pv-orca { left: 53.26%; top: 70.83%; width: 44.65%; }
-  .na-cena.pv-dani { left: 54.65%; top: 34.33%; width: 38.37%; }
+  .na-cena.pv-ilha { left: 1.40%; top: 79.28%; width: 36.74%; }
+  .na-cena.pv-orca { left: 39.07%; top: 77.23%; width: 33.72%; }
+  .na-cena.pv-dani { left: 74.42%; top: 81.83%; width: 24.42%; }
 }
 @media (max-width: 900px) {
   .parada.pd-1 { left: 14.51%; top: 7.46%; width: calc(85.49% - 8px); }

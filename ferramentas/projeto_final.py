@@ -15,7 +15,7 @@ def op(t, p, porque, critica=False):
 
 PROJETO = {
   "id": "projeto-final", "minimo": 80,
-  "titulo": L("Rota v4 no ar, do contrato ao incidente", "Rota v4 live, from contract to incident"),
+  "titulo": L("Rota\u00a0v4 no ar, do contrato ao\u00a0incidente", "Rota\u00a0v4 live, from contract to\u00a0incident"),
   "cenario": L("A Estação Pelágica vai pôr no ar o Rota v4, que aponta embarcações suspeitas de pesca ilegal: navios que desligam o AIS perto da área marinha protegida. Cerca de 3% das trilhas do dia (umas 29 de 970) são de fato irregulares, a equipe de fiscalização consegue inspecionar no máximo 40 navios por dia e o resultado de cada inspeção (o rótulo) só chega 21 dias depois. Só há rótulo para navio inspecionado: 95% das inspeções seguem os alertas do Rota v3, e 5% (2 por dia) vão para navios sorteados, como orçamento de exploração.",
                "Pelagic Station is about to put Rota v4 live. It flags vessels suspected of illegal fishing: ships that switch off their AIS near the marine protected area. About 3% of the day's tracks (some 29 out of 970) really are irregular, the enforcement team can inspect at most 40 ships a day, and the outcome of each inspection (the label) only arrives 21 days later. Only inspected ships get a label: 95% of inspections follow Rota v3's alerts, and 5% (2 a day) go to randomly drawn ships, as an exploration budget."),
   # os números do caso, gravados como mostradores na abertura (o texto do cenário continua com todos eles)

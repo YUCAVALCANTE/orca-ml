@@ -7,7 +7,7 @@
   "pt": "Colocar modelos no ar. E manter.",
   "en": "Put models into production. And keep them there."
  },
- "versao_css": 11,
+ "versao_css": 12,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
@@ -335,7 +335,7 @@
   }
  },
  "personagens_titulo": {
-  "pt": "Quem está com você na Estação Pelágica",
+  "pt": "Quem está com você na Estação\u00a0Pelágica",
   "en": "Who is with you at Pelagic Station"
  },
  "personagens": [
@@ -463,7 +463,7 @@
     "en": "Accessible"
    },
    "d": {
-    "pt": "Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.",
+    "pt": "Teclado e foco visível, gráficos com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou\u00a0som.",
     "en": "Keyboard and visible focus, charts with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
    }
   }

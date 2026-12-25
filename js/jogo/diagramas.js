@@ -29,8 +29,8 @@ const MUNDOS = {
     nos.forEach(([t, x, y], i) => {
       const [, x2, y2] = nos[(i + 1) % nos.length];
       const dx = x2 - x, dy = y2 - y, n = Math.hypot(dx, dy);
-      out.push(seta(x + dx / n * 52, y + dy / n * 22, x2 - dx / n * 52, y2 - dy / n * 22, i === 0 ? 'dg-forte' : ''));
-      out.push(...caixa(x - 48, y - 15, 96, 30, t, i === 0 ? 'dg-forte' : ''));
+      out.push(seta(x + dx / n * 60, y + dy / n * 22, x2 - dx / n * 60, y2 - dy / n * 22, i === 0 ? 'dg-forte' : ''));
+      out.push(...caixa(x - 58, y - 15, 116, 30, t, i === 0 ? 'dg-forte' : '')); // caixa larga: CONTRATO e REGISTRO com respiro
     });
     out.push(C(240, 110, 22, 'dg-fosco'), T(240, 115, 'v1'));
     return out;
@@ -150,7 +150,7 @@ function limiarDes(c, d, meta, e) {
   const lx = x(c.limiar);
   out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
     T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br((+c.limiar).toFixed(2))}`, 'dg-forte'));
-  out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'),
+  out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(Math.abs(x(.72) - lx) < (e ? 50 : 56) ? Math.min(x1 - (e ? 38 : 44), lx + (e ? 50 : 56)) : x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'), // longe da linha do limiar
     lx > x1 - (e ? 90 : 130) ? T(lx - 10, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 10, 46, L('alertas →', 'alerts →'), 'dg-p', 'start'));
   // a fila de revisão: chegada (misturada) ou maior escore primeiro; a equipe revisa as quatro primeiras
   const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
@@ -161,8 +161,8 @@ function limiarDes(c, d, meta, e) {
   out.push(P(`M${fx - 5},${topo} v${ah + 8} M${fx + 4 * passo - 3},${topo} v${ah + 8}`, 'dg-forte'), T(fx + 2 * passo - 4, topo - 8, L('revisados', 'reviewed'), 'dg-forte'));
   // o eixo do escore (de 0 a 1, escrito nas pontas) e o que são as barras da fila
   out.push(T(x0, y0 + 16, '0', 'dg-p dg-mini', 'start'), T(x1, y0 + 16, L('escore 1', 'score 1'), 'dg-p dg-mini', 'end'));
-  if (e) out.push(T(fx, base + 22, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 38, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
-    T(fx, base + 56, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'));
+  if (e) out.push(T(fx, base + 24, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'),
+    T(fx, base + 42, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 58, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'));
   else out.push(T(fx + 10 * passo + 8, base - 28, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'),
     T(fx + 10 * passo + 8, base - 10, L('cada barra é um alerta;', 'each bar is an alert;'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 6, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'));
   return { o: out, h: e ? base + 64 : base + 32 };
@@ -171,7 +171,7 @@ function limiarDes(c, d, meta, e) {
 function vazamentoDes(c, d, meta, e) {
   const w = e ? WC : W, n = 20, pas = e ? 15.4 : 24, lb = e ? 12 : 20, x0 = e ? 16 : 20;
   const out = [T(x0, e ? 14 : 24, L('linha do tempo das viagens', 'trip timeline'), 'dg-p', 'start')];
-  const yb = e ? 26 : 36, hb = e ? 34 : 40;
+  const yb = e ? 34 : 36, hb = e ? 34 : 40;
   for (let i = 0; i < n; i++) {
     const val = c.divisao === 'temporal' ? i >= 15 : c.divisao === 'grupo' ? [3, 4, 9, 13, 18].includes(i) : i % 4 === 1;
     out.push(R(x0 + i * pas, yb, lb, hb, val ? 'dg-cheio' : 'dg-fosco', 1));
@@ -273,7 +273,7 @@ function canaryDes(c, d, meta, e) {
     T((xa + xs) / 2, yc - T0 / 2 - 8, L('tráfego 100%', 'traffic 100%'), 'dg-p')];
   // o limite: uma linha de corte na saída da v8 (se o erro passar disso, a v8 é desligada)
   const xl = xbox + wb + (e ? 6 : 12);
-  out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-alerta dg-tracejado dg-grosso'),
+  out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-forte dg-tracejado dg-grosso'),
     e ? T(xbox + wb, y8 + 40, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end') : T(xl + 4, y8 + 42, `${L('corta se o erro passar', 'cut if error exceeds')} +${c.limite}%`, 'dg-p', 'end'));
   // a régua da janela: a mesma escala dos controles (as cinco posições igualmente espaçadas)
   const V = [10, 30, 60, 120, 240], rx0 = e ? 30 : 60, rx1 = e ? 310 : 460, yr = e ? 216 : 218;

@@ -85,8 +85,8 @@ export function telaMissao(C, raiz, id) {
     if (!lista.length) return null;
     const idp = `glos-${Math.random().toString(36).slice(2, 8)}`;
     const painel = h('dl', { class: 'glossario-lamina nota-termos', id: idp, hidden: true }, lista.map(tm => h('div', { class: 'etiqueta' }, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span')))));
-    const bt = h('button', { type: 'button', class: 'glossario-bt', 'aria-expanded': 'false', 'aria-controls': idp, onclick: () => { const abre = painel.hidden; painel.hidden = !abre; bt.setAttribute('aria-expanded', String(abre)); } },
-      h('span', { class: 'glos-ico', 'aria-hidden': 'true' }, 'Aa'), L('Glossário', 'Glossary'), h('span', { class: 'gt-n' }, ` ${lista.length}`));
+    const bt = h('button', { type: 'button', class: 'glossario-bt', title: L('Termos que aparecem nesta etapa', 'Terms that appear in this step'), 'aria-expanded': 'false', 'aria-controls': idp, onclick: () => { const abre = painel.hidden; painel.hidden = !abre; bt.setAttribute('aria-expanded', String(abre)); } },
+      h('span', { class: 'glos-ico', 'aria-hidden': 'true' }, 'Aa'), L('Glossário', 'Glossary'), h('span', { class: 'visualmente-oculto' }, L(' desta etapa:', ' for this step:')), h('span', { class: 'gt-n' }, ` ${lista.length}`));
     return { bt, painel };
   };
   const cabecalho = (k, G) => G ? [h('div', { class: 'kicker-linha' }, k, G.bt), G.painel] : k;

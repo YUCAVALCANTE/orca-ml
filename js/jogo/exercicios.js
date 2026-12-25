@@ -72,7 +72,7 @@ function tabela(colunas, linhas, legenda) {
   const temRegua = numerica.some(Boolean);
   // a escala das réguas, escrita uma vez embaixo dos painéis
   const escala = temRegua ? h('p', { class: 'instr-escala', 'aria-hidden': 'true' }, h('i', { class: 'mini-regua mini-amostra' }, h('i')),
-    L('régua: % de 0 a 100; contagem, pelo maior da coluna', 'gauge: % from 0 to 100; counts, by the column maximum')) : null;
+    L('régua: % de 0 a 100; contagem, pelo maior da\u00a0coluna', 'gauge: % from 0 to 100; counts, by the column\u00a0maximum')) : null;
   return h('figure', { class: 'tabela-instr' }, leg ? (quadro || h('figcaption', { 'aria-hidden': 'true' }, leg)) : null, placas, escala, real);
 }
 
@@ -428,7 +428,7 @@ function mostrador(tipo, g, v, est) {
   const filhos = [s('path', { d: arco(1, RAIO), class: 'md-trilho' })];
   if (v != null && f > .004) filhos.push(s('path', { d: arco(f, RAIO), class: 'md-valor' }));
   else if (v != null) { const [x, y] = pArco(0, RAIO); filhos.push(s('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 4.5, class: 'md-zero' })); }
-  if (m != null && v != null) { const [x0, y0] = pArco(m, RAIO - ESP / 2 - 3), [x1, y1] = pArco(m, RAIO + ESP / 2 + 4); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
+  if (m != null && v != null) { const [x0, y0] = pArco(m, RAIO - ESP / 2 + 1), [x1, y1] = pArco(m, RAIO + ESP / 2 + 5); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
   return h('span', { class: 'sm-dial-bloco', 'aria-hidden': 'true' },
     h('span', { class: 'sm-dial' },
       s('svg', { viewBox: '0 0 100 100', class: 'md-svg', focusable: 'false' }, filhos),
