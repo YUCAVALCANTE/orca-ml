@@ -1,6 +1,6 @@
 """Orca.ml · retratos (miniaturas) dos três personagens: a cabeça e a dorsal enquadradas numa plaquinha 4:3 com a base
 de alumínio, recortadas das gravações grandes de img/bichos (normal, feliz, pensa). Gera img/bichos/cabeca-{quem}.webp
-(o estado normal, 240×180) e cabeca-{quem}-{feliz,pensa}.webp (os retrato-*.webp quadrados continuam servindo a ementa). Uso: python3 retratos.py [pasta img]"""
+(o estado normal, 240×180) e cabeca-{quem}-{feliz,pensa}.webp, mais ilha-placa-assinatura.webp (300×150, certificado) (os retrato-*.webp quadrados continuam servindo a ementa). Uso: python3 retratos.py [pasta img]"""
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
@@ -11,7 +11,7 @@ RECORTE = {"orca": (.05, .03, .95, .88), "dani": (.07, .12, .90, .85), "ilha": (
 W, H, BASE = 240, 180, 14
 
 
-def retrato(src, caixa):
+def retrato(src, caixa, W=W, H=H):
     im = Image.open(src).convert("RGBA")
     x0, y0, x1, y1 = caixa
     arte = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
@@ -44,4 +44,6 @@ if __name__ == "__main__":
             r = retrato(IMG / "bichos" / f"{quem}-{est}.webp", caixa)
             nome = f"cabeca-{quem}.webp" if est == "normal" else f"cabeca-{quem}-{est}.webp"
             r.save(IMG / "bichos" / nome, "WEBP", quality=90, method=6)
+    # a Comandante Ilha junto da assinatura do certificado: plaquinha baixa e larga, do mesmo acrílico das outras
+    retrato(IMG / "bichos" / "ilha-normal.webp", RECORTE["ilha"], 300, 150).save(IMG / "bichos" / "ilha-placa-assinatura.webp", "WEBP", quality=90, method=6)
     print("ok")

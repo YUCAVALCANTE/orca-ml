@@ -104,7 +104,7 @@ def gravura(layout, w, h, semente=21):
     return g, sup, l3000
 
 
-def trilha(pts, caminho=None):
+def trilha(pts, caminho=None, sem_raio=None):
     """A trilha gravada: dupla linha tracejada pelas paradas, com um anel em cada uma (o jogo põe o botão por cima)."""
     caminho = caminho or pts
     g = [f'<path d="{suave(caminho)}" stroke-width="5" opacity=".18"/>',
@@ -114,8 +114,9 @@ def trilha(pts, caminho=None):
         r = 34 if final else 26
         g.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#06182a" fill-opacity=".9" stroke-width="2"/>'
                  f'<circle cx="{f(x)}" cy="{f(y)}" r="{r + 7}" stroke-width=".9" opacity=".55" stroke-dasharray="3 4"/>')
-        if final:  # o projeto final: estrela de oito pontas gravada em volta do anel
+        if final:  # o projeto final: estrela gravada em volta do anel; sem o raio do lado do rótulo, para não tocar o texto
             for k in range(8):
+                if k == sem_raio: continue
                 a = k * math.pi / 4
                 g.append(f'<path d="M{f(x + math.cos(a) * (r + 12))},{f(y + math.sin(a) * (r + 12))} L{f(x + math.cos(a) * (r + 24))},{f(y + math.sin(a) * (r + 24))}" stroke-width="2"/>')
     return g
@@ -130,7 +131,7 @@ def mapa(layout):
     caminho = pts
     if layout == "desktop":  # as viradas entre as filas passam por fora, longe das etiquetas
         caminho = pts[:3] + [(.985 * w, (pts[2][1] + pts[3][1]) / 2)] + pts[3:7] + [(.015 * w, (pts[6][1] + pts[7][1]) / 2)] + pts[7:11] + [(.985 * w, (pts[10][1] + pts[11][1]) / 2)] + pts[11:]
-    g += trilha(pts, caminho)
+    g += trilha(pts, caminho, sem_raio=2 if layout == "desktop" else 0)
     dd, gg = A.placa(f"mapa-{layout}", mx, my, w, h, "".join(g), semente=9, base_h=base_h, lascas=2, brilho=1.0, reflexo=False)
     # (sem a faixa diagonal de reflexo: na placa alta do celular ela virava uma faixa clara de borda dura)
     # a placa grande é acesa por baixo e também por uma régua de LED em cima (senão a superfície ficaria apagada)

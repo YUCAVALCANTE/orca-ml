@@ -12,16 +12,18 @@ TXT = 'font-family="IBM Plex Mono, monospace" fill="currentColor" stroke="none"'
 # Texto gravado em português, igual às lições (DADOS, TREINO, REGISTRO, NO AR, MONITOR, DRIFT, CANÁRIO, ALERTA),
 # sempre com 14 px ou mais na tela do computador. Rótulos de gráfico e legendas ficam no HTML do jogo.
 def g_ciclo(w=420, h=270, texto=True):
-    """Ciclo de vida do modelo: cinco etapas numa elipse, com uma seta entre cada par (DATA → TRAIN → ... → DATA)."""
+    """Ciclo de vida do modelo: as seis etapas da lição (CONTRATO → DADOS → TREINO → REGISTRO → NO AR → MONITOR → CONTRATO)
+    numa elipse, com uma seta entre cada par."""
     cx, cy, rx, ry = w / 2, h / 2 + 4, 146, 98
-    nomes = ["DADOS", "TREINO", "REGISTRO", "NO AR", "MONITOR"]
-    larg = {"DADOS": 100, "TREINO": 112, "REGISTRO": 142, "NO AR": 100, "MONITOR": 126} if texto else {n: 40 for n in nomes}
-    ang = [-math.pi / 2 + k * 2 * math.pi / 5 for k in range(5)]
+    nomes = ["CONTRATO", "DADOS", "TREINO", "REGISTRO", "NO AR", "MONITOR"]
+    larg = {"CONTRATO": 142, "DADOS": 100, "TREINO": 112, "REGISTRO": 142, "NO AR": 100, "MONITOR": 126} if texto else {n: 40 for n in nomes}
+    N = len(nomes)
+    ang = [-math.pi / 2 + k * 2 * math.pi / N for k in range(N)]
     caixas = [(cx + rx * math.cos(a), cy + ry * math.sin(a), larg[n]) for a, n in zip(ang, nomes)]
     fora = lambda p: all(abs(p[0] - x) > lw / 2 + 9 or abs(p[1] - y) > 16 + 9 for x, y, lw in caixas)
     g = []
-    for k in range(5):   # trecho da elipse entre a caixa k e a seguinte, só fora das caixas, com ponta de seta
-        a0, a1 = ang[k], ang[k] + 2 * math.pi / 5
+    for k in range(N):   # trecho da elipse entre a caixa k e a seguinte, só fora das caixas, com ponta de seta
+        a0, a1 = ang[k], ang[k] + 2 * math.pi / N
         pts = [(cx + rx * math.cos(a0 + (a1 - a0) * t / 80), cy + ry * math.sin(a0 + (a1 - a0) * t / 80)) for t in range(81)]
         pts = [p for p in pts if fora(p)]
         if len(pts) < 3: continue
@@ -87,7 +89,7 @@ def g_alerta(w=170, h=150, texto=True):
 
 
 # ---------------- sala ----------------
-def _ala(ax, ay, e=1.0, ti=None):
+def _ala(ax, ay, e=1.0, ti=None, pe=150):
     """Outra ala da Estação Pelágica, inteira e longe: módulo cilíndrico com cúpula, pernas no fundo, mastro com luz
     e o tubo de passagem que sai do quadro pela esquerda (vem até a sala onde estamos)."""
     # silhueta mais escura que a água iluminada (lê como casco de metal, não como disco voador), com a borda de cima
@@ -97,12 +99,17 @@ def _ala(ax, ay, e=1.0, ti=None):
          '<path d="M-900,58 C-600,56 -420,53 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 C-600,75 -900,77 -900,77 Z" stroke="#3f6d8c" stroke-width="1.6"/>'
          if ti is None else
          # no celular o tubo não sai do quadro: começa num nó de junção apoiado no fundo, por uma perna própria
-         f'<path d="M{ti},52 C-420,53 -300,48 -300,48 C-170,46 -60,44 -60,44 L-60,62 C-170,64 -300,66 -420,71 L{ti},71 Z" stroke="#3f6d8c" stroke-width="1.6"/>'
-         f'<path d="M{ti - 6},70 L{ti - 16},150 h10 L{ti + 4},72 Z M{ti + 8},70 L{ti + 18},150 h-10 L{ti - 2},72 Z" stroke="#3f6d8c" stroke-width="1.4"/>'
-         f'<path d="M{ti - 24},150 h20 M{ti + 4},150 h20" stroke="#4f7d9c" stroke-width="3" stroke-linecap="round"/>'
+         f'<path d="M{ti},50 C{(ti - 60) / 2},46.5 -60,44 -60,44 L-60,62 C{(ti - 60) / 2},65 {ti},69 {ti},70 Z" stroke="#3f6d8c" stroke-width="1.6"/>'
+         f'<path d="M{ti - 6},70 L{ti - 16},{pe} h10 L{ti + 4},72 Z M{ti + 8},70 L{ti + 18},{pe} h-10 L{ti - 2},72 Z" stroke="#3f6d8c" stroke-width="1.4"/>'
+         + (f'<path d="M{ti - 48},{pe + 14} C{ti - 40},{pe - 4} {ti - 12},{pe - 6} {ti},{pe - 2} C{ti + 18},{pe - 6} {ti + 40},{pe - 2} {ti + 50},{pe + 14} Z" fill="#081c2c" stroke="#3f6d8c" stroke-width="1.2"/>' if pe < 150 else '')
+         + f'<path d="M{ti - 24},{pe} h20 M{ti + 4},{pe} h20" stroke="#4f7d9c" stroke-width="3" stroke-linecap="round"/>'
          f'<circle cx="{ti}" cy="61" r="22" stroke="#4f7d9c" stroke-width="2"/><circle cx="{ti}" cy="61" r="12" stroke="#3f6d8c" stroke-width="1.4"/>'
-         f'<path d="M{ti - 16},48 A22,22 0 0 1 {ti + 16},46" stroke="#7fb0cf" stroke-width="1.4" fill="none" opacity=".7"/>',
-         ('<path d="M-400,51 v18 ' if ti is None else '<path d="') + 'M-300,48.5 v17 M-200,46.5 v17 M-110,45 v17" stroke="#3f6d8c" stroke-width="2.5"/>',   # juntas do tubo             # tubo de passagem
+         f'<path d="M{ti - 16},48 A22,22 0 0 1 {ti + 16},46" stroke="#7fb0cf" stroke-width="1.4" fill="none" opacity=".7"/>'
+         # a válvula de onde o tubo nasce: volante no alto do nó
+         f'<path d="M{ti},39 V30" stroke="#4f7d9c" stroke-width="3"/><circle cx="{ti}" cy="25" r="8" fill="none" stroke="#7fb0cf" stroke-width="2"/>'
+         f'<path d="M{ti - 8},25 H{ti + 8} M{ti},17 V33" stroke="#4f7d9c" stroke-width="1.4"/>',
+         '<path d="' + " ".join(f"M{jx},{jy} v{jl}" for jx, jy, jl in ((-400, 51, 18), (-300, 48.5, 17), (-200, 46.5, 17), (-110, 45, 17))
+                                if ti is None or jx > ti + 26) + '" stroke="#3f6d8c" stroke-width="2.5"/>',   # juntas do tubo             # tubo de passagem
          '<rect x="-60" y="18" width="240" height="70" rx="35" stroke="#4f7d9c" stroke-width="2"/>',      # módulo (casco com a borda pegando luz)
          '<path d="M-40,26 H160" stroke="#7fb0cf" stroke-width="1.6" opacity=".7"/>',                       # reflexo no alto do casco
          '<path d="M10,20 C14,-18 106,-18 110,20 Z" stroke="#4f7d9c" stroke-width="2"/>',                  # cúpula
@@ -193,7 +200,7 @@ def poe_diagrama(pid, gravura, x, base_y, escala, semente=1, **kw):
 # Onde ficam os bichos: x da esquerda da imagem, linha de base (pé da base de alumínio) e largura da imagem.
 LAYOUT = {
     "desktop": dict(W=1440, H=860, janela=(40, 30, 1360, 392), prat=[(40, 640, 450), (930, 1400, 450)], mesa=812,
-                    ala=(690, 196, 1.0), cardume=(110, 56, 16, 330, 70, 1.15),
+                    ala=(690, 196, 1.0, -196, 92), cardume=(110, 56, 16, 330, 70, 1.15),
                     diagramas=[("ciclo", (420, 270), "g_ciclo", 72, .8, {}),
                                ("alerta", (170, 150), "g_alerta", 450, .86, {"cor": "ambar", "borda": "ambar", "leds": (None, None, "ambar")}),
                                ("drift", (240, 180), "g_drift", 944, .86, {}),
@@ -220,6 +227,10 @@ def lugares():
             e = larg / W
             o[nome] = {"x": x, "base": base, "largura": larg, "y": round(base - by * e, 1), "altura": round(H * e, 1),
                        "baseNaImagem": round(by / H, 4)}
+        # as seis vigias acesas do módulo da outra ala (x, y, raio, na escala da imagem): o jogo pode acender uma a
+        # cada dois conveses concluídos, por cima da cena
+        ax, ay, e = L["ala"][:3]
+        o["luzes"] = [[round(ax + (-28 + k * 36) * e, 1), round(ay + 52 * e, 1), round(7 * e, 1)] for k in range(6)]
         out[lay] = o
     return out
 

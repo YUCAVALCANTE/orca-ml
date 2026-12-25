@@ -1,7 +1,7 @@
 """Orca.ml · insígnias gravadas (brasões) do certificado e das conquistas, em img/insignias/.
 Mesmo traço das placas: só linha em branco-gelo, hachura fina nas áreas de sombra, nada chapado.
   mundo-01.svg … mundo-12.svg: medalhão de escotilha (aro com rebites) com a cena de cada convés
-  primeira, ato-1 … ato-4, transferir, calibrado, revisao, sequencia, projeto: placa chanfrada com o equipamento da estação
+  primeira, ato-1 … ato-4, transferir, calibrado, revisao, sequencia, projeto: o mesmo medalhão, com o equipamento da estação
 Uso: python3 insignias.py [pasta img]"""
 import sys
 from pathlib import Path
@@ -122,11 +122,11 @@ def m12():  # Operate: módulo do fundo, ancorado, com fontes
 MUNDOS = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12]
 
 
-def medalhao(n, cena):
+def medalhao(n, cena, escala=1.0):
     rebites = "".join(f'<circle cx="{32 + 26.5 * c:.2f}" cy="{32 + 26.5 * s:.2f}" r="1.1"/>'
                       for c, s in ((1, 0), (.7071, .7071), (0, 1), (-.7071, .7071), (-1, 0), (-.7071, -.7071), (0, -1), (.7071, -.7071)))
     return ('<circle cx="32" cy="32" r="29.5" stroke-width="1.4"/><circle cx="32" cy="32" r="23.4" stroke-width=".9"/>'
-            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="22.6"/></clipPath><g clip-path="url(#mv{n})">{cena()}</g>'
+            + rebites + f'<clipPath id="mv{n}"><circle cx="32" cy="32" r="22.6"/></clipPath><g clip-path="url(#mv{n})"><g transform="translate(32 32) scale({escala}) translate(-32 -32)">{cena()}</g></g>'
             )
 
 
@@ -136,29 +136,44 @@ def c_primeira():  # âncora
             '<path d="M18,36 C19,43 25,47 32,47 C39,47 45,43 46,36"/><path d="M16,38 l2,-3 3,2 M48,38 l-2,-3 -3,2"/>')
 
 
-def c_ato1():  # Reconhecer: luneta
-    tubo = '<path d="M14,36 L44,22 L46,27 L16,41 Z"/>'
-    return tubo + hach("ha1", tubo) + '<path d="M44,22 L50,20 L52,25 L46,27 M27,38 L22,48 M27,38 L33,48 M20,48 H35"/><circle cx="51" cy="22.4" r="1.2"/>'
+def c_ato1():  # Reconhecer: hidrofone ouvindo, com as ondas do som chegando
+    corpo = '<rect x="28" y="22" width="8" height="15" rx="4"/>'
+    return (corpo + hach("ha1", corpo, 90, 1.8, .5)
+            + '<path d="M32,22 V15 M27,15 H37" /><path d="M32,37 V41 M26,41 H38 M29,41 V45 M35,41 V45"/>'
+            + "".join(f'<path d="M{20 - k * 3.2:.1f},{22 - k * 1.5:.1f} a{9 + k * 3.5:.1f},{9 + k * 3.5:.1f} 0 0 0 0,{15 + k * 3:.1f}" opacity="{.95 - k * .25:.2f}"/>' for k in range(3))
+            + "".join(f'<path d="M{44 + k * 3.2:.1f},{22 - k * 1.5:.1f} a{9 + k * 3.5:.1f},{9 + k * 3.5:.1f} 0 0 1 0,{15 + k * 3:.1f}" opacity="{.95 - k * .25:.2f}"/>' for k in range(3)))
 
 
-def c_ato2():  # Construir: chave inglesa sobre uma chapa rebitada
-    chave = '<path d="M20,44 L36,28 C34,23 37,17 43,17 L40,21 L42,24 L45,23 L48,20 C49,26 44,30 38,29 L22,46 C21,47 19,47 18.6,46 C18,45 19,44.6 20,44 Z"/>'
-    return ('<rect x="14" y="14" width="36" height="36" rx="2" opacity=".45" stroke-dasharray="2 1.4"/>'
-            + "".join(f'<circle cx="{x}" cy="{y}" r="1"/>' for x, y in ((18, 18), (46, 18), (18, 46), (46, 46)))
-            + chave + hach("ha2", chave, 45, 2, .5))
+def c_ato2():  # Construir: módulo novo descendo pelo guincho e encaixando na estação
+    base = '<rect x="15" y="38" width="34" height="9" rx="4.5"/>'
+    mod = '<rect x="23" y="22" width="18" height="9" rx="4.5"/>'
+    return (base + hach("ha2b", base, 90, 2.2, .4) + mod + hach("ha2m", mod, -35, 1.8, .55)
+            + '<path d="M32,9 V17" stroke-dasharray="1.4 1"/><circle cx="32" cy="17.6" r="1.1"/><path d="M31.2,18.4 L25,22 M32.8,18.4 L39,22" stroke-width=".8"/>'
+            + '<path d="M27,38 V35 H37 V38" />'
+            + '<path d="M32,31.5 V34" stroke-dasharray="1 1"/><path d="M29.6,32.6 L32,35 L34.4,32.6" stroke-width=".9"/>'
+            + "".join(f'<circle cx="{x}" cy="42.5" r=".9"/>' for x in (20, 26, 38, 44)))
 
 
-def c_ato3():  # Diagnosticar: mostrador com agulha e a faixa de alerta
-    return ('<path d="M14,40 A18,18 0 0 1 50,40" stroke-width="1.2"/>'
-            + "".join(f'<path d="M{32 + 18 * c:.1f},{40 - 18 * s:.1f} L{32 + 14.5 * c:.1f},{40 - 14.5 * s:.1f}" stroke-width=".8"/>'
-                      for c, s in ((-1, 0), (-.866, .5), (-.5, .866), (0, 1), (.5, .866), (.866, .5), (1, 0)))
-            + '<path d="M41,24.4 A18,18 0 0 1 50,40" stroke-width="2.4" opacity=".55"/>'
-            + '<path d="M32,40 L42,27" stroke-width="1.5"/><circle cx="32" cy="40" r="2.2"/><path d="M20,47 H44"/>')
+def c_ato3():  # Diagnosticar: espectrograma com a faixa que fugiu do padrão marcada
+    cel = ""
+    for r in range(6):
+        for c in range(9):
+            inten = .25 + .5 * (((r * 7 + c * 3) % 5) / 4)
+            if c in (5, 6) and r in (1, 2, 3):
+                inten = 1
+            cel += f'<path d="M{15.5 + c * 3.8:.1f},{20 + r * 4} h2.6" stroke-width="2.2" opacity="{inten:.2f}"/>'
+    return ('<rect x="13" y="17" width="38" height="26" rx="1.5" stroke-width=".9"/>' + cel
+            + '<rect x="33" y="21" width="9" height="13" rx="1.2" stroke-width="1.2" stroke-dasharray="1.6 1"/>'
+            + '<path d="M13,47 H51" stroke-width=".7"/>' + "".join(f'<path d="M{15 + i * 6},47 v1.8" stroke-width=".6"/>' for i in range(7)))
 
 
-def c_ato4():  # Defender: escudo com a onda
-    esc = '<path d="M32,14 L47,19 C47,33 42,43 32,50 C22,43 17,33 17,19 Z"/>'
-    return esc + hach("ha4", '<path d="M32,14 L47,19 C47,33 42,43 32,50 Z"/>', 90, 2, .45) + ondas(30, 19, 45, 2, .9)
+def c_ato4():  # Defender: porta estanque da antepara, travada pelo volante
+    porta = '<rect x="20" y="16" width="24" height="32" rx="9"/>'
+    return (porta + hach("ha4", porta, 90, 2.2, .3) + '<rect x="22.6" y="18.6" width="18.8" height="26.8" rx="7.6" opacity=".6"/>'
+            + '<circle cx="32" cy="32" r="6"/><circle cx="32" cy="32" r="1.4"/>'
+            + "".join(f'<path d="M{32 + 1.4 * c:.2f},{32 + 1.4 * s:.2f} L{32 + 6 * c:.2f},{32 + 6 * s:.2f}" stroke-width=".9"/>' for c, s in ((1, 0), (-.5, .866), (-.5, -.866)))
+            + '<path d="M17,24 h3 M17,40 h3 M44,24 h3 M44,40 h3" stroke-width="1.6"/>'
+            + '<path d="M12,16 V48 M52,16 V48" opacity=".45" stroke-dasharray="2 1.5"/>')
 
 
 def c_transferir():  # sonar: varredura achando um eco novo
@@ -221,5 +236,5 @@ if __name__ == "__main__":
     for i, fn in enumerate(MUNDOS, 1):
         (pasta / f"mundo-{i:02d}.svg").write_text(svg(medalhao(i, fn), f"Brasão do convés {i:02d}"), encoding="utf-8")
     for nome, fn in CONQ.items():
-        (pasta / f"{nome}.svg").write_text(svg(placa(f"c-{nome}", fn), f"Insígnia {nome}"), encoding="utf-8")
+        (pasta / f"{nome}.svg").write_text(svg(medalhao(f"c-{nome}", fn, .86), f"Insígnia {nome}"), encoding="utf-8")
     print("insígnias em", pasta)
