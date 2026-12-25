@@ -80,6 +80,6 @@ const T = {
 
 export function t(chave, vars) {
   let s = T[lang][chave] ?? T.pt[chave] ?? chave;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, chave === 'mundo' && k === 'n' ? String(v).padStart(2, '0') : v);
   return s;
 }

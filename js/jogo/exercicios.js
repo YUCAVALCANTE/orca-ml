@@ -352,7 +352,7 @@ const MET = {
   auc_val: ['AUC na validação', 'Validation AUC', 'dec3'], auc_prod: ['AUC em produção', 'Production AUC', 'dec3'], diferenca: ['Diferença', 'Difference', 'dec3'],
   margem: ['Margem (95%)', 'Margin (95%)', 'dec3'], conclusivo: ['Conclusivo', 'Conclusive', 'simnao'], vies_melhor: ['Viés da melhor rodada', 'Best-run bias', 'dec3'], horas: ['Horas de GPU', 'GPU hours', 'h'],
   capacidade: ['Capacidade (pedidos/s)', 'Capacity (requests/s)', 'int'], lote_efetivo: ['Lote médio', 'Average batch', 'dec1'], utilizacao: ['Utilização', 'Utilisation', 'pct'], p95_ms: ['Latência p95', 'p95 latency', 'ms'], custo_dia: ['Custo por dia', 'Cost per day', 'brl'],
-  pedidos: ['Pedidos na janela', 'Requests in window', 'int'], poder: ['Poder', 'Power', 'pct'], alarme_falso: ['Alarme falso', 'False alarm', 'pct'], expostos: ['Pedidos expostos', 'Exposed requests', 'int'], afetados: ['Afetados se houver defeito', 'Affected if faulty', 'int'],
+  pedidos: ['Pedidos na janela', 'Requests in window', 'int'], poder: ['Poder', 'Power', 'pct'], alarme_falso: ['Alarme falso', 'False alarm', 'pct'], expostos: ['Pedidos na v8 durante a janela', 'Requests on v8 in the window', 'int'], afetados: ['Afetados até o alarme, se a v8 falhar', 'Affected before the alarm, if v8 fails', 'int'],
   falsos_mes: ['Alarmes falsos por mês', 'False alarms per month', 'dec2'], deteccao: ['Chance de detectar', 'Chance to detect', 'pct'], atraso_h: ['Atraso até detectar', 'Delay to detect', 'h'],
   mrr: ['MRR', 'MRR', 'dec2'], tokens: ['Tokens de entrada', 'Input tokens', 'int'], latencia_ms: ['Latência', 'Latency', 'ms'], custo_mil_perguntas: ['Custo por mil perguntas', 'Cost per thousand questions', 'brl2'],
   qualidade: ['Qualidade', 'Quality', 'dec2'], respostas_erradas_cache: ['Erros do cache', 'Cache errors', 'int'], custo_mes: ['Custo por mês', 'Cost per month', 'brl'],
@@ -592,8 +592,8 @@ function simulacao(ex) {
       if (outro && vistos.has(outro) && resultado[outro] === v) return false;
       vistos.add(k); return true;
     }) : [];
-    // "conclusivo: não" é um aviso (a diferença ainda está dentro da margem): fica em âmbar
-    limpar(outras, lista.map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', { class: k === 'conclusivo' && !v ? 'alerta' : null }, h('dt', {}, L(pt, en)), h('dd', {}, fmt(tipo, v))); }));
+    // "conclusivo: não" é um resultado válido (a diferença ainda está dentro da margem), não um alerta: fica neutro e diz "sem vencedor"
+    limpar(outras, lista.map(([k, v]) => { const [pt, en, tipo] = defMet(m, k); return h('div', {}, h('dt', {}, L(pt, en)), h('dd', {}, k === 'conclusivo' && !v ? L('não · sem vencedor', 'no · no winner') : fmt(tipo, v))); }));
     outras.hidden = !lista.length;
   }
   function mudou() {

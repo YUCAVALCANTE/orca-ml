@@ -81,7 +81,7 @@ const rodape = () => h('footer', { class: 'rodape' },
 
 // ---------- peças de arte com posições (lidas dos JSON do desenho; se faltarem, posições padrão) ----------
 let LUGARES = null, PARADAS = null;
-const TAM = { cena: [1440, 860], cenaCel: [860, 760], mapa: [1440, 1100], mapaCel: [780, 2600] };
+const TAM = { cena: [1440, 860], cenaCel: [860, 760], mapa: [1440, 1100], mapaCel: [780, 2490] };
 async function lerJson(url) { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } }
 // a etiqueta INCIDENTE já diz o que é: no título da placa o prefixo "Incidente:" sai (e a primeira letra sobe)
 const semPrefixoIncidente = tit => { const r = String(tit).replace(/^\s*(Incidente|Incident)\s*:\s*/i, ''); return r.charAt(0).toUpperCase() + r.slice(1); };
@@ -141,7 +141,7 @@ function telaInicio() {
     h('p', { class: 'slogan' }, L('Colocar modelos no ar. E manter.', 'Put models into production. And keep them there.')),
     h('p', { class: 'lead' }, t('lead')),
     proxDef ? h('div', { class: 'proxima' },
-      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g pr-nome' }, h('span', { class: 'pr-sep' }, '· '), h('span', { lang: 'en' }, proxMundo.nome))),
+      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, h('span', { class: 'pr-longo' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), h('span', { class: 'pr-curto', 'aria-hidden': 'true' }, novo ? L('1ª parada', '1st stop') : L('Próxima', 'Next'))), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g pr-nome' }, h('span', { class: 'pr-sep' }, '· '), h('span', { lang: 'en' }, proxMundo.nome))),
       h('p', { class: 'proxima-tit' }, tx(proxDef.titulo)),
       h('a', { class: 'btn primario grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar')))
       : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn primario grande', href: '#/projeto' }, t('projeto'))
@@ -180,10 +180,10 @@ function telaInicio() {
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
     instrumento('#/revisao', 'relogio', t('revisao'), dev ? L(`${dev} ${dev === 1 ? 'cartão' : 'cartões'} para hoje`, `${dev} card${dev === 1 ? '' : 's'} for today`) : t('revisaoNada'), dev ? null : 1, dev ? L(`${dev} hoje`, `${dev} today`) : L('nada hoje', 'none today'), !dev, dev),
-    instrumento('#/diario', 'folha', [t('diario'), L('Diário', 'Log')], t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
+    instrumento('#/diario', 'folha', [t('diario'), L('Diário', 'Log')], t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, L(`${totalFeitas(C)} regras`, `${totalFeitas(C)} rules`)),
     instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length, `${ganhas}/${conq.length}`),
     instrumento('#/diagnostico', 'sonar', [t('jaSei'), L('Já sei', 'I know')], t('jaSeiTx'), null, L('teste rápido', 'quick test')),
-    instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`)),
+    instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, L(`${totalFeitas(C)} missões`, `${totalFeitas(C)} missions`))),
     h('span', { class: 'painel-regua', 'aria-hidden': 'true' }));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, h('div', { class: 'casa-col' }, placar, painel)), descida(), rodape()));
 }

@@ -132,7 +132,7 @@ export function telaMissao(C, raiz, id) {
     vazamento: ['Se a validação e a produção ficaram perto, eu acredito no número. Se não, quero saber o que vazou.', 'If validation and production are close, I believe the number. If not, I want to know what leaked.'],
     sementes: ['A margem coube no orçamento. Mas a diferença ficou dentro dela? Se ficou, você não tem vencedor, e tudo bem dizer isso.', 'The margin fits the budget. But is the difference inside it? If so, you have no winner, and it is fine to say so.'],
     capacidade: ['Quanto sobra de capacidade no pico? Sem folga, a primeira onda de pedidos derruba a latência.', 'How much headroom is left at peak? With no slack, the first wave of requests breaks latency.'],
-    canary: ['Quantos pedidos você expõe ao risco até o alarme tocar? É esse número que eu assino.', 'How many requests do you expose before the alarm fires? That is the number I sign.'],
+    canary: ['Se a v8 tiver defeito, quantos pedidos são afetados até o alarme tocar? É esse número que eu assino.', 'If v8 is faulty, how many requests are affected before the alarm fires? That is the number I sign.'],
     drift: ['Com que atraso você me avisa? Um alarme certo que chega tarde não salva ninguém.', 'How late will you warn me? A correct alarm that arrives late saves nobody.'],
     rag: ['A resposta certa chega entre os trechos? E quanto isso custa por mil perguntas?', 'Does the right answer reach the retrieved chunks? And what does it cost per thousand questions?'],
     roteamento: ['Quantas respostas erradas o cache vai servir por mês? Barato e errado não passa.', 'How many wrong answers will the cache serve per month? Cheap and wrong does not pass.'],
@@ -416,7 +416,7 @@ export function telaMissao(C, raiz, id) {
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
       L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem ajuda.', 'You solved everything and carried the idea into a new case, without help.')][d - 1];
     limpar(F.corpo).append(h('div', { class: 'fim' },
-      h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
+      h('p', { class: 'kicker visualmente-oculto' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
       h('h1', { tabindex: '-1' }, fechou ? L('Convés concluído', 'Deck complete') : t('fimTitulo')),
       h('section', { class: `vigia fim-placa compartimento${fechou ? ' fechou' : ''}` },
         h('span', { class: 'comp-porta', 'aria-hidden': 'true' }), h('span', { class: 'comp-luz', 'aria-hidden': 'true' }),

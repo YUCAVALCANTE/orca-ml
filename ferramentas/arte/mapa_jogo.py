@@ -29,9 +29,14 @@ def paradas(layout, w, h):
 E_ATO = .012
 
 
+# a placa do celular foi encurtada embaixo (H_CEL); as paradas guardam a mesma posição em pixels da versão de 2600 px
+H_CEL, H_CEL_REF = 2490, 2600
+K_CEL = (H_CEL_REF - 58) / (H_CEL - 58)
+
+
 def _ys_cel():
     passo = (.895 - .07 - 3 * E_ATO) / 12
-    return [.07 + i * passo + E_ATO * (i // 3 if i < 12 else 3) for i in range(13)]
+    return [(.07 + i * passo + E_ATO * (i // 3 if i < 12 else 3)) * K_CEL for i in range(13)]
 
 
 def faixas(layout):
@@ -41,7 +46,7 @@ def faixas(layout):
     if layout == "desktop":
         return [.06, .28, .50, .72, .935]   # logo depois dos pontos de progresso da fila de cima
     ys = _ys_cel()
-    return [.035, ys[2] + .047, ys[5] + .047, ys[8] + .047, .925]
+    return [.035 * K_CEL, ys[2] + .047 * K_CEL, ys[5] + .047 * K_CEL, ys[8] + .047 * K_CEL, ys[12] + .040 * K_CEL]
 
 
 def gravura(layout, w, h, semente=21):
@@ -104,7 +109,7 @@ def gravura(layout, w, h, semente=21):
     def peixe(x, y, s=1, vira=False):
         sx = -s if vira else s
         return f'<path transform="translate({f(x)},{f(y)}) scale({f(sx)},{f(s)})" d="M0,0 q12,-7 26,0 l9,-7 v14 l-9,-7 q-14,7 -26,0 Z M6,-1 h.1" stroke-width="1.2"/>'
-    teto = (.10 if layout == "desktop" else .045) * h   # acima das etiquetas da primeira fila
+    teto = (.10 if layout == "desktop" else .045 * K_CEL) * h   # acima das etiquetas da primeira fila
     if layout == "desktop":
         # o cardume fica nos vãos entre as paradas da 1ª fila: o marcador "você está aqui" (acima do anel) nunca cai em cima
         vagas = [.30, .335, .375, .60, .64, .68, .905, .945]
@@ -155,7 +160,7 @@ def trilha(pts, caminho=None, sem_raio=None):
 
 
 def mapa(layout):
-    W, H = (1440, 1100) if layout == "desktop" else (780, 2600)
+    W, H = (1440, 1100) if layout == "desktop" else (780, H_CEL)
     mx, my, base_h = (30, 20, 34) if layout == "desktop" else (16, 16, 30)
     w, h = W - 2 * mx, H - my - base_h - 12
     g, _, _ = gravura(layout, w, h)

@@ -89,7 +89,7 @@ def pagina_mundo(C, m):
     n = m["numero"]
     url = f"{URL}aulas/{n:02d}/"
     titulo = f'{plano(m["tema"]["pt"])}: aula grátis de MLOps e LLMOps · Orca.ml'
-    desc = f'Mundo {n} do Orca.ml: {plano(m["sabe"]["pt"])} Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
+    desc = f'Convés {n:02d} do Orca.ml: {plano(m["sabe"]["pt"])} Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
     termos = [plano(t["t"]["pt"]) for mid in m["missoes"] for t in C["missoes"][mid].get("termos", [])]
     ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(m["tema"]["pt"]), "description": desc, "url": url,
            "inLanguage": "pt-BR", "isAccessibleForFree": True, "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Intermediário",
@@ -113,12 +113,12 @@ def pagina_mundo(C, m):
       <p class="regra-aula"><span>Para o diário:</span> {rico(mi["regra"]["pt"])}</p>
       <p lang="en" class="em-ingles"><span>In English:</span> {e(mi["titulo"]["en"])}. {rico(mi["regra"]["en"])}</p>
     </section>''')
-    ant = f'<a href="../{n - 1:02d}/">‹ Mundo {n - 1}</a>' if n > 1 else '<span></span>'
-    prox = f'<a href="../{n + 1:02d}/">Mundo {n + 1} ›</a>' if n < len(C["mundos"]) else '<a href="../../#/projeto">Projeto final ›</a>'
+    ant = f'<a href="../{n - 1:02d}/">‹ Convés {n - 1:02d}</a>' if n > 1 else '<span></span>'
+    prox = f'<a href="../{n + 1:02d}/">Convés {n + 1:02d} ›</a>' if n < len(C["mundos"]) else '<a href="../../#/projeto">Projeto final ›</a>'
     return cabeca(titulo, desc, url, 2, ld) + f'''<main id="aula" class="aula-in">
-  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Mundo {n}</nav>
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Orca.ml</a> › <a href="../">Aulas</a> › Convés {n:02d}</nav>
   <header class="aula-topo">
-    <p class="kicker-claro">Aula grátis · Mundo {n} · <span lang="en">{e(m["nome"])}</span></p>
+    <p class="kicker-claro">Aula grátis · Convés {n:02d} · <span lang="en">{e(m["nome"])}</span></p>
     <h1>{rico(m["tema"]["pt"])}</h1>
     <p class="sub">{e(m["missao"]["pt"])} Ao final, você vai saber: {e(m["sabe"]["pt"])[0].lower()}{e(m["sabe"]["pt"])[1:]}</p>
     <p><a class="btn primario" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>

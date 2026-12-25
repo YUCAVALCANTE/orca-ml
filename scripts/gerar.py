@@ -99,7 +99,7 @@ placas_cena = "".join(
     for q, _ in BICHOS)
 alt_cena = L("A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote.",
              "The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup.")
-numeros = [(n_mundos, L("conveses (mundos)", "decks (worlds)")), (n_missoes, L("missões", "missions")), (n_sims, L(f"simulações em {n_modelos} instrumentos", f"simulations on {n_modelos} instruments")), (f"{HORAS} h", L("carga horária", "study time"))]
+numeros = [(n_mundos, L("conveses", "decks")), (n_missoes, L("missões", "missions")), (n_sims, L(f"simulações em {n_modelos} instrumentos", f"simulations on {n_modelos} instruments")), (f"{HORAS} h", L("carga horária", "study time"))]
 numeros_html = "".join(f'<div><dt>{T(t)}</dt><dd>{v}</dd></div>' for v, t in numeros)
 
 # ---------- a descida: 12 paradas, uma por mundo, e o projeto final no fundo ----------
@@ -110,7 +110,7 @@ for i, m in enumerate(MUNDOS):
             <li class="parada pd-{n}">
               <button type="button" class="no" data-mundo="{n}" aria-controls="placa" aria-pressed="{"true" if i == 0 else "false"}">
                 <span class="pd-no" aria-hidden="true"><b>{n:02d}</b></span>
-                <span class="pd-tx"><span class="sr">{T(L(f"Convés {n}, mundo {n}: ", f"Deck {n}, world {n}: "))}</span><span class="pd-nome" lang="en">{e(m["nome"])}</span>{T(m["tema"], "span", "pd-tema")}</span>
+                <span class="pd-tx"><span class="sr">{T(L(f"Convés {n:02d}: ", f"Deck {n:02d}: "))}</span><span class="pd-nome" lang="en">{e(m["nome"])}</span>{T(m["tema"], "span", "pd-tema")}</span>
               </button>
             </li>''')
 paradas.append(f'''
@@ -126,7 +126,7 @@ def det(m):
     return f'''
           <article class="m-det" id="mundo-{n:02d}" data-mundo="{n}" aria-labelledby="mt-{n}">
             <p class="m-ato">{T(at)}</p>
-            <h3 id="mt-{n}"><span class="m-num">{T(L(f"Convés {n:02d} · mundo {n}", f"Deck {n:02d} · world {n}"))}</span> <span lang="en">{e(m["nome"])}</span></h3>
+            <h3 id="mt-{n}"><span class="m-num">{T(L(f"Convés {n:02d}", f"Deck {n:02d}"))}</span> <span lang="en">{e(m["nome"])}</span></h3>
             {T(m["tema"], "p", "m-tema")}
             <div class="m-col">
               <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(s["missao"])}</p>
@@ -134,7 +134,7 @@ def det(m):
             </div>
             <p class="m-rot">{T(L("As três missões do convés no jogo", "The deck's three missions in the game"))}</p>
             <ol class="m-missoes">{miss}</ol>
-            <p class="m-aula"><a href="../aulas/{n:02d}/">{T(L(f"Ler a aula do convés {n}", f"Read the deck {n} lesson"))}</a></p>
+            <p class="m-aula"><a href="../aulas/{n:02d}/">{T(L(f"Ler a aula do convés {n:02d}", f"Read the deck {n:02d} lesson"))}</a></p>
           </article>'''
 
 
@@ -153,7 +153,7 @@ mapa_html = f'''
           <img class="placa-retrato" src="../img/bichos/cabeca-orca.webp" alt="" width="240" height="180" loading="lazy">
           {"".join(det(m) for m in MUNDOS)}
           <div class="placa-nav">
-            <button type="button" class="btn" data-passo="-1">{T(L("← Anterior", "← Previous"))}</button>
+            <button type="button" class="btn" data-passo="-1" disabled>{T(L("← Anterior", "← Previous"))}</button>
             <span class="placa-conta" aria-hidden="true"><b data-balao>01</b> / {n_mundos:02d}</span>
             <button type="button" class="btn primario" data-passo="1">{T(L("Próximo →", "Next →"))}</button>
           </div>
@@ -293,7 +293,7 @@ course = {
     "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
     "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": f"PT{HORAS}H"},
     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-    "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']} · {m['nome']}", "description": m["tema"]["pt"]} for m in MUNDOS],
+    "syllabusSections": [{"@type": "Syllabus", "name": f"Convés {m['numero']:02d} · {m['nome']}", "description": m["tema"]["pt"]} for m in MUNDOS],
 }
 V = S["versao_css"]
 
@@ -392,7 +392,7 @@ pagina = f'''<!doctype html>
     <p class="kicker">{T(L("A jornada · ementa", "The journey · syllabus"))}</p>
     {T(S["jornada"]["titulo"], "h2", "", ' id="jornada-t"')}
     {T(S["jornada"]["texto"], "p", "sub")}
-    {T(L(f"São {n_mundos} conveses (mundos) em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sabe ao fim do convés e as missões do convés.", f"{n_mundos} decks (worlds) in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you can do by the end of the deck and the deck's missions."), "p", "sub")}
+    {T(L(f"São {n_mundos} conveses em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sabe ao fim do convés e as missões do convés.", f"{n_mundos} decks in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you can do by the end of the deck and the deck's missions."), "p", "sub")}
 {mapa_html}
   </section>
 

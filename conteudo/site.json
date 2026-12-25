@@ -14,8 +14,8 @@
    "en": "Free MLOps and LLMOps course · Orca.ml"
   },
   "desc": {
-   "pt": "Curso grátis de MLOps e LLMOps, jogando: 12 conveses (mundos) e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
-   "en": "Free MLOps and LLMOps course, played as a game: 12 decks (worlds) and 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, from the model's contract to the incident. Final project with a certificate, in Portuguese and English."
+   "pt": "Curso grátis de MLOps e LLMOps, jogando: 12 conveses e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
+   "en": "Free MLOps and LLMOps course, played as a game: 12 decks and 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, from the model's contract to the incident. Final project with a certificate, in Portuguese and English."
   },
   "ensina": [
    "MLOps",

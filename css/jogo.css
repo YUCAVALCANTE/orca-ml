@@ -1017,7 +1017,7 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
   .pd-tx { flex: 1 1 0; min-width: 0; padding-top: 0; }
   .pd-aqui { margin-left: 54px; }
   .parada.projeto { transform: translate(-26px, -26px); }
-  .descida { aspect-ratio: 780 / 2600; }
+  .descida { aspect-ratio: 780 / 2490; }
   .conves { grid-template-columns: minmax(0, 1fr); }
   .conves-orca { grid-column: 1; grid-row: 4; grid-template-columns: minmax(0, 1fr) 140px; align-items: end; margin-top: 10px; }
   .conves-orca .placa-viva { width: 140px; }
@@ -2578,3 +2578,45 @@ h1, h2, .kicker { text-wrap: balance; }
 @media (min-width: 901px) { .casa-faixa > .entrada { margin-bottom: 10px; } }
 /* rodada 12: a marca ✓/× da ficha com 24 px de respiro até o texto */
 .ficha.certa, .ficha.errada { column-gap: 24px; }
+/* ---------- rodada 13 ---------- */
+/* rótulo da próxima parada: no celular cabe numa linha (rótulo curto, mesmo separador); só em telas muito estreitas o nome desce sozinho */
+.proxima-rot .pr-curto { display: none; }
+@media (max-width: 480px) {
+  .proxima-rot { letter-spacing: .05em; }
+  .proxima-rot .pr-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .proxima-rot .pr-curto { display: inline; }
+  .proxima-rot .pr-nome { display: inline; }
+  .proxima-rot .pr-sep { display: inline; }
+}
+@media (max-width: 359px) { .proxima-rot .pr-nome { display: block; } .proxima-rot .pr-sep { display: none; } }
+/* fichas: o lugar da marca ✓/× fica sempre reservado, então o texto não reflui nem anda ao marcar */
+.ficha, .ficha.certa, .ficha.errada { grid-template-columns: 16px minmax(0, 1fr) 30px; column-gap: 14px; }
+.ficha .ft { padding-right: 10px; }
+@media (max-width: 760px) { .ficha, .ficha.certa, .ficha.errada { grid-template-columns: 16px minmax(0, 1fr) 26px; column-gap: 12px; } .ficha .ft { padding-right: 8px; } }
+/* meta da semana: rótulo "meta" colado às bolinhas e o "3 de 3 dias" logo abaixo */
+.meta-tique { top: calc(100% + 1px); }
+.meta-tique::before { height: 3px; margin-bottom: 1px; }
+.meta-leds:has(.meta-tique) { margin-bottom: 22px !important; }
+.meta-leds:has(.meta-tique) + * { margin-top: 0; }
+/* celular: a escotilha do convés aparece inteira (redonda, com o desenho do mundo reconhecível) numa faixa de antepara, sem recorte */
+@media (max-width: 760px) {
+  .sala-faixa { height: 92px; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 12px 50%, #9aa8b3 0 2.5px, transparent 3px) 0 0 / 50% 100% repeat-x,
+      linear-gradient(180deg, transparent 0 41px, #55636e 41px, #a7b4be 45px, #3a4650 50px, transparent 50px),
+      linear-gradient(180deg, #13283a, #0b1d2d 60%, #081624);
+    box-shadow: inset 0 1.5px 0 rgba(223, 243, 255, .35), inset 0 0 0 1px rgba(223, 243, 255, .16), 0 6px 14px rgba(0, 0, 0, .45); }
+  .sala-faixa::after { border-radius: 10px; box-shadow: inset 0 0 14px 2px rgba(0, 0, 0, .5); }
+  .sala-faixa-img { position: relative; z-index: 1; width: 88px; height: 88px; margin: 2px auto 0; object-fit: contain; object-position: 50% 50%; }
+}
+/* barras no celular: rótulos das faixas deitados (sem giro), em letra menor, alternando duas alturas para não colarem */
+@media (max-width: 760px) {
+  .gr-rots { height: 36px; padding-top: 4px; }
+  .gr-rot:not(.gr-salto-rot) { transform: none; white-space: nowrap; text-align: center; font-size: .62rem; letter-spacing: -.02em; }
+  .gr-rot:not(.gr-salto-rot):nth-child(even) { padding-top: 14px; }
+}
+/* certificado: no celular a marca quebra entre "Estação Pelágica" e "Code Fauna · Orca.ml", sem ponto pendurado */
+.cert-marca .cm-a, .cert-marca .cm-b { white-space: nowrap; }
+@media (max-width: 560px) { .cert-marca .cm-a, .cert-marca .cm-b { display: block; } .cert-marca .cm-sep { display: none; } }
+/* entrada: a régua de alumínio do painel de atalhos com a mesma sobra das outras bases (5 px de cada lado) */
+.painel .painel-regua { left: -5px; right: -5px; }
+.painel { overflow: visible !important; }

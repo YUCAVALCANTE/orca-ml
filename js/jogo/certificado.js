@@ -111,7 +111,7 @@ export function telaCertificado(C, raiz) {
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
     h('span', { class: 'cert-canto c1', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c2', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c3', 'aria-hidden': 'true' }), h('span', { class: 'cert-canto c4', 'aria-hidden': 'true' }),
-    h('p', { class: 'cert-marca' }, h('span', {}, 'Estação Pelágica ·'), ' ', h('span', {}, 'Code Fauna · Orca.ml')),
+    h('p', { class: 'cert-marca' }, h('span', { class: 'cm-a' }, L('Estação Pelágica', 'Pelagic Station')), h('span', { class: 'cm-sep', 'aria-hidden': 'true' }, ' · '), h('span', { class: 'cm-b' }, 'Code Fauna · Orca.ml')),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-certifica' }, L('A Estação Pelágica certifica que', 'Pelagic Station certifies that')),
     h('p', { class: 'cert-nome' }, h('label', { for: 'cert-nome', class: 'visualmente-oculto' }, L('Nome no certificado (pode editar)', 'Name on the certificate (editable)')), campo, nomeImpresso),

@@ -25,18 +25,18 @@
   .na-cena.pv-dani { left: 74.42%; top: 79.43%; width: 24.42%; }
 }
 @media (max-width: 900px) {
-  .parada.pd-1 { left: 14.51%; top: 7.46%; width: calc(85.49% - 8px); }
-  .parada.pd-2 { left: 14.51%; top: 13.89%; width: calc(85.49% - 8px); }
-  .parada.pd-3 { left: 14.51%; top: 20.32%; width: calc(85.49% - 8px); }
-  .parada.pd-4 { left: 14.51%; top: 27.92%; width: calc(85.49% - 8px); }
-  .parada.pd-5 { left: 14.51%; top: 34.35%; width: calc(85.49% - 8px); }
-  .parada.pd-6 { left: 14.51%; top: 40.77%; width: calc(85.49% - 8px); }
-  .parada.pd-7 { left: 14.51%; top: 48.38%; width: calc(85.49% - 8px); }
-  .parada.pd-8 { left: 14.51%; top: 54.80%; width: calc(85.49% - 8px); }
-  .parada.pd-9 { left: 14.51%; top: 61.23%; width: calc(85.49% - 8px); }
-  .parada.pd-10 { left: 14.51%; top: 68.83%; width: calc(85.49% - 8px); }
-  .parada.pd-11 { left: 14.51%; top: 75.26%; width: calc(85.49% - 8px); }
-  .parada.pd-12 { left: 14.51%; top: 81.69%; width: calc(85.49% - 8px); }
-  .parada.pd-13 { left: 14.51%; top: 88.12%; width: calc(85.49% - 8px); }
-  .descida { aspect-ratio: 780 / 2600; }
+  .parada.pd-1 { left: 14.51%; top: 7.79%; width: calc(85.49% - 8px); }
+  .parada.pd-2 { left: 14.51%; top: 14.50%; width: calc(85.49% - 8px); }
+  .parada.pd-3 { left: 14.51%; top: 21.21%; width: calc(85.49% - 8px); }
+  .parada.pd-4 { left: 14.51%; top: 29.15%; width: calc(85.49% - 8px); }
+  .parada.pd-5 { left: 14.51%; top: 35.86%; width: calc(85.49% - 8px); }
+  .parada.pd-6 { left: 14.51%; top: 42.57%; width: calc(85.49% - 8px); }
+  .parada.pd-7 { left: 14.51%; top: 50.51%; width: calc(85.49% - 8px); }
+  .parada.pd-8 { left: 14.51%; top: 57.22%; width: calc(85.49% - 8px); }
+  .parada.pd-9 { left: 14.51%; top: 63.94%; width: calc(85.49% - 8px); }
+  .parada.pd-10 { left: 14.51%; top: 71.88%; width: calc(85.49% - 8px); }
+  .parada.pd-11 { left: 14.51%; top: 78.59%; width: calc(85.49% - 8px); }
+  .parada.pd-12 { left: 14.51%; top: 85.30%; width: calc(85.49% - 8px); }
+  .parada.pd-13 { left: 14.51%; top: 92.01%; width: calc(85.49% - 8px); }
+  .descida { aspect-ratio: 780 / 2490; }
 }

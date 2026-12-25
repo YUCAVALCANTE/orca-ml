@@ -445,3 +445,6 @@ body { text-wrap: pretty; }
 /* "Minha certeza" igual ao jogo: antes da escolha, "· escolha uma" junto do nome */
 .certeza:not(:has(input:checked)) .cz-rot::after { content: " · escolha uma"; color: var(--texto-s, #a9c3d4); font-weight: 500; letter-spacing: .04em; text-transform: none; }
 html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " · pick one"; }
+/* rodada 13: no celular o "Para quem é" vem logo abaixo do texto; botões de passo desligados nas pontas */
+@media (max-width: 880px) { .sobre { gap: 14px; } .sobre-txt { margin-bottom: 0; } }
+.btn[disabled], .btn:disabled { opacity: .4; cursor: default; pointer-events: none; }

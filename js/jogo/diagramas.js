@@ -348,7 +348,7 @@ function ragDes(c, d, meta, e) {
     // o limite numa linha só, ao lado da tracejada (o topo da escala fica sozinho no alto)
     T(bx + bw + (e ? 6 : 10), yl + 4, `${L('limite', 'limit')} ${mil(cap)}`, e ? 'dg-p dg-mini' : 'dg-p', 'start'),
     T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
-    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
+    e ? T(bx - 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte', 'start') : T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
     // a legenda dos dois tons do enchimento, logo embaixo da caixa
     R(bx - 2, by + bh + 31, 12, 12, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1), T(bx + 16, by + bh + 42, `${mil(ped)} ${L('trechos', 'chunks')}`, 'dg-p dg-mini', 'start'),
     R(bx - 2, by + bh + 51, 12, 12, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1), T(bx + 16, by + bh + 62, `${mil(prompt)} ${L('instruções', 'prompt')}`, 'dg-p dg-mini', 'start'),

@@ -162,7 +162,7 @@ export function telaProjeto(C, raiz) {
         h('ul', { class: 'dims dials' }, A.dims.map(d => mostrador(tx(d.nome), d.pontos, d.peso)))),
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
       h('h2', {}, L('O porquê de cada escolha', 'The reason behind each choice')),
-      h('p', { class: 'sub' }, perdeu ? L('Cada lâmpada é uma decisão. As âmbar perderam pontos; a primeira delas já está aberta embaixo. Toque em qualquer lâmpada para ler.', 'Each lamp is a decision. Amber ones lost points; the first is already open below. Tap any lamp to read.') : L('Todas as lâmpadas acesas: você levou todos os pontos. Toque em uma para ler o porquê.', 'Every lamp lit: you took every point. Tap one to read why.')),
+      h('p', { class: 'sub' }, perdeu === 1 ? L('Cada lâmpada é uma decisão. A âmbar perdeu pontos e já está aberta embaixo. Toque em qualquer lâmpada para ler.', 'Each lamp is a decision. The amber one lost points and is already open below. Tap any lamp to read.') : perdeu ? L(`Cada lâmpada é uma decisão. As ${perdeu} âmbar perderam pontos; a primeira delas já está aberta embaixo. Toque em qualquer lâmpada para ler.`, `Each lamp is a decision. The ${perdeu} amber ones lost points; the first is already open below. Tap any lamp to read.`) : L('Todas as lâmpadas acesas: você levou todos os pontos. Toque em uma para ler o porquê.', 'Every lamp lit: you took every point. Tap one to read why.')),
       painelLampadas(A));
     // a Ilha fala e assina
     dizer(...(A.aprovado ? [L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. Pode pôr no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. You can ship it.')]

@@ -63,6 +63,7 @@
       if (ativo && !parado()) { d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); }
     });
     if (balao) balao.textContent = (n < 10 ? '0' : '') + n;
+    document.querySelectorAll('[data-passo]').forEach(function (b) { var lim = +b.dataset.passo < 0 ? n <= 1 : n >= dets.length; b.disabled = lim; });
     if (placa && !parado()) { placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca'); }
     posicionar();
     if (foco && estreito.matches && placa) placa.scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' });
