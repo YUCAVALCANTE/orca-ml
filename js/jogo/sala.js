@@ -25,11 +25,13 @@ export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo, 
   // a parede da coluna de quem fala: a escotilha e o console da missão
   // cada LED tem o número gravado embaixo; com `extra`, o último é o caso novo (marcado "C" e explicado na legenda)
   const nNum = extra ? passos - 1 : passos;
-  const leds = Array.from({ length: passos }, () => h('i', { class: 'led' }));
+  let leds = Array.from({ length: passos }, () => h('i', { class: 'led' }));
   const casas = leds.map((l, i) => h('span', { class: 'cm-casa' }, l, h('b', {}, i < nNum ? String(i + 1) : 'C')));
+  const rotEl = h('span', { class: 'cm-rot' }, L('etapas', 'steps'));
+  const ledsEl = h('span', { class: 'cm-leds' }, casas);
+  const legEl = extra ? h('span', { class: 'cm-legenda' }, `C = ${extra}`) : null;
   const consoleEl = h('div', { class: `console-missao${passos > 8 ? ' cm-longo' : ''}` },
-    h('span', { class: 'cm-rot' }, L('etapas', 'steps')), h('span', { class: 'cm-leds' }, casas),
-    extra ? h('span', { class: 'cm-legenda' }, `C = ${extra}`) : null,
+    rotEl, ledsEl, legEl,
     h('span', { class: 'cm-grade' }, Array.from({ length: 8 }, () => h('i'))));
   const parede = h('div', { class: 'parede', 'aria-hidden': 'true' }, h('div', { class: 'escotilha' }, img('escotilha-img')), passos ? consoleEl : null);
   F.lado.append(parede);
@@ -40,6 +42,14 @@ export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo, 
     // o resultado no próprio console: cada LED com o estado da sua etapa ('feito' verde, 'alerta' âmbar)
     marcar(estados) {
       leds.forEach((l, i) => { l.className = `led${estados[i] ? ` ${estados[i]}` : ''}`; });
+    },
+    // no fim do convés o console passa a mostrar as missões do convés (acesas = feitas), não as etapas da missão
+    missoes(feitas) {
+      rotEl.textContent = L('missões do convés', 'deck missions');
+      leds = feitas.map(f => h('i', { class: `led${f ? ' feito' : ''}` }));
+      ledsEl.replaceChildren(...leds.map((l, i) => h('span', { class: 'cm-casa' }, l, h('b', {}, String(i + 1)))));
+      legEl?.remove();
+      consoleEl.classList.remove('cm-longo');
     },
   };
 }

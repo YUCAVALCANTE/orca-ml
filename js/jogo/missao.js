@@ -53,6 +53,7 @@ export function telaMissao(C, raiz, id) {
   const balaoQuem = h('p', { class: 'balao-quem' });
   const balaoCorpo = h('div', { class: 'balao-corpo' });
   const balao = h('div', { class: 'balao balao-ponta', role: 'status' }, balaoQuem, balaoCorpo);
+  balao.addEventListener('click', () => balao.classList.remove('recolhido'));
   const figura = h('div', { class: 'lado-figura' });
   const base = h('div', { class: 'lado-base' }, balao, figura);
   const naCena = h('div', { class: 'elenco-lado' });
@@ -75,7 +76,7 @@ export function telaMissao(C, raiz, id) {
     base.className = `lado-base fala-${falante}`;
   };
   const reagir = tipo => placas[falante].reagir(tipo);
-  const dizer = (...conteudo) => { limpar(balaoCorpo).append(...conteudo.map(c => typeof c === 'string' ? h('p', {}, c) : c?.pt || c?.en ? rico(c) : c)); };
+  const dizer = (...conteudo) => { balao.classList.remove('recolhido'); limpar(balaoCorpo).append(...conteudo.map(c => typeof c === 'string' ? h('p', {}, c) : c?.pt || c?.en ? rico(c) : c)); };
 
   // Palavras do caso: um botão de glossário no alto da etapa (só quando algum termo da missão aparece nela); abre uma lâmina
   const glossario = (...textos) => {
@@ -149,7 +150,7 @@ export function telaMissao(C, raiz, id) {
     // no computador a Dani fala embaixo da placa da resposta (ocupa a coluna da esquerda, como a Ilha nos simuladores);
     // no celular, ao lado da Orca
     const alvo = matchMedia('(min-width: 761px)').matches ? F.corpo.querySelector('.vigia.resposta') : null;
-    if (alvo) { limpar(naCena); alvo.after(el); } else limpar(naCena).append(el);
+    if (alvo) { limpar(naCena); const base = [...F.corpo.querySelectorAll('.parapeito')].find(x => alvo.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); (base || alvo).after(el); } else limpar(naCena).append(el);
   };
 
   // a simulação avisa quando roda: a Orca comemora ou pensa junto (o painel de metas já mostra os números)
@@ -165,7 +166,7 @@ export function telaMissao(C, raiz, id) {
   ev('licao_inicio', { licao: id });
 
   // no celular a etapa desce para uma linha própria (sem "·" sobrando no fim da primeira)
-  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
+  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, h('span', { class: 'kq-lugar' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ' · '), `${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
     extra ? [h('span', { class: 'kq-sep', 'aria-hidden': 'true' }, ' · '), h('span', { class: 'kq-etapa' }, extra)] : null);
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
   // elenco em cena: quem o enunciado cita aparece em miniatura, com o nome
@@ -263,6 +264,8 @@ export function telaMissao(C, raiz, id) {
     const tipoFala = ex.tipo === 'escolha' && (ex.contexto || []).some(c => c.tipo === 'codigo') ? 'codigo' : ex.tipo === 'escolha' && (ex.contexto || []).some(c => c.tipo === 'barras') ? 'barras' : ex.tipo;
     dizer(ex.fala || (transf ? L('Caso novo: outro sistema, a mesma ideia. Desta vez eu não mostro o raciocínio antes.', 'New case: another system, the same idea. This time I won\'t show the reasoning first.')
       : uma(FALA[tipoFala] || FALA.escolha, chaveEx)));
+    // no celular a fala de abertura da etapa fica numa linha só (as alternativas sobem para antes da dobra); toque abre
+    if (!ex.fala) balao.classList.add('recolhido');
     encaixar();
 
     const rotDica = () => pista === 0 ? t('pedirDica') : pista < npistas ? L('Mais uma dica', 'Another hint') : t('exemplo');
@@ -383,15 +386,18 @@ export function telaMissao(C, raiz, id) {
     const projetoAberto = !prox && C.projeto;
     const feitas = feitasNoMundo(mundo), n = mundo.missoes.length;
     const fechou = feitas === n;
+    sala.missoes?.(mundo.missoes.map(mid => !!E.estado().missoes[mid]?.concluida));
     limpar(naCena);
     quemFala('orca');
     // a trilha dos 12 conveses; a deste mundo acende (e as missões dele, uma a uma)
     const trilha = h('ol', { class: 'fim-trilha', 'aria-hidden': 'true' }, C.mundos.map(m => {
       const f = feitasNoMundo(m), atual = m.numero === mundo.numero;
-      return h('li', { class: `${f === m.missoes.length ? 'acesa' : f ? 'meio' : ''}${atual ? ' atual' : ''}${Math.abs(m.numero - mundo.numero) <= 2 ? ' perto' : ''}` }, h('b', {}, String(m.numero).padStart(2, '0')),
-        atual ? h('span', { class: 'fim-aqui' }, orcaMini()) : null);
+      // a orca (a mesma pílula do mapa) marca o próximo destino: o convés seguinte quando este fechou
+      const alvo = fechou && mundo.numero < C.mundos.length ? mundo.numero + 1 : mundo.numero;
+      return h('li', { class: `${f === m.missoes.length ? 'acesa' : f ? 'meio' : ''}${atual ? ' atual' : ''}${m.numero === alvo ? ' alvo' : ''}${Math.abs(m.numero - mundo.numero) <= 2 ? ' perto' : ''}` }, h('b', {}, String(m.numero).padStart(2, '0')),
+        m.numero === alvo ? h('span', { class: 'fim-aqui pd-aqui' }, orcaMini(), h('span', {}, alvo === mundo.numero ? L('você está aqui', 'you are here') : L('próximo', 'next'))) : null);
     }));
-    const leds = h('p', { class: 'fim-leds' }, h('span', { class: 'visualmente-oculto' }, L(`${feitas} de ${n} missões do mundo ${mundo.numero}`, `${feitas} of ${n} missions in world ${mundo.numero}`)),
+    const leds = h('p', { class: 'fim-leds' }, h('span', { class: 'visualmente-oculto' }, L(`${feitas} de ${n} missões do convés ${mundo.numero}`, `${feitas} of ${n} missions in deck ${mundo.numero}`)),
       mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))));
     const dom = [L('Você usou o raciocínio pronto em alguma etapa: da próxima vez, tente sem ele.', 'You used the ready-made reasoning somewhere: next time, try without it.'),
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
@@ -419,7 +425,7 @@ export function telaMissao(C, raiz, id) {
     encaixar();
     limpar(F.botoes).append(
       botao(t('paraEstante'), 'secundario', () => { location.hash = '#/'; }),
-      prox ? botao(t('proxima'), 'primario', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'primario', () => { location.hash = '#/projeto'; }) : null);
+      prox ? botao(fechou ? L('Próximo convés', 'Next deck') : t('proxima'), 'primario', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'primario', () => { location.hash = '#/projeto'; }) : null);
     focarTitulo();
     anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''} ${balaoCorpo.textContent}`);
   }

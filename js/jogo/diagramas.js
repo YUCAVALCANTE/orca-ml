@@ -149,7 +149,7 @@ function limiarDes(c, d, meta, e) {
   const out = [P(`M${x0},${y0} H${x1}`), P(sino(x0, x1, x(.25), (x1 - x0) * .12, e ? 86 : 100, y0), 'dg-fosco-l'), P(sino(x0, x1, x(.72), (x1 - x0) * .1, e ? 40 : 46, y0), 'dg-forte')];
   const lx = x(c.limiar);
   out.push(R(lx, 22, x1 - lx, y0 - 22, 'dg-area', 0), P(`M${x1},22 V${y0}`, 'dg-tracejado dg-fino'), P(`M${lx},16 V${y0 + 6}`, 'dg-forte dg-grosso'),
-    T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br(c.limiar)}`, 'dg-forte'));
+    T(Math.max(e ? 64 : 60, Math.min(w - (e ? 64 : 60), lx)), 12, `${L('limiar', 'threshold')} ${br((+c.limiar).toFixed(2))}`, 'dg-forte'));
   out.push(T(x(.25), y0 - (e ? 92 : 106), L('normais', 'normal'), 'dg-p'), T(x(.72), y0 - (e ? 48 : 54), L('casos reais', 'real cases'), 'dg-p'),
     lx > x1 - (e ? 90 : 130) ? T(lx - 10, 46, L('← alertas', '← alerts'), 'dg-p', 'end') : T(lx + 10, 46, L('alertas →', 'alerts →'), 'dg-p', 'start'));
   // a fila de revisão: chegada (misturada) ou maior escore primeiro; a equipe revisa as quatro primeiras
@@ -162,9 +162,9 @@ function limiarDes(c, d, meta, e) {
   // o eixo do escore (a linha tracejada da direita é o escore máximo, 1) e o que são as barras da fila
   out.push(T(x0, y0 + 16, '0', 'dg-p dg-mini', 'start'), T(x1, y0 + 16, L('escore 1', 'score 1'), 'dg-p dg-mini', 'end'));
   if (e) out.push(T(fx, base + 22, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 38, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
-    T(x1, base + 56, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
-  else out.push(T(fx + 10 * passo + 8, base - 12, L('cada barra é um alerta;', 'each bar is an alert;'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 4, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
-    T(512, base + 24, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
+    T(fx, base + 56, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'));
+  else out.push(T(fx + 10 * passo + 8, base - 28, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'start'),
+    T(fx + 10 * passo + 8, base - 10, L('cada barra é um alerta;', 'each bar is an alert;'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 6, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'));
   return { o: out, h: e ? base + 64 : base + 32 };
 }
 
@@ -209,7 +209,7 @@ function sementesDes(c, d, meta, e) {
     ys.forEach((y, i) => out.push(C(xp(x, i), y, e ? 4 : 5, 'dg-ponto')));
     const y = c.regra === 'melhor' ? Math.min(...ys) : ys.reduce((a, b) => a + b, 0) / n;
     const cls = c.regra === 'melhor' ? 'dg-alerta dg-grosso' : 'dg-forte dg-grosso';
-    out.push(P(`M${x - sp / 2 - 8},${y} H${x + sp / 2 + 8} M${x - sp / 2 - 8},${y - 6} v12 M${x + sp / 2 + 8},${y - 6} v12`, cls), T(x, yb + 20, `${L('modelo', 'model')} ${k}`));
+    out.push(P(`M${x - 20},${y} H${x + 20}`, cls), T(x, yb + 20, `${L('modelo', 'model')} ${k}`));
   });
   // a legenda fica embaixo, num lugar só (nada de rótulo no meio das linhas)
   const leg = c.regra === 'melhor' ? L('melhor rodada de cada modelo', 'best run of each model') : L('média de cada modelo', 'mean of each model');
@@ -266,7 +266,9 @@ function canaryDes(c, d, meta, e) {
     ramo(xs, yc - T0 / 2, yc - T0 / 2 + tp, xb, y7 - tp / 2, y7 + tp / 2, xbox - 6, 'dg-faixa'),
     ramo(xs, yc - T0 / 2 + tp, yc + T0 / 2, xb, y8 - tc / 2, y8 + tc / 2, xbox - 6, 'dg-faixa dg-faixa-v8'),
     ...caixa(xbox, y7 - 16, wb, 32, 'v7'), ...caixa(xbox, y8 - 16, wb, 32, 'v8', 'dg-forte'),
-    T((xs + xb) / 2 + 20, y7 - tp / 2 - 8, `${100 - c.fatia}%`, 'dg-p'), T((xs + xb) / 2 + 20, y8 + tc / 2 + 18, `${c.fatia}%`, 'dg-forte')];
+    T((xs + xb) / 2 + 20, y7 - tp / 2 - 8, `${100 - c.fatia}%`, 'dg-p'), T((xs + xb) / 2 + 20, y8 + tc / 2 + 18, `${c.fatia}%`, 'dg-forte'),
+    // de onde sai o tráfego: todo o tráfego entra pela esquerda
+    T((xa + xs) / 2, yc - T0 / 2 - 8, L('tráfego 100%', 'traffic 100%'), 'dg-p')];
   // o limite: uma linha de corte na saída da v8 (se o erro passar disso, a v8 é desligada)
   const xl = xbox + wb + (e ? 6 : 12);
   out.push(P(`M${xl},${y8 - 22} V${y8 + 22}`, 'dg-alerta dg-tracejado dg-grosso'),
@@ -308,11 +310,13 @@ function ragDes(c, d, meta, e) {
   const k = Math.min(c.k, 20), sel = escolhidos(n, k);
   // em cima, acesos, os k pedaços que a busca trouxe do manual
   for (let i = 0; i < n; i++) out.push(R(x0 + i * (larg + 4), 26, larg, 28, sel.has(i) ? 'dg-forte dg-aceso' : 'dg-fosco', 1));
-  let yk;
-  if (c.reranker === 'sim') { out.push(P(`M${w * .25},64 L${w * .7},64 L${w * .58},98 L${w * .37},98 Z`), T(w * .475, 86, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p')); yk = 116; }
-  else { out.push(seta(w * .3, 62, w * .3, 104)); yk = 116; }
-  const kw = Math.min(14, (e ? 150 : 260) / k - 3);
-  for (let i = 0; i < k; i++) out.push(R(x0 + i * (kw + 3), yk, kw, 24, i === 0 ? 'dg-forte dg-cheio' : 'dg-cheio dg-meio', 1));
+  const yk = 116, kw = Math.min(14, (e ? 150 : 260) / k - 3), xf = x0 + (k * (kw + 3) - 3) / 2;
+  // o funil (ou a seta) desce dos pedaços acesos do manual até a fila dos k trechos
+  if (c.reranker === 'sim') {
+    const tb = Math.max(x0, xf - 34), te = xf + 34, ta = x0, tz = e ? w * .62 : w * .5;
+    out.push(P(`M${ta},64 L${tz},64 L${te},98 L${tb},98 Z`), T((ta + tz) / 2 + 6, 84, L('reordenador: 50 → k', 'reranker: 50 → k'), 'dg-p'), seta(xf, 100, xf, yk - 4));
+  } else out.push(seta(xf, 62, xf, yk - 6));
+  for (let i = 0; i < k; i++) out.push(R(x0 + i * (kw + 3), yk, kw, 24, 'dg-forte dg-cheio', 1));
   out.push(T(x0, yk + 44, `k = ${c.k} ${L('trechos', 'chunks')}`, 'dg-p', 'start'));
   // à direita, a janela de contexto numa escala redonda (0 até um pouco acima do teto da meta): a linha gravada é o
   // limite; enche com os pedaços (k × pedaço) e, por cima, as instruções; a folga é a distância até a linha
@@ -327,8 +331,8 @@ function ragDes(c, d, meta, e) {
     R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
     hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1) : null,
     // o limite gravado e a escala escrita ao lado
-    P(`M${bx - 6},${yl} H${bx + bw + 6}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
-    T(bx + bw + 8, yl + 4, e ? mil(cap) : `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start'),
+    P(`M${bx - 6},${yl} H${bx + bw + 2}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
+    T(bx + bw + 10, yl + 4, e ? mil(cap) : `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start'),
     T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
     T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
     // a legenda dos dois tons do enchimento, logo embaixo da caixa
@@ -362,7 +366,7 @@ function roteamentoDes(c, d, meta, e) {
   });
   // a saída numa régua de 0 a 1024 tokens, com a escala gravada à esquerda da barra
   const sw = c.saida / 1024 * 112;
-  out.push(seta(442, 116, 450, 116), R(454, 60, 28, 112, '', 3), R(454, 172 - sw, 28, sw, 'dg-cheio', 3), T(468, 30, L('saída', 'output'), 'dg-p'), T(468, 48, `≤ ${c.saida} tok`, 'dg-p dg-mini'),
+  out.push(seta(442, 116, 450, 116), R(454, 60, 28, 112, '', 3), R(454, 172 - sw, 28, sw, 'dg-cheio', 3), T(516, 18, L('saída', 'output'), 'dg-p', 'end'), T(516, 38, `≤ ${c.saida} tok`, 'dg-p dg-mini', 'end'),
     ...[[0, '0'], [512, '512'], [1024, '1024']].map(([v, r]) => T(490, 172 - v / 1024 * 112 + 4, r, 'dg-p dg-mini', 'start')),
     ...[0, 512, 1024].map(v => P(`M482,${172 - v / 1024 * 112} h5`)));
   return { o: out, h: 204 };

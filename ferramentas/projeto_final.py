@@ -37,7 +37,7 @@ PROJETO = {
     # 1 ------------------------------------------------------------------
     {"id": "contrato", "dimensao": "compreensao", "tema": L("Contrato e linha de base", "Contract and baseline"),
      "enunciado": L("O que entra no contrato do Rota v4 antes de qualquer treino?", "What goes into Rota v4's contract before any training?"),
-     "contexto": [tabela([L("Hoje", "Today"), L("Alertas inspecionados por dia", "Alerts inspected per day"), L("Precisão (inspeções)", "Precision (inspections)"), L("Irregulares achados/dia", "Irregular found/day"), L("Recall estimado", "Estimated recall")],
+     "contexto": [tabela([L("Hoje", "Today"), L("Inspeções por dia", "Inspections per day"), L("Precisão (inspeções)", "Precision (inspections)"), L("Irregulares achados/dia", "Irregular found/day"), L("Recall estimado", "Estimated recall")],
         [[L("Regra: AIS desligado > 6 h a menos de 10 km da área", "Rule: AIS off > 6 h within 10 km of the area"), "38", "31%", L("11,8", "11.8"), "41%"],
          [L("Rota v3 (em produção)", "Rota v3 (in production)"), "38", "44%", L("16,7", "16.7"), "58%"]],
         L("Últimos 90 dias · Só 2 das 40 inspeções do dia são sorteadas; as outras seguem os alertas · Os sorteios acharam 5 irregulares: o recall pode estar entre 30% e 100%", "Last 90 days · Only 2 of the day's 40 inspections are random draws; the rest follow the alerts · The draws found 5 irregular ships: recall could be anywhere from 30% to 100%"))],

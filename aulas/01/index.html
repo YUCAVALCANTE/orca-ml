@@ -112,9 +112,9 @@
     <section class="pagina capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 1.1</p>
       <h2 id="c0">O contrato antes do modelo</h2>
-      <p class="caso">Bem-vinda à Estação Pelágica. A turbina de maré que alimenta a estação precisa parar quando um grupo de jubartes passa perto, e a Dani já treinou o <strong>Escuta</strong>, uma rede convolucional pequena que ouve o hidrofone em clipes de 10 s (transformados em espectrogramas) e reconhece cantos de baleia. Antes de pôr qualquer coisa em produção, a Orca faz uma pergunta simples: o que exatamente esse modelo vai decidir, e para quem?</p>
+      <p class="caso">Boas-vindas à Estação Pelágica. A turbina de maré que alimenta a estação precisa parar quando um grupo de jubartes passa perto, e a Dani já treinou o <strong>Escuta</strong>, uma rede convolucional pequena que ouve o hidrofone em clipes de 10 s (transformados em espectrogramas) e reconhece cantos de baleia. Antes de pôr qualquer coisa em produção, a Orca faz uma pergunta simples: o que exatamente esse modelo vai decidir, e para quem?</p>
       <h3>A ideia</h3>
-      <p>Todo modelo em produção começa por um <strong>contrato</strong>: a decisão que ele apoia, quem usa a saída, a <strong>métrica de negócio</strong> (o que a estação ganha ou perde) e a <strong>métrica técnica</strong> que a representa. O contrato também traz as <strong>restrições</strong> (tempo de resposta, quantas ações por dia a operação aguenta) e a <strong>linha de base</strong>: o que já se faz hoje sem o modelo. Sem contrato, um número como &quot;95% de acurácia&quot; não diz se o modelo serve para alguma coisa.</p>
+      <p>Todo modelo em produção começa por um <strong>contrato</strong>: a decisão que ele apoia, quem usa a saída, a <strong>métrica de negócio</strong> (o que a estação ganha ou perde) e a <strong>métrica técnica</strong> que a representa. O contrato também traz as <strong>restrições</strong> (tempo de resposta, quantas ações por dia a operação aguenta) e a <strong>linha de base</strong>: o que já se faz hoje sem o modelo. Sem contrato, um número como “95% de acurácia” não diz se o modelo serve para alguma coisa.</p>
       <h3>Palavras novas</h3>
         <dl class="termos">
           <div><dt>Contrato do modelo</dt><dd>Documento curto com decisão apoiada, usuários, métricas, restrições, linha de base e limites.</dd></div>
@@ -127,7 +127,7 @@
     <section class="pagina capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 1.2</p>
       <h2 id="c1">Quanto custa errar</h2>
-      <p class="caso">O <strong>Rota</strong> dá um escore de 0 a 1 para cada embarcação que passa perto da reserva marinha. Dois analistas revisam os alertas e conseguem olhar no máximo 150 por dia. A Dani pôs o limiar em 0,30 &quot;para não perder nada&quot;, e a fila amanheceu com mais de mil alertas.</p>
+      <p class="caso">O <strong>Rota</strong> dá um escore de 0 a 1 para cada embarcação que passa perto da reserva marinha. Dois analistas revisam os alertas e conseguem olhar no máximo 150 por dia. A Dani pôs o limiar em 0,30 “para não perder nada”, e a fila amanheceu com mais de mil alertas.</p>
       <h3>A ideia</h3>
       <p>O modelo dá um <strong>escore</strong>; quem transforma escore em ação é o <strong>limiar</strong>. Abaixar o limiar aumenta o <strong>recall</strong> (pega mais casos) e derruba a <strong>precisão</strong> (mais alarmes falsos). A escolha certa vem dos <strong>custos</strong>: custo = falsos negativos × custo de deixar passar + falsos positivos × custo de revisar à toa. E vem da <strong>capacidade</strong>: alerta que ninguém revisa vira, na prática, um caso perdido. Quando a capacidade é fixa, um limiar fixo é frágil: se o volume dobra na temporada, a fila transborda. Aí o ponto de operação certo é <strong>revisar o top-K por escore</strong> (os 150 maiores do dia), que se ajusta sozinho ao volume.</p>
       <h3>Palavras novas</h3>
@@ -142,7 +142,7 @@
     <section class="pagina capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 1.3</p>
       <h2 id="c2">Incidente: o modelo que ninguém ouve</h2>
-      <p class="caso">Três meses depois de entrar no ar, a Comandante Ilha descobre que os analistas deixaram de abrir os alertas do Rota. O relatório de validação mostra AUC de 0,94, e mesmo assim nenhuma embarcação foi abordada por causa do modelo. &quot;Um modelo excelente que ninguém usa é um modelo ruim&quot;, ela diz. &quot;Descubra o que deu errado.&quot;</p>
+      <p class="caso">Três meses depois de entrar no ar, a Comandante Ilha descobre que os analistas deixaram de abrir os alertas do Rota. O relatório de validação mostra AUC de 0,94, e mesmo assim nenhuma embarcação foi abordada por causa do modelo. “Um modelo excelente que ninguém usa é um modelo ruim”, ela diz. “Descubra o que deu errado.”</p>
       <h3>A ideia</h3>
       <p>A <strong>AUC</strong> mede como o modelo ordena os casos em todos os limiares ao mesmo tempo; ela não diz nada sobre o <strong>ponto de operação</strong> escolhido. Um modelo com AUC alta pode operar num limiar que gera alertas demais, com precisão baixíssima, e a equipe aprende a ignorá-lo: é a <strong>fadiga de alertas</strong>. O conserto começa pelo contrato e termina num <strong>model card</strong>, a ficha do modelo: o documento interno, para quem usa e decide, que diz para que o modelo serve, onde foi avaliado, onde falha e quem responde por ele. E tem uma armadilha escondida: o Rota só ganha <strong>rótulo</strong> quando uma embarcação é inspecionada, e só é inspecionado o que ele mesmo alertou. Sem uma parte das inspeções <strong>sorteada</strong>, o modelo nunca descobre o que deixa passar.</p>
       <h3>Palavras novas</h3>

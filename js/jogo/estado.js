@@ -142,6 +142,8 @@ export function nivel(xp = E.xp || 0) {
   const prox = LIMIARES[n] ?? null;
   return { n, atual: LIMIARES[n - 1], prox };
 }
+// Dias de estudo: quantos dias diferentes a pessoa jogou. Só cresce (ficar dias fora não zera nada)
+export function diasEstudo() { return new Set(E.dias).size; }
 // Dias seguidos com atividade, contando até hoje (ou até ontem, se hoje ainda não jogou)
 export function sequencia() {
   const d = new Set(E.dias), h = hoje();

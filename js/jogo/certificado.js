@@ -116,13 +116,18 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-certifica' }, L('A Estação Pelágica certifica que', 'Pelagic Station certifies that')),
     h('p', { class: 'cert-nome' }, h('label', { for: 'cert-nome', class: 'visualmente-oculto' }, L('Nome no certificado (pode editar)', 'Name on the certificate (editable)')), campo, nomeImpresso),
     h('p', { class: 'cert-texto' },
-      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Orca.ml · MLOps e LLMOps${notaProjeto != null ? `, com o projeto final aprovado com ${notaProjeto} de 100` : ''}.`,
-        `completed all ${total} missions across the ${C.mundos.length} worlds of Orca.ml · MLOps and LLMOps${notaProjeto != null ? `, with the final project passed at ${notaProjeto} out of 100` : ''}.`)),
+      L(`concluiu as ${total} missões dos ${C.mundos.length} conveses de Orca.ml · MLOps e LLMOps${notaProjeto != null ? `, com o projeto final aprovado com ${notaProjeto} de 100` : ''}.`,
+        `completed all ${total} missions across the ${C.mundos.length} decks of Orca.ml · MLOps and LLMOps${notaProjeto != null ? `, with the final project passed at ${notaProjeto} out of 100` : ''}.`)),
     // os 12 conveses como marcas gravadas (o tema de cada um fica para o leitor de tela e para quem passa o mouse)
-    h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze mundos', 'The twelve worlds') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
+    h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze conveses', 'The twelve decks') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
       h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, brasao(m)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
       h('span', { class: 'visualmente-oculto' }, `: ${tx(m.tema)}`)))),
-    conquistas.length ? h('ul', { class: 'cert-selos', 'aria-label': L('Insígnias', 'Insignia') }, [...conquistas.filter(c => c.id !== 'projeto'), ...conquistas.filter(c => c.id === 'projeto')].map(c => h('li', { class: c.id === 'projeto' ? 'cert-selo-projeto' : null }, selo(c, true), h('small', {}, String(L(c.nome.pt, c.nome.en)).split(',')[0])))) : null,
+    // as insígnias em dois grupos com título: os quatro atos e as demais conquistas (o projeto fecha a fileira)
+    conquistas.length ? h('div', { class: 'cert-insignias' }, [
+      [L('Atos', 'Acts'), conquistas.filter(c => c.id.startsWith('ato'))],
+      [L('Conquistas', 'Achievements'), [...conquistas.filter(c => !c.id.startsWith('ato') && c.id !== 'projeto'), ...conquistas.filter(c => c.id === 'projeto')]],
+    ].filter(([, cs]) => cs.length).map(([rot, cs]) => h('div', { class: 'cert-grupo' }, h('p', { class: 'rot-gravado cert-grupo-t' }, rot),
+      h('ul', { class: 'cert-selos', 'aria-label': rot }, cs.map(c => h('li', { class: c.id === 'projeto' ? 'cert-selo-projeto' : null }, selo(c, true), h('small', {}, String(L(c.nome.pt, c.nome.en)).split(',')[0]))))))) : null,
     h('div', { class: 'cert-pe' },
       h('div', { class: 'cert-data-bloco' }, h('p', { class: 'cert-data' }, dataLonga(quando)), carga),
       h('div', { class: 'cert-selo-est' }, h('img', { class: 'selo-estacao', src: 'img/selo-orca.svg', alt: '', width: 120, height: 120 })),

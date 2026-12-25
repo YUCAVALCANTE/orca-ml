@@ -72,7 +72,7 @@ function tabela(colunas, linhas, legenda) {
   const temRegua = numerica.some(Boolean);
   // a escala das réguas, escrita uma vez embaixo dos painéis
   const escala = temRegua ? h('p', { class: 'instr-escala', 'aria-hidden': 'true' }, h('i', { class: 'mini-regua mini-amostra' }, h('i')),
-    L('régua: porcentagem de 0 a 100%; contagens em relação ao maior valor da coluna', 'gauge: percentages from 0 to 100%; counts relative to the largest value in the column')) : null;
+    L('régua: % de 0 a 100; contagem, pelo maior da coluna', 'gauge: % from 0 to 100; counts, by the column maximum')) : null;
   return h('figure', { class: 'tabela-instr' }, leg ? (quadro || h('figcaption', { 'aria-hidden': 'true' }, leg)) : null, placas, escala, real);
 }
 
@@ -263,7 +263,7 @@ function codigo(c) {
   const ling = c.ling && c.ling !== 'text' ? c.ling : '';
   const pre = h('pre', { lang: 'en', class: 'codigo-rolagem', tabindex: '0' }, h('code', {}, linhas.map((l, i) => {
     const recuo = (l.match(/^\s*/)[0] || '').length;
-    const m = l.match(/^(\s*(?:-\s+)?[\w.\-"']+:\s)(.*)$/);
+    const m = l.match(/^(\s*(?:-\s+)?[\w.\-"']+:\s+)(.*)$/);
     const chave = m ? m[1] : (l.match(/^\s*/)[0] || ''), valor = m ? m[2] : l.slice(chave.length);
     const el = h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
       h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)),
@@ -299,7 +299,7 @@ function barras(c) {
   const colunas = [], rotulos = [];
   c.rotulos.forEach((r, i) => {
     if (i && faixas[i] && faixas[i - 1] && Math.abs(faixas[i][0] - faixas[i - 1][1]) > 1e-9) {
-      colunas.push(h('div', { class: 'gr-salto' }, h('span', {}, '≈')));
+      colunas.push(h('div', { class: 'gr-salto', 'data-rot': L('salto', 'gap') }, h('span', {}, '≈')));
       rotulos.push(h('span', { class: 'gr-salto-rot' }, L('salto', 'gap')));
     }
     colunas.push(h('div', { class: 'gr-col' }, series.map((se, k) => {
@@ -373,7 +373,7 @@ function fmt(tipo, v) {
   if (tipo === 'dec3') return dec(v, 3);
   if (tipo === 'brl') return `R$ ${milhar(v)}`;
   if (tipo === 'brl2') return `R$ ${dec(v, 2)}`;
-  if (tipo === 'ms') return `${milhar(v)} ms`;
+  if (tipo === 'ms') return Math.abs(v) >= 1000 ? `${dec(v / 1000, v % 1000 ? 1 : 0)} s` : `${milhar(v)} ms`; // a mesma unidade do mostrador
   if (tipo === 'h') return `${milhar(v)} h`;
   if (tipo === 'min') return `${milhar(v)} min`;
   if (tipo === 'simnao') return v ? L('sim', 'yes') : L('não', 'no');
@@ -439,7 +439,6 @@ function mostrador(tipo, g, v, est) {
 function folga(tipo, g, v, ok) {
   if (v == null || typeof v === 'boolean' || g.op === '==' || tipo === 'simnao') return null;
   const dif = Math.abs(g.v - v);
-  if (ok && !g.v && !v) return null; // "nenhum erro" e nenhum erro: nada a mostrar
   if (ok && (!dif || fmt(tipo, dif) === fmt(tipo, 0))) return h('span', { class: 'sm-folga neutro' }, L('no limite', 'right at the limit'));
   if (g.op === '<=') return h('span', { class: `sm-folga${ok ? '' : ' passou'}` }, ok ? `${L('folga', 'headroom')} ${fmt(tipo, dif)}` : `${L('passou', 'over by')} ${fmt(tipo, dif)}`);
   if (!ok) return h('span', { class: 'sm-folga passou' }, `${L('faltam', 'short by')} ${fmt(tipo, dif)}`);
@@ -463,7 +462,7 @@ function valoresEscala(d, casas) {
 function escalaFaixa(d, casas) {
   const span = d.max - d.min;
   const el = h('div', { class: 'sim-lim sim-lim-escala', 'aria-hidden': 'true' });
-  valoresEscala(d, casas).forEach(v => { const e = h('span', {}, numeroBR(v)); e.style.left = `calc(13px + (100% - 26px) * ${(v - d.min) / span})`; el.append(e); });
+  valoresEscala(d, casas).forEach(v => { const e = h('span', {}, numeroBR(casas ? (+v).toFixed(casas) : v)); e.style.left = `calc(13px + (100% - 26px) * ${(v - d.min) / span})`; el.append(e); });
   return el;
 }
 
@@ -490,7 +489,7 @@ function simulacao(ex) {
       const nM = Math.min(20, Math.round((d.max - d.min) / d.passo));
       const rotulados = valoresEscala(d, casas);
       for (let i = 0; i <= nM; i++) { const vi = d.min + i * (d.max - d.min) / nM; marcas.append(h('i', { class: rotulados.some(r => Math.abs(r - vi) < d.passo / 2) ? 'm-longa' : '' })); }
-      const ler = () => { cfg[k] = +(+inp.value).toFixed(casas); saida.textContent = numeroBR(cfg[k]); inp.setAttribute('aria-valuetext', numeroBR(cfg[k])); mudou(); };
+      const ler = () => { cfg[k] = +(+inp.value).toFixed(casas); const vt = numeroBR(casas ? cfg[k].toFixed(casas) : cfg[k]); saida.textContent = vt; inp.setAttribute('aria-valuetext', vt); mudou(); };
       inp.setAttribute('aria-valuetext', numeroBR(cfg[k]));
       inp.addEventListener('input', ler);
       return { k, inps: [inp], el: h('div', { class: 'sim-campo sim-regua' }, h('div', { class: 'sim-rot' }, h('label', { for: id }, rot), h('span', { class: 'sim-visor' }, saida)),

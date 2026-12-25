@@ -2257,3 +2257,130 @@ html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " ·
 /* RAG: as instruções por cima dos trechos com outro tom (tracejado), igual à amostra da legenda */
 .diag .dg-instr { fill: rgba(169, 216, 240, .22); stroke: var(--gelo); stroke-width: 1; stroke-dasharray: 3 2; }
 .painel .ins-rot { display: flex; align-items: flex-end; justify-content: center; min-height: 2.4em; text-align: center; line-height: 1.2; }
+
+/* ===== rodada 7 ===== */
+/* painel da estação no celular: a leitura curta no mesmo corpo de 12 px dos rótulos */
+.ins-curto { font: 600 .75rem/1.2 var(--sans); }
+/* "você está aqui": a pílula cresce com o texto (nada vaza da borda) */
+.pd-aqui { width: max-content; max-width: none; white-space: nowrap; padding-right: 12px; }
+@media (max-width: 900px) {
+  .parada.aqui .pd-aqui { gap: 4px; padding: 1px 8px 1px 2px; font-size: .58rem; letter-spacing: .03em; }
+  .parada.aqui .pd-aqui .orca-mini { width: 24px; height: 12px; }
+}
+/* tela do mundo: as escotilhas na própria antepara (sem caixa preta nem divisórias), cada placa pendurada por uma corrente */
+.conves .sumario.nichos { background: none; box-shadow: none; padding: 8px 0 4px; }
+.nicho-porta, a.nicho-porta:hover { gap: 0; }
+.nicho-led { margin: 10px 0 0; }
+.nicho-corrente { display: block; width: 4px; height: 18px; margin: 2px 0 -1px;
+  background: repeating-linear-gradient(180deg, #aebbc5 0 4px, #3c4a55 4px 5px, transparent 5px 6px); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.nicho-placa { padding: 14px 12px 12px; }
+.nicho-placa .nicho-acao { display: inline-block; justify-self: center; margin: 6px 0 0; padding: 5px 12px; border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(169, 216, 240, .45), inset 0 1px 0 rgba(223, 243, 255, .2); background: rgba(169, 216, 240, .06); }
+.nicho.proxima .nicho-placa .nicho-acao { box-shadow: inset 0 0 0 1px var(--gelo), 0 0 10px rgba(169, 216, 240, .4); }
+.nicho-cadeado { display: inline-flex; vertical-align: -3px; margin-right: 4px; }
+.nicho-cadeado .ico { width: 15px; height: 15px; opacity: .8; }
+.nicho .cap-sit:has(.nicho-cadeado) { display: block; }
+/* a tranca fica curta: atravessa o vidro sem cobrir o cano */
+.nicho-tranca { left: 6px; right: 6px; }
+.nicho-tranca i { right: -2px; }
+/* o diagrama do convés e a missão do mundo sem vão entre eles */
+.conves-placa .vigia-diagrama { margin-bottom: 4px; padding-bottom: 0; }
+.conves-placa .vigia-diagrama + .lead { margin-top: 4px; }
+@media (max-width: 760px) {
+  .nicho-porta, a.nicho-porta:hover { grid-template-columns: 56px 20px minmax(0, 1fr); grid-template-areas: "esc cor tx"; align-items: center; gap: 0; padding: 8px 4px; }
+  .nicho-escotilha { grid-area: esc; }
+  .nicho-corrente { grid-area: cor; width: 20px; height: 4px; margin: 0;
+    background: repeating-linear-gradient(90deg, #aebbc5 0 4px, #3c4a55 4px 5px, transparent 5px 6px); }
+  .nicho .cap-tx { grid-area: tx; }
+  .nicho-led { position: absolute; left: 50px; top: 8px; margin: 0; }
+  .nicho-placa .nicho-acao { justify-self: start; }
+  .conves .sumario.nichos::after { left: 30px; top: 44px; bottom: 44px; }
+}
+/* celular: a escotilha e o diário descem para depois das missões */
+.conves-pe:empty { display: none; }
+@media (max-width: 900px) {
+  .sala-conves .conves-pe { grid-column: 1 / -1; grid-row: 6; display: grid; justify-items: center; gap: 16px; margin-top: 18px; }
+  .conves-pe .parede-mundo { display: grid; margin: 0; }
+  .conves-pe .parede-mundo .escotilha { width: 132px; }
+  .conves-pe .placa-regras { display: block; max-width: none; }
+}
+.nicho-porta > .visualmente-oculto { position: absolute; }
+@media (min-width: 761px) {
+  .nicho-porta, a.nicho-porta:hover { grid-template-rows: auto auto auto 1fr; height: 100%; }
+  .conves .nichos .nicho-led, .conves .nichos .nicho-led.proxima { margin: 10px 0 0; }
+  .nicho-placa { align-self: stretch; align-content: start; }
+  .nicho-placa .nicho-acao { align-self: end; }
+}
+.nicho-corrente { width: 6px; height: 20px; background: repeating-linear-gradient(180deg, #c3ced6 0 2px, #55626d 2px 4px, #c3ced6 4px 5px, transparent 5px 7px); border-radius: 3px; }
+.nicho-tranca { top: 70%; }
+.conves .nichos .nicho-placa { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; }
+@media (max-width: 760px) {
+  .nicho-corrente { width: 20px; height: 6px; background: repeating-linear-gradient(90deg, #c3ced6 0 2px, #55626d 2px 4px, #c3ced6 4px 5px, transparent 5px 7px); }
+  .conves .nichos .nicho .cap-sit { justify-content: flex-start; }
+}
+.conves .nichos .nicho-placa .nicho-acao { grid-area: auto; }
+@media (max-width: 760px) { .nicho .nicho-tag { justify-self: start; } }
+/* fim do convés: a orca do próximo destino é a mesma pílula do mapa, com 28 px */
+.fim-aqui.pd-aqui { bottom: calc(100% + 6px); z-index: 2; font-size: .6rem; padding: 1px 8px 1px 2px; gap: 4px; }
+.fim-aqui.pd-aqui .orca-mini { width: 28px; height: 14px; animation: none; }
+.fim-trilha { padding-top: 40px; }
+.fim-trilha li.alvo { box-shadow: inset 0 0 0 1.5px var(--gelo), 0 0 10px var(--halo); color: var(--gelo); }
+/* bancada: o trilho de alumínio termina em flanges aparafusados (não começa nem acaba do nada) */
+@media (min-width: 901px) {
+  .palco::after { left: 4px; right: 4px; height: 14px; border-radius: 4px;
+    background: radial-gradient(circle at 10px 50%, #dfe6eb 0 2px, #55626d 2.5px 3.5px, transparent 4px),
+      radial-gradient(circle at calc(100% - 10px) 50%, #dfe6eb 0 2px, #55626d 2.5px 3.5px, transparent 4px),
+      linear-gradient(90deg, #2a333b 0 20px, #8796a2 20px 22px, transparent 22px calc(100% - 22px), #8796a2 calc(100% - 22px) calc(100% - 20px), #2a333b calc(100% - 20px)),
+      linear-gradient(180deg, #dfe6eb 0, #8796a2 30%, #3c4a55 70%, #1a2229 100%); }
+  /* a coluna de quem fala acompanha a rolagem nas telas compridas (não sobra parede vazia embaixo) */
+  .palco > .foco-lado { position: sticky; top: 76px; align-self: start; }
+  .palco > .foco-lado .lado-base { position: static; }
+}
+/* a Dani fala embaixo da base acesa da placa (não entre a placa e a base) */
+.foco-corpo .parapeito + .reacao-dani { display: flex; align-items: center; gap: 12px; margin: 14px 0 18px; max-width: 520px; }
+.foco-corpo .parapeito + .reacao-dani .fala-retrato { flex: none; width: 96px; }
+/* celular: a fala de abertura da etapa recolhida numa linha (toque abre) */
+@media (max-width: 760px) {
+  .lado-base.no-corpo .balao.recolhido { cursor: pointer; }
+  .lado-base.no-corpo .balao.recolhido .balao-corpo p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+  .lado-base.no-corpo .balao.recolhido .balao-corpo p::before { content: "▸ "; color: var(--halo); }
+}
+/* código no celular: a continuação de uma linha quebrada cai logo depois do "{" (recuo pendurado de 1 caractere) e há respiro à direita */
+@media (max-width: 760px) {
+  .codigo .cl { padding-right: 12px; }
+  .codigo .cl-v { padding-left: 1ch; text-indent: -1ch; }
+}
+/* barras no celular: a palavra "salto" sobe para cima do eixo, junto do ≈ (não briga com os rótulos inclinados) */
+@media (max-width: 760px) {
+  .gr-salto { place-items: end center; align-content: end; grid-template-rows: auto auto; row-gap: 2px; }
+  .gr-salto::before { content: attr(data-rot); font: 600 .62rem var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--halo); }
+  .gr-salto-rot { visibility: hidden; }
+}
+@media (max-width: 760px) { .ficha .ft { line-height: 1.45; } .ficha { padding-top: 12px; padding-bottom: 12px; } }
+/* lâmpadas do resultado: rótulo legível (13 px, mais claro) */
+@media (min-width: 761px) { .lamp-tema { font-family: var(--sans); font-size: .8rem; color: #d3e6f2; } }
+/* certificado: insígnias em dois grupos com título (Atos, Conquistas), a 52 px no computador */
+.cert-insignias { display: grid; gap: 14px; margin: 14px auto 6px; max-width: 640px; }
+.cert-grupo { display: grid; justify-items: center; gap: 6px; }
+.cert-grupo-t { margin: 0; text-align: center; }
+.cert-grupo .cert-selos { margin: 0 auto; display: flex !important; flex-wrap: wrap; justify-content: center; gap: 12px 14px; max-width: 600px; }
+.cert-grupo .cert-selos li { width: 86px; }
+@media (min-width: 761px) { .cert-grupo .cert-selos li > .selo, .cert-grupo .cert-selos li > img, .cert-grupo .cert-selos .selo { width: 52px; height: 52px; } }
+@media (max-width: 760px) {
+  .sim-metas:has(> li:nth-child(3)):not(:has(> li:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-metas > li:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: 50%; }
+}
+/* mostradores: os números das pontas da escala em 11 px, mais claros */
+.sm-escala span { font-size: .7rem !important; color: #b9d2e3 !important; }
+/* console com três controles: a chave de rodar ocupa o quarto lugar da grade (sem quadrante vazio) */
+@media (min-width: 761px) {
+  .sim-console:has(> .sim-controles > :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+  .sim-console:has(> .sim-controles > :nth-child(3):last-child) > .sim-controles { display: contents; }
+  .sim-console:has(> .sim-controles > :nth-child(3):last-child) > .sim-acao { border-left: 0; padding-left: 0; display: grid; place-items: center; }
+}
+/* com a placa "Convés NN · nome" à vista, o kicker da missão não repete o lugar (fica só para o leitor de tela) */
+.palco:has(.placa-conves) .kq-lugar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* item 33: bloco da data sobe para a altura do selo */
+@media (min-width: 761px) { .cert-pe .cert-data-bloco { margin-bottom: 60px; } }
+/* item 26: fim do convés centrado na altura do palco, sem vão embaixo */
+@media (min-width: 901px) { .palco:has(.fim) { align-content: center; } }
