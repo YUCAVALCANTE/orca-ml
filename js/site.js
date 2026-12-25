@@ -16,7 +16,7 @@
     idioma = l === 'en' ? 'en' : 'pt';
     raiz.lang = idioma === 'en' ? 'en' : 'pt-BR';
     document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + idioma); });
-    document.querySelectorAll('[data-aria-pt]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + idioma)); });
+    document.querySelectorAll('[data-aria-pt]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + idioma)); if (el.hasAttribute('title')) el.setAttribute('title', el.getAttribute('data-aria-' + idioma)); });
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === idioma)); });
     // botão único, como no jogo: mostra a outra língua
     document.querySelectorAll('[data-alternar-lang]').forEach(function (b) {

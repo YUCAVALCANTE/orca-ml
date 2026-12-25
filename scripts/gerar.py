@@ -176,7 +176,9 @@ def grafico(nome_arq):
     for de, para in TROCA.items():
         s = s.replace(de, para)
     # barras: hachura gravada + contorno aceso
-    for n, c in (("halo", HALO), ("gelo", GELO), ("ambar", AMBAR)):
+    # a série de referência (o treino, em halo) fica LISA, como no jogo; só a de hoje e o que mudou levam hachura
+    s = s.replace(f'fill="{HALO}" fill-opacity=".8"/>', f'fill="{HALO}" fill-opacity=".42" stroke="{HALO}" stroke-width="2.2"/>')
+    for n, c in (("gelo", GELO), ("ambar", AMBAR)):
         s = s.replace(f'fill="{c}" fill-opacity=".8"/>', f'fill="url(#grav-{n})" stroke="{c}" stroke-width="2.2"/>')
     # rótulos em branco-gelo; os números dentro das barras ganham um contorno escuro para ler sobre a hachura
     s = re.sub(r'(<text[^>]*?) fill="#[0-9a-f]{6}"', rf'\1 fill="{GELO}"', s)
@@ -338,7 +340,7 @@ pagina = f'''<!doctype html>
     <nav class="topo-nav" aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections">{nav_html}</nav>
     <div class="topo-acoes">
       <button type="button" class="botao-icone idioma" data-alternar-lang aria-label="EN · mudar para inglês">EN</button>
-      <button type="button" class="botao-icone" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button type="button" class="botao-icone" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animação" title="Pausar animação" data-aria-pt="Pausar animação" data-aria-en="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
       <a class="btn primario mini" href="{JOGO}">{T(L("Jogar", "Play"))}</a>
     </div>
   </div>
@@ -358,7 +360,7 @@ pagina = f'''<!doctype html>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="acoes">
           <a class="btn primario grande" href="{JOGO}">{T(L("Jogar agora", "Play now"))}</a>
-          <a class="btn grande" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
+          <a class="btn grande" href="#jornada">{T(L("Ver os mundos", "See the worlds"))}</a>
         </div>
         {T(L("Gratuito, sem instalar nada e sem conta. Em português e inglês.", "Free, nothing to install and no account. In Portuguese and English."), "p", "small")}
       </div>
@@ -392,6 +394,7 @@ pagina = f'''<!doctype html>
   <section id="missao" class="faixa" aria-labelledby="missao-t">
     <p class="kicker">{T(L("Ciclo de jogo", "Game loop"))}</p>
     {T(L("Como funciona uma missão", "How a mission works"), "h2", "", ' id="missao-t"')}
+    {T(L("Estas são as fases de toda missão. No jogo, elas viram de 3 a 6 etapas, conforme o caso, e cada missão fecha com um caso novo, sem ajuda.", "These are the phases of every mission. In the game they become 3 to 6 steps, depending on the case, and every mission closes with a new case, with no help."), "p", "sub")}
     <div class="placa-acr trilha-placa"><ol class="trilha ciclo">{ciclo_html}</ol></div>
 {missao_html}
   </section>
