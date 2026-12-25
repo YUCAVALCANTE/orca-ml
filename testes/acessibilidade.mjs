@@ -41,7 +41,7 @@ async function auditar(p, nome) {
       if (!document.querySelector('a[href="/code-fauna/privacidade/"]') || !document.querySelector('a[href="/code-fauna/termos/"]')) out.push('sem links de privacidade e termos');
     }
     if (!/Code Fauna/.test(document.querySelector('a[href="/code-fauna/"], a[href="https://yucavalcante.com/code-fauna/"]')?.textContent || '')) out.push('sem "‹ Code Fauna" no topo');
-    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.regra, label.cz').forEach(el => {
+    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto):not(.sr), label.ficha, label.gaveta-op, label.regra, label.cz').forEach(el => {
       const q = el.getBoundingClientRect(), cs = getComputedStyle(el);
       if (!q.width || !q.height || cs.visibility === 'hidden' || el.closest('p, li.cap-tit, dd, .cert-verifique')) return;
       if (q.width < 24 || q.height < 24) out.push(`alvo pequeno (${Math.round(q.width)}×${Math.round(q.height)}): ${(el.textContent || el.getAttribute('aria-label') || el.className).trim().slice(0, 40)}`);

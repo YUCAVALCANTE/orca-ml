@@ -143,8 +143,13 @@ export function telaMissao(C, raiz, id) {
   };
   const danaReage = (tipo, chave) => {
     F.corpo.querySelector('.elenco .fala-dani')?.remove();   // a Dani sai da miniatura e passa a falar no lado
-    limpar(naCena).append(h('div', { class: `fala fala-dani reacao-dani ${tipo}` }, retrato('dani', 'fala-retrato', tipo === 'certo' ? 'feliz' : 'pensa'),
-      h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeCurto('dani')), h('p', {}, uma(DANI[tipo], chave)))));
+    const el = h('div', { class: `fala fala-dani reacao-dani ${tipo}` }, retrato('dani', 'fala-retrato', tipo === 'certo' ? 'feliz' : 'pensa'),
+      h('div', { class: 'fala-lamina balao-ponta' }, h('p', { class: 'fala-quem' }, nomeCurto('dani')), h('p', {}, uma(DANI[tipo], chave))));
+    F.corpo.querySelectorAll('.reacao-dani').forEach(x => x.remove());
+    // no computador a Dani fala embaixo da placa da resposta (ocupa a coluna da esquerda, como a Ilha nos simuladores);
+    // no celular, ao lado da Orca
+    const alvo = matchMedia('(min-width: 761px)').matches ? F.corpo.querySelector('.vigia.resposta') : null;
+    if (alvo) { limpar(naCena); alvo.after(el); } else limpar(naCena).append(el);
   };
 
   // a simulação avisa quando roda: a Orca comemora ou pensa junto (o painel de metas já mostra os números)

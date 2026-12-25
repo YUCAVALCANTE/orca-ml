@@ -397,7 +397,7 @@ function fmtDial(tipo, v) {
 function fmtEscala(tipo, v) {
   if (v === 0 && tipo !== 'pct') return '0';
   if (tipo === 'pct') return `${Math.round(v * 100)}%`;
-  if (tipo === 'brl') return v >= 1000 ? `R$ ${dec(v / 1000, v % 1000 ? 1 : 0)} ${L('mil', 'k')}` : `R$ ${milhar(v)}`;
+  if (tipo === 'brl') return v >= 1000 ? `${dec(v / 1000, v % 1000 ? 1 : 0)} ${L('mil', 'k')}` : milhar(v);
   if (tipo === 'ms') return v >= 1000 ? `${dec(v / 1000, v % 1000 ? 1 : 0)} s` : `${milhar(v)} ms`;
   if (tipo === 'int' && v >= 10000) return `${dec(v / 1000, 0)} ${L('mil', 'k')}`;
   return fmt(tipo, v);
