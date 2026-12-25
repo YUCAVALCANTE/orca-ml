@@ -137,8 +137,8 @@ export function telaProjeto(C, raiz) {
 
   function parecer() {
     F.progresso(1); F.contar(P.decisoes.length, P.decisoes.length);
-    sala.atualizar(P.decisoes.length, -1);
     const A = avaliarProjeto(P, escolhas);
+    sala.marcar(P.decisoes.map((d, k) => d.opcoes[escolhas[k]].pontos === maxDe(d) ? 'feito' : 'alerta'));
     ev('resposta', { licao: 'projeto-final', acertou: A.aprovado, detalhe: `nota ${A.nota}${A.criticas.length ? ' critica' : ''}${A.essFalhas.length ? ' essencial' : ''}` });
     if (A.aprovado) {
       const m = E.missao(P.id);
@@ -161,7 +161,6 @@ export function telaProjeto(C, raiz) {
           h('p', { class: 'nota-est' }, h('span', { 'aria-hidden': 'true' }, A.aprovado ? '✓ ' : '× '), A.aprovado ? L('Aprovado', 'Passed') : L('Ainda não aprovado', 'Not passed yet'))),
         h('ul', { class: 'dims dials' }, A.dims.map(d => mostrador(tx(d.nome), d.pontos, d.peso)))),
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
-      avisoNovas(novas),
       h('h2', {}, L('O porquê de cada escolha', 'The reason behind each choice')),
       h('p', { class: 'sub' }, perdeu ? L('Cada lâmpada é uma decisão. As âmbar perderam pontos; a primeira delas já está aberta embaixo. Toque em qualquer lâmpada para ler.', 'Each lamp is a decision. Amber ones lost points; the first is already open below. Tap any lamp to read.') : L('Todas as lâmpadas acesas: você levou todos os pontos. Toque em uma para ler o porquê.', 'Every lamp lit: you took every point. Tap one to read why.')),
       painelLampadas(A));
@@ -169,7 +168,10 @@ export function telaProjeto(C, raiz) {
     dizer(...(A.aprovado ? [L('Contrato, dados honestos, promoção com evidência, implantação gradual e um plano para o incidente. Pode pôr no ar.', 'Contract, honest data, evidence-based promotion, gradual rollout and an incident plan. You can ship it.')]
       : [h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Ainda não assino, por isto:', 'I won\'t sign yet, because:')), h('ul', {}, motivos.map(m => h('li', {}, m)))), L('Leia o porquê de cada escolha e refaça. Vale a melhor tentativa.', 'Read the reason behind each choice and redo it. Your best attempt counts.')]),
     A.aprovado ? h('div', { class: 'assina' }, assinaturaIlha(), h('p', {}, L('Comandante Ilha, chefe de operações', 'Commander Ilha, head of operations'))) : null);
-    limpar(F.botoes).append(h('button', { type: 'button', class: `btn ${A.aprovado ? 'secundario' : 'primario'}`, onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o projeto', 'Redo the project')),
+    // a insígnia nova fica na parede da coluna da Ilha, embaixo do console (a coluna não sobra vazia)
+    const aviso = avisoNovas(novas);
+    if (aviso) { aviso.classList.add('aviso-na-parede'); F.lado.append(aviso); }
+    limpar(F.botoes).append(h('button', { type: 'button', class: `btn ${A.aprovado ? 'secundario' : 'primario'}`, onclick: () => { escolhas.length = 0; aviso?.remove(); abertura(); } }, L('Refazer o projeto', 'Redo the project')),
       E.estado().missoes[P.id]?.concluida ? h('a', { class: `btn ${A.aprovado ? 'primario' : 'secundario'}`, href: '#/certificado' }, t('certificado')) : null);
     focar();
     anunciar(`${F.corpo.querySelector('h1').textContent}. ${A.nota}/100`);

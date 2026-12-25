@@ -125,7 +125,10 @@ function telaInicio() {
   const cena = h('figure', { class: 'cena' }, h('div', { class: 'cena-in' },
     h('picture', { class: 'cena-quadro' }, h('source', { media: '(max-width: 760px)', srcset: 'img/cena-fundo-cel.webp', width: 860, height: 860 }),
       h('img', { class: 'cena-fundo', src: 'img/cena-fundo.webp', width: 1440, height: 860, fetchpriority: 'high', alt: L('A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote.', 'The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup.') })),
-    placas.map(p => p.el)));
+    placas.map(p => p.el),
+    // o progresso acende a própria estação: uma régua de 12 luzes na janela, uma por convés concluído
+    h('p', { class: 'cena-conveses', 'aria-hidden': 'true' }, h('span', {}, L('conveses acesos', 'decks lit')),
+      h('span', { class: 'cc-luzes' }, C.mundos.map(m => h('i', { class: feitasNoMundo(m) === m.missoes.length ? 'on' : feitasNoMundo(m) ? 'meio' : '' })))))); 
   const proxDef = prox && C.missoes[prox];
   const proxMundo = proxDef ? C.mundos[proxDef.mundo - 1] : null;
   const entrada = h('section', { class: 'entrada placa-acr', 'aria-labelledby': 'titulo' },
@@ -156,7 +159,7 @@ function telaInicio() {
     h('div', { class: 'trilho', 'aria-hidden': 'true' }, nivelLuz),
     h('div', { class: 'meta' },
       h('p', { class: 'meta-rot' }, t('meta')),
-      h('p', { class: 'meta-leds', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, k) => h('i', { class: `${k < diasSemana ? 'on' : ''}${meta && k === meta - 1 ? ' alvo' : ''}` }))),
+      h('p', { class: 'meta-leds', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, k) => h('i', { class: `${k < diasSemana ? 'on' : ''}${meta && k === meta - 1 ? ' alvo' : ''}` }, meta && k === meta - 1 ? h('b', { class: 'meta-tique' }) : null))),
       h('p', { class: 'meta-tx' }, meta ? t('metaDias', { a: Math.min(diasSemana, meta), b: meta }) : L(`${diasSemana} ${diasSemana === 1 ? 'dia' : 'dias'} nesta semana, sem meta`, `${diasSemana} day${diasSemana === 1 ? '' : 's'} this week, no goal`),
         ' ', h('button', { type: 'button', class: 'meta-chave', 'aria-label': meta ? L(`meta ${meta} dias, mudar para ${proxMeta ? `${proxMeta} dias` : 'sem meta'}`, `goal ${meta} days, change to ${proxMeta ? `${proxMeta} days` : 'no goal'}`) : L(`pôr meta de ${proxMeta} dias`, `set goal of ${proxMeta} days`), onclick: () => { E.definirMeta(proxMeta); rota(); } },
           meta ? L(`meta ${meta} dias`, `goal ${meta} days`) : L('pôr meta', 'set goal'), h('span', { 'aria-hidden': 'true' }, ' ▸')))));
@@ -165,16 +168,17 @@ function telaInicio() {
   const ganhas = conq.filter(c => c.ganha).length;
   // o painel da estação: instrumentos redondos numa régua de alumínio (o anel acende na fração)
   // frac = null: o instrumento não mede uma fração (sem denominador), então o aro fica só gravado, sem arco aceso
-  const instrumento = (href, ic, rot, sub, frac, curto, emDia) => {
-    const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}${emDia ? ' em-dia' : ''}`, 'aria-hidden': 'true' }, icone(ic), emDia ? h('i', { class: 'ins-led' }) : null);
+  // num = há pendências: o aro fica só gravado, com a quantidade no centro (quantidade, não progresso)
+  const instrumento = (href, ic, rot, sub, frac, curto, emDia, num) => {
+    const anel = h('span', { class: `ins-anel${frac == null ? ' sem-arco' : ''}${emDia ? ' em-dia' : ''}${num ? ' com-num' : ''}`, 'aria-hidden': 'true' }, num ? h('b', { class: 'ins-num' }, String(num)) : icone(ic));
     if (frac != null) anel.style.setProperty('--p', String(Math.round(Math.max(0, Math.min(1, frac)) * 100)));
     return h('li', {}, h('a', { class: 'instrumento', href }, anel, h('span', { class: 'ins-rot' }, rot), h('span', { class: 'ins-sub' }, sub), curto ? h('span', { class: 'ins-curto', 'aria-hidden': 'true' }, curto) : null));
   };
   const painel = h('nav', { class: 'painel', 'aria-label': t('gavetas') }, h('ul', {},
-    instrumento('#/revisao', 'relogio', t('revisao'), dev ? L(`${dev} de ${nCartoes} cartões para hoje`, `${dev} of ${nCartoes} cards for today`) : t('revisaoNada'), dev ? dev / Math.max(1, nCartoes) : 0, dev ? `${dev}/${nCartoes}` : L('em dia', 'all done'), !dev),
+    instrumento('#/revisao', 'relogio', t('revisao'), dev ? L(`${dev} ${dev === 1 ? 'cartão' : 'cartões'} para hoje`, `${dev} card${dev === 1 ? '' : 's'} for today`) : t('revisaoNada'), dev ? null : 1, dev ? L(`${dev} para hoje`, `${dev} for today`) : t('revisaoNada'), !dev, dev),
     instrumento('#/diario', 'folha', t('diario'), t('diarioTx', { n: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`),
     instrumento('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: ganhas, b: conq.length }), ganhas / conq.length, `${ganhas}/${conq.length}`),
-    instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), null, L('teste', 'test')),
+    instrumento('#/diagnostico', 'sonar', t('jaSei'), t('jaSeiTx'), null, L('teste rápido', 'quick test')),
     instrumento('#/certificado', 'cracha', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }), totalFeitas(C) / C.ordem.length, `${totalFeitas(C)}/${C.ordem.length}`)),
     h('span', { class: 'painel-regua', 'aria-hidden': 'true' }));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, h('div', { class: 'casa-col' }, placar, painel)), descida(), rodape()));
@@ -268,11 +272,13 @@ function telaMundo(n) {
           const d = dominio(C, id);
           const acao = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
           const dentro = [
-            h('span', { class: 'nicho-escotilha', 'aria-hidden': 'true' }, h('span', { class: 'nicho-vidro' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1))),
+            h('span', { class: `nicho-escotilha${mi.desafio ? ' com-tranca' : ''}`, 'aria-hidden': 'true' }, h('span', { class: 'nicho-vidro' }, sit === 'concluida' ? '✓' : sit === 'travada' ? icone('cadeado') : String(i + 1)),
+              mi.desafio ? h('span', { class: `nicho-tranca${sit === 'concluida' ? ' aberta' : ''}` }, h('i')) : null),
             h('span', { class: `nicho-led ${sit}${i === proxI ? ' proxima' : ''}`, 'aria-hidden': 'true' }),
             sit === 'travada' ? null : h('span', { class: 'visualmente-oculto' }, `${acao}: `),
-            h('span', { class: 'cap-tx' },
-              h('span', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag tag-incidente' }, t('desafioAto')) : null),
+            h('span', { class: 'cap-tx nicho-placa' },
+              mi.desafio ? h('span', { class: 'tag tag-incidente nicho-tag' }, t('desafioAto')) : null,
+              h('span', { class: 'cap-tit' }, tx(mi.titulo)),
               h('span', { class: 'cap-sit' }, sit === 'travada' ? L(`Abre quando a missão ${i} estiver feita`, `Opens once mission ${i} is done`) : ESTADO[sit] || sit,
                 d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null)),
             sit === 'travada' ? null : h('span', { class: 'nicho-acao', 'aria-hidden': 'true' }, `▸ ${acao}`)];
@@ -280,7 +286,12 @@ function telaMundo(n) {
             sit === 'travada' ? h('div', { class: 'nicho-porta', 'aria-disabled': 'true' }, dentro)
               : h('a', { class: 'nicho-porta', href: `#/missao/${id}` }, dentro));
         }))),
-      h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el, parede)),
+      h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el, parede,
+        // o diário deste convés, gravado na parede embaixo do console: a regra de cada missão aparece quando ela termina
+        h('section', { class: 'placa-regras', 'aria-labelledby': 'pr-t' }, h('h2', { id: 'pr-t', class: 'rot-gravado' }, L('Diário deste convés', 'This deck\'s log')),
+          h('ol', {}, m.missoes.map((id, i) => sits[i] === 'concluida'
+            ? h('li', { class: 'feita' }, h('b', {}, `${i + 1}`), rico(C.missoes[id].regra, 'span'))
+            : h('li', {}, h('b', {}, `${i + 1}`), h('span', { class: 'pr-vazia' }, L('a regra aparece quando a missão terminar', 'the rule appears once the mission is done')))))))),
     rodape()));
   raiz.querySelector('h1').focus();
 }

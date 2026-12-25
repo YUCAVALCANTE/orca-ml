@@ -139,7 +139,7 @@ export function telaMissao(C, raiz, id) {
   // a Dani reage ao que acontece na etapa (ela aprende junto)
   const DANI = {
     erro: [['Eu também teria ido nessa. O que ela esquece?', 'I would have picked that one too. What does it miss?'], ['Hum. Parecia tão certa…', 'Hmm. It looked so right…'], ['Anotei: essa engana.', 'Noted: that one is a trap.']],
-    certo: [['Anotei no meu caderno!', 'Into my notebook it goes!'], ['Ah, agora fez sentido.', 'Oh, now it makes sense.'], ['Essa eu vou lembrar no próximo turno.', 'I will remember this one next shift.']],
+    certo: [['Anotei no meu caderno!', 'Into my notebook it goes!'], ['Ah, agora fez sentido.', 'Oh, now it makes sense.'], ['Essa eu vou lembrar na próxima etapa.', 'I will remember this one in the next step.']],
   };
   const danaReage = (tipo, chave) => {
     F.corpo.querySelector('.elenco .fala-dani')?.remove();   // a Dani sai da miniatura e passa a falar no lado
@@ -314,6 +314,7 @@ export function telaMissao(C, raiz, id) {
         certezaEl?.querySelectorAll('input').forEach(i => { i.disabled = true; });
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
         E.registrarEtapa(id, indice, { pista, demo, transf });
+        sala.atualizar(Math.max(0, Math.min(nEtapas, passo)), -1); // a lâmpada desta etapa acende em verde no acerto
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         // no balão, só a primeira frase do porquê (cabe em três linhas); o resto abre em "Por quê"
         const fr = [...(r.porque ? frasesDe(semEco(r.porque)) : []), ...(ex.explica ? frasesDe(ex.explica) : [])];

@@ -37,5 +37,9 @@ export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo, 
     atualizar(feitos, atual) {
       leds.forEach((l, i) => { l.className = `led${i < feitos ? ' feito' : ''}${i === atual ? ' agora' : ''}`; });
     },
+    // o resultado no próprio console: cada LED com o estado da sua etapa ('feito' verde, 'alerta' âmbar)
+    marcar(estados) {
+      leds.forEach((l, i) => { l.className = `led${estados[i] ? ` ${estados[i]}` : ''}`; });
+    },
   };
 }

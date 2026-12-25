@@ -1903,7 +1903,7 @@ a.nicho-porta:focus-visible { outline: 3px solid var(--gelo); outline-offset: 3p
 .ins-sub { color: #c6dcea; }
 @media (min-width: 761px) { .casa-col .ins-sub { font-size: .76rem; line-height: 1.25; } .casa-col .ins-rot { font-size: .84rem; } }
 /* escalas gravadas pequenas ao lado de barras (continuam legíveis: o desenho largo é ampliado na tela) */
-.diag .dg-t.dg-mini { font-size: 11px; }
+.diag .dg-t.dg-mini { font-size: 12px; }
 /* chave giratória: cada posição tem uma lâmpada gravada; a escolhida acende (sem o traço lateral que parecia "{") */
 .giro-pos { gap: 7px; }
 .giro-pos::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #1f3242; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .8), 0 0 0 1px #3c4a55; }
@@ -2068,3 +2068,192 @@ a.nicho-porta:hover { box-shadow: inset 0 6px 14px rgba(0, 0, 0, .85), inset 0 0
 /* trilha do fim: o número sobre a lâmpada acesa com contraste (fundo verde-água claro, texto escuro) */
 .fim-trilha li.acesa { background: var(--certo-tx); color: #04121f; }
 .fim-trilha li.acesa b { color: #04121f; }
+
+/* ===== rodada 6 ===== */
+/* tela do mundo: as três missões são escotilhas numa mesma antepara, ligadas por um cano; a placa gravada embaixo de cada uma */
+.conves .sumario.nichos { position: relative; gap: 0; padding: 18px 10px 16px; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(33.333% - 1px), rgba(0, 0, 0, .45) calc(33.333% - 1px) 33.333%), linear-gradient(180deg, #15232f, #0c1821 55%, #0a141c);
+  box-shadow: inset 0 1px 0 rgba(223, 230, 235, .28), inset 0 -1px 0 rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(223, 243, 255, .08), 0 10px 22px rgba(0, 0, 0, .45); }
+.conves .sumario.nichos::after { content: ""; position: absolute; z-index: 0; left: 16.666%; right: 16.666%; top: 60px; height: 10px; border-radius: 5px; pointer-events: none;
+  background: linear-gradient(180deg, #8a99a5, #dfe6eb 30%, #55626d 75%, #2a333b); box-shadow: 0 2px 4px rgba(0, 0, 0, .7); }
+.conves .sumario.nichos > li { position: relative; z-index: 1; }
+.nicho-porta, a.nicho-porta:hover { background: none; box-shadow: none; padding: 6px 12px 8px; gap: 12px; }
+.nicho-porta::before, .nicho-porta::after { display: none; }
+a.nicho-porta:hover .nicho-escotilha { box-shadow: inset 0 0 0 5px #10171d, inset 0 0 14px 4px rgba(0, 0, 0, .5), 0 0 0 7px #3c4a55, 0 0 0 9px #dfe6eb, 0 0 0 11px #1a2229, 0 0 20px 6px rgba(169, 216, 240, .4); }
+a.nicho-porta:hover .nicho-placa { box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .5), 0 0 14px rgba(169, 216, 240, .25), 0 6px 12px rgba(0, 0, 0, .5); }
+.nicho-escotilha { position: relative; }
+/* a placa de nome: chapa de acrílico parafusada na antepara */
+.nicho-placa { position: relative; width: 100%; padding: 12px 12px 12px; border-radius: 4px; background: linear-gradient(180deg, rgba(14, 38, 58, .95), rgba(6, 20, 33, .96));
+  box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .18), inset 0 2px 0 rgba(223, 243, 255, .32), 0 6px 12px rgba(0, 0, 0, .5); }
+.nicho-placa::before, .nicho-placa::after { content: ""; position: absolute; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #dfe6eb, #55626d 70%); }
+.nicho-placa::before { left: 6px; } .nicho-placa::after { right: 6px; }
+.nicho .nicho-tag { display: inline-block; justify-self: center; margin: 0 0 2px; }
+.nicho .cap-tit .tag { display: none; }
+/* a tranca do incidente: uma barra de metal atravessada no vidro, com o ferrolho; aberta quando a missão foi feita */
+.nicho-tranca { position: absolute; left: -10px; right: -10px; top: 50%; height: 9px; margin-top: -4px; border-radius: 3px;
+  background: linear-gradient(180deg, #a9b6c0, #dfe6eb 35%, #55626d 80%); box-shadow: 0 2px 3px rgba(0, 0, 0, .7); transform: rotate(-24deg); }
+.nicho-tranca i { position: absolute; right: 6px; top: -5px; width: 12px; height: 19px; border-radius: 3px; background: linear-gradient(180deg, #8a99a5, #3c4a55); box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .3); }
+.nicho-tranca.aberta { transform: rotate(-70deg) translate(-18px, -26px); opacity: .55; }
+@media (max-width: 760px) {
+  .conves .sumario.nichos { background: linear-gradient(90deg, #15232f, #0c1821 55%, #0a141c); padding: 10px 8px; }
+  .conves .sumario.nichos::after { left: 44px; right: auto; top: 40px; bottom: 40px; width: 10px; height: auto; }
+  .nicho-porta, a.nicho-porta:hover { padding: 10px 8px; }
+  .nicho-led { left: 70px; }
+}
+/* coluna da Orca no mundo: o diário deste convés gravado embaixo do console (não sobra parede vazia) */
+.placa-regras { width: 100%; max-width: 280px; margin: 4px auto 0; padding: 14px 16px; border-radius: 6px; background: linear-gradient(180deg, rgba(10, 30, 48, .9), rgba(5, 18, 31, .94));
+  box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .16), inset 0 2px 0 rgba(223, 243, 255, .3), 0 8px 18px rgba(0, 0, 0, .45); }
+.placa-regras h2 { margin: 0 0 10px; }
+.placa-regras ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.placa-regras li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .86rem; line-height: 1.4; color: var(--texto); }
+.placa-regras li b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 700 .72rem var(--mono); color: var(--gelo); box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .35); }
+.placa-regras li.feita b { color: #04121f; background: var(--certo-tx); box-shadow: none; }
+.placa-regras .pr-vazia { color: var(--texto-s); font-style: italic; }
+@media (min-width: 761px) { .nicho-porta { grid-template-rows: auto auto 1fr auto; } .nicho-placa { align-self: stretch; align-content: start; } }
+/* revisão: com pendências, o aro só gravado e a quantidade no centro; em dia, o aro inteiro em verde-água (sem ponto solto) */
+.ins-anel.em-dia { background: radial-gradient(circle, #071b2e 60%, transparent 62%), conic-gradient(var(--certo) 0 100%); }
+.ins-num { position: relative; font: 700 1.3rem var(--titulo); color: var(--gelo); text-shadow: 0 0 8px var(--halo); }
+@media (max-width: 760px) { .ins-num { font-size: 1rem; } }
+/* meta da semana: o dia-alvo marcado por um tique gravado embaixo (não por um aro que pareça "feito") */
+.meta-leds i { position: relative; }
+.meta-leds i.alvo { outline: 0; }
+.meta-tique { position: absolute; left: 50%; bottom: -9px; width: 2px; height: 6px; margin-left: -1px; background: var(--halo); box-shadow: 0 0 4px var(--halo); }
+.meta-leds { margin-bottom: 10px; }
+/* painel no celular: nome com altura fixa de duas linhas, para os valores ficarem todos na mesma base */
+@media (max-width: 760px) { .painel .ins-rot { display: flex; align-items: flex-end; justify-content: center; min-height: 2.3em; text-align: center; } }
+/* mapa: descrições das paradas futuras mais claras e um pouco maiores (contraste acima de 4,5:1 sobre a água do mapa) */
+.parada.travada .pd-tema { color: #cbdbe7; text-shadow: 0 0 3px #06182a, 0 0 6px #06182a; }
+@media (min-width: 761px) { .descida .pd-tema, .mapa .pd-tema { font-size: .84rem; } }
+/* a orca-marcador: corpo escuro gravado, manchas brancas cheias, sela cinza */
+.orca-mini .om-corpo { fill: #0a1e30; stroke: var(--gelo); stroke-width: 1.1; }
+.orca-mini .om-sela { fill: #8fa6b6; stroke: none; }
+.orca-mini .om-olho { fill: #0a1e30; }
+.pd-aqui .orca-mini { width: 52px; height: 26px; }
+@media (max-width: 900px) { .pd-tx .pd-aqui .orca-mini, .parada.aqui .pd-aqui .orca-mini { width: 44px; height: 22px; } }
+.fim-aqui .orca-mini { width: 44px; height: 22px; }
+/* resultado do projeto: o console mostra a nota de cada decisão (verde = todos os pontos, âmbar = perdeu pontos) */
+.cm-leds .led.alerta { background: var(--ambar); box-shadow: 0 0 6px 1px rgba(255, 179, 107, .55), 0 0 0 1px #3c4a55; }
+/* a insígnia nova na parede da coluna da Ilha, na largura da coluna, com a base do mesmo tamanho da lâmina */
+.lado .aviso-na-parede { width: 100%; max-width: 300px; margin: 14px auto 0; box-sizing: border-box; }
+.lado .aviso-na-parede::after { left: 0; right: 0; width: auto; }
+.lamina-insignia::after { left: 0; right: 0; }
+/* celular, abertura da missão e projeto: a etiqueta e o título vêm antes dos balões (a pessoa sabe onde está antes do diálogo) */
+@media (max-width: 760px) {
+  .palco.em-abertura > .foco-corpo, .palco.palco-projeto > .foco-corpo { display: contents; }
+  .palco.em-abertura > .sala-topo, .palco.palco-projeto > .sala-topo { order: -3; }
+  .palco.em-abertura > .foco-corpo > :is(.kicker, .kicker-linha, .glossario-lamina, h1), .palco.palco-projeto > .foco-corpo > :is(.kicker, .kicker-linha, h1) { order: -2; }
+  .palco.em-abertura > .foco-corpo > :is(.kicker, .kicker-linha), .palco.palco-projeto > .foco-corpo > :is(.kicker, .kicker-linha) { margin-bottom: -12px; }
+  .palco.em-abertura > .foco-corpo > h1, .palco.palco-projeto > .foco-corpo > h1 { margin: 0; }
+  .palco.em-abertura > .foco-lado, .palco.palco-projeto > .foco-lado { order: -1; }
+  /* o aviso "continua" com respiro: fica acima da barra, com fundo opaco e sem tocar o texto */
+  .continua { bottom: calc(100% + 14px) !important; padding: 4px 12px !important; background: #04121f !important; box-shadow: 0 0 0 1px rgba(169, 216, 240, .35), 0 0 18px 10px rgba(3, 13, 24, .95) !important; }
+}
+@media (max-width: 760px) { .piso::before { height: 70px; background: linear-gradient(rgba(3, 13, 24, 0), #030d18 75%); } }
+/* abertura com mais alguém em cena: a escotilha e o console lado a lado, menores (o console não cai sob a barra a 900 px) */
+@media (min-width: 761px) {
+  .foco-lado:has(.caso-elenco) .parede { grid-template-columns: auto auto; align-items: center; gap: 14px; margin-top: 10px; }
+  .foco-lado:has(.caso-elenco) .escotilha { width: 118px; }
+  .foco-lado:has(.caso-elenco) .console-missao { width: 160px; }
+}
+@media (min-width: 761px) and (max-height: 960px) { .foco-lado .escotilha { width: 150px; } .foco-lado .parede { gap: 12px; margin-top: 8px; } }
+/* fim do convés no celular: a trilha dos 12 em serpentina (01→06 na primeira fileira, 07→12 voltando na segunda),
+   sem nenhum vão; os traços ligam borda a borda e não encostam nos números */
+@media (max-width: 760px) {
+  .fim-placa .fim-trilha { display: grid; grid-template-columns: repeat(6, 30px); grid-auto-rows: 30px; column-gap: 14px; row-gap: 18px; justify-content: center; max-width: none; margin: 0 auto 16px; padding: 26px 0 0; }
+  .fim-placa .fim-trilha::before { display: none; }
+  .fim-placa .fim-trilha li, .fim-placa .fim-trilha li:not(.perto) { display: grid; width: 30px; height: 30px; font-size: .72rem; transform: none; }
+  .fim-placa .fim-trilha li.atual { box-shadow: 0 0 0 3px #06182a, 0 0 0 5px var(--gelo), 0 0 14px var(--halo); }
+  .fim-placa .fim-trilha li:nth-child(7) { grid-row: 2; grid-column: 6; } .fim-placa .fim-trilha li:nth-child(8) { grid-row: 2; grid-column: 5; }
+  .fim-placa .fim-trilha li:nth-child(9) { grid-row: 2; grid-column: 4; } .fim-placa .fim-trilha li:nth-child(10) { grid-row: 2; grid-column: 3; }
+  .fim-placa .fim-trilha li:nth-child(11) { grid-row: 2; grid-column: 2; } .fim-placa .fim-trilha li:nth-child(12) { grid-row: 2; grid-column: 1; }
+  .fim-placa .fim-trilha li::before { content: none; display: none; }
+  .fim-placa .fim-trilha li:nth-child(n + 2):nth-child(-n + 6)::before, .fim-placa .fim-trilha li:nth-child(n + 8)::before { content: ""; display: block; position: absolute; top: 50%; width: 14px; height: 2px; margin-top: -1px;
+    background: repeating-linear-gradient(90deg, rgba(169, 216, 240, .6) 0 4px, transparent 4px 7px); }
+  .fim-placa .fim-trilha li:nth-child(n + 2):nth-child(-n + 6)::before { right: 100%; }
+  .fim-placa .fim-trilha li:nth-child(n + 8)::before { left: 100%; }
+  .fim-placa .fim-trilha li:nth-child(6)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 18px; margin-left: -1px; background: repeating-linear-gradient(180deg, rgba(169, 216, 240, .6) 0 4px, transparent 4px 7px); }
+}
+/* "Minha certeza": antes da escolha, sem traços (não parece régua sem cursor) e com "escolha uma" junto do nome;
+   no computador o nome fica à esquerda e a chave ao lado, sem sobra de vazio */
+.cz-chave:not(:has(input:checked)) .cz::after { opacity: 0; }
+.certeza:not(:has(input:checked)) .cz-rot::after { content: " · escolha uma"; color: var(--texto-s); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+html[lang="en"] .certeza:not(:has(input:checked)) .cz-rot::after { content: " · pick one"; }
+@media (min-width: 761px) { .certeza { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; } .certeza .cz-rot { margin: 0; } }
+/* as opções com a mesma altura (a mais longa manda), para não parecerem campos de formulário de tamanhos soltos */
+.fichas { grid-auto-rows: 1fr; }
+/* celular: cada linha do código é uma grade (número · chave · valor); o valor quebra na própria coluna */
+@media (max-width: 760px) {
+  .codigo .cl { display: grid; grid-template-columns: 3.2ch auto minmax(0, 1fr); align-items: start; padding: 0 10px 0 0; text-indent: 0; white-space: normal; }
+  .codigo .cl > .visualmente-oculto { position: absolute !important; }
+  .codigo .cl-n { width: auto; margin: 0; text-align: right; padding-right: 1ch; }
+  .codigo .cl-t { display: contents; }
+  .codigo .cl-k { white-space: pre; }
+  .codigo .cl-v { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .codigo .cl.quebrada .cl-n::after { content: "↪"; display: block; color: var(--apagado); text-align: right; }
+}
+/* barras: hachurado mais aberto (sem moiré) e, no celular, cada faixa numa linha só, girada a 45° */
+.gr-b.b2 { background: repeating-linear-gradient(45deg, rgba(6, 24, 42, .92) 0 5px, rgba(223, 243, 255, .85) 5px 7px); }
+@media (max-width: 760px) {
+  .gr-rots { padding-top: 4px; height: 46px; gap: 0; }
+  .gr-rot { display: block; position: relative; font-size: .68rem; line-height: 1; overflow-wrap: normal; }
+  .gr-rot > span { display: inline; }
+  .gr-rot:not(.gr-salto-rot) { transform: rotate(-45deg) translate(-4px, 10px); transform-origin: 50% 0; white-space: nowrap; }
+}
+/* celular: as miniplacas dos bichos com 116 px (a anatomia continua legível) */
+@media (max-width: 760px) {
+  .lado-base, .lado-base.no-corpo { grid-template-columns: minmax(0, 1fr) 116px; }
+  .lado-figura .placa-viva, .lado-base.fala-dani .lado-figura .placa-viva, .lado-base.fala-ilha .lado-figura .placa-viva, .lado-base.no-corpo .lado-figura .placa-viva { width: 116px !important; }
+  .fala { grid-template-columns: 112px minmax(0, 1fr); }
+  .fala-retrato { width: 112px; height: 84px; }
+  .pergunta-cab { grid-template-columns: minmax(0, 1fr) 110px; }
+  .elenco-mini, .elenco-mini img { width: 110px; }
+  .elenco-mini img { height: auto; }
+}
+/* tela 15: o quadro de dados usa a largura toda (uma coluna por dado), os nomes dos painéis com altura fixa de duas
+   linhas (os números ficam alinhados entre os dois) e as réguas com marcas de quarto e a escala escrita */
+@media (min-width: 761px) {
+  .dados-caso.com-cab { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+  .painel-comp .instr-tit b { display: flex; align-items: flex-start; min-height: 2.6em; }
+}
+.mini-regua { overflow: visible; background: linear-gradient(90deg, transparent calc(25% - .5px), rgba(223, 243, 255, .35) calc(25% - .5px) calc(25% + .5px), transparent 0 calc(50% - .5px), rgba(223, 243, 255, .5) calc(50% - .5px) calc(50% + .5px), transparent 0 calc(75% - .5px), rgba(223, 243, 255, .35) calc(75% - .5px) calc(75% + .5px), transparent 0), #1d3448; }
+.mini-regua i { overflow: hidden; }
+.instr-escala { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: .8rem; color: var(--texto-s); }
+.mini-regua.mini-amostra { flex: none; width: 48px; }
+.mini-regua.mini-amostra i { width: 50%; }
+/* certificado: a jubarte da assinatura numa plaquinha de acrílico (como os bichos do resto do jogo); a base com data,
+   selo e assinatura na mesma linha de base; no celular a ordem é data, selo e assinatura */
+.cert-ilha-placa { position: relative; display: block; width: 176px; margin: 0 auto 8px; padding: 8px 10px 6px; border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, rgba(169, 216, 240, .12), rgba(6, 24, 42, .55)); box-shadow: inset 0 1px 0 rgba(223, 243, 255, .6), inset 0 0 0 1px rgba(223, 243, 255, .28), 0 0 14px rgba(169, 216, 240, .15); }
+.cert-ilha-placa::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 5px; border-radius: 2px; background: linear-gradient(180deg, #b9c4cd, #55626d); }
+.cert-ilha-placa .cert-ilha.cert-ilha-gravada { width: 100%; margin: 0; filter: drop-shadow(0 0 2px rgba(169, 216, 240, .5)); }
+.cert-pe { grid-template-columns: 1fr auto 1fr; align-items: end; }
+.cert-data-bloco { padding-bottom: 22px; }
+.cert-selo-est { padding-bottom: 16px; }
+.cert-selos small { white-space: nowrap; }
+@media (max-width: 760px) {
+  .cert-pe { grid-template-columns: 1fr; }
+  .cert-data-bloco { order: 1; padding-bottom: 0; } .cert-selo-est { order: 2; padding-bottom: 0; } .cert-assina { order: 3; }
+  .cert-ilha-placa { width: 150px; }
+}
+/* a régua de luzes dos conveses na janela da estação (o progresso acende a sala) */
+.cena-conveses { position: absolute; z-index: 2; right: 2.2%; top: 3.5%; display: grid; gap: 4px; margin: 0; padding: 6px 10px 7px; border-radius: 4px;
+  background: linear-gradient(180deg, rgba(10, 30, 48, .9), rgba(5, 18, 31, .92)); box-shadow: inset 0 0 0 1px rgba(223, 243, 255, .22), inset 0 2px 0 rgba(223, 243, 255, .35), 0 6px 14px rgba(0, 0, 0, .5);
+  font: 600 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--halo); }
+.cc-luzes { display: flex; gap: 4px; }
+.cc-luzes i { width: 8px; height: 8px; border-radius: 50%; background: #1d3448; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .7), 0 0 0 1px #3c4a55; }
+.cc-luzes i.meio { background: var(--halo); opacity: .6; }
+.cc-luzes i.on { background: var(--certo-tx); box-shadow: 0 0 6px 1px rgba(95, 181, 169, .7), 0 0 0 1px #3c4a55; }
+@media (max-width: 760px) { .cena-conveses { top: 2.5%; right: 3%; padding: 4px 7px 5px; font-size: .55rem; } .cc-luzes i { width: 6px; height: 6px; } .cc-luzes { gap: 3px; } }
+@media (max-width: 900px) { .placa-regras { display: none; } }
+@media (max-width: 760px) { .nicho-led { display: none; } }
+@media (max-width: 760px) {
+  .foco-lado .fala, .elenco-lado .fala, .caso-elenco .fala, .fim-equipe .fala { grid-template-columns: 112px minmax(0, 1fr); }
+  .foco-lado .fala-retrato, .elenco-lado .fala-retrato, .caso-elenco .fala-retrato, .fim-equipe .fala-retrato { width: 112px; height: 84px; }
+  /* o aviso "continua" vira uma faixa opaca acima da barra: o texto embaixo some no degradê, nada aparece por trás */
+  .piso .continua { left: 0 !important; right: 0; transform: none !important; bottom: 100% !important; border-radius: 0; padding: 22px 0 8px !important; text-align: center;
+    background: linear-gradient(rgba(3, 13, 24, 0), #030d18 55%) !important; box-shadow: none !important; }
+}
+@media (min-width: 761px) { .cert-pe { align-items: end; } .cert-data-bloco { padding-bottom: 0; } .cert-data-bloco p:last-child { margin-bottom: 0; } .cert-selo-est { padding-bottom: 0; align-self: end; } }
+/* RAG: as instruções por cima dos trechos com outro tom (tracejado), igual à amostra da legenda */
+.diag .dg-instr { fill: rgba(169, 216, 240, .22); stroke: var(--gelo); stroke-width: 1; stroke-dasharray: 3 2; }
+.painel .ins-rot { display: flex; align-items: flex-end; justify-content: center; min-height: 2.4em; text-align: center; line-height: 1.2; }

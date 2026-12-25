@@ -69,7 +69,7 @@ const MUNDOS = {
     out.push(T(340, 30, L('tempo real', 'online')));
     for (let i = 0; i < 4; i++) out.push(seta(220, 60 + i * 30, 290, 60 + i * 30));
     for (let i = 0; i < 3; i++) out.push(R(300, 50 + i * 40, 60, 28), T(330, 69 + i * 40, `r${i + 1}`, 'dg-p'));
-    out.push(P('M380,160 C400,40 420,40 440,160', 'dg-forte'), P('M425,60 V160', 'dg-forte dg-tracejado'), T(430, 180, 'p95', 'dg-forte'));
+    out.push(P('M372,160 H468', 'dg-fosco'), P('M374,160 C382,60 392,50 400,62 C410,80 420,124 440,146 C450,155 460,158 468,159', 'dg-forte'), P('M444,92 V160', 'dg-forte dg-tracejado'), T(444, 180, 'p95', 'dg-forte'));
     return out;
   },
   6() { // implantação gradual: o tráfego se divide, o canário e a volta
@@ -155,12 +155,17 @@ function limiarDes(c, d, meta, e) {
   // a fila de revisão: chegada (misturada) ou maior escore primeiro; a equipe revisa as quatro primeiras
   const alt = [.4, .9, .55, .3, .8, .65, .35, .95, .5, .7];
   const fila = c.fila === 'escore' ? [...alt].sort((a, b) => b - a) : alt;
-  const passo = e ? 22 : 24, larg = e ? 14 : 16, base = e ? 208 : 204, ah = e ? 28 : 22, fx = e ? 20 : 40;
+  const passo = e ? 22 : 24, larg = e ? 14 : 16, base = e ? 208 : 218, ah = e ? 28 : 22, fx = e ? 20 : 40;
   fila.forEach((v, i) => out.push(R(fx + i * passo, base - v * ah, larg, v * ah, i < 4 ? 'dg-cheio' : 'dg-fosco', 1)));
   const topo = base - ah - 6;
-  out.push(P(`M${fx - 5},${topo} v${ah + 8} M${fx + 4 * passo - 3},${topo} v${ah + 8}`, 'dg-forte'), T(fx + 2 * passo - 4, topo - 8, L('revisados', 'reviewed'), 'dg-forte'),
-    T(e ? x1 : 512, e ? 232 : 196, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
-  return { o: out, h: e ? 240 : H };
+  out.push(P(`M${fx - 5},${topo} v${ah + 8} M${fx + 4 * passo - 3},${topo} v${ah + 8}`, 'dg-forte'), T(fx + 2 * passo - 4, topo - 8, L('revisados', 'reviewed'), 'dg-forte'));
+  // o eixo do escore (a linha tracejada da direita é o escore máximo, 1) e o que são as barras da fila
+  out.push(T(x0, y0 + 16, '0', 'dg-p dg-mini', 'start'), T(x1, y0 + 16, L('escore 1', 'score 1'), 'dg-p dg-mini', 'end'));
+  if (e) out.push(T(fx, base + 22, L('cada barra é um alerta na fila;', 'each bar is an alert in the queue;'), 'dg-p dg-mini', 'start'), T(fx, base + 38, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
+    T(x1, base + 56, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
+  else out.push(T(fx + 10 * passo + 8, base - 12, L('cada barra é um alerta;', 'each bar is an alert;'), 'dg-p dg-mini', 'start'), T(fx + 10 * passo + 8, base + 4, L('a equipe revisa os 4 primeiros', 'the team reviews the first 4'), 'dg-p dg-mini', 'start'),
+    T(512, base + 24, c.fila === 'escore' ? L('fila: por escore', 'queue: by score') : L('fila: por chegada', 'queue: by arrival'), 'dg-p', 'end'));
+  return { o: out, h: e ? base + 64 : base + 32 };
 }
 
 function vazamentoDes(c, d, meta, e) {
@@ -184,8 +189,11 @@ function vazamentoDes(c, d, meta, e) {
 }
 
 function sementesDes(c, d, meta, e) {
-  const w = e ? WC : W, xe = e ? 28 : 40, xd = w - (e ? 10 : 20), yb = e ? 186 : 180;
+  const w = e ? WC : W, xe = e ? 44 : 56, xd = w - (e ? 10 : 20), yb = e ? 186 : 180;
+  // o eixo do AUC com valores: o meio é a média dos dois modelos e 60 px valem 2,5 desvios entre sementes
+  const kpx = 2.5 * (d?.dp ?? 0.012) / 60, meioAuc = ((d?.media_a ?? 0.812) + (d?.media_b ?? 0.805)) / 2;
   const out = [P(`M${xe},${yb} H${xd}`), P(`M${xe},34 V${yb}`), P(`M${xe - 6},42 L${xe},32 L${xe + 6},42`), ...[70, 110, 150].map(y => P(`M${xe - 4},${y} h4`)),
+    ...[70, 110, 150].map(y => T(xe - 8, y + 5, br((meioAuc + (107 - y) * kpx).toFixed(2)), 'dg-p', 'end')),
     T(xe + 10, 18, L('AUC por semente (↑ maior)', 'AUC per seed (↑ higher)'), 'dg-p', 'start')];
   const n = c.sementes, rA = sorte(11), rB = sorte(29);
   const sp = e ? 90 : 120, esp = e ? 100 : 120;
@@ -314,17 +322,21 @@ function ragDes(c, d, meta, e) {
   const fP = Math.min(1, ped / esc), fI = Math.min(1 - fP, prompt / esc), passou = tok > cap;
   const hP = ih * fP, hI = ih * fI, yl = by + bh - 4 - ih * Math.min(1, cap / esc);
   const folga = cap - tok;
-  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, yk + 12), T(bx + bw / 2, by - 8, e ? L('contexto (– – limite)', 'context (– – limit)') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
+  const ys = by + bh - 16;
+  out.push(seta(x0 + k * (kw + 3) + 6, yk + 12, bx - 4, ys), T(bx + bw / 2, by - 8, e ? L('contexto (– – limite)', 'context (– – limit)') : L('contexto do LLM', 'LLM context'), 'dg-p'), R(bx, by, bw, bh),
     R(bx + 5, by + bh - 4 - hP, bw - 10, hP, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1),
-    hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-meio', 1) : null,
+    hI > .5 ? R(bx + 5, by + bh - 4 - hP - hI, bw - 10, hI, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1) : null,
     // o limite gravado e a escala escrita ao lado
     P(`M${bx - 6},${yl} H${bx + bw + 6}`, passou ? 'dg-alerta' : 'dg-forte dg-tracejado'),
     T(bx + bw + 8, yl + 4, e ? mil(cap) : `${L('limite', 'limit')} ${mil(cap)}`, 'dg-p', 'start'),
     T(bx + bw + 8, by + 10, mil(esc), 'dg-p', 'start'), T(bx + bw + 8, by + bh, '0', 'dg-p', 'start'),
-    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'), T(bx + bw / 2, by + bh + 40, `(${mil(ped)} + ${mil(prompt)})`, 'dg-p'),
-    T(bx + bw / 2, by + bh + 60, passou ? `${L('passou', 'over by')} ${mil(-folga)}` : `${L('folga', 'headroom')} ${mil(folga)}`, passou ? 'dg-alerta' : 'dg-p'));
+    T(bx + bw / 2, by + bh + 20, `${mil(tok)} tokens`, passou ? 'dg-alerta' : 'dg-forte'),
+    // a legenda dos dois tons do enchimento, logo embaixo da caixa
+    R(bx - 2, by + bh + 31, 12, 12, passou ? 'dg-alerta dg-cheio' : 'dg-cheio', 1), T(bx + 16, by + bh + 42, `${mil(ped)} ${L('trechos', 'chunks')}`, 'dg-p dg-mini', 'start'),
+    R(bx - 2, by + bh + 51, 12, 12, passou ? 'dg-alerta dg-fosco' : 'dg-instr', 1), T(bx + 16, by + bh + 62, `${mil(prompt)} ${L('instruções', 'prompt')}`, 'dg-p dg-mini', 'start'),
+    T(bx + bw / 2, by + bh + 84, passou ? `${L('passou', 'over by')} ${mil(-folga)}` : `${L('folga', 'headroom')} ${mil(folga)}`, passou ? 'dg-alerta' : 'dg-p'));
   if (passou) out.push(T(bx + bw / 2, by + 18, L('não cabe', 'overflows'), 'dg-alerta'));
-  return { o: out.filter(Boolean), h: by + bh + 68 };
+  return { o: out.filter(Boolean), h: by + bh + 92 };
 }
 
 function roteamentoDes(c, d, meta, e) {
@@ -350,9 +362,9 @@ function roteamentoDes(c, d, meta, e) {
   });
   // a saída numa régua de 0 a 1024 tokens, com a escala gravada à esquerda da barra
   const sw = c.saida / 1024 * 112;
-  out.push(seta(442, 116, 450, 116), R(454, 60, 28, 112, '', 3), R(454, 172 - sw, 28, sw, 'dg-cheio', 3), T(468, 50, L('saída', 'output'), 'dg-p'),
+  out.push(seta(442, 116, 450, 116), R(454, 60, 28, 112, '', 3), R(454, 172 - sw, 28, sw, 'dg-cheio', 3), T(468, 30, L('saída', 'output'), 'dg-p'), T(468, 48, `≤ ${c.saida} tok`, 'dg-p dg-mini'),
     ...[[0, '0'], [512, '512'], [1024, '1024']].map(([v, r]) => T(490, 172 - v / 1024 * 112 + 4, r, 'dg-p dg-mini', 'start')),
-    ...[0, 512, 1024].map(v => P(`M482,${172 - v / 1024 * 112} h5`)), T(466, 194, `≤ ${c.saida} tok`, 'dg-p'));
+    ...[0, 512, 1024].map(v => P(`M482,${172 - v / 1024 * 112} h5`)));
   return { o: out, h: 204 };
 }
 
@@ -366,9 +378,13 @@ export function diagramaSim(modelo, cfg, dados, meta, estreito) {
 // ---------- miudezas gravadas ----------
 // a orca de perfil, para o marcador "você está aqui" (traço simples)
 export function orcaMini(cls = '') {
-  return s('svg', { viewBox: '0 0 64 32', class: `orca-mini ${cls}`.trim(), 'aria-hidden': 'true', focusable: 'false' },
-    P('M4,18 C8,10 20,8 34,10 L38,2 L42,11 C50,12 54,14 58,10 L62,8 L60,16 L62,24 L58,21 C52,22 46,26 30,26 C16,26 6,24 4,18 Z', 'om-corpo'),
-    P('M12,16 C14,14 20,14 22,16 C20,18 14,18 12,16 Z', 'om-mancha'), C(10, 16, 1.2, 'om-olho'), P('M10,22 C18,25 30,25 40,22', 'om-ventre'));
+  // o marcador desenhado pela arte (img/marcador-orca.svg): a orca de verdade em miniatura, cabeça à esquerda,
+  // dorsal alta e reta, mancha do olho, ventre branco, sela cinza e caudal na horizontal
+  const im = document.createElement('img');
+  im.className = `orca-mini ${cls}`.trim();
+  im.src = 'img/marcador-orca.svg'; im.alt = ''; im.width = 64; im.height = 32; im.decoding = 'async';
+  im.setAttribute('aria-hidden', 'true');
+  return im;
 }
 // assinatura da Comandante Ilha (um traço contínuo, como caneta em acrílico)
 export function assinaturaIlha() {

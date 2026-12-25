@@ -68,7 +68,12 @@ function tabela(colunas, linhas, legenda) {
     const m = p.match(/^(.*?)(\d[\d.,]*(?:%|\s?(?:h|d|dias|days)\b)?)(.*)$/);
     return h('li', {}, m ? [m[1], h('b', {}, m[2]), m[3]] : p);
   })) : null;
-  return h('figure', { class: 'tabela-instr' }, leg ? (quadro || h('figcaption', { 'aria-hidden': 'true' }, leg)) : null, placas, real);
+  quadro?.style.setProperty('--n', String(partes.length));
+  const temRegua = numerica.some(Boolean);
+  // a escala das réguas, escrita uma vez embaixo dos painéis
+  const escala = temRegua ? h('p', { class: 'instr-escala', 'aria-hidden': 'true' }, h('i', { class: 'mini-regua mini-amostra' }, h('i')),
+    L('régua: porcentagem de 0 a 100%; contagens em relação ao maior valor da coluna', 'gauge: percentages from 0 to 100%; counts relative to the largest value in the column')) : null;
+  return h('figure', { class: 'tabela-instr' }, leg ? (quadro || h('figcaption', { 'aria-hidden': 'true' }, leg)) : null, placas, escala, real);
 }
 
 // Linhagem desenhada como papel preso: colunas de caixas ligadas da esquerda para a direita
@@ -256,18 +261,30 @@ function codigo(c) {
   const dest = new Set(c.destaque || []);
   const tit = tx(c.titulo);
   const ling = c.ling && c.ling !== 'text' ? c.ling : '';
-  return h('figure', { class: 'codigo' },
+  const pre = h('pre', { lang: 'en', class: 'codigo-rolagem', tabindex: '0' }, h('code', {}, linhas.map((l, i) => {
+    const recuo = (l.match(/^\s*/)[0] || '').length;
+    const m = l.match(/^(\s*(?:-\s+)?[\w.\-"']+:\s)(.*)$/);
+    const chave = m ? m[1] : (l.match(/^\s*/)[0] || ''), valor = m ? m[2] : l.slice(chave.length);
+    const el = h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
+      h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)),
+      dest.has(i + 1) ? h('span', { class: 'visualmente-oculto' }, L(`Linha ${i + 1}, em destaque: `, `Line ${i + 1}, highlighted: `)) : null,
+      h('span', { class: 'cl-t' }, h('span', { class: 'cl-k' }, chave), h('span', { class: 'cl-v' }, valor || (chave ? '' : ' '))), '\n');
+    el.style.setProperty('--recuo', `${Math.min(recuo, 16)}ch`);
+    return el;
+  })));
+  const fig = h('figure', { class: 'codigo' },
     h('figcaption', { class: 'codigo-cab' }, h('span', { class: 'codigo-arq' }, tit || L('Código', 'Code')), ling ? h('span', { class: 'codigo-ling' }, ling) : null,
       dest.size ? h('span', { class: 'codigo-leg' }, h('i', { 'aria-hidden': 'true' }), L('linha em destaque', 'highlighted line')) : null),
-    h('pre', { lang: 'en', class: 'codigo-rolagem', tabindex: '0' }, h('code', {}, linhas.map((l, i) => {
-      const recuo = (l.match(/^\s*/)[0] || '').length;
-      const el = h('span', { class: `cl${dest.has(i + 1) ? ' dest' : ''}${/^\s*(#|--|\/\/)/.test(l) ? ' coment' : ''}` },
-        h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)),
-        dest.has(i + 1) ? h('span', { class: 'visualmente-oculto' }, L(`Linha ${i + 1}, em destaque: `, `Line ${i + 1}, highlighted: `)) : null,
-        h('span', { class: 'cl-t' }, l || ' '), '\n');
-      el.style.setProperty('--recuo', `${Math.min(recuo, 16)}ch`);
-      return el;
-    }))));
+    pre);
+  // no celular a linha quebra: a chave ("campo: ") fica numa coluna e o valor em outra, então a continuação cai sempre
+  // embaixo do valor; a linha que quebrou ganha um "↪" sob o número
+  const marcarQuebras = () => pre.querySelectorAll('.cl').forEach(cl => {
+    const v = cl.querySelector('.cl-v'); if (!v) return;
+    const lh = parseFloat(getComputedStyle(v).lineHeight) || 18;
+    cl.classList.toggle('quebrada', v.getBoundingClientRect().height > lh * 1.5);
+  });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => requestAnimationFrame(marcarQuebras)).observe(pre);
+  return fig;
 }
 
 // ---------- contexto: histograma em HTML (as faixas cabem em qualquer largura; a 2ª série é hachurada) ----------
@@ -376,7 +393,7 @@ function escalaMeta(tipo, g, v) {
   const fracao = (tipo === 'pct' || /^dec/.test(tipo)) && g.v > 0 && g.v <= 1; // medidas de 0 a 1 (recall, MRR, poder, qualidade)
   const S = g.op === '>=' && fracao ? 1 : g.op === '>=' && tipo === 'pctInt' ? 100 : g.v > 0 ? redondo(g.v * 4 / 3) : null;
   const val = v == null ? 0 : Math.max(0, Math.abs(v));
-  if (S == null) return { f: val > 0 ? 1 : 0, m: 0, S: null }; // meta "no máximo 0": a marca fica no começo do arco
+  if (S == null) { const S0 = redondo(Math.max(val, 7.5) * 4 / 3); return { f: Math.min(1, val / S0), m: 0, S: S0 }; } // meta "no máximo 0": a marca no começo do arco e a escala de 0 a um número redondo
   return { f: Math.min(1, val / S), m: Math.min(1, Math.abs(g.v) / S), S };
 }
 const ARCO0 = 135, ARCO = 270, RAIO = 40, ESP = 7;
@@ -411,12 +428,12 @@ function mostrador(tipo, g, v, est) {
   const filhos = [s('path', { d: arco(1, RAIO), class: 'md-trilho' })];
   if (v != null && f > .004) filhos.push(s('path', { d: arco(f, RAIO), class: 'md-valor' }));
   else if (v != null) { const [x, y] = pArco(0, RAIO); filhos.push(s('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 4.5, class: 'md-zero' })); }
-  if (m != null) { const [x0, y0] = pArco(m, RAIO - ESP / 2 - 3), [x1, y1] = pArco(m, RAIO + ESP / 2 + 4); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
+  if (m != null && v != null) { const [x0, y0] = pArco(m, RAIO - ESP / 2 - 3), [x1, y1] = pArco(m, RAIO + ESP / 2 + 4); filhos.push(s('path', { d: `M${x0.toFixed(2)},${y0.toFixed(2)} L${x1.toFixed(2)},${y1.toFixed(2)}`, class: 'md-meta' })); }
   return h('span', { class: 'sm-dial-bloco', 'aria-hidden': 'true' },
     h('span', { class: 'sm-dial' },
       s('svg', { viewBox: '0 0 100 100', class: 'md-svg', focusable: 'false' }, filhos),
       h('span', { class: `sm-val${num.length > 4 ? ' longo' : ''}` }, num, un ? h('small', {}, un) : null)),
-    S != null ? h('span', { class: 'sm-escala' }, h('span', {}, fmtEscala(tipo, 0)), h('span', {}, fmtEscala(tipo, S))) : null);
+    S != null ? h('span', { class: 'sm-escala' }, h('span', {}, fmtEscala(tipo, 0)), h('span', {}, fmtEscala(tipo, S))) : h('span', { class: 'sm-escala vazia' }, '\u00a0'));
 }
 // quanto sobra até o teto (meta "no máximo") ou quanto falta até o piso (meta "pelo menos")
 function folga(tipo, g, v, ok) {
@@ -426,7 +443,7 @@ function folga(tipo, g, v, ok) {
   if (ok && (!dif || fmt(tipo, dif) === fmt(tipo, 0))) return h('span', { class: 'sm-folga neutro' }, L('no limite', 'right at the limit'));
   if (g.op === '<=') return h('span', { class: `sm-folga${ok ? '' : ' passou'}` }, ok ? `${L('folga', 'headroom')} ${fmt(tipo, dif)}` : `${L('passou', 'over by')} ${fmt(tipo, dif)}`);
   if (!ok) return h('span', { class: 'sm-folga passou' }, `${L('faltam', 'short by')} ${fmt(tipo, dif)}`);
-  return null;
+  return h('span', { class: 'sm-folga' }, `${L('folga', 'headroom')} +${fmt(tipo, dif)}`); // meta "pelo menos" batida: quanto passou do piso
 }
 
 // A simulação é um console da estação: em cima o desenho do modelo (muda na hora com os controles); embaixo os
@@ -434,11 +451,19 @@ function folga(tipo, g, v, ok) {
 // e a chave de rodar embutida no console. Ao lado ficam os mostradores das metas: apagados até a primeira rodada, depois
 // o anel enche na proporção do valor em relação à meta e acende verde-água (cumprida) ou âmbar (estourada).
 // a escala gravada sob a régua de uma faixa: as pontas e três valores redondos no meio, cada um no seu lugar
+// (os valores do meio são múltiplos de um passo redondo, então ficam a distâncias iguais; as marcas longas da régua caem neles)
+function valoresEscala(d, casas) {
+  const span = d.max - d.min;
+  let grao = d.passo;
+  for (const k of [1, 2, 2.5, 3, 4, 5, 10, 20, 25, 50, 100]) { grao = d.passo * k; if (span / grao <= 4) break; }
+  const meio = [];
+  for (let v = Math.ceil((d.min + 1e-9) / grao) * grao; v < d.max - 1e-9; v += grao) if (v - d.min >= grao / 2 && d.max - v >= grao / 2) meio.push(+v.toFixed(casas));
+  return [d.min, ...meio, d.max];
+}
 function escalaFaixa(d, casas) {
-  const span = d.max - d.min, grao = d.passo * 5 <= span / 4 ? d.passo * 5 : d.passo;
-  const vals = [d.min, ...[.25, .5, .75].map(f => +(Math.round((d.min + f * span) / grao) * grao).toFixed(casas)), d.max];
+  const span = d.max - d.min;
   const el = h('div', { class: 'sim-lim sim-lim-escala', 'aria-hidden': 'true' });
-  [...new Set(vals)].forEach(v => { const e = h('span', {}, numeroBR(v)); e.style.left = `calc(13px + (100% - 26px) * ${(v - d.min) / span})`; el.append(e); });
+  valoresEscala(d, casas).forEach(v => { const e = h('span', {}, numeroBR(v)); e.style.left = `calc(13px + (100% - 26px) * ${(v - d.min) / span})`; el.append(e); });
   return el;
 }
 
@@ -463,7 +488,8 @@ function simulacao(ex) {
       const casas = String(d.passo).split('.')[1]?.length || 0;
       const marcas = h('div', { class: 'sim-marcas', 'aria-hidden': 'true' });
       const nM = Math.min(20, Math.round((d.max - d.min) / d.passo));
-      for (let i = 0; i <= nM; i++) marcas.append(h('i', { class: i % (nM > 10 ? 5 : 1) === 0 ? 'm-longa' : '' }));
+      const rotulados = valoresEscala(d, casas);
+      for (let i = 0; i <= nM; i++) { const vi = d.min + i * (d.max - d.min) / nM; marcas.append(h('i', { class: rotulados.some(r => Math.abs(r - vi) < d.passo / 2) ? 'm-longa' : '' })); }
       const ler = () => { cfg[k] = +(+inp.value).toFixed(casas); saida.textContent = numeroBR(cfg[k]); inp.setAttribute('aria-valuetext', numeroBR(cfg[k])); mudou(); };
       inp.setAttribute('aria-valuetext', numeroBR(cfg[k]));
       inp.addEventListener('input', ler);
@@ -555,7 +581,7 @@ function simulacao(ex) {
       return h('li', { class: `sim-meta ${est}` }, dial,
         h('span', { class: 'sm-nome' }, ok == null ? null : h('span', { class: 'sm-marca', 'aria-hidden': 'true' }, ok ? '✓' : '×'), L(pt, en)),
         h('span', { class: 'sm-alvo' }, `${L('meta', 'goal')} ${OP[g.op][2]} ${fmt(tipo, g.v)}`),
-        folga(tipo, g, v, ok),
+        folga(tipo, g, v, ok) || h('span', { class: 'sm-folga vazia', 'aria-hidden': 'true' }, '\u00a0'),
         h('span', { class: 'visualmente-oculto' }, resultado ? `: ${fmt(tipo, resultado[g.m])}, ${ok ? L('cumprida', 'met') : L('não cumprida', 'not met')}` : `: ${L('ainda não rodou', 'not run yet')}`));
     }));
     const naMeta = new Set(ex.meta.map(g => g.m));
