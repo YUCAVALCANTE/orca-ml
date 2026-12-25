@@ -7,15 +7,15 @@
   "pt": "Colocar modelos no ar. E manter.",
   "en": "Put models into production. And keep them there."
  },
- "versao_css": 9,
+ "versao_css": 10,
  "seo": {
   "titulo": {
    "pt": "Curso de MLOps e LLMOps grátis · Orca.ml",
    "en": "Free MLOps and LLMOps course · Orca.ml"
   },
   "desc": {
-   "pt": "Curso grátis de MLOps e LLMOps, jogando: 12 mundos e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
-   "en": "Free MLOps and LLMOps course, played as a game: 12 worlds and 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, from the model's contract to the incident. Final project with a certificate, in Portuguese and English."
+   "pt": "Curso grátis de MLOps e LLMOps, jogando: 12 conveses (mundos) e 36 missões com simulações de limiar, canário, drift, capacidade, RAG e custo de LLM, do contrato do modelo ao incidente. Projeto final com certificado, em português e inglês.",
+   "en": "Free MLOps and LLMOps course, played as a game: 12 decks (worlds) and 36 missions with simulations of thresholds, canaries, drift, capacity, RAG and LLM cost, from the model's contract to the incident. Final project with a certificate, in Portuguese and English."
   },
   "ensina": [
    "MLOps",
@@ -58,8 +58,8 @@
    "en": "Four acts, from the model's contract to the night-time incident"
   },
   "texto": {
-   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. A estação fica cada vez mais funda, e cada mundo termina com um incidente em que você defende as suas decisões.",
-   "en": "Difficulty grows with the complexity of the problem, never with speed. The station goes deeper and deeper, and each world ends with an incident where you defend your decisions."
+   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. A estação fica cada vez mais funda, e cada convés termina com um incidente em que você defende as suas decisões.",
+   "en": "Difficulty grows with the complexity of the problem, never with speed. The station goes deeper and deeper, and each deck ends with an incident where you defend your decisions."
   }
  },
  "atos": [
@@ -355,7 +355,7 @@
    "nome": "Dani",
    "arte": "dani",
    "papel": {
-    "pt": "Aprendiz · foca-filhote",
+    "pt": "Aprendiz · filhote de foca-comum",
     "en": "Apprentice · harbour seal pup"
    },
    "desc": {
@@ -367,8 +367,8 @@
    "nome": "Comandante Ilha",
    "arte": "ilha",
    "papel": {
-    "pt": "Comandante · baleia-jubarte, chefe de operações",
-    "en": "Commander · humpback whale, head of operations"
+    "pt": "Comandante · jubarte, chefe de operações",
+    "en": "Commander · humpback, head of operations"
    },
    "desc": {
     "pt": "Responde pela estação quando algo dá errado. Questiona cada resultado: e se não houver rótulos? Quem aprova esse agente? É ela quem assina o projeto final.",
@@ -453,8 +453,8 @@
     "en": "No artificial rush"
    },
    "d": {
-    "pt": "Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.",
-    "en": "No mandatory timer, no ranking, no lost progress for being away for days."
+    "pt": "Sem cronômetro obrigatório e sem ranking. O jogo conta seus dias de estudo, que só somam: ficar dias fora não zera nada.",
+    "en": "No mandatory timer and no ranking. The game counts your study days, which only add up: being away for days resets nothing."
    }
   },
   {

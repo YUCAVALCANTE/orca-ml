@@ -70,6 +70,7 @@ def icone(nome):
 nome, base, suf = S["nome"], S["base"], S["sufixo"]
 MUNDOS, ATOS, PROJ = J["mundos"], J["atos"], J["projeto"]
 n_mundos, n_atos, n_missoes = len(MUNDOS), len(ATOS), len(J["ordem"])
+n_modelos = len({x["modelo"] for m in J["missoes"].values() for x in m["etapas"] + [m["transf"]] if x and x.get("tipo") == "sim"})
 n_sims = sum(1 for m in J["missoes"].values() for x in m["etapas"] + [m["transf"]] if x and x.get("tipo") == "sim")
 n_decisoes, minimo = len(PROJ["decisoes"]), PROJ["minimo"]
 DIM = PROJ["dimensoes"]
@@ -98,7 +99,7 @@ placas_cena = "".join(
     for q, _ in BICHOS)
 alt_cena = L("A sala de controle da Estação Pelágica, sob o mar: por uma janela grande se vê um cardume e a silhueta de um navio; nas bancadas, placas de acrílico gravadas e acesas pela borda mostram o ciclo de vida de um modelo, um alerta de drift, um histograma e um gráfico de canário. Em três placas maiores estão gravadas a Comandante Ilha, uma jubarte; a Orca, guia da estação; e a Dani, uma foca filhote.",
              "The control room of Pelagic Station, under the sea: through a large window you see a school of fish and the outline of a ship; on the benches, edge-lit engraved acrylic plates show a model lifecycle, a drift alert, a histogram and a canary chart. Three larger plates show Commander Ilha, a humpback whale; Orca, the station guide; and Dani, a seal pup.")
-numeros = [(n_mundos, L("mundos", "worlds")), (n_missoes, L("missões", "missions")), (n_sims, L("simulações", "simulations")), (f"{HORAS} h", L("de curso", "of study"))]
+numeros = [(n_mundos, L("conveses (mundos)", "decks (worlds)")), (n_missoes, L("missões", "missions")), (n_sims, L(f"simulações em {n_modelos} instrumentos", f"simulations on {n_modelos} instruments")), (f"{HORAS} h", L("de curso", "of study"))]
 numeros_html = "".join(f'<div><dt>{T(t)}</dt><dd>{v}</dd></div>' for v, t in numeros)
 
 # ---------- a descida: 12 paradas, uma por mundo, e o projeto final no fundo ----------
@@ -109,7 +110,7 @@ for i, m in enumerate(MUNDOS):
             <li class="parada pd-{n}">
               <button type="button" class="no" data-mundo="{n}" aria-controls="placa" aria-pressed="{"true" if i == 0 else "false"}">
                 <span class="pd-no" aria-hidden="true"><b>{n:02d}</b></span>
-                <span class="pd-tx"><span class="sr">{T(L(f"Mundo {n}: ", f"World {n}: "))}</span><span class="pd-nome" lang="en">{e(m["nome"])}</span>{T(m["tema"], "span", "pd-tema")}</span>
+                <span class="pd-tx"><span class="sr">{T(L(f"Convés {n}, mundo {n}: ", f"Deck {n}, world {n}: "))}</span><span class="pd-nome" lang="en">{e(m["nome"])}</span>{T(m["tema"], "span", "pd-tema")}</span>
               </button>
             </li>''')
 paradas.append(f'''
@@ -125,27 +126,27 @@ def det(m):
     return f'''
           <article class="m-det" id="mundo-{n:02d}" data-mundo="{n}" aria-labelledby="mt-{n}">
             <p class="m-ato">{T(at)}</p>
-            <h3 id="mt-{n}"><span class="m-num">{T(L(f"Mundo {n:02d}", f"World {n:02d}"))}</span> <span lang="en">{e(m["nome"])}</span></h3>
+            <h3 id="mt-{n}"><span class="m-num">{T(L(f"Convés {n:02d} · mundo {n}", f"Deck {n:02d} · world {n}"))}</span> <span lang="en">{e(m["nome"])}</span></h3>
             {T(m["tema"], "p", "m-tema")}
             <div class="m-col">
               <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(s["missao"])}</p>
               <p class="m-bloco"><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(s["sabe"])}</p>
             </div>
-            <p class="m-rot">{T(L("As três missões do mundo no jogo", "The world's three missions in the game"))}</p>
+            <p class="m-rot">{T(L("As três missões do convés no jogo", "The deck's three missions in the game"))}</p>
             <ol class="m-missoes">{miss}</ol>
-            <p class="m-aula"><a href="../aulas/{n:02d}/">{T(L(f"Ler a aula do mundo {n}", f"Read the world {n} lesson"))}</a></p>
+            <p class="m-aula"><a href="../aulas/{n:02d}/">{T(L(f"Ler a aula do convés {n}", f"Read the deck {n} lesson"))}</a></p>
           </article>'''
 
 
 atos_html = "".join(
-    f'<li><b>{T(L(f"Ato {k}", f"Act {k}"))}</b> {T(at["nome"])} <span class="atos-n">{T(L(f"mundos {ato_txt(k)[1][0]}–{ato_txt(k)[1][1]}", f"worlds {ato_txt(k)[1][0]}–{ato_txt(k)[1][1]}"))}</span></li>'
+    f'<li><b>{T(L(f"Ato {k}", f"Act {k}"))}</b> {T(at["nome"])} <span class="atos-n">{T(L(f"conveses {ato_txt(k)[1][0]}–{ato_txt(k)[1][1]}", f"decks {ato_txt(k)[1][0]}–{ato_txt(k)[1][1]}"))}</span></li>'
     for k, at in enumerate(ATOS, 1))
 mapa_html = f'''
-      <ol class="atos">{atos_html}</ol>
+      <ol class="atos sr">{atos_html}</ol>
       <div class="mapa mapa-celular" data-mapa>
         <div class="descida">
           <picture class="descida-fundo" aria-hidden="true"><source media="(max-width: 900px)" srcset="../img/mapa-jogo-cel.webp" width="{TAMC[0]}" height="{TAMC[1]}"><img src="../img/mapa-jogo.webp" alt="" width="{TAMD[0]}" height="{TAMD[1]}" loading="lazy"></picture>
-          <ol class="paradas" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{"".join(paradas)}
+          <ol class="paradas" aria-label="Conveses" data-aria-pt="Conveses" data-aria-en="Decks">{"".join(paradas)}
           </ol>
         </div>
         <div class="placa placa-acr" id="placa" aria-live="polite">
@@ -183,6 +184,8 @@ def grafico(nome_arq):
     # rótulos em branco-gelo; os números dentro das barras ganham um contorno escuro para ler sobre a hachura
     s = re.sub(r'(<text[^>]*?) fill="#[0-9a-f]{6}"', rf'\1 fill="{GELO}"', s)
     s = s.replace('<text x=', '<text stroke="#06182a" stroke-width="6" paint-order="stroke" x=')
+    # rótulos das séries menores (≈16 px na tela do computador), sem competir com as barras
+    s = re.sub(r'(<text data-pt="[^"]*" data-en="[^"]*"[^>]*?) font-size="22"', r'\1 font-size="15"', s)
     s = re.sub(r"(<svg [^>]*>)", r"\1<defs>" + HACHURA + "</defs>", s, count=1).replace("grav-", f"grav-{nome_arq}-")
     return s.replace("<svg ", '<svg focusable="false" ', 1)
 
@@ -340,7 +343,7 @@ pagina = f'''<!doctype html>
     <nav class="topo-nav" aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections">{nav_html}</nav>
     <div class="topo-acoes">
       <button type="button" class="botao-icone idioma" data-alternar-lang aria-label="EN · mudar para inglês">EN</button>
-      <button type="button" class="botao-icone" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animação" title="Pausar animação" data-aria-pt="Pausar animação" data-aria-en="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button type="button" class="botao-icone" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animação" title="Pausar animação" data-aria-pt="Pausar animação" data-aria-en="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>{T(L("Pausar", "Pause"), "span", "bi-rot", ' aria-hidden="true"')}</button>
       <a class="btn primario mini" href="{JOGO}">{T(L("Jogar", "Play"))}</a>
     </div>
   </div>
@@ -360,7 +363,7 @@ pagina = f'''<!doctype html>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="acoes">
           <a class="btn primario grande" href="{JOGO}">{T(L("Jogar agora", "Play now"))}</a>
-          <a class="btn grande" href="#jornada">{T(L("Ver os mundos", "See the worlds"))}</a>
+          <a class="btn grande" href="#jornada">{T(L("Ver os conveses", "See the decks"))}</a>
         </div>
         {T(L("Gratuito, sem instalar nada e sem conta. Em português e inglês.", "Free, nothing to install and no account. In Portuguese and English."), "p", "small")}
       </div>
@@ -387,7 +390,7 @@ pagina = f'''<!doctype html>
     <p class="kicker">{T(L("A jornada · ementa", "The journey · syllabus"))}</p>
     {T(S["jornada"]["titulo"], "h2", "", ' id="jornada-t"')}
     {T(S["jornada"]["texto"], "p", "sub")}
-    {T(L(f"São {n_mundos} mundos em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sai sabendo e as missões do mundo.", f"{n_mundos} worlds in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you leave able to do and the world's missions."), "p", "sub")}
+    {T(L(f"São {n_mundos} conveses (mundos) em {n_atos} atos, {n_missoes} missões ao todo. Toque numa parada da descida para ver a missão, o que você sai sabendo e as missões do convés.", f"{n_mundos} decks (worlds) in {n_atos} acts, {n_missoes} missions in all. Tap a stop on the way down to see the mission, what you leave able to do and the deck's missions."), "p", "sub")}
 {mapa_html}
   </section>
 
