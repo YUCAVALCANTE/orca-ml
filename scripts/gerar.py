@@ -367,7 +367,7 @@ pagina = f'''<!doctype html>
           <a class="btn primario grande" href="{JOGO}">{T(L("Jogar agora", "Play now"))}</a>
           <a class="btn grande" href="#jornada">{T(L("Ver os conveses", "See the decks"))}</a>
         </div>
-        {T(L("Gratuito, sem instalar nada e sem conta. Em português e inglês.", "Free, nothing to install and no account. In Portuguese and English."), "p", "small")}
+        {T(L("Gratuito, sem instalar nada e com a primeira missão sem conta. Em português e inglês.", "Free, nothing to install, and the first mission needs no account. In Portuguese and English."), "p", "small")}
       </div>
       <div class="placar placa-acr">
         {T(L("No jogo", "In the game"), "p", "kicker")}
