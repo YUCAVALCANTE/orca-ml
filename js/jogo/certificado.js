@@ -1,6 +1,7 @@
 // Orca.ml: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla ORC, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -120,7 +121,7 @@ export function telaCertificado(C, raiz) {
         `completed all ${total} missions across the ${C.mundos.length} decks of Orca.ml · MLOps and LLMOps${notaProjeto != null ? `, with the final project passed at ${notaProjeto} out of 100` : ''}.`)),
     // os 12 conveses como marcas gravadas (o tema de cada um fica para o leitor de tela e para quem passa o mouse)
     h('ul', { class: 'cert-labs cert-marcas', 'aria-label': L('Os doze conveses', 'The twelve decks') }, C.mundos.map(m => h('li', { title: tx(m.tema) },
-      h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, brasao(m)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { lang: 'en', class: 'cm-nome' }, m.nome),
+      h('span', { class: 'cm-medalha', 'aria-hidden': 'true' }, brasao(m)), h('b', {}, String(m.numero).padStart(2, '0')), h('span', { class: 'cm-nome' }, nomeMundo(m.nome)),
       h('span', { class: 'visualmente-oculto' }, `: ${tx(m.tema)}`)))),
     // as insígnias em dois grupos com título: os quatro atos e as demais conquistas (o projeto fecha a fileira)
     conquistas.length ? h('div', { class: 'cert-insignias' }, [

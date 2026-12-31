@@ -2,6 +2,7 @@
 // Abertura (o caso na placa-diagrama do convés) → etapas → caso novo (transferência) → regra para o diário → comemoração.
 // Uma voz por vez: quem fala está no lado, com o balão apontando para ele; o retorno de certo/errado sai desse balão,
 // e a própria alternativa fica marcada (✓ verde-água / × âmbar). Quem é citado no enunciado aparece em miniatura.
+import { nomeMundo } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, nomeCurto, citados, fala } from './ui.js';
 import * as E from './estado.js';
@@ -60,7 +61,7 @@ export function telaMissao(C, raiz, id) {
   F.lado.append(base, naCena);
   // o lugar: a placa do convés, a escotilha com o mar deste mundo e o console com um LED por etapa
   const nEtapas = mi.etapas.length + 1;
-  const sala = montarSala(raiz, F, { numero: mundo.numero, nome: mundo.nome, passos: nEtapas, extra: L('caso novo', 'new case') });
+  const sala = montarSala(raiz, F, { numero: mundo.numero, nome: nomeMundo(mundo.nome), passos: nEtapas, extra: L('caso novo', 'new case') });
   // no celular o balão vem para cima da resposta (nunca fica atrás da barra de botões fixa)
   const celular = matchMedia('(max-width: 760px)');
   const encaixar = () => {
@@ -181,7 +182,7 @@ export function telaMissao(C, raiz, id) {
   ev('licao_inicio', { licao: id });
 
   // no celular a etapa desce para uma linha própria (sem "·" sobrando no fim da primeira)
-  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, h('span', { class: 'kq-lugar' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ' · '), `${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
+  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, h('span', { class: 'kq-lugar' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome), ' · '), `${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
     extra ? [h('span', { class: 'kq-sep', 'aria-hidden': 'true' }, ' · '), h('span', { class: 'kq-etapa' }, extra)] : null);
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
   // elenco em cena: quem o enunciado cita aparece em miniatura, com o nome
@@ -421,7 +422,7 @@ export function telaMissao(C, raiz, id) {
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
       L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem ajuda.', 'You solved everything and carried the idea into a new case, without help.')][d - 1];
     limpar(F.corpo).append(h('div', { class: 'fim' },
-      h('p', { class: 'kicker visualmente-oculto' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
+      h('p', { class: 'kicker visualmente-oculto' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome)),
       h('h1', { tabindex: '-1' }, fechou ? L('Convés concluído', 'Deck complete') : t('fimTitulo')),
       h('section', { class: `vigia fim-placa compartimento${fechou ? ' fechou' : ''}` },
         h('span', { class: 'comp-porta', 'aria-hidden': 'true' }), h('span', { class: 'comp-luz', 'aria-hidden': 'true' }),
@@ -431,13 +432,13 @@ export function telaMissao(C, raiz, id) {
       h('div', { class: 'parapeito', 'aria-hidden': 'true' }),
       // convés fechado: a equipe aparece para comemorar junto
       fechou ? h('div', { class: 'fim-equipe' },
-        fala('ilha', 'feliz', h('p', {}, L(`Convés ${mundo.nome} conferido. Do jeito que você fez, eu assino.`, `${mundo.nome} deck checked. The way you did it, I would sign off.`))),
+        fala('ilha', 'feliz', h('p', {}, L(`Convés ${nomeMundo(mundo.nome)} conferido. Do jeito que você fez, eu assino.`, `${nomeMundo(mundo.nome)} deck checked. The way you did it, I would sign off.`))),
         fala('dani', 'feliz', h('p', {}, mundo.numero < C.mundos.length ? L('Copiei a regra no meu caderno. Bora para o próximo convés?', 'I copied the rule into my notebook. On to the next deck?') : L('Os doze conveses acesos! Agora é o Rota v4.', 'All twelve decks lit! Now it is Rota v4.')))) : null,
       avisoNovas(novas)));
     const regraTx = String(tx(mi.regra)).replace(/\*\*|`/g, '');
     const regraCurta = regraTx;
-    dizer(fechou ? L(`O convés ${mundo.nome} está completo: a parada ${String(mundo.numero).padStart(2, '0')} acendeu no mapa!`, `The ${mundo.nome} deck is complete: stop ${String(mundo.numero).padStart(2, '0')} lit up on the map!`)
-      : L(`Missão ${posNoMundo} de ${n} do convés ${mundo.nome} feita. Faltam ${n - feitas} para a parada acender.`, `Mission ${posNoMundo} of ${n} on the ${mundo.nome} deck done. ${n - feitas} more for the stop to light up.`),
+    dizer(fechou ? L(`O convés ${nomeMundo(mundo.nome)} está completo: a parada ${String(mundo.numero).padStart(2, '0')} acendeu no mapa!`, `The ${nomeMundo(mundo.nome)} deck is complete: stop ${String(mundo.numero).padStart(2, '0')} lit up on the map!`)
+      : L(`Missão ${posNoMundo} de ${n} do convés ${nomeMundo(mundo.nome)} feita. Faltam ${n - feitas} para a parada acender.`, `Mission ${posNoMundo} of ${n} on the ${nomeMundo(mundo.nome)} deck done. ${n - feitas} more for the stop to light up.`),
     h('p', { class: 'balao-regra' }, L('Gravei no diário: ', 'Logged: '), h('q', {}, regraCurta)));
     reagir('feliz');
     encaixar();

@@ -1,5 +1,6 @@
 // Orca.ml: abertura do jogo, rotas e telas da estação (início, descida pelos conveses, mundo, diário de bordo, insígnias).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { nomeMundo, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, nomeCurto } from './ui.js';
 import * as E from './estado.js';
@@ -141,7 +142,7 @@ function telaInicio() {
     h('p', { class: 'slogan' }, L('Colocar modelos no ar. E manter.', 'Put models into production. And keep them there.')),
     h('p', { class: 'lead' }, t('lead')),
     proxDef ? h('div', { class: 'proxima' },
-      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, h('span', { class: 'pr-longo' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), h('span', { class: 'pr-curto', 'aria-hidden': 'true' }, novo ? L('1ª parada', '1st stop') : L('Próxima', 'Next'))), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g pr-nome' }, h('span', { class: 'pr-sep' }, '· '), h('span', { lang: 'en' }, proxMundo.nome))),
+      h('p', { class: 'proxima-rot' }, h('span', { class: 'pr-g' }, h('span', { class: 'pr-longo' }, novo ? L('Primeira parada', 'First stop') : L('Próxima missão', 'Next mission')), h('span', { class: 'pr-curto', 'aria-hidden': 'true' }, novo ? L('1ª parada', '1st stop') : L('Próxima', 'Next'))), ' ', h('span', { class: 'pr-g' }, `· ${t('mundo', { n: proxMundo.numero })}`), ' ', h('span', { class: 'pr-g pr-nome' }, h('span', { class: 'pr-sep' }, '· '), h('span', {}, nomeMundo(proxMundo.nome)))),
       h('p', { class: 'proxima-tit' }, tx(proxDef.titulo)),
       h('a', { class: 'btn primario grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuar')))
       : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn primario grande', href: '#/projeto' }, t('projeto'))
@@ -205,7 +206,7 @@ function descida() {
   }
   const mAqui = mundoAqui ? C.mundos[mundoAqui - 1] : null;
   const faltam = mAqui ? mAqui.missoes.length - feitasNoMundo(mAqui) : 0;
-  const falaMapa = mAqui ? L(`Estou esperando você no convés ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'Ainda está\u00a0apagado.' : `Faltam ${faltam} ${faltam === 1 ? 'missão' : 'missões'} para a parada acender.`}`, `I'm waiting for you on deck ${String(mAqui.numero).padStart(2, '0')}, ${mAqui.nome}. ${faltam === mAqui.missoes.length ? 'It is still dark.' : `${faltam} more mission${faltam === 1 ? '' : 's'} to light the stop.`}`)
+  const falaMapa = mAqui ? L(`Estou esperando você no convés ${String(mAqui.numero).padStart(2, '0')}, ${nomeMundo(mAqui.nome)}. ${faltam === mAqui.missoes.length ? 'Ainda está\u00a0apagado.' : `Faltam ${faltam} ${faltam === 1 ? 'missão' : 'missões'} para a parada acender.`}`, `I'm waiting for you on deck ${String(mAqui.numero).padStart(2, '0')}, ${nomeMundo(mAqui.nome)}. ${faltam === mAqui.missoes.length ? 'It is still dark.' : `${faltam} more mission${faltam === 1 ? '' : 's'} to light the stop.`}`)
     : L('Todas as paradas acesas. Lá no fundo, o projeto final espera por você.', 'Every stop is lit. Down at the bottom, the final project awaits.');
   return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' },
     h('h2', { id: 'mapa-t' }, t('estante')), h('p', { class: 'sub' }, t('estanteTx')),
@@ -222,7 +223,7 @@ function parada(m, d, c, aqui) {
   const est = !lib ? 'travada' : f === n ? 'completa' : f ? 'meio' : 'aberta';
   const conteudo = [
     h('span', { class: 'pd-no', 'aria-hidden': 'true' }, h('b', {}, String(m.numero).padStart(2, '0'))),
-    h('span', { class: 'pd-tx' }, h('span', { class: 'pd-nome', lang: 'en' }, m.nome),
+    h('span', { class: 'pd-tx' }, h('span', { class: 'pd-nome' }, nomeMundo(m.nome)),
       aqui ? h('span', { class: 'pd-aqui' }, orcaMini(), h('span', {}, L('você está aqui', 'you are here'))) : null,
       h('span', { class: 'pd-tema' }, tx(m.tema)),
       h('span', { class: 'pd-leds', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'on' : '' })))),
@@ -269,10 +270,10 @@ function telaMundo(n) {
     h('div', { class: 'conves sala-conves' },
       // no celular: a faixa da escotilha deste convés acima da placa, como nas telas de missão
       h('div', { class: 'sala-faixa conves-faixa', 'aria-hidden': 'true' }, h('img', { class: 'sala-faixa-img', src: `img/janelas/mundo-${nn}.webp`, alt: '', width: 640, height: 640, decoding: 'async' })),
-      h('p', { class: 'placa-conves conves-placa-id', 'aria-hidden': 'true' }, h('i', { class: 'pc-rebite' }), h('span', {}, `${L('Convés', 'Deck')} ${nn} · ${m.nome}`), h('i', { class: 'pc-rebite' })),
+      h('p', { class: 'placa-conves conves-placa-id', 'aria-hidden': 'true' }, h('i', { class: 'pc-rebite' }), h('span', {}, `${L('Convés', 'Deck')} ${nn} · ${nomeMundo(m.nome)}`), h('i', { class: 'pc-rebite' })),
       h('section', { class: 'vigia conves-placa' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)}`, h('span', { class: 'visualmente-oculto' }, ` · ${L('convés', 'deck')} ${nn}, ${L('mundo', 'world')} ${m.numero}`)),
-        h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
+        h('h1', { tabindex: '-1' }, nomeDoMundo(m.nome), h('small', {}, tx(m.tema))),
         h('div', { class: 'vigia-diagrama' }, diagramaMundo(m.numero)),
         rico(m.missao, 'p', { class: 'lead' }),
         h('div', { class: 'conves-sabe' }, h('h2', { class: 'rot-gravado' }, t('vaiSaber')), rico(m.sabe))),
@@ -318,7 +319,7 @@ function telaDiario() {
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
       h('p', { class: 'sub' }, L('Cada missão concluída grava a sua regra aqui, no convés em que você a aprendeu.', 'Each mission you complete engraves its rule here, on the deck where you learned it.')),
       feitas.length ? h('div', { class: 'placas' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', { class: 'placa-acr placa-diario' },
-        h('h2', {}, h('span', { class: 'placa-n', 'aria-hidden': 'true' }, icone(m.icone)), h('span', {}, `${String(m.numero).padStart(2, '0')} `, h('span', { lang: 'en' }, m.nome)), h('small', {}, tx(m.tema))),
+        h('h2', {}, h('span', { class: 'placa-n', 'aria-hidden': 'true' }, icone(m.icone)), h('span', {}, `${String(m.numero).padStart(2, '0')} `, nomeDoMundo(m.nome)), h('small', {}, tx(m.tema))),
         h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
         : h('div', { class: 'vazio placa-acr' }, retrato('orca'),
           h('p', {}, L('O diário de bordo ainda está vazio. Cada missão concluída deixa aqui a sua regra.', 'The logbook is still empty. Each mission you complete leaves its rule here.')))),
