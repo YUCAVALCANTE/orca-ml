@@ -2632,3 +2632,7 @@ h1, h2, .kicker { text-wrap: balance; }
 /* nome da meta em duas linhas: a marca ✓/× entra na linha, colada à primeira palavra (não fica solta à esquerda do bloco) */
 .sim-meta .sm-nome { display: block; text-align: center; }
 .sim-meta .sm-marca { margin-right: 8px; vertical-align: 1px; }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

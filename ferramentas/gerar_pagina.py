@@ -7,7 +7,7 @@ C = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 URL = "https://yucavalcante.com/orca-ml/"
 DESC = ("Curso de MLOps e LLMOps grátis, jogando: coloque modelos de IA no ar e mantenha de pé na Estação Pelágica, com a Orca. "
-        "Contratos, dados sem vazamento, experimentos, registro, serviço, canário e rollback, drift, feature store, RAG, agentes, avaliação de LLMs e incidentes. Sem instalar nada e sem conta.")
+        "Contratos, dados sem vazamento, experimentos, registro, serviço, canário e rollback, drift, feature store, RAG, agentes, avaliação de LLMs e incidentes. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Orca.ml · Curso de MLOps e LLMOps grátis",
       "description": "MLOps e LLMOps jogando, do contrato ao incidente: linha de base, versionamento e vazamento de dados, rastreio de experimentos, registro e promoção, serviço em lote e em tempo real, shadow, canário e rollback, monitoramento de drift, consistência de atributos, RAG, agentes com permissões, avaliação de LLMs, segurança, custo e governança. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",
