@@ -45,7 +45,7 @@ const T = {
     quemOrca: 'Orca, guia da estação', quemDani: 'Dani, aprendiz', quemIlha: 'Comandante Ilha, chefe de operações',
     rodape: 'Orca.ml faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
-    nivelNome1: 'Recruta da superfície', nivelNome2: 'Operador de convés', nivelNome3: 'Guardião dos dados', nivelNome4: 'Piloto de implantação', nivelNome5: 'Vigia do monitor', nivelNome6: 'Engenheiro de plataforma', nivelNome7: 'Comando da Pelágica',
+    nivelNome1: 'Recruta da superfície', nivelNome2: 'Operador de convés', nivelNome3: 'Guardião dos dados', nivelNome4: 'Piloto de implantação', nivelNome5: 'Vigia do monitor', nivelNome6: 'Engenheiro de plataforma', nivelNome7: 'Comando da Pelágica', nivelNome8: 'Navegante do canário', nivelNome9: 'Guardião dos conveses', nivelNome10: 'Lenda da Pelágica',
   },
   en: {
     titulo: 'Free MLOps and LLMOps course · Orca.ml',
@@ -74,7 +74,7 @@ const T = {
     quemOrca: 'Orca, station guide', quemDani: 'Dani, apprentice', quemIlha: 'Commander Ilha, head of operations',
     rodape: 'Orca.ml is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    nivelNome1: 'Surface recruit', nivelNome2: 'Deck operator', nivelNome3: 'Data keeper', nivelNome4: 'Rollout pilot', nivelNome5: 'Monitor watch', nivelNome6: 'Platform engineer', nivelNome7: 'Pelagic command',
+    nivelNome1: 'Surface recruit', nivelNome2: 'Deck operator', nivelNome3: 'Data keeper', nivelNome4: 'Rollout pilot', nivelNome5: 'Monitor watch', nivelNome6: 'Platform engineer', nivelNome7: 'Pelagic command', nivelNome8: 'Canary navigator', nivelNome9: 'Keeper of the decks', nivelNome10: 'Pelagic legend',
   },
 };
 
