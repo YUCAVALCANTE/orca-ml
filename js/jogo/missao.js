@@ -11,7 +11,7 @@ import { montarExercicio, contexto, etiquetaMetas } from './exercicios.js';
 import { orcaViva, placaViva } from './mascote.js';
 import { diagramaMundo, orcaMini } from './diagramas.js';
 import { montarSala } from './sala.js';
-import { som } from './sons.js';
+import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada, feitasNoMundo } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
@@ -398,6 +398,7 @@ export function telaMissao(C, raiz, id) {
     F.progresso(1);
     sala.atualizar(nEtapas, -1);
     som.fim();
+    setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim-trilha')) vozDoBicho(); }, 2100); // depois da música, o bicho comemora
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const idx = C.ordem.indexOf(id);
