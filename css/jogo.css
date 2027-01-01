@@ -2663,3 +2663,11 @@ h1, h2, .kicker { text-wrap: balance; }
 .pv-orca { cursor: pointer; }
 .marco-anda { display: inline-flex; position: relative; z-index: 5; }
 .parada:has(.andando) { z-index: 5; }
+
+/* conquista nova: a insígnia gravada acende como luz por trás do acrílico, subindo da água; uma vez só */
+.novas li > :first-child { animation: insignia-acende 1.2s ease-out 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes insignia-acende { 0% { opacity: 0; transform: translateY(26px) scale(.94); } 45% { opacity: .5; } 60% { opacity: .3; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
