@@ -2658,3 +2658,8 @@ h1, h2, .kicker { text-wrap: balance; }
   .casa { display: flex; flex-direction: column; } .casa > .casa-faixa { display: contents; }
   .casa-faixa > .entrada { order: -2; margin-bottom: 16px; } .casa > .cena { order: -1; }
 }
+
+/* a Orca vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.pv-orca { cursor: pointer; }
+.marco-anda { display: inline-flex; position: relative; z-index: 5; }
+.parada:has(.andando) { z-index: 5; }
