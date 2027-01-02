@@ -122,7 +122,7 @@ paradas.append(f'''
 def det(m):
     n, s = m["numero"], SITE_M[m["numero"]]
     at, _ = ato_txt(m["ato"])
-    miss = "".join(f'<li><span class="m-id" aria-hidden="true">{n:02d}{id[-1].upper()}</span>{T(TIT(id))}</li>' for id in m["missoes"])
+    miss = "".join(f'<li><span class="m-id" aria-hidden="true">{n:02d}{id[-1].upper()}</span>{T(TIT(id))}</li>' for id in m["missoes"]) + "".join(f'<li><span class="m-id" aria-hidden="true">+</span>{T(L(TIT(id)["pt"] + " (missão extra)", TIT(id)["en"] + " (extra mission)"))}</li>' for id in m.get("extras", []))
     return f'''
           <article class="m-det" id="mundo-{n:02d}" data-mundo="{n}" aria-labelledby="mt-{n}">
             <p class="m-ato">{T(at)}</p>

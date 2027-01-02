@@ -41,7 +41,10 @@
    "Viés de posição",
    "Roteamento",
    "Fatia",
-   "Portão de qualidade"
+   "Portão de qualidade",
+   "Rastro (trace)",
+   "Span",
+   "OpenTelemetry"
   ],
   "image": "https://yucavalcante.com/orca-ml/img/og.jpg",
   "isPartOf": {
@@ -150,6 +153,21 @@
         </dl>
       <p class="regra-aula"><span>Para o diário:</span> Média melhor pode esconder fatia pior: avalie <strong>por fatia</strong>, dê <strong>portão próprio</strong> às críticas e compare valores com unidade por <strong>estrutura</strong>, não por similaridade.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Incident: the average rose, the infirmary fell. A better average can hide a worse slice: evaluate <strong>per slice</strong>, give critical ones <strong>their own gate</strong> and compare values with units by <strong>structure</strong>, not similarity.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão extra</p>
+      <h2 id="c3">OpenTelemetry: o caminho da resposta</h2>
+      <p class="caso">O Grumete acertou a resposta sobre a bomba 7, mas levou 9,4 segundos, e a conta do mês dobrou. Dani olha o painel: “ele mostra que está lento e caro. Não mostra <strong>onde</strong>.”</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>rastro</strong> (em inglês, trace) conta o caminho de <strong>uma</strong> resposta, passo a passo: modelo, busca, ferramentas, conferência. Cada passo dele é um <strong>span</strong>, com início, fim, nome e atributos, e um span pode ter outros dentro. <strong>OpenTelemetry</strong> é o padrão aberto para gravar isso: o mesmo código envia os dados para o painel que você escolher. Para IA generativa há nomes combinados, como <code>chat</code>, <code>execute_tool</code> e <code>gen_ai.usage.input_tokens</code>. Essa parte ainda está <strong>em desenvolvimento</strong>: fixe a versão que você usa, porque nomes podem mudar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Rastro (trace)</dt><dd>O caminho completo de um pedido, do começo ao fim, com todos os passos.</dd></div>
+          <div><dt>Span</dt><dd>Um passo do rastro: nome, início, fim, atributos e o passo que o chamou.</dd></div>
+          <div><dt>OpenTelemetry</dt><dd>Padrão aberto para gerar e enviar rastros, métricas e registros, sem prender você a um painel.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> A métrica avisa, o <strong>rastro</strong> mostra onde. Desça até o span que demorou ou gastou <strong>por conta própria</strong>: o passo lento e o passo caro podem ser diferentes. Grave modelo, tokens, versão do prompt e erro, nunca senhas nem conversas sem motivo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> OpenTelemetry: the path of an answer. The metric warns, the <strong>trace</strong> shows where. Go down to the span that took time or money <strong>by itself</strong>: the slow step and the expensive step may be different. Record model, tokens, prompt version and errors, never passwords, nor conversations without a reason.</p>
     </section>
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Convés 10</a> <a href="../12/">Convés 12 ›</a></nav>
 </main>

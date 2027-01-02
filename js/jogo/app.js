@@ -17,7 +17,7 @@ const colaInicio = (s) => s.replace(' ', '\u00a0');
 import { telaCertificado } from './certificado.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
-import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
+import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio, feita, extrasDe, comExtras } from './progresso.js';
 import { iniciarMetricas } from './metricas.js';
 import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 
@@ -239,7 +239,8 @@ function parada(m, d, c, aqui) {
     h('span', { class: 'pd-tx' }, h('span', { class: 'pd-nome' }, nomeMundo(m.nome)),
       aqui ? h('span', { class: 'pd-aqui' }, h('span', { class: 'marco-anda' }, orcaMini()), h('span', {}, L('você está aqui', 'you are here'))) : null,
       h('span', { class: 'pd-tema' }, tx(m.tema)),
-      h('span', { class: 'pd-leds', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'on' : '' })))),
+      h('span', { class: 'pd-leds', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'on' : '' }))),
+      f === n && extrasDe(m).length ? h('span', { class: 'pd-extra' }, extrasDe(m).every(feita) ? L('missão extra feita', 'extra mission done') : L('+ 1 missão extra', '+ 1 extra mission')) : null),
     h('span', { class: 'visualmente-oculto' }, `. ${t('mundo', { n: m.numero })}. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: m.numero - 1 })}`)];
   // perto do prumo (a linha da âncora no meio do mapa), o selo "você está aqui" sai para o lado de fora da linha
   const prumo = aqui && Math.abs(d[0] - 50) < 18 ? (d[0] >= 50 ? ' prumo-dir' : ' prumo-esq') : '';
@@ -254,13 +255,36 @@ function telaMundo(n) {
   if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
   const ato = C.atos[m.ato - 1];
   const vivo = orcaViva({ classe: 'no-mundo' });
+  const ex = extrasDe(m);
   const sits = m.missoes.map(id => situacao(C, id));
   const tudo = sits.every(x => x === 'concluida');
   const proxI = sits.findIndex(x => x !== 'concluida' && x !== 'travada');
   if (tudo) setTimeout(() => vivo.reagir('feliz'), 700);
   const ESTADO = { concluida: L('feita', 'done'), emAndamento: L('em andamento', 'in progress'), nova: L('nova', 'new'), pulada: t('pulada') };
-  const fala = tudo ? L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
+  const fala = tudo ? ex.some(id => !feita(id)) ? L('Este convés está aceso. Chegou uma missão extra: ela mostra como achar onde a resposta demora e custa.', 'This deck is lit. An extra mission has arrived: it shows how to find where an answer gets slow and costly.') : L(`Este convés está aceso. Se quiser, refaça uma missão sem ver o raciocínio para subir o domínio.`, `This deck is lit. If you like, replay a mission without the reasoning to raise your mastery.`)
     : L(`A próxima é a missão\u00a0${proxI + 1}, “${colaInicio(tx(C.missoes[m.missoes[proxI]].titulo))}”. Eu vou junto.`, `Next up is mission ${proxI + 1}, “${colaInicio(tx(C.missoes[m.missoes[proxI]].titulo))}”. I'm coming with you.`);
+  const nicho = (id, i) => {
+    const mi = C.missoes[id], sit = situacao(C, id), prox = !mi.extra && i === proxI;
+    const d = dominio(C, id);
+    const acao = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
+    const dentro = [
+      h('span', { class: `nicho-escotilha${mi.desafio ? ' com-tranca' : ''}`, 'aria-hidden': 'true' }, h('span', { class: 'nicho-vidro' }, sit === 'concluida' ? '✓' : mi.extra ? '+' : String(i + 1)),
+        mi.desafio ? h('span', { class: `nicho-tranca${sit === 'concluida' ? ' aberta' : ''}` }, h('i')) : null),
+      h('span', { class: `nicho-led ${sit}${prox ? ' proxima' : ''}`, 'aria-hidden': 'true' }),
+      // a placa fica pendurada na escotilha por uma corrente curta (não é um cartão solto)
+      h('span', { class: 'nicho-corrente', 'aria-hidden': 'true' }),
+      sit === 'travada' ? null : h('span', { class: 'visualmente-oculto' }, `${acao}: `),
+      h('span', { class: 'cap-tx nicho-placa' },
+        mi.desafio ? h('span', { class: 'tag tag-incidente nicho-tag' }, t('desafioAto')) : null,
+        h('span', { class: 'cap-tit' }, mi.desafio ? semPrefixoIncidente(tx(mi.titulo)) : tx(mi.titulo)),
+        h('span', { class: 'cap-sit' }, sit === 'travada' ? [h('span', { class: 'nicho-cadeado', 'aria-hidden': 'true' }, icone('cadeado')), mi.extra ? L('Abre quando as três missões estiverem feitas', 'Opens once all three missions are done') : L(`Abre quando a missão\u00a0${i} estiver feita`, `Opens once mission ${i} is done`)] : ESTADO[sit] || sit,
+          d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null),
+        // a ação é um botão gravado na própria placa
+        sit === 'travada' ? null : h('span', { class: 'nicho-acao', 'aria-hidden': 'true' }, `▸ ${acao}`))];
+    return h('li', { class: `cap nicho ${sit}${prox ? ' proxima' : ''}` },
+      sit === 'travada' ? h('div', { class: 'nicho-porta', 'aria-disabled': 'true' }, dentro)
+        : h('a', { class: 'nicho-porta', href: `#/missao/${id}` }, dentro));
+  };
   // o convés como lugar: a placa de identificação no alto da moldura, a parede de painéis e, na coluna da Orca, a
   // escotilha com o mar deste convés e o console com um LED por missão (o mesmo vocabulário das telas de missão)
   const nn = String(m.numero).padStart(2, '0');
@@ -271,7 +295,8 @@ function telaMundo(n) {
   const diario = h('section', { class: 'placa-regras', 'aria-labelledby': 'pr-t' }, h('h2', { id: 'pr-t', class: 'rot-gravado' }, L('Diário deste convés', 'This deck\'s log')),
     h('ol', {}, m.missoes.map((id, i) => sits[i] === 'concluida'
       ? h('li', { class: 'feita' }, h('b', {}, `${i + 1}`), rico(C.missoes[id].regra, 'span'))
-      : h('li', {}, h('b', {}, `${i + 1}`), h('span', { class: 'pr-vazia' }, L('a regra aparece quando a missão terminar', 'the rule appears once the mission is done'))))));
+      : h('li', {}, h('b', {}, `${i + 1}`), h('span', { class: 'pr-vazia' }, L('a regra aparece quando a missão terminar', 'the rule appears once the mission is done')))),
+      ex.filter(feita).map(id => h('li', { class: 'feita' }, h('b', {}, '+'), rico(C.missoes[id].regra, 'span')))));
   const colOrca = h('div', { class: 'conves-orca' }, h('div', { class: 'fala-lamina balao-ponta ponta-baixo' }, h('p', { class: 'fala-quem' }, nomeCurto('orca')), h('p', {}, fala)), vivo.el);
   // no computador a escotilha e o diário ficam na coluna da Orca; no celular descem para depois das missões
   const pe = h('div', { class: 'conves-pe' });
@@ -295,28 +320,8 @@ function telaMundo(n) {
         h('h2', { id: 'sum-t', class: 'rot-gravado' }, L('As três missões do convés', 'The three missions on this deck')),
         // cada missão é um nicho do convés: uma escotilha com o número (✓ feita, cadeado fechada), um LED de estado e o
         // nome gravado embaixo. O nicho inteiro é a porta (sem botão de formulário).
-        h('ol', { class: 'sumario nichos' }, m.missoes.map((id, i) => {
-          const mi = C.missoes[id], sit = sits[i];
-          const d = dominio(C, id);
-          const acao = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
-          const dentro = [
-            h('span', { class: `nicho-escotilha${mi.desafio ? ' com-tranca' : ''}`, 'aria-hidden': 'true' }, h('span', { class: 'nicho-vidro' }, sit === 'concluida' ? '✓' : String(i + 1)),
-              mi.desafio ? h('span', { class: `nicho-tranca${sit === 'concluida' ? ' aberta' : ''}` }, h('i')) : null),
-            h('span', { class: `nicho-led ${sit}${i === proxI ? ' proxima' : ''}`, 'aria-hidden': 'true' }),
-            // a placa fica pendurada na escotilha por uma corrente curta (não é um cartão solto)
-            h('span', { class: 'nicho-corrente', 'aria-hidden': 'true' }),
-            sit === 'travada' ? null : h('span', { class: 'visualmente-oculto' }, `${acao}: `),
-            h('span', { class: 'cap-tx nicho-placa' },
-              mi.desafio ? h('span', { class: 'tag tag-incidente nicho-tag' }, t('desafioAto')) : null,
-              h('span', { class: 'cap-tit' }, mi.desafio ? semPrefixoIncidente(tx(mi.titulo)) : tx(mi.titulo)),
-              h('span', { class: 'cap-sit' }, sit === 'travada' ? [h('span', { class: 'nicho-cadeado', 'aria-hidden': 'true' }, icone('cadeado')), L(`Abre quando a missão\u00a0${i} estiver feita`, `Opens once mission ${i} is done`)] : ESTADO[sit] || sit,
-                d ? h('span', { class: 'cap-pips', title: L(`domínio ${d} de 3`, `mastery ${d} of 3`) }, h('span', { class: 'cap-dom', 'aria-hidden': 'true' }, L('domínio', 'mastery')), h('span', { class: 'visualmente-oculto' }, L(`, domínio ${d} de 3`, `, mastery ${d} of 3`)), [1, 2, 3].map(k => h('i', { class: k <= d ? 'on' : '', 'aria-hidden': 'true' }))) : null),
-              // a ação é um botão gravado na própria placa
-              sit === 'travada' ? null : h('span', { class: 'nicho-acao', 'aria-hidden': 'true' }, `▸ ${acao}`))];
-          return h('li', { class: `cap nicho ${sit}${i === proxI ? ' proxima' : ''}` },
-            sit === 'travada' ? h('div', { class: 'nicho-porta', 'aria-disabled': 'true' }, dentro)
-              : h('a', { class: 'nicho-porta', href: `#/missao/${id}` }, dentro));
-        }))),
+        h('ol', { class: 'sumario nichos' }, m.missoes.map(nicho)),
+        ex.length ? [h('h2', { class: 'rot-gravado nicho-extra-t' }, L('Missão extra', 'Extra mission')), h('p', { class: 'nicho-extra-p' }, L('Não conta para o certificado nem tranca o caminho.', 'It doesn\'t count towards the certificate or block the way.')), h('ol', { class: 'sumario nichos nichos-extra' }, ex.map(nicho))] : null),
       colOrca, pe),
     rodape()));
   arrumar();
@@ -326,14 +331,14 @@ function telaMundo(n) {
 
 // ---------- diário de bordo: as regras das missões concluídas, gravadas por convés ----------
 function telaDiario() {
-  const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
+  const feitas = comExtras(C).filter(feita);
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'diario' }, h('h1', { tabindex: '-1' }, t('diario')),
       h('p', { class: 'sub' }, L('Cada missão concluída grava a sua regra aqui, no convés em que você a aprendeu.', 'Each mission you complete engraves its rule here, on the deck where you learned it.')),
-      feitas.length ? h('div', { class: 'placas' }, C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', { class: 'placa-acr placa-diario' },
+      feitas.length ? h('div', { class: 'placas' }, C.mundos.filter(m => [...m.missoes, ...extrasDe(m)].some(feita)).map(m => h('section', { class: 'placa-acr placa-diario' },
         h('h2', {}, h('span', { class: 'placa-n', 'aria-hidden': 'true' }, icone(m.icone)), h('span', {}, `${String(m.numero).padStart(2, '0')} `, nomeDoMundo(m.nome)), h('small', {}, tx(m.tema))),
-        h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
+        h('ul', {}, [...m.missoes, ...extrasDe(m)].filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span')))))))
         : h('div', { class: 'vazio placa-acr' }, retrato('orca'),
           h('p', {}, L('O diário de bordo ainda está vazio. Cada missão concluída deixa aqui a sua regra.', 'The logbook is still empty. Each mission you complete leaves its rule here.')))),
     chaoComOrca(feitas.length ? 'feliz' : 'pensa'),
@@ -393,7 +398,7 @@ async function iniciar() {
   aplicarAjustes();
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', aplicarAjustes);
   try {
-    const [r, lug, par] = await Promise.all([fetch('conteudo/jogo.json?v=1'), lerJson('img/cena-lugares.json'), lerJson('img/mapa-jogo-paradas.json')]);
+    const [r, lug, par] = await Promise.all([fetch('conteudo/jogo.json?v=2'), lerJson('img/cena-lugares.json'), lerJson('img/mapa-jogo-paradas.json')]);
     C = await r.json();
     LUGARES = lugaresDe(lug); PARADAS = paradasDe(par);
   } catch {

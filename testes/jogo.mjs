@@ -75,6 +75,26 @@ ok(await p.locator('.cap.concluida').count() === 3, 'mundo 5 com as 3 missões c
 await p.goto(`${BASE}#/diario`);
 ok(await p.locator('.diario li').count() === 36, 'diário com 36 regras');
 
+// missão extra: aberta para quem terminou, fora da conta do certificado; feita, entra no diário
+for (const id of C.mundos.flatMap(m => m.extras || [])) {
+  const n = C.missoes[id].mundo;
+  await p.goto(`${BASE}#/mundo/${n}`); await p.locator('.nichos-extra').waitFor();
+  ok(await p.locator(`.nichos-extra a[href="#/missao/${id}"]`).count() === 1 && await p.locator('.cap').count() === 4, `${id}: aparece como extra, já aberta`);
+  await jogarMissao(p, BASE, id);
+  ok(await p.locator('.fim h1').textContent() === 'Missão concluída' && /Missão extra feita/.test(await p.locator('.balao').textContent()), `${id}: o fim diz que é extra`);
+  await p.goto(`${BASE}#/diario`); await p.locator('.diario li').first().waitFor();
+  ok(await p.locator('.diario li').count() === 37, `${id}: a regra entra no diário`);
+}
+// a extra fica fechada até o convés dela terminar, e o fim da terceira missão convida sem obrigar
+{ const c6 = await b.newContext({ locale: 'pt-BR' }), g = await c6.newPage(); g.setDefaultTimeout(8000);
+  const ids = C.ordem.slice(0, C.ordem.indexOf('m11c')), feita = { etapas: {}, previsoes: {}, erros: [], concluida: true, concluidaEm: 1, passo: 0 };
+  await g.addInitScript(([c, ids, f]) => { if (!localStorage.getItem(c)) localStorage.setItem(c, JSON.stringify({ v: 1, missoes: Object.fromEntries(ids.map(i => [i, f])) })); }, [CHAVE, ids, feita]);
+  await g.goto(`${BASE}#/missao/m11d`); await g.locator('.entrada h1').waitFor(); ok(true, 'extra fechada antes da hora volta ao mapa');
+  await g.goto(`${BASE}#/mundo/11`); await g.locator('.nichos-extra').waitFor(); ok(await g.locator('.nichos-extra li.travada').count() === 1, 'no convés, a extra aparece fechada');
+  await jogarMissao(g, BASE, 'm11c');
+  ok(await g.locator('.fim-extra a[href="#/missao/m11d"]').count() === 1 && await botao(g, 'Próximo convés').count() === 1, 'o fim do convés 11 convida para a extra e deixa seguir');
+  await c6.close(); }
+
 // projeto final: uma escolha crítica reprova mesmo com o resto perfeito; depois aprova com as melhores
 await p.goto(`${BASE}#/projeto`);
 await botao(p, 'Começar o projeto').click();
