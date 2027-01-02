@@ -1,5 +1,6 @@
 // Orca.ml: abertura do jogo, rotas e telas da estação (início, descida pelos conveses, mundo, diário de bordo, insígnias).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { aindaFechada } from './cuidados.js';
 import { nomeMundo, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, nomeCurto, cliqueSeparado } from './ui.js';
@@ -252,7 +253,7 @@ function parada(m, d, c, aqui) {
 // ---------- um mundo: a placa do convés, as três missões em etiquetas e o que você vai saber ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const ato = C.atos[m.ato - 1];
   const vivo = orcaViva({ classe: 'no-mundo' });
   const sits = m.missoes.map(id => situacao(C, id));

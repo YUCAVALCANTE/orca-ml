@@ -2,6 +2,7 @@
 // Abertura (o caso na placa-diagrama do convés) → etapas → caso novo (transferência) → regra para o diário → comemoração.
 // Uma voz por vez: quem fala está no lado, com o balão apontando para ele; o retorno de certo/errado sai desse balão,
 // e a própria alternativa fica marcada (✓ verde-água / × âmbar). Quem é citado no enunciado aparece em miniatura.
+import { aindaFechada } from './cuidados.js';
 import { nomeMundo } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, nomeCurto, citados, fala } from './ui.js';
@@ -34,9 +35,12 @@ const DIZ_ABERTURA = {
 // o ponto só fecha a frase se vier espaço depois: 16.000, 0.92 e modelo.pkl ficam inteiros
 export const frasesDe = o => String(tx(o)).match(/\S[\s\S]*?(?:[.!?]+(?:["”»)]|\*\*)*(?=\s|$)|$)/g)?.map(f => f.trim()).filter(Boolean) || [String(tx(o))];
 
+// Nas perguntas de resposta pronta, chutar até acertar não dá a marca máxima. Onde se monta, roda ou escreve, tentar faz parte e não conta.
+const RESPOSTA = ['escolha', 'multipla', 'classificar', 'ordenar', 'numero'];
+
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
-  if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
+  if (!mi || !liberada(C, id)) { if (mi) aindaFechada(); location.replace('#/'); return; }
   const mundo = C.mundos[mi.mundo - 1];
   const posNoMundo = mundo.missoes.indexOf(id) + 1;
   const reg = E.missao(id);
@@ -262,7 +266,7 @@ export function telaMissao(C, raiz, id) {
     const G = glossario(ex.enunciado, ex.apoio, ex.opcoes, ex.contexto, ex.itens);
     const chaveEx = `${id}.${transf ? 'T' : indice}`;
     const x = montarExercicio(ex);
-    let pista = 0, demo = false, resolvido = false, certeza = null;
+    let chutes = 0, pista = 0, demo = false, resolvido = false, certeza = null;
     const npistas = (ex.pistas || []).length;
     // a certeza: pedida em toda etapa (menos na simulação e no caso novo), antes de verificar
     const pedeCerteza = !transf && ex.tipo !== 'sim';
@@ -337,7 +341,7 @@ export function telaMissao(C, raiz, id) {
         x.travar();
         certezaEl?.querySelectorAll('input').forEach(i => { i.disabled = true; });
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
-        E.registrarEtapa(id, indice, { pista, demo, transf });
+        E.registrarEtapa(id, indice, { pista, demo, transf, erro: chutes });
         sala.atualizar(Math.max(0, Math.min(nEtapas, passo)), -1); // a lâmpada desta etapa acende em verde no acerto
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         // no balão, só a primeira frase do porquê (cabe em três linhas); o resto abre em "Por quê"
@@ -353,6 +357,7 @@ export function telaMissao(C, raiz, id) {
         mostrarBalao();
         anunciar(`${t('certo')} ${balaoCorpo.textContent}`);
       } else {
+        if (RESPOSTA.includes(ex.tipo)) chutes++;
         if (r.porque || r.msg) E.registrarErro(id, r.detalhe || '');
         const dica = pista === 0 && npistas ? (pista = 1, ex.pistas[0]) : null;
         dizer(h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')),
