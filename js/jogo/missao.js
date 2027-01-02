@@ -247,7 +247,7 @@ export function telaMissao(C, raiz, id) {
     // abaixo do balão dela, antes da placa)
     if (outros.length) naCena.append(h('div', { class: 'caso-elenco' }, outros.map(k => fala(k, h('p', {}, uma(DIZ_CITADO[k], id))))));
     const frases = DIZ_ABERTURA[apresentador];
-    dizer(retomou && passo === 0 ? L('Você parou aqui da última vez. Eu guardei o lugar.', 'You stopped here last time. I kept your place.') : L(...frases[(posNoMundo - 1) % frases.length]));
+    dizer(retomou && passo === 0 ? L('Você parou aqui da última vez. Eu guardei o lugar.', 'You stopped here last time. I kept your place.') : mi.fala || L(...frases[(posNoMundo - 1) % frases.length]));
     reagir(null);
     encaixar();
     limpar(F.botoes).append(botao(t('comecarMissao'), 'primario', () => ir(1)));
@@ -421,7 +421,7 @@ export function telaMissao(C, raiz, id) {
         m.numero === alvo ? h('span', { class: 'fim-aqui pd-aqui' }, orcaMini(), h('span', {}, alvo === mundo.numero ? L('você está aqui', 'you are here') : L('próximo', 'next'))) : null);
     }));
     const leds = h('p', { class: 'fim-leds' }, h('span', { class: 'visualmente-oculto' }, L(`${feitas} de ${n} missões do convés ${mundo.numero}`, `${feitas} of ${n} missions in deck ${mundo.numero}`)),
-      mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))));
+      mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))), mi.extra ? h('i', { class: 'on agora', 'aria-hidden': 'true' }, '+') : null);
     const dom = [L('Você usou o raciocínio pronto em alguma etapa: da próxima vez, tente sem ele.', 'You used the ready-made reasoning somewhere: next time, try without it.'),
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
       L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem ajuda.', 'You solved everything and carried the idea into a new case, without help.')][d - 1];

@@ -124,7 +124,7 @@ ok((await p.locator('.foco-corpo h1').textContent()).includes('aprovou'), 'proje
 ok(/100/.test(await p.locator('.nota-num').textContent()), 'nota máxima com as melhores decisões');
 const st2 = await p.evaluate(ch => JSON.parse(localStorage.getItem(ch)), CHAVE);
 ok(st2.missoes['projeto-final']?.concluida && st2.missoes['projeto-final'].nota === 100, 'projeto final salvo com a nota');
-await p.goto(`${BASE}#/conquistas`);
+await p.goto(`${BASE}#/conquistas`); await p.locator('.selos li').first().waitFor();
 ok(await p.locator('.selos li.ganho').count() >= 6, 'insígnias ganhas');
 await p.goto(`${BASE}#/certificado`);
 await p.locator('.certificado').waitFor();

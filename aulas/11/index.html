@@ -157,9 +157,9 @@
     <section class="pagina capitulo" aria-labelledby="c3">
       <p class="kicker">Missão extra</p>
       <h2 id="c3">OpenTelemetry: o caminho da resposta</h2>
-      <p class="caso">O Grumete acertou a resposta sobre a bomba 7, mas levou 9,4 segundos, e a conta do mês dobrou. Dani olha o painel: “ele mostra que está lento e caro. Não mostra <strong>onde</strong>.”</p>
+      <p class="caso">O Grumete acertou a resposta sobre a bomba 7, mas levou 9,4 segundos, e a conta do mês dobrou. O painel avisa que está lento e caro, e para por aí.</p>
       <h3>A ideia</h3>
-      <p>Um <strong>rastro</strong> (em inglês, trace) conta o caminho de <strong>uma</strong> resposta, passo a passo: modelo, busca, ferramentas, conferência. Cada passo dele é um <strong>span</strong>, com início, fim, nome e atributos, e um span pode ter outros dentro. <strong>OpenTelemetry</strong> é o padrão aberto para gravar isso: o mesmo código envia os dados para o painel que você escolher. Para IA generativa há nomes combinados, como <code>chat</code>, <code>execute_tool</code> e <code>gen_ai.usage.input_tokens</code>. Essa parte ainda está <strong>em desenvolvimento</strong>: fixe a versão que você usa, porque nomes podem mudar.</p>
+      <p>Um <strong>rastro</strong> (em inglês, trace) conta o caminho de <strong>uma</strong> resposta, e cada passo dele se chama <strong>span</strong>. Os passos são as idas ao modelo, a busca, as ferramentas e a conferência. Um span tem início, fim, nome e atributos, e pode ter outros dentro. <strong>OpenTelemetry</strong> é o padrão aberto para gravar isso: o mesmo código envia os dados para o painel que você escolher. Para IA generativa há nomes combinados, como <code>chat</code>, <code>execute_tool</code> e <code>gen_ai.usage.input_tokens</code>. Essa parte ainda está <strong>em desenvolvimento</strong>: fixe a versão que você usa, porque nomes podem mudar.</p>
       <h3>Palavras novas</h3>
         <dl class="termos">
           <div><dt>Rastro (trace)</dt><dd>O caminho completo de um pedido, do começo ao fim, com todos os passos.</dd></div>
