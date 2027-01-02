@@ -1,4 +1,4 @@
-"""Orca.ml: gera conteudo/jogo.json a partir de ferramentas/ato1.py … ato4.py e projeto_final.py.
+"""Orca.ml: gera conteudo/jogo.json a partir de ferramentas/ato1.py … ato4.py, extras.py e projeto_final.py.
 Uso: python3 ferramentas/gerar_conteudo.py [--conferir]"""
 import json, sys
 from pathlib import Path
@@ -15,6 +15,7 @@ for n in range(1, 5):
     except ModuleNotFoundError:
         continue
     missoes += mod.M
+from extras import M as EXTRAS  # depois dos atos: as perguntas antigas não mudam de lugar
 try:
     from projeto_final import PROJETO
 except ModuleNotFoundError:
@@ -23,7 +24,7 @@ except ModuleNotFoundError:
 from curtos_sim import aplicar as _curtos
 _curtos(missoes)
 
-ids = [m["id"] for m in missoes]
+ids = [m["id"] for m in missoes + EXTRAS]
 assert len(ids) == len(set(ids)), "ids repetidos"
 mundos = []
 for n, nome, icone, tema in MUNDOS:
@@ -32,11 +33,12 @@ for n, nome, icone, tema in MUNDOS:
         continue
     assert len(ms) == 3, (n, ms)
     s = SITE["mundos"][n - 1]
-    mundos.append({"numero": n, "nome": nome, "icone": icone, "tema": tema, "ato": int(s["ato"]), "missao": s["missao"], "sabe": s["sabe"], "missoes": ms})
+    mundos.append({"numero": n, "nome": nome, "icone": icone, "tema": tema, "ato": int(s["ato"]), "missao": s["missao"], "sabe": s["sabe"], "missoes": ms,
+                   **({"extras": ex} if (ex := [m["id"] for m in EXTRAS if m["mundo"] == n]) else {})})
 for m in missoes:
     assert m["id"] in [x for mu in mundos for x in mu["missoes"]]
 dados = {"versao": 1, "atos": ATOS, "mundos": mundos, "ordem": [x for mu in mundos for x in mu["missoes"]],
-         "missoes": {m["id"]: m for m in missoes}}
+         "missoes": {m["id"]: m for m in missoes + EXTRAS}}
 if PROJETO:
     dados["projeto"] = PROJETO
 texto = json.dumps(dados, ensure_ascii=False, separators=(",", ":"))
@@ -44,7 +46,7 @@ arq = RAIZ / "conteudo" / "jogo.json"
 if "--conferir" in sys.argv:
     if not arq.exists() or arq.read_text(encoding="utf-8") != texto:
         sys.exit("conteudo/jogo.json desatualizado: rode python3 ferramentas/gerar_conteudo.py")
-    print(f"conteudo/jogo.json em dia: {len(mundos)} mundos, {len(missoes)} missões.")
+    print(f"conteudo/jogo.json em dia: {len(mundos)} mundos, {len(missoes)} missões e {len(EXTRAS)} extra(s).")
 else:
     arq.write_text(texto, encoding="utf-8")
-    print(f"conteudo/jogo.json gerado: {len(mundos)} mundos, {len(missoes)} missões, {len(texto) // 1024} KB.")
+    print(f"conteudo/jogo.json gerado: {len(mundos)} mundos, {len(missoes)} missões e {len(EXTRAS)} extra(s), {len(texto) // 1024} KB.")

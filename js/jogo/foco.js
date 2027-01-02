@@ -13,6 +13,8 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Orca e as palavras do caso', 'Orca and the words of the case') });
   const botoes = h('div', { class: 'piso-botoes' });
   const piso = h('div', { class: 'piso-dentro' }, botoes);
+  // clique duplo anda um passo só: o segundo clique não vale para o botão que nasceu no lugar
+  botoes.addEventListener('click', e => { if (e.detail > 1) { e.stopPropagation(); e.preventDefault(); } }, true);
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),

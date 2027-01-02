@@ -14,7 +14,7 @@ import { diagramaMundo, orcaMini } from './diagramas.js';
 import { montarSala } from './sala.js';
 import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
-import { dominio, liberada, feitasNoMundo } from './progresso.js';
+import { dominio, liberada, feitasNoMundo, feita, extrasDe, proximaMissao } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
@@ -42,7 +42,7 @@ export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
   if (!mi || !liberada(C, id)) { if (mi) aindaFechada(); location.replace('#/'); return; }
   const mundo = C.mundos[mi.mundo - 1];
-  const posNoMundo = mundo.missoes.indexOf(id) + 1;
+  const posNoMundo = [...mundo.missoes, ...extrasDe(mundo)].indexOf(id) + 1;
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'];
   const total = passos.length;
@@ -189,7 +189,7 @@ export function telaMissao(C, raiz, id) {
   ev('licao_inicio', { licao: id });
 
   // no celular a etapa desce para uma linha própria (sem "·" sobrando no fim da primeira)
-  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, h('span', { class: 'kq-lugar' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome), ' · '), `${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
+  const kicker = extra => h('p', { class: 'kicker' }, h('span', { class: 'kq-onde' }, h('span', { class: 'kq-lugar' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome), ' · '), mi.extra ? L('missão extra', 'extra mission') : `${L('missão', 'mission')}\u00a0${posNoMundo}/${mundo.missoes.length}`),
     extra ? [h('span', { class: 'kq-sep', 'aria-hidden': 'true' }, ' · '), h('span', { class: 'kq-etapa' }, extra)] : null);
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
   // elenco em cena: quem o enunciado cita aparece em miniatura, com o nome
@@ -251,7 +251,7 @@ export function telaMissao(C, raiz, id) {
     // abaixo do balão dela, antes da placa)
     if (outros.length) naCena.append(h('div', { class: 'caso-elenco' }, outros.map(k => fala(k, h('p', {}, uma(DIZ_CITADO[k], id))))));
     const frases = DIZ_ABERTURA[apresentador];
-    dizer(retomou && passo === 0 ? L('Você parou aqui da última vez. Eu guardei o lugar.', 'You stopped here last time. I kept your place.') : L(...frases[(posNoMundo - 1) % frases.length]));
+    dizer(retomou && passo === 0 ? L('Você parou aqui da última vez. Eu guardei o lugar.', 'You stopped here last time. I kept your place.') : mi.fala || L(...frases[(posNoMundo - 1) % frases.length]));
     reagir(null);
     encaixar();
     limpar(F.botoes).append(botao(t('comecarMissao'), 'primario', () => ir(1)));
@@ -276,7 +276,7 @@ export function telaMissao(C, raiz, id) {
     limpar(F.corpo).append(
       cabecalho(transf ? h('p', { class: 'kicker' }, `${t('casoNovo')} · ${L('outro sistema, a mesma ideia', 'another system, the same idea')}`) : kicker(L(`etapa\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)), G),
       // simulação: título curto (duas linhas no máximo), as metas numa etiqueta e o pedido inteiro para abrir
-      h('div', { class: 'pergunta-cab' }, h('h1', { tabindex: '-1' }, tx(ex.curto || ex.enunciado)), ex.curto ? etiquetaMetas(ex) : null,
+      h('div', { class: 'pergunta-cab' }, rico(ex.curto || ex.enunciado, 'h1', { tabindex: '-1' }), ex.curto ? etiquetaMetas(ex) : null,
         ex.curto ? h('details', { class: 'caso-mais pedido-inteiro' }, h('summary', {}, L('O pedido inteiro', 'The full request')), rico(ex.enunciado, 'p')) : null,
         elenco(ex.enunciado, ex.apoio)),
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
@@ -287,7 +287,7 @@ export function telaMissao(C, raiz, id) {
     dizer(ex.fala || (transf ? L('Caso novo: outro sistema, a mesma ideia. Desta vez eu não mostro o raciocínio antes.', 'New case: another system, the same idea. This time I won\'t show the reasoning first.')
       : uma(FALA[tipoFala] || FALA.escolha, chaveEx)));
     // no celular a fala de abertura da etapa fica numa linha só (as alternativas sobem para antes da dobra); toque abre
-    if (!ex.fala) balao.classList.add('recolhido');
+    balao.classList.add('recolhido');
     // simulação no computador: antes de rodar, a Ilha já está na coluna da direita com a pergunta de antes da reunião
     // (depois que roda, a cobrança dela troca esta fala)
     if (ex.tipo === 'sim') ilhaNoLugar(ilhaAntes());
@@ -409,11 +409,12 @@ export function telaMissao(C, raiz, id) {
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const idx = C.ordem.indexOf(id);
-    const prox = C.ordem[idx + 1];
+    const prox = mi.extra ? proximaMissao(C) : C.ordem[idx + 1];
     const projetoAberto = !prox && C.projeto;
     const feitas = feitasNoMundo(mundo), n = mundo.missoes.length;
-    const fechou = feitas === n;
-    sala.missoes?.(mundo.missoes.map(mid => !!E.estado().missoes[mid]?.concluida));
+    const fechou = feitas === n && !mi.extra;
+    const extra = fechou ? extrasDe(mundo).find(x => !feita(x)) : null; // convite: quem não quiser, segue sem ela
+    sala.missoes?.(mundo.missoes.map(mid => !!E.estado().missoes[mid]?.concluida), mi.extra);
     limpar(naCena);
     quemFala('orca');
     // a trilha dos 12 conveses; a deste mundo acende (e as missões dele, uma a uma)
@@ -425,10 +426,10 @@ export function telaMissao(C, raiz, id) {
         m.numero === alvo ? h('span', { class: 'fim-aqui pd-aqui' }, orcaMini(), h('span', {}, alvo === mundo.numero ? L('você está aqui', 'you are here') : L('próximo', 'next'))) : null);
     }));
     const leds = h('p', { class: 'fim-leds' }, h('span', { class: 'visualmente-oculto' }, L(`${feitas} de ${n} missões do convés ${mundo.numero}`, `${feitas} of ${n} missions in deck ${mundo.numero}`)),
-      mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))));
+      mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))), mi.extra ? h('i', { class: 'on agora', 'aria-hidden': 'true' }, '+') : null);
     const dom = [L('Você usou o raciocínio pronto em alguma etapa: da próxima vez, tente sem ele.', 'You used the ready-made reasoning somewhere: next time, try without it.'),
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
-      L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem ajuda.', 'You solved everything and carried the idea into a new case, without help.')][d - 1];
+      L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem dica.', 'You solved everything and carried the idea into a new case, with no hints.')][d - 1];
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker visualmente-oculto' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome)),
       h('h1', { tabindex: '-1' }, fechou ? L('Convés concluído', 'Deck complete') : t('fimTitulo')),
@@ -442,10 +443,12 @@ export function telaMissao(C, raiz, id) {
       fechou ? h('div', { class: 'fim-equipe' },
         fala('ilha', 'feliz', h('p', {}, L(`Convés ${nomeMundo(mundo.nome)} conferido. Do jeito que você fez, eu assino.`, `${nomeMundo(mundo.nome)} deck checked. The way you did it, I would sign off.`))),
         fala('dani', 'feliz', h('p', {}, mundo.numero < C.mundos.length ? L('Copiei a regra no meu caderno. Bora para o próximo convés?', 'I copied the rule into my notebook. On to the next deck?') : L('Os doze conveses acesos! Agora é o Rota v4.', 'All twelve decks lit! Now it is Rota v4.')))) : null,
+      extra ? h('p', { class: 'fim-extra' }, L('Este convés tem uma missão extra: ', 'This deck has an extra mission: '), h('a', { href: `#/missao/${extra}` }, tx(C.missoes[extra].titulo)), L('. Não conta para o certificado.', '. It doesn\'t count towards the certificate.')) : null,
       avisoNovas(novas)));
     const regraTx = String(tx(mi.regra)).replace(/\*\*|`/g, '');
     const regraCurta = regraTx;
     dizer(fechou ? L(`O convés ${nomeMundo(mundo.nome)} está completo: a parada ${String(mundo.numero).padStart(2, '0')} acendeu no mapa!`, `The ${nomeMundo(mundo.nome)} deck is complete: stop ${String(mundo.numero).padStart(2, '0')} lit up on the map!`)
+      : mi.extra ? L('Missão extra feita. Ela fica no seu diário e na revisão.', 'Extra mission done. It stays in your logbook and in the review.')
       : L(`Missão ${posNoMundo} de ${n} do convés ${nomeMundo(mundo.nome)} feita. Faltam ${n - feitas} para a parada acender.`, `Mission ${posNoMundo} of ${n} on the ${nomeMundo(mundo.nome)} deck done. ${n - feitas} more for the stop to light up.`),
     h('p', { class: 'balao-regra' }, L('Gravei no diário: ', 'Logged: '), h('q', {}, regraCurta)));
     reagir('feliz');

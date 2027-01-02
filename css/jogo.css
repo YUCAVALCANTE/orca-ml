@@ -732,7 +732,7 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
 .errada > .ficha-marca, .errado .ficha-marca, .num-caixa.errada .ficha-marca { background: var(--ambar); color: var(--mar); }
 .item-cl legend { display: flex; align-items: center; gap: 10px; }
 .item-cl legend .ficha-marca { width: 24px; height: 24px; font-size: .95rem; flex: none; }
-.item-cl.errado { border-color: var(--ambar); box-shadow: inset 0 0 0 1px var(--ambar); }
+.item-cl.errado { border: 2px solid var(--ambar); padding: 11px 15px 13px; box-shadow: none; }
 .item-cl.certo { border-color: var(--certo); }
 .ord-item { grid-template-columns: 34px minmax(0, 1fr) auto auto; }
 .ord-item.certa { border-color: var(--certo); }
@@ -2672,6 +2672,14 @@ h1, h2, .kicker { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
 .sem-movimento .novas li > :first-child { animation: none; }
 
+/* missão extra: um nicho só, deitado, abaixo dos três */
+.nicho-extra-t { margin-top: 22px; }
+.nicho-extra-p { margin: 4px 0 0; color: var(--texto-s); }
+.conves .sumario.nichos.nichos-extra { grid-template-columns: minmax(0, 1fr) !important; max-width: 300px; }
+.conves .sumario.nichos.nichos-extra::after { display: none; }
+@media (max-width: 760px) { .conves .sumario.nichos.nichos-extra { max-width: none; } }
+.pd-extra { display: block; margin-top: 4px; font-size: .8rem; color: var(--halo); }
+.fim-extra { margin-top: 14px; }
 /* recado geral (js/jogo/cuidados.js): progresso que não está sendo guardado, missão ainda fechada */
 .recado-geral { position: fixed; z-index: 9999; inset: 12px 12px auto; width: fit-content; max-width: min(620px, calc(100vw - 24px)); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border: 2px solid #1d1a12; border-radius: 12px; background: #fff8e1; color: #1d1a12; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
 .recado-geral p { flex: 1 1 220px; margin: 0; max-width: none; font-size: 1rem; line-height: 1.45; color: inherit; }

@@ -44,10 +44,10 @@ export function montarSala(raiz, F, { numero, nome, janela, passos = 0, rotulo, 
       leds.forEach((l, i) => { l.className = `led${estados[i] ? ` ${estados[i]}` : ''}`; });
     },
     // no fim do convés o console passa a mostrar as missões do convés (acesas = feitas), não as etapas da missão
-    missoes(feitas) {
+    missoes(feitas, extra) {
       rotEl.textContent = L('missões do convés', 'deck missions');
       leds = feitas.map(f => h('i', { class: `led${f ? ' feito' : ''}` }));
-      ledsEl.replaceChildren(...leds.map((l, i) => h('span', { class: 'cm-casa' }, l, h('b', {}, String(i + 1)))));
+      ledsEl.replaceChildren(...leds.map((l, i) => h('span', { class: 'cm-casa' }, l, h('b', {}, String(i + 1)))), extra ? h('span', { class: 'cm-casa' }, h('i', { class: 'led feito' }), h('b', {}, '+')) : '');
       legEl?.remove();
       consoleEl.classList.remove('cm-longo');
     },

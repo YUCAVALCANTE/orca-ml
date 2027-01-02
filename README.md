@@ -8,7 +8,7 @@ Na Estação Pelágica, modelos de IA cuidam de baleias, navios, sensores e da e
 - Ementa: https://yucavalcante.com/orca-ml/ementa/
 - Aulas em texto: https://yucavalcante.com/orca-ml/aulas/
 
-12 mundos em 4 atos, 36 missões (a terceira de cada mundo é um incidente), 15 simulações determinísticas (limiar e fila de revisão, vazamento de dados, sementes e comparação pareada, capacidade e lote, canário binomial, alarme de drift por PSI, recuperação de RAG, roteamento e cache de LLM), revisão espaçada, "Já sei um pouco" por ato e um projeto final com nota por dimensão. Português e inglês. Certificado com código de validação pela conta da Code Fauna (mínimo: 36 missões e o projeto final aprovado). Carga horária: 15 horas.
+12 mundos em 4 atos, 36 missões e uma extra, sobre OpenTelemetry, que não conta para o certificado (a terceira de cada mundo é um incidente), 15 simulações determinísticas (limiar e fila de revisão, vazamento de dados, sementes e comparação pareada, capacidade e lote, canário binomial, alarme de drift por PSI, recuperação de RAG, roteamento e cache de LLM), revisão espaçada, "Já sei um pouco" por ato e um projeto final com nota por dimensão. Português e inglês. Certificado com código de validação pela conta da Code Fauna (mínimo: 36 missões e o projeto final aprovado). Carga horária: 15 horas.
 
 ## Estrutura
 

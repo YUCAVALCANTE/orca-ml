@@ -66,7 +66,7 @@ async function auditar(p, nome) {
 }
 
 const b = await chromium.launch();
-const telas = [['computador', { viewport: { width: 1280, height: 900 } }], ['iPhone 13', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 } }]];
+const telas = [['computador', { viewport: { width: 1280, height: 900 } }], ['iPhone 13', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 } }]].filter((_, i) => !process.argv[3] || i === Number(process.argv[3])); // 0, 1 ou 2: uma tela só
 for (const [rot, disp] of telas) {
   for (const lang of ['pt', 'en']) {
     const ctx = await b.newContext({ ...disp, bypassCSP: true, locale: lang === 'pt' ? 'pt-BR' : 'en-GB', reducedMotion: lang === 'pt' ? 'reduce' : 'no-preference' });
@@ -80,6 +80,7 @@ for (const [rot, disp] of telas) {
     await ir('#/'); await auditar(p, n('início'));
     await p.locator('.topo-acoes .botao-icone').nth(1).click(); await p.locator('dialog.ajustes').waitFor(); await auditar(p, n('ajustes')); await p.keyboard.press('Escape');
     await ir('#/mundo/7'); await auditar(p, n('volume aberto'));
+    await ir('#/mundo/11'); await auditar(p, n('convés com missão extra'));
     await ir('#/diario'); await auditar(p, n('diário'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
     await ir('#/certificado'); await auditar(p, n('certificado'));

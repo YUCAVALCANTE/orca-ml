@@ -122,7 +122,7 @@ paradas.append(f'''
 def det(m):
     n, s = m["numero"], SITE_M[m["numero"]]
     at, _ = ato_txt(m["ato"])
-    miss = "".join(f'<li><span class="m-id" aria-hidden="true">{n:02d}{id[-1].upper()}</span>{T(TIT(id))}</li>' for id in m["missoes"])
+    miss = "".join(f'<li><span class="m-id" aria-hidden="true">{n:02d}{id[-1].upper()}</span>{T(TIT(id))}</li>' for id in m["missoes"]) + "".join(f'<li><span class="m-id" aria-hidden="true">+</span>{T(L(TIT(id)["pt"] + " (missão extra)", TIT(id)["en"] + " (extra mission)"))}</li>' for id in m.get("extras", []))
     return f'''
           <article class="m-det" id="mundo-{n:02d}" data-mundo="{n}" aria-labelledby="mt-{n}">
             <p class="m-ato">{T(at)}</p>
@@ -132,7 +132,7 @@ def det(m):
               <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(s["missao"])}</p>
               <p class="m-bloco"><b>{T(L("Ao fim deste convés você sabe", "By the end of this deck you can"))}</b>{T(s["sabe"])}</p>
             </div>
-            <p class="m-rot">{T(L("As três missões do convés no jogo", "The deck's three missions in the game"))}</p>
+            <p class="m-rot">{T(L("As três missões do convés no jogo, e uma extra", "The deck's three missions in the game, and an extra one") if m.get("extras") else L("As três missões do convés no jogo", "The deck's three missions in the game"))}</p>
             <ol class="m-missoes">{miss}</ol>
             <p class="m-aula"><a href="../aulas/{n:02d}/">{T(L(f"Ler a aula do convés {n:02d}", f"Read the deck {n:02d} lesson"))}</a></p>
           </article>'''

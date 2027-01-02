@@ -19,8 +19,10 @@ def nota(texto, titulo=None):
 def ficha(titulo, *linhas):
     return {"tipo": "ficha", "titulo": titulo, "linhas": [list(x) for x in linhas]}
 def codigo(texto, linguagem="python", titulo=None, destaque=None):
-    """Trecho de código ou configuração, com número de linha. destaque = lista de linhas (1 = primeira) para marcar."""
-    return {"tipo": "codigo", "texto": texto.strip("\n"), "ling": linguagem, **({"titulo": titulo} if titulo else {}), **({"destaque": destaque} if destaque else {})}
+    """Trecho de código ou configuração, com número de linha. destaque = lista de linhas (1 = primeira) para marcar.
+    texto pode ser L(pt, en) quando o trecho tem palavras para ler, como num rastro."""
+    texto = {k: v.strip("\n") for k, v in texto.items()} if isinstance(texto, dict) else texto.strip("\n")
+    return {"tipo": "codigo", "texto": texto, "ling": linguagem, **({"titulo": titulo} if titulo else {}), **({"destaque": destaque} if destaque else {})}
 def barras(rotulos, series, legenda=None, unidade=None):
     """Histogramas lado a lado: rotulos = faixas (texto curto); series = [(L(nome), [valores...]), ...] (até 2 séries)."""
     assert all(len(v) == len(rotulos) for _, v in series) and 1 <= len(series) <= 2
@@ -95,13 +97,15 @@ def numero(enunciado, resposta, explica, pistas, contexto=None, unidade=None, to
 def termo(t, d):
     return {"t": t, "d": d}
 
-def missao(id, mundo, titulo, quem, abertura, ideia, termos, etapas, transf, regra, revisao, resumo=None, desafio=False):
+def missao(id, mundo, titulo, quem, abertura, ideia, termos, etapas, transf, regra, revisao, resumo=None, desafio=False, extra=False):
+    """extra=True: entrou depois do lançamento (ferramentas/extras.py). Não tranca nada nem conta para o certificado."""
     assert quem in ("orca", "dani", "ilha")
     assert all(r["tipo"] == "escolha" for r in revisao) and revisao, id
     d = {"id": id, "mundo": mundo, "titulo": titulo, "quem": quem, "abertura": abertura, "ideia": ideia, "termos": termos,
          "etapas": etapas, "transf": transf, "regra": regra, "revisao": revisao}
     if resumo: d["resumo"] = resumo
     if desafio: d["desafio"] = True
+    if extra: d["extra"] = True
     return d
 
 # ---------- mundos e atos (a ordem e os atos vêm do GDD e de conteudo/site.json) ----------
