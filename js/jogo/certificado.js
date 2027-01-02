@@ -95,7 +95,7 @@ export function telaCertificado(C, raiz) {
       limpar(status).append(h('p', { class: 'ok' }, ok));
       anunciar(`${ok} ${cert.codigo}`);
     } catch (e) {
-      limpar(status).append(h('p', { class: 'erro' }, (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
+      limpar(status).append(h('p', { class: 'erro' }, e.texto || (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
         e.motivo === 'precisa_entrar' ? h('button', { class: 'btn secundario', type: 'button', onclick: () => abrirConta() }, L('Entrar com a conta Code Fauna', 'Sign in with your Code Fauna account')) : null);
     } finally { emitir.disabled = false; }
   } }, st.certificado?.codigo ? L('Emitir de novo com este nome (o código continua o mesmo)', 'Issue again with this name (same code)') : L('Emitir com código de validação', 'Issue with verification code'));
@@ -104,7 +104,7 @@ export function telaCertificado(C, raiz) {
   const blocoConta = h('section', { class: 'cert-conta', 'aria-labelledby': 'cert-conta-t' },
     h('h2', { id: 'cert-conta-t' }, L('Código de validação', 'Verification code')),
     usuario()
-      ? [h('p', {}, L(`O banco confere no progresso salvo na sua conta as ${total} missões${C.projeto ? ' e o projeto final' : ''} e grava um código único, com QR code. Para corrigir o nome, edite na placa e emita de novo: o código continua o mesmo.`, `The database checks your saved progress for all ${total} missions${C.projeto ? ' and the final project' : ''} and records a unique code, with a QR code. To fix the name, edit it on the plate and issue again: the code stays the same.`)),
+      ? [h('p', {}, L(`O banco confere no progresso salvo na sua conta as ${total} missões${C.projeto ? ' e o projeto final' : ''} e grava um código único, com QR code. Para corrigir o nome, edite na placa e emita de novo (até 2 vezes, nos 7 dias depois da emissão): o código continua o mesmo.`, `The database checks your saved progress for all ${total} missions${C.projeto ? ' and the final project' : ''} and records a unique code, with a QR code. To fix the name, edit it on the plate and issue again (up to 2 times, within 7 days of issue): the code stays the same.`)),
         h('div', { class: 'acoes esq' }, emitir), status]
       : [h('p', {}, L('Sem conta, a placa pode ser impressa, mas não tem código: só a emitida pela conta pode ser conferida por outra pessoa.', 'Without an account, the plate can be printed but has no code: only one issued by the account can be verified by someone else.')),
         h('div', { class: 'acoes esq' }, h('button', { class: 'btn secundario', type: 'button', onclick: () => abrirConta() }, L('Entrar com a conta Code Fauna', 'Sign in with your Code Fauna account')))]);
