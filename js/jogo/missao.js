@@ -281,7 +281,7 @@ export function telaMissao(C, raiz, id) {
     dizer(ex.fala || (transf ? L('Caso novo: outro sistema, a mesma ideia. Desta vez eu não mostro o raciocínio antes.', 'New case: another system, the same idea. This time I won\'t show the reasoning first.')
       : uma(FALA[tipoFala] || FALA.escolha, chaveEx)));
     // no celular a fala de abertura da etapa fica numa linha só (as alternativas sobem para antes da dobra); toque abre
-    if (!ex.fala) balao.classList.add('recolhido');
+    balao.classList.add('recolhido');
     // simulação no computador: antes de rodar, a Ilha já está na coluna da direita com a pergunta de antes da reunião
     // (depois que roda, a cobrança dela troca esta fala)
     if (ex.tipo === 'sim') ilhaNoLugar(ilhaAntes());
