@@ -134,4 +134,4 @@ M.append(missao("m11d", 11, L("OpenTelemetry: o caminho da resposta", "OpenTelem
 
 # falas da Orca próprias destas etapas (as de costume falam de quem sofre com a falha e de uma linha acesa, que aqui não há)
 M[-1]["etapas"][0]["fala"] = L("A pergunta é sobre muitas respostas ou sobre uma? Comece por aí.", "Is the question about many answers or about one? Start there.")
-M[-1]["etapas"][1]["fala"] = L("Leia de cima para baixo. Cada degrau para dentro foi chamado pelo passo de cima.", "Read from top to bottom. Each indented step was called by the one above it.")
+M[-1]["etapas"][1]["fala"] = L("Leia de cima para baixo. Um passo mais para dentro foi chamado pelo passo que o contém.", "Read from top to bottom. A step further in was called by the step that contains it.")
