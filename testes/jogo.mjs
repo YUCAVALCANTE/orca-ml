@@ -53,6 +53,15 @@ ok(await p.locator('.sim-meta.nao').count() >= 1, 'simulação: a configuração
 ok(/não cumprida/.test(await p.locator('.sim-metas').textContent()), 'simulação: estado da meta em texto, não só cor');
 await p.evaluate(ch => localStorage.removeItem(ch), CHAVE);
 
+// textos partidos em frases: nenhum pedaço se perde e o ponto de milhar não fecha frase
+{
+  const r = await p.evaluate(async base => {
+    const { frasesDe } = await import(`${base}js/jogo/missao.js`);
+    return frasesDe('40 × 400 = 16.000 pelos casos perdidos. O recall foi 0.92! **Fim.** Salve em modelo.pkl.');
+  }, BASE);
+  ok(r.length === 4 && r[0] === '40 × 400 = 16.000 pelos casos perdidos.' && r[3] === 'Salve em modelo.pkl.', `frases inteiras, sem corte no ponto de milhar (${JSON.stringify(r).slice(0, 200)})`);
+}
+
 // todas as missões, em ordem
 const tipos = new Set(), contextos = new Set();
 for (const id of C.ordem) {

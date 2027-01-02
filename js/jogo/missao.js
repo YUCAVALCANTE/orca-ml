@@ -31,6 +31,9 @@ const DIZ_ABERTURA = {
     ['O caso é sério. Vamos com calma, um passo de cada vez.', 'This case is serious. Let\'s go slowly, one step at a time.']],
 };
 
+// o ponto só fecha a frase se vier espaço depois: 16.000, 0.92 e modelo.pkl ficam inteiros
+export const frasesDe = o => String(tx(o)).match(/\S[\s\S]*?(?:[.!?]+(?:["”»)]|\*\*)*(?=\s|$)|$)/g)?.map(f => f.trim()).filter(Boolean) || [String(tx(o))];
+
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
   if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
@@ -209,7 +212,6 @@ export function telaMissao(C, raiz, id) {
 
   const palco = raiz.querySelector('.palco');
   // um texto em frases: a primeira vira o lead da placa, as outras viram linhas curtas gravadas
-  const frasesDe = o => String(tx(o)).match(/[^.!?]+(?:[.!?]+["”»)]?|$)\s*/g)?.map(f => f.trim()).filter(Boolean) || [String(tx(o))];
   const textoEmLinhas = (o, cls) => { const fr = frasesDe(o); if (fr.length > 2 && fr[0].length < 60 && fr[0].length + fr[1].length < 170) fr.splice(0, 2, `${fr[0]} ${fr[1]}`); return h('div', { class: cls }, rico(fr[0], 'p', { class: 'caso-lead' }), fr.length > 1 ? h('ul', { class: 'caso-linhas' }, fr.slice(1).map(f => rico(f, 'li'))) : null); };
   const DIZ_CITADO = { dani: [['Fui eu que preparei isso. Quero ver se aguenta.', 'I prepared this. I want to see if it holds up.'], ['Me ajuda a não pôr no ar errado?', 'Help me not ship it wrong?']],
     ilha: [['Eu assino no fim. Quero ver evidência.', 'I sign at the end. I want to see evidence.'], ['Vou cobrar o número, não a opinião.', 'I will ask for the number, not the opinion.']] };
