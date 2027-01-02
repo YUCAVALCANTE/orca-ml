@@ -272,7 +272,7 @@ export function telaMissao(C, raiz, id) {
     limpar(F.corpo).append(
       cabecalho(transf ? h('p', { class: 'kicker' }, `${t('casoNovo')} · ${L('outro sistema, a mesma ideia', 'another system, the same idea')}`) : kicker(L(`etapa\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)), G),
       // simulação: título curto (duas linhas no máximo), as metas numa etiqueta e o pedido inteiro para abrir
-      h('div', { class: 'pergunta-cab' }, h('h1', { tabindex: '-1' }, tx(ex.curto || ex.enunciado)), ex.curto ? etiquetaMetas(ex) : null,
+      h('div', { class: 'pergunta-cab' }, rico(ex.curto || ex.enunciado, 'h1', { tabindex: '-1' }), ex.curto ? etiquetaMetas(ex) : null,
         ex.curto ? h('details', { class: 'caso-mais pedido-inteiro' }, h('summary', {}, L('O pedido inteiro', 'The full request')), rico(ex.enunciado, 'p')) : null,
         elenco(ex.enunciado, ex.apoio)),
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,

@@ -24,7 +24,7 @@ export const mundoLiberado = (C, mundo) => liberada(C, mundo.missoes[0]);
 export const feitasNoMundo = mundo => mundo.missoes.filter(feita).length;
 export function proximaMissao(C) {
   const ult = E.estado().ultima;
-  if (ult && C.missoes[ult] && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
+  if (ult && C.missoes[ult] && !C.missoes[ult].extra && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
   return C.ordem.find(id => !feita(id) && liberada(C, id)) || null;
 }
 // Marca da missão: 1 com o raciocínio pronto, 2 sem ajuda nas etapas, 3 levou para um caso novo (sem ajuda)

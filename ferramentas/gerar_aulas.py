@@ -52,7 +52,7 @@ def cabeca(titulo, descricao, url, nivel, ld):
 <meta property="og:image" content="{URL}img/og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{r}css/jogo.css?v=1">
+<link rel="stylesheet" href="{r}css/jogo.css?v=2">
 <link rel="stylesheet" href="{r}css/aula.css?v=1">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")}
@@ -92,7 +92,7 @@ def pagina_mundo(C, m):
     n = m["numero"]
     url = f"{URL}aulas/{n:02d}/"
     titulo = f'{plano(m["tema"]["pt"])}: aula grátis de MLOps e LLMOps · Orca.ml'
-    desc = f'Convés {n:02d} do Orca.ml: {plano(m["sabe"]["pt"])} Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
+    desc = f'Convés {n:02d} do Orca.ml: {plano(m["sabe"]["pt"])} {'Quatro' if m.get('extras') else 'Três'} casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
     termos = [plano(t["t"]["pt"]) for mid in TODAS(m) for t in C["missoes"][mid].get("termos", [])]
     ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(m["tema"]["pt"]), "description": desc, "url": url,
            "inLanguage": "pt-BR", "isAccessibleForFree": True, "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Intermediário",
