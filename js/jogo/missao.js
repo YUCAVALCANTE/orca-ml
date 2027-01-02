@@ -409,7 +409,7 @@ export function telaMissao(C, raiz, id) {
     const feitas = feitasNoMundo(mundo), n = mundo.missoes.length;
     const fechou = feitas === n && !mi.extra;
     const extra = fechou ? extrasDe(mundo).find(x => !feita(x)) : null; // convite: quem não quiser, segue sem ela
-    sala.missoes?.(mundo.missoes.map(mid => !!E.estado().missoes[mid]?.concluida));
+    sala.missoes?.(mundo.missoes.map(mid => !!E.estado().missoes[mid]?.concluida), mi.extra);
     limpar(naCena);
     quemFala('orca');
     // a trilha dos 12 conveses; a deste mundo acende (e as missões dele, uma a uma)
@@ -424,7 +424,7 @@ export function telaMissao(C, raiz, id) {
       mundo.missoes.map((mid, i) => h('i', { class: `${E.estado().missoes[mid]?.concluida ? 'on' : ''}${mid === id ? ' agora' : ''}`, 'aria-hidden': 'true' }, String(i + 1))), mi.extra ? h('i', { class: 'on agora', 'aria-hidden': 'true' }, '+') : null);
     const dom = [L('Você usou o raciocínio pronto em alguma etapa: da próxima vez, tente sem ele.', 'You used the ready-made reasoning somewhere: next time, try without it.'),
       L('Você resolveu as etapas sem ver o raciocínio pronto.', 'You solved the steps without seeing the ready-made reasoning.'),
-      L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem ajuda.', 'You solved everything and carried the idea into a new case, without help.')][d - 1];
+      L('Você resolveu tudo e ainda levou a ideia para um caso novo, sem dica.', 'You solved everything and carried the idea into a new case, with no hints.')][d - 1];
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker visualmente-oculto' }, `${t('mundo', { n: mundo.numero })} · `, nomeMundo(mundo.nome)),
       h('h1', { tabindex: '-1' }, fechou ? L('Convés concluído', 'Deck complete') : t('fimTitulo')),
