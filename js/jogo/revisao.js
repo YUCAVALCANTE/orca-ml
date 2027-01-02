@@ -8,6 +8,7 @@ import { montarExercicio, contexto } from './exercicios.js';
 import { orcaViva } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
+import { comExtras } from './progresso.js';
 
 export const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
@@ -16,7 +17,7 @@ const diaDe = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) /
 // Fichas de revisão: as perguntas de revisão de cada missão e as etapas de escolha única
 export function itensDisponiveis(C) {
   const st = E.estado(), itens = [];
-  for (const mid of C.ordem) {
+  for (const mid of comExtras(C)) {
     const def = C.missoes[mid], reg = st.missoes[mid];
     if (!reg?.concluida) continue;
     const desde = reg.concluidaEm ? diaDe(reg.concluidaEm) : E.hoje() - 1;
@@ -57,7 +58,7 @@ export function telaRevisao(C, raiz) {
     let tentou = false;
     limpar(F.corpo).append(
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
-      h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), (it.ex.contexto || []).map(contexto), x.el, ret);
+      rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
     const b = h('button', { type: 'button', class: 'btn primario', onclick: () => {
       const r = x.conferir();

@@ -732,7 +732,7 @@ html.contraste .ficha, html.contraste .atalho, html.contraste .cap, html.contras
 .errada > .ficha-marca, .errado .ficha-marca, .num-caixa.errada .ficha-marca { background: var(--ambar); color: var(--mar); }
 .item-cl legend { display: flex; align-items: center; gap: 10px; }
 .item-cl legend .ficha-marca { width: 24px; height: 24px; font-size: .95rem; flex: none; }
-.item-cl.errado { border-color: var(--ambar); box-shadow: inset 0 0 0 1px var(--ambar); }
+.item-cl.errado { border: 2px solid var(--ambar); padding: 11px 15px 13px; box-shadow: none; }
 .item-cl.certo { border-color: var(--certo); }
 .ord-item { grid-template-columns: 34px minmax(0, 1fr) auto auto; }
 .ord-item.certa { border-color: var(--certo); }
@@ -2671,3 +2671,12 @@ h1, h2, .kicker { text-wrap: balance; }
 @keyframes insignia-acende { 0% { opacity: 0; transform: translateY(26px) scale(.94); } 45% { opacity: .5; } 60% { opacity: .3; } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
 .sem-movimento .novas li > :first-child { animation: none; }
+
+/* missão extra: um nicho só, deitado, abaixo dos três */
+.nicho-extra-t { margin-top: 22px; }
+.nicho-extra-p { margin: 4px 0 0; color: var(--texto-s); }
+.conves .sumario.nichos.nichos-extra { grid-template-columns: minmax(0, 1fr) !important; max-width: 300px; }
+.conves .sumario.nichos.nichos-extra::after { display: none; }
+@media (max-width: 760px) { .conves .sumario.nichos.nichos-extra { max-width: none; } }
+.pd-extra { display: block; margin-top: 4px; font-size: .8rem; color: var(--halo); }
+.fim-extra { margin-top: 14px; }

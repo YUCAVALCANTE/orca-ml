@@ -52,7 +52,7 @@ def cabeca(titulo, descricao, url, nivel, ld):
 <meta property="og:image" content="{URL}img/og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{r}css/jogo.css?v=1">
+<link rel="stylesheet" href="{r}css/jogo.css?v=2">
 <link rel="stylesheet" href="{r}css/aula.css?v=1">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")}
@@ -85,12 +85,15 @@ def curso():
             "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}
 
 
+TODAS = lambda m: m["missoes"] + m.get("extras", [])
+
+
 def pagina_mundo(C, m):
     n = m["numero"]
     url = f"{URL}aulas/{n:02d}/"
     titulo = f'{plano(m["tema"]["pt"])}: aula grátis de MLOps e LLMOps · Orca.ml'
-    desc = f'Convés {n:02d} do Orca.ml: {plano(m["sabe"]["pt"])} Três casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
-    termos = [plano(t["t"]["pt"]) for mid in m["missoes"] for t in C["missoes"][mid].get("termos", [])]
+    desc = f'Convés {n:02d} do Orca.ml: {plano(m["sabe"]["pt"])} {'Quatro' if m.get('extras') else 'Três'} casos da Estação Pelágica, com a ideia, as palavras novas e a regra de cada um.'
+    termos = [plano(t["t"]["pt"]) for mid in TODAS(m) for t in C["missoes"][mid].get("termos", [])]
     ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(m["tema"]["pt"]), "description": desc, "url": url,
            "inLanguage": "pt-BR", "isAccessibleForFree": True, "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Intermediário",
            "teaches": termos, "image": URL + "img/og.jpg", "isPartOf": curso(), "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"},
@@ -100,11 +103,11 @@ def pagina_mundo(C, m):
               {"@type": "ListItem", "position": 3, "name": "Aulas", "item": URL + "aulas/"},
               {"@type": "ListItem", "position": 4, "name": plano(m["tema"]["pt"]), "item": url}]}]
     blocos = []
-    for k, mid in enumerate(m["missoes"]):
+    for k, mid in enumerate(TODAS(m)):
         mi = C["missoes"][mid]
         ts = "\n".join(f'          <div><dt>{e(t["t"]["pt"])}</dt><dd>{rico(t["d"]["pt"])}</dd></div>' for t in mi.get("termos", []))
         blocos.append(f'''    <section class="pagina capitulo" aria-labelledby="c{k}">
-      <p class="kicker">Missão {n}.{k + 1}</p>
+      <p class="kicker">{"Missão extra" if mi.get("extra") else f"Missão {n}.{k + 1}"}</p>
       <h2 id="c{k}">{e(mi["titulo"]["pt"])}</h2>
       <p class="caso">{rico(mi["abertura"]["pt"])}</p>
       <h3>A ideia</h3>

@@ -257,7 +257,7 @@ export function montarExercicio(ex) {
 
 // ---------- contexto: código gravado numa placa, com números de linha; as linhas longas quebram com recuo ----------
 function codigo(c) {
-  const linhas = String(c.texto).split('\n');
+  const linhas = String(tx(c.texto)).split('\n');
   const dest = new Set(c.destaque || []);
   const tit = tx(c.titulo);
   const ling = c.ling && c.ling !== 'text' ? c.ling : '';

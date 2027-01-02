@@ -91,7 +91,7 @@ export function telaProjeto(C, raiz) {
     const d = P.decisoes[i];
     const x = montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes.map(o => ({ ...o, texto: o.curto || o.texto })) }); // no cartucho, a versão curta; a frase inteira volta no resultado
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${L('decisão', 'decision')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)}`),
-      h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), h('div', { class: 'vigia resposta' }, x.el), h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
+      rico(d.enunciado, 'h1', { tabindex: '-1' }), (d.contexto || []).map(contexto), h('div', { class: 'vigia resposta' }, x.el), h('div', { class: 'parapeito', 'aria-hidden': 'true' }));
     if (escolhas[i] != null) { const r = F.corpo.querySelectorAll('input[type=radio]')[escolhas[i]]; if (r) r.checked = true; }
     dizer(L(...PERGUNTAS[i % PERGUNTAS.length]));
     const ultima = i === P.decisoes.length - 1;

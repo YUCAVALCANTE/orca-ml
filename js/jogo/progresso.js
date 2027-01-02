@@ -3,8 +3,13 @@ import * as E from './estado.js';
 
 export const feita = id => !!E.estado().missoes[id]?.concluida;
 const passou = id => feita(id) || !!E.estado().missoes[id]?.pulada;
+// Missões extras (entraram depois do lançamento): abrem quando as três do mundo terminam. Ficam fora de C.ordem, então não trancam
+// nada e não contam para o projeto, para os selos de parte nem para o certificado.
+export const extrasDe = mundo => mundo.extras || [];
+export const comExtras = C => C.mundos.flatMap(m => [...m.missoes, ...extrasDe(m)]);
 // As missões abrem em ordem; o teste "Já sei um pouco" libera um ato inteiro.
 export function liberada(C, id) {
+  if (C.missoes[id].extra) return feita(id) || passou(C.mundos[C.missoes[id].mundo - 1].missoes.at(-1));
   const i = C.ordem.indexOf(id);
   return i <= 0 || passou(C.ordem[i - 1]) || passou(id);
 }
@@ -19,14 +24,14 @@ export const mundoLiberado = (C, mundo) => liberada(C, mundo.missoes[0]);
 export const feitasNoMundo = mundo => mundo.missoes.filter(feita).length;
 export function proximaMissao(C) {
   const ult = E.estado().ultima;
-  if (ult && C.missoes[ult] && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
+  if (ult && C.missoes[ult] && !C.missoes[ult].extra && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
   return C.ordem.find(id => !feita(id) && liberada(C, id)) || null;
 }
-// Domínio: 1 Reconhecer (usou o raciocínio pronto), 2 Aplicar (sozinho nas etapas), 3 Transferir (e o caso novo sem ajuda)
+// Marca da missão: 1 com o raciocínio pronto, 2 sem ajuda nas etapas, 3 levou para um caso novo (sem ajuda)
 export function dominio(C, id) {
   const m = E.estado().missoes[id], mi = C.missoes[id];
   if (!m?.concluida) return 0;
-  const etapas = mi.etapas.map((_, i) => m.etapas[i]);
+  const etapas = mi.etapas.map((_, i) => m.etapas?.[i]);
   if (etapas.some(e => !e || e.demo)) return 1;
   if (!m.transf || m.transf.demo || m.transf.pista > 0) return 2;
   return 3;
