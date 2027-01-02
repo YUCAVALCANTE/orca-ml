@@ -31,6 +31,8 @@ async function auditar(p, nome) {
   await p.waitForTimeout(250);
   // (do topo da página: o piso de botões fixo não pode cobrir um alvo só por causa da rolagem do teste)
   await p.evaluate(() => { if (!document.querySelector('dialog[open]')) scrollTo(0, 0); });
+  // no acerto, a medida sai de onde a pessoa lê: o "Por quê" no meio da tela, e não na beirada do piso fixo
+  await p.evaluate(() => document.querySelector('.retorno-mais > summary')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
   const extra = await p.evaluate(() => {
